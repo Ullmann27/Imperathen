@@ -52,7 +52,11 @@ func _run() -> void:
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game",{})
 	await frames()
-	check(game.screen=="opening" and game.opening_sequence.id=="i00_aquileia","New Life begins with the I-00 Aquileia cold open")
+	if game.screen!="opening" or not is_instance_valid(game.opening_overlay):
+		printerr("CHILDHOOD_INTEGRATION_FAIL: campaign entry did not open I-00; ", game._start_cast_problem())
+		quit(1)
+		return
+	check(game.opening_sequence.id=="i00_aquileia","New Life begins with the I-00 Aquileia cold open")
 	check(Childhood.enabled(game.model.data),"Fresh Roman campaign contains the new chapter")
 	var before_i00: Variant = JSON.parse_string(JSON.stringify(game.model.data))
 	game._opening_skip()
@@ -61,14 +65,22 @@ func _run() -> void:
 	check(game.screen=="opening" and game.opening_sequence.id=="childhood_home","I-00 chains into the family opening")
 	check(JSON.parse_string(JSON.stringify(game.model.data))==before_i00,"Historical cold open cannot mutate the childhood campaign")
 	game._opening_skip()
-	# Screenplay v4: VID-A stops at its open choice; skipping never chooses.
-	check(game.screen=="opening" and str(game.opening_sequence.beats[game.opening_index].get("id",""))=="i01_a_choice","Skip stops at the I-01 choice beat")
-	game.opening_overlay.choice_requested.emit("i01_help")
-	await frames(4)
-	game._opening_skip()
-	game._opening_next()
 	await frames(12)
+	# VID-A v4 (Becher-Einstieg): skipping hands over to play and never chooses;
+	# the morning choice is made by walking to Julia, the cup shelf or the door.
 	check(game.screen=="playing","Family opening hands over control")
+	if game.screen!="playing":
+		printerr("CHILDHOOD_INTEGRATION_FAIL: no playable village after VID-A; screen=", game.screen)
+		quit(1)
+		return
+	check(Childhood.view(game.model.data).stage=="i01_choice","Skipping the film leaves the morning choice open")
+	var shelf:Vector2=I01.POINTS.home_shelf+Vector2(.75,-.1)
+	game.world.get_node("Player").position=Vector3(shelf.x,1.35,shelf.y)
+	game.model.set_player_position(game.world.get_player_position())
+	game.world.sync_state(game.model.data)
+	game.ui.action_requested.emit("interact",{})
+	await frames(3)
+	check(Childhood.view(game.model.data).stage=="i01_take_cups","Going to the cup shelf chooses to help")
 	check(game.model.data.player.age==12 and game.model.data.buildings.is_empty(),"Child has existing family home without a mandatory built hut")
 	check(game.world.get_player_position().y>.9,"Boy is above the raised family floor")
 	check(game.ui._objective(game._ui_state())[0]=="Die drei Becher · Familienhaus","HUD names occasion and place of I-01 (HB 3.0 S. 44), not a mission ID or rebuilding")
@@ -161,8 +173,12 @@ func _run() -> void:
 	var father:=Life.actor_position(game.model.data,"silvanus")
 	game.world.get_node("Player").position=Vector3(father.x+.6,1,father.y+.6)
 	game.model.set_player_position(game.world.get_player_position())
-	check(game._command("village_childhood_action",{"action_id":"father_morning"}).ok,"Silvanus receives the jug; I-01 hands over to I-02")
-	await frames(4)
+	check(game._command("village_childhood_action",{"action_id":"father_morning"}).get("pending",false),"Silvanus takes hold before I-02")
+	for tick in 430:
+		if game.screen == "opening":
+			break
+		await frames(1)
+	check(game.screen == "opening" and game.model.data.village.childhood.completed.count("father_morning") == 1,"Silvanus receives the jug; I-01 hands over to I-02")
 	game._opening_skip()
 	game._opening_next()
 	await frames(8)
@@ -227,7 +243,7 @@ func _run() -> void:
 		touch(pace.get_global_rect().get_center(),9,false)
 	await frames()
 	check(not game.world.is_running(),"Walk remains explicitly selectable")
-	check(pace_events==[{"running":true},{"running":false}],"Two native tempo taps send exactly one command each")
+	check(pace_events==[{"running":true,"sprinting":false},{"running":false,"sprinting":false}],"Two native childhood tempo taps send exactly one non-sprint command each")
 	check(not game.ui._running and find_action(game.ui,"pace").text=="Gehen","Walking caption and UI state agree with the actual world")
 	await tap_action("pace",11)
 	check(game.world.is_running() and game.ui._state.get("running",false),"A native run tap updates the cached layout state immediately")

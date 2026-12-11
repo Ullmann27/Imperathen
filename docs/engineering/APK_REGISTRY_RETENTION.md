@@ -42,13 +42,15 @@ or dual-platform release approval.
    expose a CI tree, so that recorded tree is explicitly labelled as a receipt
    value rather than an independently fetched tree.
 5. Versions are ordered by verified build `created_utc`, package creation time,
-   then package ID. A sixth verified successor permits deletion of the oldest
-   exact owned package; seven permit the two oldest, in order. All five survivors
+   then package ID. A sixth verified successor permits deletion of the APK file
+   of the oldest exact owned package; seven permit the two oldest, in order. All five survivors
    and each victim are rechecked for exact IDs, names, hashes, sizes, manifest,
    project, version, status and CI binding immediately before deletion.
 6. A durable atomic journal records the precise intent before `DELETE`. Only
-   HTTP 204 followed by package GET 404, APK GET 404, a complete fresh namespace
-   inventory, and unchanged surviving files confirms a removal. A rejected,
+   HTTP 204 followed by APK GET 404, a still readable original package whose
+   manifest and every receipt read back byte-identically, an unchanged fresh
+   namespace inventory, and unchanged surviving files confirms a removal. A
+   package-level 404 is a failure, never successful retention. A rejected,
    ambiguous or unconfirmed delete stops the sequence. The final report marks
    `rotation_complete` only for the audited managed namespace.
 
@@ -63,8 +65,10 @@ concurrent changes block further deletion.
 
 ## Exact ownership and transport constraints
 
-The client exposes GET plus the fixed project's whole-package DELETE endpoint;
-it has no upload, per-file deletion, permission or project-setting operation.
+The client exposes GET plus DELETE on the fixed project's individual
+package-file endpoint, limited to the exact manifested APK file ID. It has no
+upload, package-level DELETE, PUT, permission or project-setting operation; the
+original manifest and receipts remain in the retired package.
 The server's fuzzy package-name filter is checked again for an exact name match.
 All status inventories and file/pipeline lists are paginated. Unknown, unfinished,
 unmarked or nondefault entries stay untouched and prevent a blanket completion
@@ -83,7 +87,7 @@ distinguish package administration and pipeline reads. Actual project/token
 permissions remain authoritative. HTTP 401/403 returns `blocked_permissions`;
 the guard never changes permissions. A first successful owned candidate needs
 no DELETE call. See the official [Packages API](https://docs.gitlab.com/api/packages/)
-for file identities, pagination and package deletion, and
+for file identities, pagination and package-file deletion, and
 [generic package documentation](https://docs.gitlab.com/user/packages/generic_packages/)
 for the concrete download route.
 
@@ -137,7 +141,7 @@ python3 tests/apk_registry_retention_test.py --with-publisher
 python3 tests/apk_retention_local_test.py
 ```
 
-The registry suite has 30 tests, including full-stream corruption/truncation,
+The registry suite has 41 tests, including full-stream corruption/truncation,
 HTTP partial bodies, source/tree/workflow/CI mismatches, duplicate/foreign files,
 fuzzy-name and pagination responses, file identity races, HTTPS redirects,
 token-free pinned-JDK forwarding, permissions failure, 6-to-5 and 7-to-5
@@ -155,6 +159,10 @@ These results do not claim a live remote DELETE, a real APK signature, product
 Motion540 acceptance, physical device validation, or a globally verified
 five-version storage count. The first real cloud publication must produce its
 own live upload/readback/retention receipts.
+
+After the consolidation of 10 December 2026 (APK-file-only deletion merged into
+the integration line) the current suites ran 41/0, 41/0 with `--with-publisher`
+and 33/0 local-store tests in a local container; these are not CI receipts.
 
 This module depends on the signer-environment-capable local helper from
 `bab7dcca1a68825eb16764a7c0511413e74ac874`. It does not replace the preserved

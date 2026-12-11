@@ -132,6 +132,14 @@ func _legacy_sites() -> Array:
 
 
 func _check_rules(eco: Ecology, legacy: Array) -> void:
+	# Regional cart tracks (CartTrack strips) stay bare: the spur from the
+	# east fork to the western farm runs (250,100) -> (290,180).
+	var tread := Vector2(250, 100).lerp(Vector2(290, 180), .5)
+	_check(eco.way_distance(tread) < .01, "Cart-track lookup finds the highroad at the east fork")
+	_check(eco.grass_cover(tread).x == 0.0, "No meadow grass on a regional cart track")
+	# West side: the highroad to the river bridge leaves the same fork on the east.
+	var beside := tread - Vector2(250, 100).direction_to(Vector2(290, 180)).orthogonal() * 6.0
+	_check(eco.way_distance(beside) > 5.5, "Cart-track distance grows beside the tread")
 	var legacy_positions := {}
 	for site: Dictionary in legacy:
 		legacy_positions[str(site.position)] = true

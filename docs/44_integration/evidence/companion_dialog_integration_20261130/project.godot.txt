@@ -1,0 +1,14 @@
+config_version=5
+[application]
+config/name="Imperathen fresh dialogue import QA"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[editor]
+import/use_multiple_threads=false
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[threading]
+worker_pool/max_threads=1

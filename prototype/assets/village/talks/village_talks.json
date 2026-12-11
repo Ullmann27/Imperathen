@@ -1,0 +1,371 @@
+{
+ "format": "imperathen-village-talks",
+ "schema": 1,
+ "note": "Gespräche zweier Dorfbewohner, die einander als Gesellschaft gewählt haben, und Antworten des Spielers, der dazutritt. Nur Text (keine Aufnahme vorhanden). Reine Präsentation: keine Beziehung, kein Vertrauen, kein Fortschritt wird dadurch verändert.",
+ "topics": [
+  {
+   "id": "well_water",
+   "when": [
+    "morning",
+    "day"
+   ],
+   "lines": [
+    [
+     0,
+     "Der Brunnen steht heute tiefer als gestern."
+    ],
+    [
+     1,
+     "Dann wird am Abend wieder Schlange gestanden."
+    ],
+    [
+     0,
+     "Wer früh schöpft, hat Ruhe. Sag das deinen Leuten."
+    ],
+    [
+     1,
+     "Sag du es ihnen. Auf mich hört am Brunnen keiner."
+    ]
+   ],
+   "prompt": "Beide sehen dich an, als du dazutrittst.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Dann schöpfe ich morgen als Erster.“",
+     "who": 0,
+     "answer": "»Das höre ich gern. Aber lass den Alten ihren Platz, die brauchen länger.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Am Abend ist es doch am schönsten dort.“",
+     "who": 1,
+     "answer": "»Siehst du? Am Brunnen erfährt man mehr als auf dem Markt.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Wird das Wasser knapp?“",
+     "who": 0,
+     "answer": "»Nicht knapp. Aber wer nicht hinsieht, merkt es erst, wenn der Eimer auf Stein schlägt.«"
+    }
+   ]
+  },
+  {
+   "id": "road_wagons",
+   "when": [
+    "any"
+   ],
+   "lines": [
+    [
+     0,
+     "Zwei Wagen sind seit gestern überfällig."
+    ],
+    [
+     1,
+     "Die Straße nach Süden ist weich vom Regen. Die kommen schon."
+    ],
+    [
+     0,
+     "Und wenn nicht, fehlt uns das Salz bis zum nächsten Markt."
+    ],
+    [
+     1,
+     "Dann isst du eben eine Woche wie deine Großmutter."
+    ]
+   ],
+   "prompt": "Sie machen dir Platz im Gespräch.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Ohne Salz hält kein Fleisch.“",
+     "who": 0,
+     "answer": "»Eben. Einer versteht es. Ein Dorf lebt von dem, was pünktlich kommt.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Regen hält keinen Wagen ewig auf.“",
+     "who": 1,
+     "answer": "»So ist es. Geduld kostet nichts, und Sorgen fahren keinen Wagen schneller.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Wer fährt die Wagen?“",
+     "who": 1,
+     "answer": "»Leute von hier und zwei Fremde. Die Fremden kennen die Furt nicht – darum dauert es.«"
+    }
+   ]
+  },
+  {
+   "id": "bread_price",
+   "when": [
+    "morning",
+    "day"
+   ],
+   "lines": [
+    [
+     0,
+     "Das Brot ist wieder teurer geworden."
+    ],
+    [
+     1,
+     "Das Korn auch. Rechne es nach, bevor du schimpfst."
+    ],
+    [
+     0,
+     "Ich rechne. Am Ende fehlt mir trotzdem ein As."
+    ],
+    [
+     1,
+     "Dann komm vor Mittag. Da ist es noch warm und ich bin gnädig."
+    ]
+   ],
+   "prompt": "Du stehst nah genug, um mitzureden.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Ein As ist für manche viel.“",
+     "who": 0,
+     "answer": "»Für die meisten hier. Gut, dass es einer ausspricht.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Wer bäckt, steht vor Sonnenaufgang auf.“",
+     "who": 1,
+     "answer": "»Danke. Das vergessen sie gern, wenn sie am Stand stehen.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Warum ist das Korn teurer?“",
+     "who": 1,
+     "answer": "»Weil die Legion kauft, was sie kriegen kann. Wo Soldaten essen, zahlt das Dorf mit.«"
+    }
+   ]
+  },
+  {
+   "id": "recruiters",
+   "when": [
+    "any"
+   ],
+   "lines": [
+    [
+     0,
+     "Es heißt, die Werber kommen wieder durch."
+    ],
+    [
+     1,
+     "Die kommen jedes Jahr. Und jedes Jahr geht einer mit."
+    ],
+    [
+     0,
+     "Ein Junge, der hier fehlt, fehlt auf dem Feld."
+    ],
+    [
+     1,
+     "Und einer, der zurückkommt, bringt Sold und Geschichten mit."
+    ]
+   ],
+   "prompt": "Beide merken, dass du zuhörst.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Das Dorf braucht seine Leute.“",
+     "who": 0,
+     "answer": "»Das sage ich seit Jahren. Schön, dass die Jungen es auch sehen.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Ich würde gern sehen, was hinter den Hügeln liegt.“",
+     "who": 1,
+     "answer": "»Dann lerne erst, was du hier lernen kannst. Die Hügel laufen nicht weg.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Was zahlt die Legion?“",
+     "who": 1,
+     "answer": "»Genug, dass man es hört, und zu wenig, dass man davon reich wird. Frag den Veteranen.«"
+    }
+   ]
+  },
+  {
+   "id": "weather_harvest",
+   "when": [
+    "day",
+    "evening"
+   ],
+   "lines": [
+    [
+     0,
+     "Wenn es noch drei Tage trocken bleibt, ist das Heu drin."
+    ],
+    [
+     1,
+     "Mein Knie sagt: zwei."
+    ],
+    [
+     0,
+     "Dein Knie hat letztes Jahr auch Hagel versprochen."
+    ],
+    [
+     1,
+     "Und? Hat es gehagelt oder nicht?"
+    ]
+   ],
+   "prompt": "Sie drehen sich halb zu dir.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Der Himmel sieht ruhig aus.“",
+     "who": 0,
+     "answer": "»Sage ich doch. Aber wir bringen heute ein, was geht – sicher ist sicher.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Auf so ein Knie würde ich hören.“",
+     "who": 1,
+     "answer": "»Kluges Kind. Wer alt wird, wird sein eigener Wetterhahn.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Kann ich beim Einbringen helfen?“",
+     "who": 0,
+     "answer": "»Hände nehmen wir immer. Komm zum Feld, wenn deine eigene Arbeit getan ist.«"
+    }
+   ]
+  },
+  {
+   "id": "market_day",
+   "when": [
+    "morning",
+    "day"
+   ],
+   "lines": [
+    [
+     0,
+     "Am Markttag will ich meinen Platz neben dem Brunnen."
+    ],
+    [
+     1,
+     "Den will jeder. Wer zuerst aufbaut, steht dort."
+    ],
+    [
+     0,
+     "Dann baue ich im Dunkeln auf."
+    ],
+    [
+     1,
+     "Und ich bringe dir Licht – gegen einen guten Preis."
+    ]
+   ],
+   "prompt": "Du bist nah genug, dass sie dich einbeziehen.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Der Platz am Brunnen ist der beste.“",
+     "who": 0,
+     "answer": "»Nicht wahr? Wer Wasser holt, kommt an meinem Stand vorbei.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Guter Handel fängt mit einem Angebot an.“",
+     "who": 1,
+     "answer": "»Hör dir das an. Der Junge hat mehr Kaufmannsblut als du.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Was verkauft sich am besten?“",
+     "who": 0,
+     "answer": "»Was man essen kann und was man nicht selbst machen will. Alles andere ist Glück.«"
+    }
+   ]
+  },
+  {
+   "id": "evening_news",
+   "when": [
+    "evening"
+   ],
+   "lines": [
+    [
+     0,
+     "Hast du gehört, was die vom Wegposten erzählen?"
+    ],
+    [
+     1,
+     "Die erzählen viel, wenn der Tag lang war."
+    ],
+    [
+     0,
+     "Fremde Reiter am Waldrand, heißt es."
+    ],
+    [
+     1,
+     "Oder drei Hirsche und ein müder Posten. Schlaf erst einmal darüber."
+    ]
+   ],
+   "prompt": "Im Abendlicht winken sie dich heran.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Man sollte es der Wache sagen.“",
+     "who": 0,
+     "answer": "»Das habe ich vor. Lieber einmal zu oft gemeldet.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Im Zwielicht sieht man vieles.“",
+     "who": 1,
+     "answer": "»Eben. Aber die Augen offen halten schadet trotzdem nicht.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Wo genau am Waldrand?“",
+     "who": 0,
+     "answer": "»Nördlich der Furt, sagt der Posten. Geh da nicht allein hin, hörst du?«"
+    }
+   ]
+  },
+  {
+   "id": "old_tools",
+   "when": [
+    "any"
+   ],
+   "lines": [
+    [
+     0,
+     "Mein Beil hält keine Schneide mehr."
+    ],
+    [
+     1,
+     "Weil du es an Steinen statt an Holz versuchst."
+    ],
+    [
+     0,
+     "Der Schmied will dafür mehr, als das Beil wert ist."
+    ],
+    [
+     1,
+     "Dann lerne schleifen. Das kostet nur Geduld."
+    ]
+   ],
+   "prompt": "Sie sehen auf, als du näher kommst.",
+   "replies": [
+    {
+     "id": "side_a",
+     "label": "„Gutes Werkzeug hat seinen Preis.“",
+     "who": 0,
+     "answer": "»Den zahle ich ja. Ich will nur dabei schimpfen dürfen.«"
+    },
+    {
+     "id": "side_b",
+     "label": "„Schleifen würde ich auch gern lernen.“",
+     "who": 1,
+     "answer": "»Dann komm mit einem stumpfen Messer vorbei. An einem scharfen lernt man nichts.«"
+    },
+    {
+     "id": "ask",
+     "label": "„Wer hat den besten Schleifstein?“",
+     "who": 1,
+     "answer": "»Der Schmied. Und er leiht ihn nur dem, der ihn sauber zurückbringt.«"
+    }
+   ]
+  }
+ ]
+}

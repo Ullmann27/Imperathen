@@ -3,8 +3,10 @@ extends SceneTree
 const Combat = preload("res://scripts/domain/combat_actions.gd")
 const Tracks = preload("res://scripts/domain/melee/melee_tracks.gd")
 const Geo = preload("res://scripts/domain/melee/melee_geometry.gd")
-const RAIDER_RADIUS := 0.2046
-const RAIDER_HEIGHT := 1.7045
+# The raid target is the measured raider body of the current track table
+# (no second literal copy that could drift from the measurement).
+var RAIDER_RADIUS: float = float(Tracks.kit("raider").radius)
+var RAIDER_HEIGHT: float = float(Tracks.kit("raider").height)
 var checks := 0
 var failures: Array[String] = []
 
@@ -91,7 +93,9 @@ func _test_attack_is_timed() -> void:
 	_check(data.village.unarmed.stamina == 93.0, "Starting one motion pays its cost exactly once")
 	_check(Combat.phase("jab_left", 0.0) == "windup", "Attack begins in preparation")
 	var expected := _oracle_frame("jab_left", 1.0, Vector2.ZERO, 0.0, Vector2(0.0, -0.7), RAIDER_RADIUS, RAIDER_HEIGHT)
-	_check(expected == 13, "Measured jab reaches a 0.7 m raider on clip frame 13 (oracle %d)" % expected)
+	# Pinned to the measurement on the admitted bodies (civil youth against
+	# combat_raider_0): the oracle must not drift silently when tracks change.
+	_check(expected == 12, "Measured jab reaches a 0.7 m raider on clip frame 12 (oracle %d)" % expected)
 	_step(data, (expected - 1) / 60.0 + 0.001)
 	_check(data.hit_calls.is_empty(), "No damage before the frame the displayed fist touches the body")
 	var contact := _step(data, 1.0 / 60.0)
@@ -256,7 +260,7 @@ func _test_service_equipment() -> void:
 	data.player.role = "trainee"
 	_check(not Combat.available(data,"thrust"),"Age alone does not commission a soldier")
 	_commission(data)
-	_check(Combat.service_gear(data) and Combat.view(data).techniques.size()==15,"Completed adult training exposes five sword actions")
+	_check(Combat.service_gear(data) and Combat.view(data).techniques.size()==17,"Completed adult training exposes twelve unarmed and five sword actions")
 	data.village.raid.enemies[0].z = -1.4
 	var expected := _oracle_frame("thrust", 1.0, Vector2.ZERO, 0.0, Vector2(0.0, -1.4), RAIDER_RADIUS, RAIDER_HEIGHT)
 	_check(_attack(data,"thrust").ok,"Issued gladius uses existing action transaction")
@@ -399,7 +403,7 @@ func _test_legacy_and_presentation() -> void:
 	_check(not _attack(legacy).ok and _snapshot(legacy) == before, "New combat cannot mutate a legacy save implicitly")
 	var data := _fixture()
 	var readout := Combat.view(data)
-	_check(readout.techniques.size() == 10 and readout.phase == "idle", "Presentation exposes all ten techniques and real phase")
+	_check(readout.techniques.size() == 12 and readout.phase == "idle", "Presentation exposes all twelve unarmed techniques and real phase")
 	_check(is_equal_approx(float(readout.techniques[0].contact_peak), int(Combat.measured("jab_left").peak) / 60.0), "Presentation exposes the measured jab peak")
 	readout.stamina = 0.0
 	readout.techniques[0].damage = 10000
@@ -491,20 +495,32 @@ func _test_catalogue_matches_measurement() -> void:
 
 func _test_adult_body_reach() -> void:
 	# The adult body is the same pose at 1.14 scale: a raider just beyond the
-	# child's displayed jab is inside the adult's.
+	# child's displayed jab is inside the adult's. The raider stands on the
+	# fist's own measured bearing (a straight punch ends at the centre line,
+	# not necessarily straight ahead of the body).
 	var child_reach := float(Combat.measured("jab_right").reach) + RAIDER_RADIUS
 	var target_z := -(child_reach + 0.04)
+	var peak_tip: Vector3 = Tracks.segment(Combat.strike_kit("jab_right"), "jab_right", int(Combat.measured("jab_right").peak))[1]
+	var bearing := Vector2(peak_tip.x, peak_tip.z).normalized()
 	var child := _fixture()
-	child.village.raid.enemies[0].z = target_z
+	child.village.raid.enemies[0].x = bearing.x * -target_z
+	child.village.raid.enemies[0].z = bearing.y * -target_z
 	_attack(child, "jab_right")
 	_step(child, 0.68)
 	_check(child.hit_calls.is_empty(), "A 12-year-old's jab does not reach %.2f m" % -target_z)
 	var adult := _fixture()
 	adult.player.age = 18
-	adult.village.raid.enemies[0].z = target_z
-	_check(is_equal_approx(Combat.strike_scale(adult, "jab_right"), Combat.ADULT_BODY_SCALE), "Adult unarmed strikes use the measured 1.14 body scale")
+	adult.village.raid.enemies[0].x = bearing.x * -target_z
+	adult.village.raid.enemies[0].z = bearing.y * -target_z
+	if Combat.strike_kit("jab_right", adult) == Tracks.PLAYER_HERO_MESHY:
+		# The grown player on his own Meshy figure strikes on the library clip
+		# measured on that figure (11.12.2026): at its own size, not scaled again.
+		_check(is_equal_approx(Combat.strike_scale(adult, "jab_right"), 1.0), "The grown player's jab measured on his own figure is not scaled again")
+		_check(float(Combat.measured("jab_right", adult).reach) > child_reach - RAIDER_RADIUS, "The grown player's own jab reaches farther than the 12-year-old's")
+	else:
+		_check(is_equal_approx(Combat.strike_scale(adult, "jab_right"), Combat.ADULT_BODY_SCALE), "Adult unarmed strikes use the measured 1.14 body scale")
 	_attack(adult, "jab_right")
-	_step(adult, 0.68)
+	_step(adult, Combat.duration("jab_right", adult))
 	_check(adult.hit_calls.size() == 1, "The same jab from the adult body reaches %.2f m" % -target_z)
 
 

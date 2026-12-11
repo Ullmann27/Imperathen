@@ -53,6 +53,21 @@
 - `extends Node3D`
 - `func build() -> void`
 
+## prototype/scripts/audio/room_sound.gd
+
+- `extends Node3D`
+- `func sync_state(state: Dictionary) -> void`
+- `func set_world_active(active: bool) -> void`
+- `func set_film_active(active: bool) -> void`
+- `func is_active() -> bool`
+- `func begin_handover() -> void`
+- `func end_handover() -> void`
+- `func loop_position(loop: String) -> float`
+- `func set_hammer(mode: String) -> void`
+- `func set_knife(active: bool) -> void`
+- `func play_event(id: String, at: Variant = null) -> bool`
+- `func snapshot() -> Dictionary`
+
 ## prototype/scripts/audio/voice_lines.gd
 
 - `extends RefCounted`
@@ -216,6 +231,7 @@
 - `signal movement_sampled(world_velocity: Vector3, grounded: bool)`
 - `signal animation_intent_sampled(world_velocity: Vector3, speed: float, yaw_rate: float, grounded: bool)`
 - `signal command_rejected(reason: String)`
+- `signal locomotion_phase_changed(previous: int, current: int)`
 - `func is_character_ready() -> bool`
 - `func request_motion(world_direction: Vector3, amount: float, gait: int = Gait.WALK) -> bool`
 - `func stop_motion() -> void`
@@ -231,6 +247,10 @@
 - `func get_character_skeleton() -> Skeleton3D`
 - `func get_animation_tree() -> AnimationTree`
 - `func get_motion_state() -> int`
+- `func get_locomotion_phase() -> int`
+- `func get_locomotion_phase_name() -> String`
+- `func get_ground_acceleration() -> float`
+- `func get_body_lean() -> Vector2`
 - `func get_planar_speed() -> float`
 - `func get_yaw_rate() -> float`
 - `func get_foot_contact(side: int) -> Dictionary`
@@ -269,6 +289,8 @@
 - `func set_enabled(value: bool) -> void`
 - `func set_look_target(world_point: Vector3) -> void`
 - `func clear_look_target() -> void`
+- `func set_body_lean(lean_rad: float, twist_rad: float) -> void`
+- `func get_body_lean() -> Vector2`
 - `func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) -> void`
 - `func get_contact(side: int) -> Dictionary`
 - `func get_pelvis_offset() -> float`
@@ -279,7 +301,13 @@
 - `func configure(tree: AnimationTree, player: AnimationPlayer, skeleton: Skeleton3D, spine: int, walk: float, run: float, sprint: float) -> bool`
 - `func set_upper_body_clip(clip: StringName, weight: float) -> bool`
 - `func clear_upper_body() -> void`
-- `func advance(delta: float, speed: float, signed_turn: float, grounded: bool) -> void`
+- `static func next_phase(previous: int, speed: float, acceleration: float, signed_turn: float, grounded: bool, turn_threshold: float = DEFAULT_TURN_THRESHOLD) -> int`
+- `static func phase_name(value: int) -> String`
+- `static func lean_target(value: int, acceleration: float) -> float`
+- `static func twist_target(value: int, signed_turn: float) -> float`
+- `func reset_phase() -> void`
+- `static func smooth_acceleration(previous_acceleration: float, previous_speed: float, speed: float, delta: float, grounded: bool, has_previous: bool = true) -> float`
+- `func advance(delta: float, speed: float, signed_turn: float, grounded: bool, turn_threshold: float = DEFAULT_TURN_THRESHOLD) -> void`
 - `func get_upper_filter_paths() -> Array[NodePath]`
 
 ## prototype/scripts/character_core/meshy_core_adapter.gd
@@ -292,19 +320,51 @@
 
 - `extends Node3D`
 
+## prototype/scripts/cinematic/character_camera_return.gd
+
+- `extends RefCounted`
+- `func start(target: Camera3D, player: CharacterBody3D, pose: Transform3D, angle: float) -> void`
+- `func restore_target() -> void`
+- `func sample(delta: float) -> bool`
+
+## prototype/scripts/cinematic/gaze_mark.gd
+
+- `extends Node3D`
+- `func gaze_anchor() -> Vector3`
+
 ## prototype/scripts/cinematic/i00_camp_scenery.gd
 
 - `extends RefCounted`
 - `static func grounded_elevation(at: Vector2) -> float`
 - `static func build(parent: Node3D) -> Node3D`
 
+## prototype/scripts/cinematic/i00_command_acting.gd
+
+- `extends RefCounted`
+- `static func sample(caesar: Node3D, beat_id: String, speaker: String, seconds: float) -> void`
+
+## prototype/scripts/cinematic/i00_host.gd
+
+- `extends Node3D`
+- `static func layout(count: int) -> Array`
+- `static func open_ground(at: Vector2) -> bool`
+- `func build(profile: String) -> int`
+
+## prototype/scripts/cinematic/i00_legion.gd
+
+- `extends Node3D`
+- `static func cast_complete() -> bool`
+- `func build(profile: String) -> int`
+- `func sample_film(seconds: float) -> void`
+- `static func stage_cast_admitted(stage: Node) -> bool`
+
 ## prototype/scripts/cinematic/i00_stage.gd
 
 - `extends Node3D`
 - `func ensure_built() -> void`
 - `func anchor(key: String) -> Vector3`
-- `func speaker(id: String) -> Node3D`
 - `func set_presentation_paused(value: bool) -> void`
+- `func sample_presentation(seconds: float) -> void`
 
 ## prototype/scripts/cinematic/i00_vexillum.gd
 
@@ -317,7 +377,7 @@
 ## prototype/scripts/cinematic/opening_checkpoint.gd
 
 - `extends RefCounted`
-- `static func write(world_id: String, sequence_id: String, index: int, completed: bool, path: String = PATH) -> Error`
+- `static func write(world_id: String, sequence_id: String, index: int, completed: bool, path: String = PATH, sequence_version: int = 0) -> Error`
 - `static func read(world_id: String, path: String = PATH) -> Dictionary`
 
 ## prototype/scripts/cinematic/opening_director.gd
@@ -327,11 +387,18 @@
 - `signal shot_finished(shot_id: String)`
 - `func setup(world: Node3D) -> bool`
 - `func play(next_shot: String, seconds: float, reduce_motion := false, beat_seconds: float = -1.0, shot_fraction: float = 0.0) -> bool`
-- `func begin_beat(actor_id: String) -> void`
+- `func set_film_cues(cues: Array, standing_gaze: Dictionary) -> void`
+- `func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void`
+- `func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool`
+- `static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float`
+- `func sample_intro_bridge(seconds: float) -> float`
+- `func intro_bridge_active() -> bool`
+- `func end_intro_bridge() -> void`
 - `func set_paused(value: bool) -> void`
 - `func sample(next_shot: String, normalized_time: float, beat_seconds: float = -1.0) -> Dictionary`
 - `func snapshot() -> Dictionary`
 - `func finish() -> void`
+- `func prepare_preview_ground(terrain: RegionalTerrain, quality: String) -> void`
 - `func prepare_cinematic_cast(next_shot: String, actor_id: String) -> void`
 
 ## prototype/scripts/city_support_district.gd
@@ -441,6 +508,15 @@
 - `static func load_file(path: String) -> Dictionary`
 - `static func validate(source: Dictionary) -> Dictionary`
 - `static func finding_keys(report: Dictionary) -> Array`
+
+## prototype/scripts/domain/capua_ludus.gd
+
+- `extends RefCounted`
+- `static func view(world: Dictionary) -> Dictionary`
+- `static func site_action(world: Dictionary, id: String) -> Dictionary`
+- `static func apply(world: Dictionary, action: String) -> Dictionary`
+- `static func note_departure(world: Dictionary) -> void`
+- `static func valid(world: Dictionary, value: Variant) -> bool`
 
 ## prototype/scripts/domain/city_anchors.gd
 
@@ -575,13 +651,15 @@
 - `static func available(data: Dictionary, id: String) -> bool`
 - `static func validate_arguments(command: String, args: Dictionary) -> String`
 - `static func execute(data: Dictionary, command: String, args: Dictionary) -> Dictionary`
-- `static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable()) -> Dictionary`
+- `static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable(), recovery_rate: float = STAMINA_RECOVERY) -> Dictionary`
 - `static func interrupt(data: Dictionary) -> bool`
 - `static func busy(data: Dictionary) -> bool`
-- `static func phase(id: String, elapsed: float) -> String`
+- `static func phase(id: String, elapsed: float, data: Dictionary = {}) -> String`
 - `static func hit_damage(data: Dictionary, technique: String, _contact_frame: int) -> int`
-- `static func measured(id: String) -> Dictionary`
-- `static func strike_kit(id: String) -> String`
+- `static func measured(id: String, data: Dictionary = {}) -> Dictionary`
+- `static func strike_kit(id: String, data: Dictionary = {}) -> String`
+- `static func duration(id: String, data: Dictionary = {}) -> float`
+- `static func aim_dot(id: String, data: Dictionary = {}) -> float`
 - `static func strike_scale(data: Dictionary, id: String) -> float`
 - `static func view(data: Dictionary) -> Dictionary`
 - `static func validate(data: Dictionary) -> String`
@@ -645,6 +723,10 @@
 - `extends RefCounted`
 - `static func kind_for(jdn: int, block: int, origin: String) -> String`
 - `static func sample(clock: Variant, origin: String, legacy_season: int = 0) -> Dictionary`
+- `static func snow_cover(jdn: int, second: int, origin: String) -> float`
+- `static func air_temperature(jdn: int, second: int, from_kind: String, to_kind: String, blend: float) -> float`
+- `static func at_height(temperature_c: float, height_m: float) -> float`
+- `static func snow_share(temperature_c: float) -> float`
 - `static func settled_wetness(day: int, block: int, origin: String) -> float`
 - `static func city_kind(clock: Variant, origin: String = "italia") -> String`
 - `static func for_state(data: Dictionary) -> Dictionary`
@@ -747,6 +829,7 @@
 ## prototype/scripts/domain/melee/melee_tracks.gd
 
 - `extends RefCounted`
+- `static func is_youth_kit(kit_id: String) -> bool`
 - `static func key(kit: String, move: String) -> String`
 - `static func has_move(kit: String, move: String) -> bool`
 - `static func move(kit: String, move_id: String) -> Dictionary`
@@ -781,6 +864,33 @@
 - `static func ranged_timing(id: String) -> Dictionary`
 - `static func validate(doc: Variant) -> Array[String]`
 
+## prototype/scripts/domain/move_unlocks.gd
+
+- `extends RefCounted`
+- `static func sets() -> Dictionary`
+- `static func completed(data: Dictionary) -> Array`
+- `static func open_sets(data: Dictionary) -> Array`
+- `static func moves(data: Dictionary) -> Array`
+- `static func knows(data: Dictionary, move: String) -> bool`
+- `static func attempts(id: String) -> int`
+- `static func max_points(id: String) -> int`
+- `static func best(data: Dictionary, id: String) -> int`
+- `static func skill(data: Dictionary, discipline: String) -> int`
+- `static func gear(data: Dictionary, discipline: String) -> int`
+- `static func gear_entry(discipline: String, tier: int) -> Dictionary`
+- `static func grade(id: String, points: int) -> String`
+- `static func active(data: Dictionary) -> Dictionary`
+- `static func move_of(id: String, attempt: int) -> String`
+- `static func place_built(id: String) -> bool`
+- `static func at_place(data: Dictionary, id: String) -> bool`
+- `static func aim(id: String, lesson: int, attempt: int, tier: int, experience: int, seconds: float) -> Vector2`
+- `static func rings(point: Vector2) -> int`
+- `static func validate_arguments(command: String, args: Dictionary) -> String`
+- `static func execute(data: Dictionary, command: String, args: Dictionary, seconds: float) -> Dictionary`
+- `static func validate(data: Dictionary) -> String`
+- `static func restore_integers(data: Dictionary) -> void`
+- `static func view(data: Dictionary) -> Dictionary`
+
 ## prototype/scripts/domain/npc_behavior.gd
 
 - `extends RefCounted`
@@ -788,6 +898,7 @@
 - `static func roster() -> Dictionary`
 - `static func profile(id: String) -> Dictionary`
 - `static func start(data: Dictionary) -> void`
+- `static func migrate_household_additions(data: Dictionary) -> bool`
 - `static func resume_after_interlude(data: Dictionary) -> void`
 - `static func ensure_social(data: Dictionary) -> void`
 - `static func observe(data: Dictionary, observations: Variant, complete_snapshot := false) -> void`
@@ -795,7 +906,7 @@
 - `static func daily_window(data: Dictionary, id: String) -> String`
 - `static func view(data: Dictionary, id: String) -> Dictionary`
 - `static func social_neighbors(data: Dictionary, id: String) -> Array`
-- `static func validate(data: Dictionary) -> String`
+- `static func validate(data: Dictionary, allow_old_roster := false) -> String`
 
 ## prototype/scripts/domain/npc_social_memory.gd
 
@@ -832,6 +943,32 @@
 - `static func resolve(world: Dictionary, global: String) -> String`
 - `static func validate(world: Dictionary) -> String`
 
+## prototype/scripts/domain/player_survival.gd
+
+- `extends RefCounted`
+- `static func available(world: Dictionary) -> bool`
+- `static func fresh() -> Dictionary`
+- `static func state(world: Dictionary) -> Dictionary`
+- `static func valid(value: Variant) -> bool`
+- `static func level(s: Dictionary, age: int) -> int`
+- `static func limit(s: Dictionary) -> float`
+- `static func can_run(world: Dictionary) -> bool`
+- `static func needs(world: Dictionary, hours: float, food_factor: float, water_factor: float) -> void`
+- `static func harm(world: Dictionary, amount: float) -> void`
+- `static func measured(before: Vector3, after: Vector3, delta: float, running: bool, grounded: bool, speed_limit: float) -> Vector4`
+- `static func climate_factors(world: Dictionary, weather: Dictionary = {}) -> Vector2`
+- `static func exert(world: Dictionary, seconds: float, travel: Vector4, sprint_m := 0.0) -> float`
+- `static func shelter(world: Dictionary) -> String`
+- `static func fire_distance(world: Dictionary) -> float`
+- `static func felt_temperature(world: Dictionary, weather: Dictionary) -> float`
+- `static func chill(world: Dictionary, hours: float, weather: Dictionary, effort := 0.0) -> void`
+- `static func settle(world: Dictionary) -> void`
+- `static func source(world: Dictionary) -> String`
+- `static func at_hearth(world: Dictionary) -> bool`
+- `static func use(world: Dictionary, command: String, args: Dictionary = {}) -> Dictionary`
+- `static func home_meals_left(world: Dictionary) -> int`
+- `static func nourish(world: Dictionary, id: String) -> bool`
+
 ## prototype/scripts/domain/political_offices.gd
 
 - `extends RefCounted`
@@ -847,6 +984,16 @@
 - `static func ids() -> Array[String]`
 - `static func for_world(person_id: String, world: Dictionary) -> Dictionary`
 - `static func at_day(person_id: String, jdn: int) -> Dictionary`
+
+## prototype/scripts/domain/port_journeys.gd
+
+- `extends RefCounted`
+- `static func state(world: Dictionary) -> Dictionary`
+- `static func first_words(world: Dictionary, city: String) -> String`
+- `static func reports(world: Dictionary) -> Array[String]`
+- `static func valid(record: Variant) -> bool`
+- `static func travel_reason(world: Dictionary) -> String`
+- `static func apply(world: Dictionary, command: String, args: Dictionary) -> Dictionary`
 
 ## prototype/scripts/domain/raid_route.gd
 
@@ -877,6 +1024,15 @@
 - `static func point_at(metres: float) -> Vector2`
 - `static func pose(receipt: Dictionary) -> Dictionary`
 - `static func status(economy: Dictionary) -> String`
+
+## prototype/scripts/domain/story_reactions.gd
+
+- `extends RefCounted`
+- `static func bond(graph: Dictionary, observer: String, subject: String, years_known: float = FULL_YEARS) -> Dictionary`
+- `static func temper(graph: Dictionary, observer: String, subject: String, years_known: float = FULL_YEARS) -> String`
+- `static func betrayal(graph: Dictionary, observer: String, subject: String, severity: float = 1.0, years_known: float = FULL_YEARS) -> Dictionary`
+- `static func table_scene(acts: Array) -> Dictionary`
+- `static func moves() -> Array`
 
 ## prototype/scripts/domain/time_jump_contract.gd
 
@@ -1026,6 +1182,21 @@
 - `static func view(data: Dictionary) -> Dictionary`
 - `static func validate(data: Dictionary) -> String`
 
+## prototype/scripts/domain/valdora_farm.gd
+
+- `extends RefCounted`
+- `static func available(world: Dictionary) -> bool`
+- `static func view(world: Dictionary) -> Dictionary`
+- `static func bread(world: Dictionary) -> int`
+- `static func describe(world: Dictionary) -> String`
+- `static func nearest(world: Dictionary, position: Vector3) -> String`
+- `static func stage(world: Dictionary, id: String) -> String`
+- `static func offer(world: Dictionary, id: String) -> Dictionary`
+- `static func valid(world: Dictionary, value: Variant) -> bool`
+- `static func normalize(value: Dictionary) -> void`
+- `static func validate_arguments(command: String, args: Dictionary) -> String`
+- `static func apply(world: Dictionary, command: String, args: Dictionary) -> Dictionary`
+
 ## prototype/scripts/domain/valdora_politics.gd
 
 - `extends RefCounted`
@@ -1057,6 +1228,18 @@
 - `static func load_catalog() -> Dictionary`
 - `static func can_attack(weapon: Dictionary, attacker: Dictionary, distance_m: float, now_s: float) -> bool`
 - `static func attack_preview(weapon: Dictionary, attacker: Dictionary, defender: Dictionary, distance_m: float, now_s: float) -> Dictionary`
+
+## prototype/scripts/domain/western_wildlife.gd
+
+- `extends RefCounted`
+- `static func trail(habitat := false) -> Curve2D`
+- `static func fresh() -> Dictionary`
+- `static func valid(value: Variant) -> bool`
+- `static func position(record: Dictionary) -> Vector2`
+- `static func facing(record: Dictionary) -> Vector2`
+- `static func animation(mode: String) -> String`
+- `static func sense(r: Dictionary, observer: Vector2, moving: bool, hour: float, dt: float) -> void`
+- `static func advance(r: Dictionary, metres: float) -> void`
 
 ## prototype/scripts/domain/world_calendar.gd
 
@@ -1124,7 +1307,7 @@
 - `static func total_seconds(world: Dictionary) -> int`
 - `static func expected_clock(world: Dictionary) -> Dictionary`
 - `static func sync(world: Dictionary) -> void`
-- `static func book(world: Dictionary, cause: String, seconds: int, reason: String) -> int`
+- `static func book(world: Dictionary, cause: String, seconds: int, reason: String, recovery := false) -> int`
 - `static func seconds_to_morning(world: Dictionary) -> int`
 - `static func sleep(world: Dictionary, reason := "Schlaf bis zum Morgen") -> int`
 - `static func night(world: Dictionary, reason := "Nachtruhe") -> int`
@@ -1147,20 +1330,24 @@
 
 - `extends RefCounted`
 - `signal changed`
+- `signal player_rescued`
 - `signal confirmed_combat_contact(event: Dictionary)`
 - `func new_game(origin_id := "italia", extended_village := false, childhood_enabled := false, action_combat := false, regular_start := false) -> void`
 - `func execute(command: String, args: Dictionary = {}, command_id: String = "") -> Dictionary`
+- `func execute_port(command: String, args: Dictionary, path: String) -> Dictionary`
+- `func execute_ludus(action: String, path: String) -> Dictionary`
 - `func execute_city_at(command: String, args: Dictionary, command_id: String, session: CitySession, sites: Dictionary, position: Vector3, path: String) -> Dictionary`
 - `func capture_npc_observations() -> void`
 - `func set_player_position(position: Vector3) -> void`
 - `func interrupt_combat() -> void`
-- `func advance(delta: float) -> void`
+- `func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0, free_play: bool = true) -> void`
 - `func calendar_day(state: Dictionary) -> int`
 - `func world_time() -> Dictionary`
 - `func tribes_pending_weeks() -> int`
 - `func pump_tribes(budget: int = TRIBE_UNITS_PER_FRAME) -> Dictionary`
 - `func finish_tribes(max_frames: int = 100000) -> int`
-- `func advance_city_visit(seconds: int) -> Dictionary`
+- `func advance_city_visit(seconds: int, active_seconds := false) -> Dictionary`
+- `func wait_at_kalkhof(seconds: int) -> Dictionary`
 - `func checkpoint_city(session: CitySession, path: String) -> Dictionary`
 - `func pass_calendar_days(days: int, reason: String = "", cause: String = "travel") -> Dictionary`
 - `func soldiers() -> Array`
@@ -1234,6 +1421,13 @@
 ## prototype/scripts/main.gd
 
 - `extends Node`
+
+## prototype/scripts/monuments/arena_rehearsal.gd
+
+- `extends Node3D`
+- `func reachable(visitor: Node3D) -> bool`
+- `func interact(visitor: Node3D) -> bool`
+- `func cancel() -> void`
 
 ## prototype/scripts/monuments/colosseum.gd
 
@@ -1494,6 +1688,7 @@
 
 - `extends RefCounted`
 - `static func vid_a(data: Dictionary) -> Dictionary`
+- `static func cue_state(sequence: Dictionary, index: int) -> Dictionary`
 - `static func vid_b(data: Dictionary) -> Dictionary`
 - `static func vid_c_beats(data: Dictionary, chapter: String, location: String) -> Array[Dictionary]`
 - `static func restore(data: Dictionary, sequence_id: String) -> Dictionary`
@@ -1527,6 +1722,7 @@
 - `static func expected_events(s: Dictionary) -> Array`
 - `static func validate(screenplay: Dictionary, completed: int) -> String`
 - `static func migrate(child: Dictionary) -> bool`
+- `static func choice_point(action: String) -> String`
 - `static func interactables(data: Dictionary, reason_for: Callable) -> Array[Dictionary]`
 - `static func hook_lines(data: Dictionary, step_id: String) -> Array[String]`
 - `static func hud_place(step: Dictionary) -> String`
@@ -1630,6 +1826,11 @@
 - `static func age_at_year(initial_age: int, initial_year: int, year: int) -> int`
 - `static func asset_available(play_mode: String, year: int, earliest_year: int, latest_year: int = 0) -> bool`
 
+## prototype/scripts/story/line_moods.gd
+
+- `extends RefCounted`
+- `static func of(cue: String, speaking: bool) -> String`
+
 ## prototype/scripts/story/mission_cinematics.gd
 
 - `extends RefCounted`
@@ -1687,6 +1888,7 @@
 - `static func start(data: Dictionary) -> bool`
 - `static func enabled(data: Dictionary) -> bool`
 - `static func active(data: Dictionary) -> bool`
+- `static func permits_roaming_time(data: Dictionary) -> bool`
 - `static func oath_earned(data: Dictionary) -> bool`
 - `static func adult_paths(data: Dictionary) -> Array`
 - `static func migrate_legacy_ids(data: Dictionary) -> bool`
@@ -1734,6 +1936,7 @@
 - `static func actor_position(data: Dictionary, npc_id: String) -> Vector2`
 - `static func training_ready(data: Dictionary) -> bool`
 - `static func view(data: Dictionary) -> Dictionary`
+- `static func provisions_reason(data: Dictionary) -> String`
 - `static func dialogue(data: Dictionary, npc_id: String) -> Dictionary`
 - `static func validate(data: Dictionary) -> String`
 - `static func is_available(data: Dictionary, npc_id: String) -> bool`
@@ -1775,6 +1978,14 @@
 - `static func region_info(data: Dictionary, id: String) -> Dictionary`
 - `static func act(data: Dictionary, command: String, target_id: String = "") -> Dictionary`
 
+## prototype/scripts/tactics/formation_overview_marks.gd
+
+- `extends Node3D`
+- `static func practice_scenario() -> Dictionary`
+- `func attach_key() -> void`
+- `func present(samples: Dictionary) -> void`
+- `func states() -> Dictionary`
+
 ## prototype/scripts/tactics/valley_hud.gd
 
 - `extends CanvasLayer`
@@ -1798,7 +2009,10 @@
 - `extends Node3D`
 - `signal leave_requested`
 - `signal battle_finished`
+- `static func has_admitted_formation_cast() -> bool`
+- `func set_tactical_overview(enabled: bool = true) -> bool`
 - `func set_quality(new_profile: String) -> void`
+- `func formation_overview_states() -> Dictionary`
 - `func formation_render_states() -> Dictionary`
 - `func formation_far_gait(uid: String) -> Color`
 - `func formation_rig_nodes() -> Dictionary`
@@ -1815,6 +2029,18 @@
 - `extends Node`
 - `func snapshot() -> Dictionary`
 
+## prototype/scripts/ui/approved_resident_view.gd
+
+- `extends SubViewportContainer`
+- `func clear_model() -> void`
+- `func present(id: String) -> bool`
+- `func present_combat(role: String) -> bool`
+- `func present_youth(asset: String) -> bool`
+- `func present_gear(asset: String) -> bool`
+- `func summary() -> String`
+- `func held_assets() -> Array[String]`
+- `static func self_built(skeleton: Skeleton3D) -> bool`
+
 ## prototype/scripts/ui/combat_action.gd
 
 - `extends "res://scripts/ui/touch_action.gd"`
@@ -1829,9 +2055,17 @@
 
 - `extends MarginContainer`
 - `signal closed`
-- `static func arrival_ids(home: String, years: int = 12) -> Array`
+- `static func arrival_ids(home: String, _years: int = 12) -> Array`
+- `static func village_ids() -> Array`
+- `static func combat_ids() -> Array`
+- `static func youth_ids() -> Array`
+- `static func gear_ids() -> Array`
+- `static func section_ids(group: String) -> Array`
+- `static func is_original(id: String) -> bool`
+- `static func original_path(id: String) -> String`
 - `static func texture(id: String) -> Texture2D`
 - `static func caption(id: String) -> Dictionary`
+- `func dismiss_workbench() -> bool`
 
 ## prototype/scripts/ui/game_ui.gd
 
@@ -1840,15 +2074,17 @@
 - `class Atmosphere extends Control`
 - `func show_intro() -> void`
 - `func intro_is_full() -> bool`
-- `func show_menu(can_continue: bool) -> void`
+- `func show_menu(can_continue: bool, playable_save: bool = true, extras: bool = false) -> void`
 - `func show_game(state: Dictionary) -> void`
 - `func show_cinematic() -> void`
 - `func opening_preferences() -> Dictionary`
 - `func set_opening_reading(enabled: bool) -> void`
 - `func update_state(state: Dictionary) -> void`
+- `static func guidance_chapter(state: Dictionary) -> bool`
 - `func show_pause() -> void`
 - `func show_dialog(title: String, text: String, choices: Array) -> void`
 - `func show_frontier_dialog(dialog: Dictionary) -> void`
+- `func pace_dialogue_line(voice_seconds: float) -> void`
 - `func show_village_dialog(dialog: Dictionary) -> void`
 - `func show_gear_panel(data: Dictionary, feedback: String = "") -> void`
 - `func show_party(page: String, data: Dictionary, figures: Dictionary, feedback: String) -> void`
@@ -1856,6 +2092,7 @@
 - `func update_navigation(value: Dictionary) -> void`
 - `func select_combat_technique(id: String) -> void`
 - `func show_combat_palette(state: Dictionary) -> void`
+- `func show_training_palette(state: Dictionary) -> void`
 - `func clear_notification() -> void`
 - `func notify(message: String) -> void`
 - `func set_mode(mode: String) -> void`
@@ -1879,6 +2116,11 @@
 - `LegionColumn`: `func configure(width: float, height: float, count: int, seed: int) -> void`
 - `LegionColumn`: `func set_look(blur: float, rim_strength: float, opacity: float, body := Color(0.03, 0.018, 0.016)) -> void`
 - `LegionColumn`: `func set_clock(seconds: float) -> void`
+- `LegionColumn`: `func set_halt(settle_seconds: float, standing := false) -> void`
+- `LegionColumn`: `func set_atlas(texture: Texture2D) -> void`
+- `LegionColumn`: `func has_stand_cell() -> bool`
+- `LegionColumn`: `func stand_cell() -> int`
+- `LegionColumn`: `static func closed_distance(phase: float) -> float`
 - `LegionColumn`: `func figure_count() -> int`
 - `LegionColumn`: `func figure(index: int) -> Dictionary`
 - `class StandardBearers extends Node2D`
@@ -1899,10 +2141,22 @@
 - `class BladeStreak extends Node2D`
 - `BladeStreak`: `func set_state(tip_x: float, trail: float, alpha: float) -> void`
 - `func play(full_sequence: bool, reduced_motion: bool) -> void`
+- `func show_halt_frame(reduced_motion: bool) -> void`
+- `func set_bridge_mix(value: float) -> void`
+- `func march_clock(t: float) -> float`
+- `func legion_halted() -> bool`
+- `func halt_mark() -> float`
+- `static func consume_halt_seen() -> bool`
 - `func set_quality(profile: String) -> void`
 - `func skip() -> void`
 - `func is_done() -> bool`
 - `func advance(delta: float) -> void`
+
+## prototype/scripts/ui/lesson_target.gd
+
+- `extends Control`
+- `func set_lesson(active: Dictionary, world_seconds: float) -> void`
+- `func mark() -> Vector2`
 
 ## prototype/scripts/ui/opening_overlay.gd
 
@@ -1923,6 +2177,13 @@
 - `func finish() -> void`
 - `func handle_back() -> bool`
 
+## prototype/scripts/ui/parent_model_workbench.gd
+
+- `extends VBoxContainer`
+- `signal source_unavailable`
+- `static func available() -> bool`
+- `func present(id: String) -> bool`
+
 ## prototype/scripts/ui/party_panel.gd
 
 - `extends RefCounted`
@@ -1934,6 +2195,23 @@
 
 - `extends SubViewportContainer`
 - `func build(source: Node3D) -> void`
+
+## prototype/scripts/ui/prologue_footage.gd
+
+- `extends Control`
+- `func reset() -> void`
+- `func pause_cut(value: bool) -> void`
+- `func cue(beat: Dictionary, fraction: float, reduce_motion: bool) -> void`
+
+## prototype/scripts/ui/regional_cartography.gd
+
+- `extends RefCounted`
+- `static func places(view: Dictionary = {}) -> Array[Dictionary]`
+- `static func position(place: Dictionary) -> Vector2`
+- `static func visible_at(place: Dictionary, level: int) -> bool`
+- `static func listed(place: Dictionary, view: Dictionary) -> bool`
+- `static func relief(bounds: Rect2) -> Texture2D`
+- `static func symbol(c: Control, at: Vector2, kind: String, planned: bool, selected: bool) -> void`
 
 ## prototype/scripts/ui/regional_map.gd
 
@@ -1982,6 +2260,12 @@
 - `extends RefCounted`
 - `class LowerThird extends PanelContainer`
 - `LowerThird`: `func refit() -> void`
+- `class LineReveal extends Node`
+- `LineReveal`: `signal finished`
+- `LineReveal`: `static func plan(text: String) -> PackedFloat32Array`
+- `LineReveal`: `func duration() -> float`
+- `LineReveal`: `func retime(total_seconds: float) -> void`
+- `LineReveal`: `func complete() -> bool`
 - `static func build(screen: Control, spec: Dictionary) -> Dictionary`
 
 ## prototype/scripts/ui/roman_hud/hud_director.gd
@@ -2043,6 +2327,13 @@
 - `class ItemCard extends PanelContainer`
 - `static func item_card(title: String, detail: String, glyph: String, empty := false, quantity := 0) -> ItemCard`
 - `class PaperDoll extends Control`
+
+## prototype/scripts/ui/roman_hud/quality_summary.gd
+
+- `extends RefCounted`
+- `static func profile_info(id: String) -> Dictionary`
+- `static func explain(id: String) -> String`
+- `static func can_preview(id: String) -> bool`
 
 ## prototype/scripts/ui/roman_hud/vitals.gd
 
@@ -2136,6 +2427,7 @@
 - `func wood_edge_x(z: float) -> float`
 - `func hill_rise(p: Vector2) -> float`
 - `func in_track(p: Vector2, margin := 0.0) -> bool`
+- `func way_distance(p: Vector2) -> float`
 - `func near_house(p: Vector2, margin: float) -> bool`
 - `func house_clearance(p: Vector2) -> float`
 - `func grass_cover(p: Vector2) -> Vector3`
@@ -2148,7 +2440,7 @@
 - `func build(ground_height: Callable, legacy_sites: Array, brook_source_z := -95.0) -> void`
 - `func set_quality(next_profile: String) -> void`
 - `func apply_season(index: int) -> void`
-- `func set_weather_state(wind: float, wet: float) -> void`
+- `func set_weather_state(wind: float, wet: float, snow_cover: float = 0.0) -> void`
 - `func set_wind_time(seconds: float) -> void`
 - `func set_player_position(at: Vector3) -> void`
 - `func refresh(camera: Camera3D, complete_grass := true) -> void`
@@ -2198,10 +2490,31 @@
 - `static func merge_cards(source: Mesh, data: PackedFloat32Array, count: int, centre: Vector3, atlas := true) -> ArrayMesh`
 - `static func crossed_impostor(size: float, bottom: float, views: int, material: Material) -> ArrayMesh`
 
+## prototype/scripts/visuals/adult_cast.gd
+
+- `extends RefCounted`
+- `static func accepts(actor_id: String, path: String) -> bool`
+- `static func complete(actor_id: String) -> bool`
+- `static func complete_in_village(actor_id: String) -> bool`
+- `static func combat_asset(role_id: String) -> String`
+- `static func accepts_combat(role_id: String, path: String) -> bool`
+- `static func combat_complete(role_id: String) -> bool`
+
+## prototype/scripts/visuals/adult_cast_report.gd
+
+- `extends RefCounted`
+- `static func reason_for(named_id: String, scope: String) -> String`
+- `static func note_named(person: Node, scope: String, named_id: String, display_name: String) -> bool`
+- `static func note_unnamed(person: Node, scope: String, kind: String, place: String) -> bool`
+- `static func named_rows() -> Array[Dictionary]`
+- `static func unnamed_rows() -> Array[Dictionary]`
+- `static func reset() -> void`
+
 ## prototype/scripts/visuals/authored_ground.gd
 
 - `extends RefCounted`
 - `static func sole_lift(path: String, model: Node3D) -> float`
+- `static func civilian_sandal_patches(path: String, model: Node3D, rig: Skeleton3D) -> Dictionary`
 
 ## prototype/scripts/visuals/cc0_gestures.gd
 
@@ -2213,32 +2526,60 @@
 
 - `extends RefCounted`
 - `static func playback_animation(source: Animation, mode: Animation.LoopMode) -> Animation`
-- `func bind(model: Node3D, is_civilian: bool, actor_identity: String = "") -> void`
-- `func capture_transition(seconds: float) -> void`
+- `func bind(model: Node3D, is_civilian: bool, actor_identity: String = "", stride_scale: float = 1.0) -> void`
+- `func capture_transition(seconds: float, follow_motion: bool = false) -> void`
 - `func advance(delta: float) -> void`
 - `func capture_lod_transition() -> Dictionary`
 - `func restore_lod_transition(state: Dictionary) -> bool`
 - `func reset_world_contacts() -> void`
 - `func world_foot_supported(side: String) -> bool`
+- `func capture_authored_support() -> Dictionary`
+- `func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "", lifted_free: bool = false) -> void`
 - `func capture_world_contacts() -> Dictionary`
 - `func restore_world_contacts(state: Dictionary) -> void`
-- `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false) -> void`
-- `func gait_stride(action: String, metres_per_second: float) -> float`
-- `func locomotion(action: String, phase: float, metres_per_second: float, turn_rate: float = 0.0) -> void`
+- `func reset_terrain() -> void`
+- `func probe_terrain(floor_y: float, delta: float) -> float`
+- `func terrain_uneven() -> bool`
+- `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable(), left_offset: float = 0.5) -> void`
+- `func raise_foot(side: String, metres: float, preserve_authored_roll: bool = false) -> void`
+- `func gait_stride(action: String, metres_per_second: float, turn_rate: float = 0.0) -> float`
+- `func locomotion(action: String, phase: float, metres_per_second: float, turn_rate: float = 0.0, curve_turn_rate: float = INF) -> void`
 - `func imported_ambient(action: String, phase: float) -> void`
 - `func imported_work(phase: float) -> void`
 - `func combat(technique: String, progress: float) -> void`
 - `func armed_pose(action: String, progress: float, has_shield: bool) -> bool`
 - `func blend_transition() -> void`
-- `func carry_left() -> void`
-- `func reach_world_wrist(side: String, target: Vector3, world_basis: Basis) -> float`
+- `func carry_left(weight: float = 1.0) -> void`
+- `func reach_world_wrist(side: String, target: Vector3, world_basis: Basis, weight: float = 1.0) -> float`
+- `func water_upper_body(lean_degrees: float) -> void`
+
+## prototype/scripts/visuals/combat_motion_roles.gd
+
+- `extends RefCounted`
+- `static func troop_profile(kind: String, visual_role: String, troop_id: String) -> String`
+- `static func settling_blend(profile: String, previous: String, next: String, paired: bool) -> float`
+- `static func formation_cue(shape: String) -> String`
+- `static func player_phase(combat: Dictionary, measured: Dictionary, selected_cost: float) -> String`
+
+## prototype/scripts/visuals/conversation_performance.gd
+
+- `extends RefCounted`
+- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0, mood := "") -> void`
 
 ## prototype/scripts/visuals/facial_motion.gd
 
 - `extends RefCounted`
 - `func bind(model: Node3D, actor_identity: String) -> void`
+- `func set_persona(asset_id: String) -> void`
+- `func has_persona() -> bool`
+- `func set_mood(mood: String) -> void`
+- `func current_mood() -> String`
+- `func jaw_cap() -> float`
 - `func advance(delta: float, action: String, detail: int) -> void`
 - `func pose(action: String, normalized: float, detail: int) -> void`
+- `func tick_posed(delta: float, detail: int) -> void`
+- `static func soft_jaw(weight: float, cap: float) -> float`
+- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "", mood: String = "") -> void`
 
 ## prototype/scripts/visuals/far_ranks.gd
 
@@ -2252,6 +2593,19 @@
 - `static func deformed_vertex(vertex: Vector3, gait: Color, fraction: float) -> Vector3`
 - `func set_step_fraction(fraction: float) -> void`
 - `func sync(by_role: Dictionary, gait_by_role: Dictionary = {}, starts_by_role: Dictionary = {}) -> void`
+
+## prototype/scripts/visuals/forearm_twist.gd
+
+- `extends SkeletonModifier3D`
+- `static func attach(skeleton: Skeleton3D) -> SkeletonModifier3D`
+- `static func hand_turn(skeleton: Skeleton3D, side: String) -> float`
+- `static func apply(skeleton: Skeleton3D) -> void`
+
+## prototype/scripts/visuals/gait_comparison.gd
+
+- `extends RefCounted`
+- `func bind(profile_path: String, model_path: String, skeleton: Skeleton3D) -> bool`
+- `func apply(skeleton: Skeleton3D, action: String, cycle: float) -> void`
 
 ## prototype/scripts/visuals/gear_visuals.gd
 
@@ -2275,12 +2629,41 @@
 - `func populate(placements: Array) -> void`
 - `func set_quality(profile: String) -> void`
 - `static func set_wind_time(seconds: float) -> void`
+- `static func apply_season(season: int) -> void`
+
+## prototype/scripts/visuals/hand_care.gd
+
+- `extends SkeletonModifier3D`
+- `static func whole_hands(asset_id: String) -> Array`
+- `static func attach(skeleton: Skeleton3D, asset_id: String) -> SkeletonModifier3D`
+- `static func apply(skeleton: Skeleton3D, asset_id: String) -> void`
 
 ## prototype/scripts/visuals/hand_pose.gd
 
 - `extends RefCounted`
 - `func bind(model: Node3D, asset_path: String) -> void`
 - `func set_grip(amount: float) -> void`
+- `func jointed() -> bool`
+- `static func closure_degrees(closure: float) -> float`
+- `static func wrap_closure(span: float) -> float`
+- `static func degrees_closure(degrees: float) -> float`
+- `func set_sides(left: float, right: float) -> void`
+- `func bend(side: String) -> float`
+- `func sides() -> Vector2`
+- `func contact_centre(side: String, bearing: float = 0.0, span: float = 0.0) -> Vector3`
+
+## prototype/scripts/visuals/handle_hook.gd
+
+- `extends RefCounted`
+- `static func fits(skeleton: Skeleton3D, side: String = "L") -> bool`
+- `static func rest_frame(skeleton: Skeleton3D, side: String) -> Basis`
+- `static func turn(skeleton: Skeleton3D, side: String) -> Basis`
+- `static func close(skeleton: Skeleton3D, side: String, knuckle_degrees: Dictionary = {}) -> void`
+- `static func handle(prop: Node3D, key: String, from_height: float, half_width: float) -> Dictionary`
+- `static func hand_triangles(body: Node, skeleton: Skeleton3D, side: String) -> PackedVector3Array`
+- `static func nearest_on_triangle(point: Vector3, a: Vector3, b: Vector3, c: Vector3) -> Vector3`
+- `static func clearance(points: PackedVector3Array, triangles: PackedVector3Array) -> float`
+- `static func crook(skeleton: Skeleton3D, body: Node, side: String, key: String, line: PackedVector3Array, radius: float) -> Vector3`
 
 ## prototype/scripts/visuals/head_gaze.gd
 
@@ -2296,6 +2679,10 @@
 - `static func direction_for(angles: Vector2, actor_basis: Basis) -> Vector3`
 - `static func damp(current: Vector2, goal: Vector2, rate: float, delta: float) -> Vector2`
 - `func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, enabled: bool, natural_scan: bool = false, upper_body: bool = false) -> void`
+
+## prototype/scripts/visuals/marcus_arena_figure.gd
+
+- `extends "res://scripts/visuals/village_person.gd"`
 
 ## prototype/scripts/visuals/marcus_model.gd
 
@@ -2365,11 +2752,17 @@
 ## prototype/scripts/visuals/meshy_character_registry.gd
 
 - `extends RefCounted`
+- `static func owner_stride(asset_id: String, action: String) -> float`
+- `static func owner_loop_gap(asset_id: String, action: String) -> float`
+- `static func owner_contact(asset_id: String, action: String) -> Array`
 - `static func story_asset(id: String, origin: String, years: int, appearance: String) -> String`
 - `static func owner_asset_allowed(asset: String, named_id: String) -> bool`
 - `static func is_owner_civilian(asset: String) -> bool`
+- `static func youth_friend_installed() -> bool`
 - `static func has_complete_set(stable_id: String) -> bool`
 - `static func path_for(stable_id: String, age: int, level: int) -> String`
+- `static func tier_level(stable_id: String, level: int) -> int`
+- `static func tier_path(stable_id: String, level: int) -> String`
 - `static func family_prefix(stable_id: String) -> String`
 
 ## prototype/scripts/visuals/meshy_equipment.gd
@@ -2378,6 +2771,14 @@
 - `static func definition_for(asset_id: String) -> Dictionary`
 - `static func has_complete_set(identity: String) -> bool`
 - `static func attach(model: Node3D, identity: String, detail: int) -> Array[Node3D]`
+
+## prototype/scripts/visuals/meshy_face_binding.gd
+
+- `extends RefCounted`
+- `static func data() -> Dictionary`
+- `static func key_of(body: Node) -> String`
+- `static func matches(mesh: ArrayMesh, entry: Dictionary) -> bool`
+- `static func apply(body: Node) -> int`
 
 ## prototype/scripts/visuals/meshy_loadout_registry.gd
 
@@ -2389,10 +2790,53 @@
 - `static func all_metadata() -> Array[Dictionary]`
 - `static func reset_cache_for_tests() -> void`
 
+## prototype/scripts/visuals/meshy_motion_library.gd
+
+- `extends RefCounted`
+- `static func catalog() -> Dictionary`
+- `static func has_clip(key: String) -> bool`
+- `static func clips_of(sub_category: String) -> Array`
+- `static func bridge(asset_id: String) -> Dictionary`
+- `static func set_bridge(asset_id: String, value: Dictionary) -> void`
+- `static func can_carry(animator: AnimationPlayer, asset_id: String) -> bool`
+- `static func figure_ground(asset_id: String) -> Dictionary`
+- `static func own_ground(asset_id: String) -> Dictionary`
+- `static func ground_own(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String) -> int`
+- `static func ensure(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, key: String) -> bool`
+- `static func prepare(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, keys: Array, urgent := false) -> int`
+- `static func is_ready(animator: AnimationPlayer, asset_id: String, key: String) -> bool`
+- `static func pending() -> int`
+- `static func settle_all() -> void`
+
+## prototype/scripts/visuals/meshy_rig_repair.gd
+
+- `extends RefCounted`
+- `static func targets(skeleton: Skeleton3D, moving: Dictionary) -> Dictionary`
+- `static func moving_bones(body: Node, skeleton: Skeleton3D) -> Dictionary`
+- `static func repair(body: Node) -> int`
+
+## prototype/scripts/visuals/meshy_world_buildings.gd
+
+- `extends RefCounted`
+- `static func installed(stable_id: String) -> bool`
+- `static func instantiate(stable_id: String, solid: bool = true, far: float = FAR) -> Node3D`
+- `static func parts(level: Node3D) -> Array`
+- `static func footprint(stable_id: String, level_parts: Array) -> AABB`
+
 ## prototype/scripts/visuals/meshy_world_props.gd
 
 - `extends RefCounted`
 - `static func instantiate(stable_id: String, tier: int = 1) -> Node3D`
+
+## prototype/scripts/visuals/motion18_profile.gd
+
+- `extends RefCounted`
+- `static func select_clip(id: String, identity: String) -> Dictionary`
+- `static func rotation_at(profile: Dictionary, bone: String, time: float) -> Quaternion`
+- `func bind(rig: Skeleton3D, id: String, identity: String, upper_only: bool = true) -> bool`
+- `func duration() -> float`
+- `func apply(time: float, weight: float) -> int`
+- `func restore() -> void`
 
 ## prototype/scripts/visuals/natural_motion.gd
 
@@ -2450,6 +2894,21 @@
 - `static func apply(body: Node3D, look: Dictionary, level: int) -> void`
 - `static func parent_skin(look: Dictionary, source: StandardMaterial3D) -> ShaderMaterial`
 
+## prototype/scripts/visuals/resident_walk_style.gd
+
+- `extends RefCounted`
+- `func apply(animator: AnimationPlayer, rig: Skeleton3D, asset: String, phase: float, speed: float) -> void`
+
+## prototype/scripts/visuals/role_performer.gd
+
+- `extends Node`
+- `static func roles() -> Dictionary`
+- `static func attach(person: Node3D, role: String, seed_value: int = 0) -> Node`
+- `func next_move() -> String`
+- `func show(move: String) -> bool`
+- `func address() -> bool`
+- `func shown() -> String`
+
 ## prototype/scripts/visuals/roman_faces.gd
 
 - `extends RefCounted`
@@ -2474,6 +2933,7 @@
 
 - `extends Node3D`
 - `func configure(new_role: String, new_variant: int = 0) -> void`
+- `func set_motion_profile(profile: String) -> void`
 - `func set_detail(level: int) -> void`
 - `func play_state(new_state: String, phase: float = 0.0) -> void`
 - `func present(pose: String, phase: float, delta: float) -> void`
@@ -2481,8 +2941,30 @@
 - `func switch_ready() -> bool`
 - `func reset_presentation() -> void`
 - `func prepare_reuse(new_variant: int, new_seed: int) -> void`
-- `static func clip_length(role_name: String, clip: String) -> float`
-- `static func far_mesh(role_name: String) -> Mesh`
+- `static func has_admitted_formation_cast() -> bool`
+- `static func clip_length(_role_name: String, clip: String) -> float`
+- `static func far_mesh(_role_name: String) -> Mesh`
+
+## prototype/scripts/visuals/story_actor.gd
+
+- `extends Node`
+- `signal beat_started(index: int, beat: Dictionary)`
+- `signal finished`
+- `static func attach(person: Node3D) -> Node`
+- `func perform(list: Array, places: Dictionary = {}) -> void`
+- `func playing() -> bool`
+- `func speechless() -> bool`
+- `func feeling() -> String`
+- `func stop() -> void`
+- `func heading_for(face: String) -> Variant`
+
+## prototype/scripts/visuals/valdora_market_visuals.gd
+
+- `extends RefCounted`
+- `static func fitted_transform(source: AABB, target: AABB, exact_envelope: bool) -> Transform3D`
+- `static func make(asset_id: String, fallback: MeshInstance3D) -> Node3D`
+- `static func crate_produce_center_y(layer: int) -> float`
+- `static func sync_variant(asset_id: String, fallback: MeshInstance3D, detail: Node3D, profile: String) -> Node3D`
 
 ## prototype/scripts/visuals/valley_rider.gd
 
@@ -2500,18 +2982,28 @@
 ## prototype/scripts/visuals/village_person.gd
 
 - `extends Node3D`
+- `signal locomotion_phase_changed(previous: int, current: int)`
+- `static func settle_background_work() -> void`
 - `func configure(kind: String, origin: String, years: int) -> void`
 - `func configure_appearance(new_appearance: String, variation: int = 0) -> void`
 - `func configure_meshy(stable_id: String) -> bool`
+- `func configure_named_adult(named_id: String, years: int) -> bool`
 - `func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool`
 - `static func youth_outfit_installed(outfit: String) -> bool`
 - `func youth_path(level: int) -> String`
 - `func configure_resident(origin: String, years: int, new_appearance: String, variation: int = 0, camera: Camera3D = null, actor_uid: String = "", city_role: String = "", city_wealth: int = -1) -> void`
-- `func drive(metres_per_second: float, turn_radians_per_second: float = 0.0) -> void`
+- `func combat_roles() -> Array[String]`
+- `func drive(metres_per_second: float, turn_radians_per_second: float = INF) -> void`
 - `func set_equipment(sword: bool, shield: bool = false) -> void`
 - `func set_service_gear(enabled: bool) -> void`
 - `func set_market_gear(pieces: Array) -> void`
 - `func sample_service_combat(style: String, normalized: float) -> bool`
+- `func needs_combat_preparation(technique: String) -> bool`
+- `static func youth_strike_length(technique: String, strike: Array) -> float`
+- `static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float`
+- `func prepare_combat(technique: String) -> bool`
+- `func combat_preparation_ready(technique: String) -> bool`
+- `func cancel_combat_preparation() -> void`
 - `func sample_combat(technique: String, normalized: float) -> void`
 - `func cue_combat(technique: String, duration: float) -> void`
 - `func cancel_action() -> void`
@@ -2519,6 +3011,10 @@
 - `func cue_strike(seconds_to_contact: float) -> float`
 - `func strike_progress() -> Dictionary`
 - `func cue(action: String, preferred_style: String = "") -> void`
+- `func fall_drift(name_in_file: String) -> Vector3`
+- `func root_offset(name_in_file: String, seconds: float) -> Vector3`
+- `func root_turn(name_in_file: String, seconds: float) -> float`
+- `func library_clip_length(action: String) -> float`
 - `func sample_armed_pose(style: String, normalized: float) -> bool`
 - `func cue_unarmed(action: String) -> bool`
 - `func set_loaned_gear(enabled: bool) -> void`
@@ -2526,20 +3022,57 @@
 - `func set_conversation_focus(enabled: bool) -> void`
 - `func keep_talking() -> void`
 - `func keep_working() -> void`
+- `func set_gait_comparison(profile_path: String) -> bool`
+- `func get_gait_comparison_receipt() -> Dictionary`
 - `func locomotion_stride(action: String) -> float`
-- `func sample_pose(action: String, normalized: float) -> void`
+- `func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float, body_seconds := -1.0) -> bool`
+- `func dialogue_phase(action: String, seconds: float) -> float`
+- `func sample_dialogue_body(is_speaker: bool, seconds: float) -> void`
+- `func sample_pose(action: String, normalized: float, blend := 0.0) -> void`
+- `func can_play(action: String) -> bool`
+- `func greet() -> void`
 - `func set_jug_carry(enabled: bool) -> void`
+- `func set_handle_carry(jug: bool, basket: bool) -> void`
 - `func set_resident_prop(kind: String) -> void`
-- `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis) -> void`
+- `func hand_joints() -> bool`
+- `func hand_frame(side: String, at: Vector3, axis: Vector3, palm: Vector3, along: Vector3 = Vector3.ZERO, prefer: Vector3 = Vector3.ZERO) -> Basis`
+- `func hand_medial(side: String) -> Vector3`
+- `func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float = 0.0) -> void`
+- `func hand_crook(side: String, span: float = 0.0) -> Vector3`
+- `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0, hold: Vector2 = Vector2(.72, .72)) -> void`
+- `func finger_hand(side: String) -> Dictionary`
+- `func present_hands(amount: float) -> void`
+- `func is_marcus_figure() -> bool`
+- `func play_motion18(id: String) -> bool`
+- `func stop_motion18() -> void`
+- `func motion18_receipt() -> Dictionary`
 - `func set_cinematic_detail(enabled: bool) -> void`
+- `func shown() -> bool`
 - `func refresh_lod(camera: Camera3D) -> void`
+- `func reset_locomotion_phase() -> void`
+- `func face_jaw_cap() -> float`
+- `func set_face_mood(mood: String) -> void`
+- `func face_mood() -> String`
 - `func gaze_anchor() -> Vector3`
 - `func set_gaze_target(target: Node3D, turn_body: bool = false) -> void`
 - `func set_gaze_speaker(target: Node3D) -> void`
 - `func clear_gaze_target() -> void`
 - `func set_ambient_gaze(enabled: bool) -> void`
+- `func set_work_gaze(point: Vector3) -> void`
+- `func terrain_probe_report() -> Dictionary`
 - `static func far_foot_contacts(profile_id: String) -> bool`
 - `func world_foot_supported(side: String) -> bool`
+
+## prototype/scripts/visuals/watch_meshy_soldier.gd
+
+- `extends Node3D`
+- `static func cast_complete() -> bool`
+- `func configure(new_role: String, _appearance_seed: int = 0) -> void`
+- `func set_detail(level: int) -> void`
+- `func asset() -> String`
+- `func stride(clip: String = "march") -> float`
+- `func clip_length(clip: String) -> float`
+- `func present(pose: String, phase: float, _delta: float) -> void`
 
 ## prototype/scripts/visuals/workplace_stock.gd
 
@@ -2547,11 +3080,16 @@
 - `static func pile_count(quantity: int, capacity: int, slots: int = 3) -> int`
 - `static func build(parent: Node3D, workplace: String) -> Array[Node3D]`
 - `static func sync(piles: Array, workplace: String, stocks: Dictionary) -> void`
+- `static func local_bottom(model: Node3D) -> float`
 
 ## prototype/scripts/visuals/youth_outfit.gd
 
 - `extends RefCounted`
+- `static func installed(outfit: String) -> bool`
+- `static func runtime_outfit(origin: String, years: int, requested: String) -> String`
 - `static func for_state(state: Dictionary) -> String`
+- `static func ready_for(state: Dictionary) -> bool`
+- `static func shows_technique(state: Dictionary, id: String) -> bool`
 
 ## prototype/scripts/visuals/youth_sole_contact.gd
 
@@ -2560,7 +3098,8 @@
 - `func bind(model: Node3D, level: int, report_path: String = MOTION_REPORT) -> void`
 - `func clearance(action: String, phase: float) -> float`
 - `func measure_lowest() -> float`
-- `func apply_to_floor(floor_y: float, action: String, phase: float) -> void`
+- `func side_gap(side: int, surface: Vector3, normal: Vector3) -> float`
+- `func apply_to_floor(floor_y: float, action: String, phase: float, max_raise: float = .16) -> void`
 
 ## prototype/scripts/viva_country/country_field.gd
 
@@ -2595,7 +3134,18 @@
 
 - `extends RefCounted`
 - `func reset() -> void`
+- `static func shoulder_target(anchor: Vector3, wanted: Vector3, placed: Vector3, authored_target: Vector3) -> Vector3`
 - `func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3, previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0) -> Vector3`
+
+## prototype/scripts/world/capua_ludus_scene.gd
+
+- `extends Node3D`
+- `static func installed() -> bool`
+- `func build(city: String) -> void`
+- `func speaker() -> Person`
+- `func speaker_by_id(id: String) -> Person`
+- `func sync_state(world: Dictionary) -> void`
+- `func practice_phase() -> String`
 
 ## prototype/scripts/world/city_ambient_people.gd
 
@@ -2615,14 +3165,23 @@
 - `extends Node3D`
 - `signal leave_requested`
 - `signal story_requested`
+- `signal landscape_requested`
+- `static func has_admitted_public_cast() -> bool`
+- `static func can_tour_architecture() -> bool`
+- `static func dated_city(jdn: int, flavian: bool, excluded: Dictionary) -> Node3D`
+- `static func add_monument(parent: Node3D, quality: String, jdn: int) -> FlavianAmphitheatre`
 - `static func tune_forum_mortar(city: Node) -> int`
 - `static func prune_future_city_nodes(root: Node, jdn: int, excluded: Dictionary) -> void`
 - `static func surface_tile_extra_reach(mesh: MeshInstance3D) -> float`
+- `static func install_static_colliders(parent: Node3D,source: Node3D,prefix: String) -> void`
+- `static func advance_planar_motion(body: CharacterBody3D, visual: Node3D, direction: Vector3, running: bool, holding_action: bool, delta: float) -> void`
 - `func set_living_city_clock(clock: Dictionary) -> bool`
 - `func set_solar_hour(hours: float, season: int = 0, weather_sample: Dictionary = {}) -> void`
 - `func perform_action(action: String) -> void`
 - `func set_paused(value: bool) -> void`
 - `func go_to_colosseum() -> bool`
+- `func go_to_survey_place(id: String) -> bool`
+- `func go_to_outskirts(west: bool) -> bool`
 - `func teleport(point: Vector3) -> void`
 - `func snapshot() -> Dictionary`
 - `func save_state() -> Error`
@@ -2707,6 +3266,7 @@
 
 - `extends Node3D`
 - `func execute_attack(position: Vector3, yaw: float) -> Dictionary`
+- `func select_technique(technique: String) -> bool`
 - `func execute_block() -> Dictionary`
 - `func tick(delta: float, observed_position: Vector3 = Vector3.INF) -> Dictionary`
 - `func state() -> Dictionary`
@@ -2731,6 +3291,26 @@
 - `func advance(delta: float) -> void`
 - `func departing_for_market(data: Dictionary, at: Vector3) -> Array[CharacterBody3D]`
 
+## prototype/scripts/world/east_road/kalkhof.gd
+
+- `extends "res://scripts/world/east_road/kalkhof_site.gd"`
+- `func rasten() -> void`
+- `func einstieg() -> Vector2`
+- `func gehen(richtung: Vector2, laufen: bool, delta: float) -> void`
+
+## prototype/scripts/world/east_road/kalkhof_site.gd
+
+- `extends Node3D`
+- `func waren(sekunde: int) -> void`
+- `func waldrand_hoeren(ort: Vector3) -> void`
+- `func an_bank(fuss: Vector3) -> bool`
+- `static func rastdauer(sekunde: int) -> int`
+
+## prototype/scripts/world/east_road/kalkhof_umland.gd
+
+- `extends Node3D`
+- `func aufbauen(kehre: Vector2, haus: Node3D) -> void`
+
 ## prototype/scripts/world/game_world.gd
 
 - `extends Node3D`
@@ -2740,11 +3320,20 @@
 - `func set_mode(mode: String) -> void`
 - `func set_menu_flight(enabled: bool) -> void`
 - `func is_menu_flight() -> bool`
+- `func take_survival_sprint() -> float`
+- `func take_survival_travel() -> Vector4`
+- `func return_home_after_collapse() -> void`
 - `func set_active(active: bool) -> void`
 - `func get_player_position() -> Vector3`
+- `func campfire_spot() -> Array`
 - `func prepare_cinematic_camera() -> void`
 - `func get_cinematic_anchor(key: String) -> Vector3`
 - `func get_cinematic_figure(actor_id: String) -> Node3D`
+- `func sample_film_wake(beat_id: String, seconds: float) -> void`
+- `func settle_film_wake() -> void`
+- `func sample_film_turn(beat_id: String, seconds: float) -> void`
+- `func settle_film_turn() -> void`
+- `func film_wake_active() -> bool`
 - `func set_frontier_time(seconds: float) -> void`
 - `func get_frontier_npc_position(id: String) -> Vector3`
 - `func get_frontier_npc_info(id: String) -> Dictionary`
@@ -2760,12 +3349,14 @@
 - `func combat_line_clear(from: Vector2, to: Vector2) -> bool`
 - `func perform_unarmed(technique: String) -> void`
 - `func cue_unarmed(technique: String) -> void`
-- `func select_route(id: String) -> void`
+- `func select_route(id: String, label := "") -> bool`
 - `func at_waystation() -> bool`
+- `func kalkhof_wait_seconds() -> int`
 - `func navigation_view() -> Dictionary`
 - `func perform_interaction() -> void`
 - `func perform_attack(technique := "") -> void`
-- `func set_running(value: bool) -> void`
+- `func set_running(value: bool, sprint := false) -> void`
+- `func is_sprinting() -> bool`
 - `func set_selected_technique(technique: String) -> void`
 - `func set_touch_camera_managed(value: bool) -> void`
 - `func apply_camera_look(relative: Vector2) -> void`
@@ -2780,9 +3371,16 @@
 - `func cue_village_defense(action: String) -> void`
 - `func focus_village_npc(id: String) -> void`
 - `func focus_companion_gaze() -> void`
+- `static func archery_stand() -> Vector3`
+- `func show_lesson(result: Dictionary) -> void`
+- `func trainer_figure() -> Node3D`
 - `func npc_observations() -> Dictionary`
 - `func show_confirmed_impact(event: Dictionary, age: int, enabled: bool) -> void`
+- `func begin_story_camera_return(pose: Transform3D, angle: float) -> void`
 - `func set_political_context(view: Dictionary) -> void`
+- `func set_withhold_unseen(value: bool) -> void`
+- `func village_figures() -> Dictionary`
+- `func talk_offer() -> Dictionary`
 
 ## prototype/scripts/world/land/far_relief.gd
 
@@ -2795,6 +3393,12 @@
 - `_Grid`: `func add(rect: Rect2, wanted_cell: float, offset: float, hole: Rect2, sample: Callable) -> void`
 - `_Grid`: `func commit() -> ArrayMesh`
 
+## prototype/scripts/world/land/imperial_outskirts.gd
+
+- `extends Node3D`
+- `static func floor_height(p: Vector2) -> float`
+- `func follow(point: Vector2) -> void`
+
 ## prototype/scripts/world/land/land_surface.gd
 
 - `extends RefCounted`
@@ -2805,6 +3409,99 @@
 - `static func follow_village_ground(ground: ShaderMaterial, others: Array) -> void`
 - `static func apply_season(materials: Array, season: int, tint: Color) -> void`
 - `static func sync_haze(materials: Array, environment: Environment, horizon: Color) -> void`
+- `static func track_material() -> ShaderMaterial`
+- `static func set_track_snow(cover: float) -> void`
+
+## prototype/scripts/world/land/regional_highroads.gd
+
+- `extends RefCounted`
+- `static func paths(pois: Array) -> Dictionary`
+- `static func segments(pois: Array) -> Array`
+
+## prototype/scripts/world/land/regional_relief.gd
+
+- `extends RefCounted`
+- `static func landscape_weight(p: Vector2) -> float`
+- `static func alpine_brook(z: float) -> Vector2`
+- `static func river_x(z: float) -> float`
+- `static func tributary_x(z: float) -> float`
+- `static func woodland(p: Vector2) -> float`
+- `static func shore(p: Vector2) -> Vector2`
+- `static func sculpt(p: Vector2, original: float) -> float`
+
+## prototype/scripts/world/land/regional_settlements.gd
+
+- `extends Node3D`
+- `signal ground_changed(cuts: Dictionary)`
+- `func sync_tribes(committed: Dictionary, force := false) -> void`
+- `func follow(player: Vector3, hour: float) -> void`
+- `func unload() -> void`
+
+## prototype/scripts/world/land/regional_survey.gd
+
+- `extends CanvasLayer`
+- `signal leave_requested`
+- `signal walk_requested(place: String)`
+- `func select_place(id: String) -> void`
+
+## prototype/scripts/world/land/regional_waters.gd
+
+- `extends RefCounted`
+- `static func add_cell(cell: Node3D, size_m: float, grid: int, heights: PackedFloat32Array) -> void`
+
+## prototype/scripts/world/land/regional_woods.gd
+
+- `extends RefCounted`
+- `static func add_cell(cell: Node3D, size_m: float, surface: Callable) -> void`
+- `static func install_grove(cell: Node3D, batch: Dictionary, stems: Array[Transform3D]) -> void`
+- `static func collision(cell: Node3D, enabled: bool) -> void`
+
+## prototype/scripts/world/land/rhine_earthworks.gd
+
+- `extends RefCounted`
+- `static func radius(houses: int) -> float`
+- `static func rim(center: Vector2,angle: float,r: float) -> Vector2`
+- `static func sectors(sites: Dictionary) -> Dictionary`
+- `static func depth(p: Vector2,cuts: Array) -> float`
+- `static func triangle(a: float,b: float,c: float,d: float,f: Vector2) -> float`
+- `static func append_tile(mesh: SurfaceTool,tile_id: int,p: Vector2,cell_origin: Vector2,size_m: float,h: Vector4,cuts: Array) -> void`
+
+## prototype/scripts/world/land/rhine_yards.gd
+
+- `extends RefCounted`
+- `static func project(site: Dictionary) -> Vector2`
+- `static func sites(state: Dictionary) -> Dictionary`
+- `static func activity(y: Yard,site: Dictionary,period: String) -> void`
+- `static func build(y: Yard, site: Dictionary) -> void`
+
+## prototype/scripts/world/land/roman_yards.gd
+
+- `extends RefCounted`
+- `static func build(y: Yard, id: String, republic := true) -> void`
+- `static func activity(y: Yard,id: String,period: String) -> void`
+
+## prototype/scripts/world/land/settlement_yard.gd
+
+- `extends Node3D`
+- `func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}, local_ground := Callable()) -> void`
+- `func height(p: Vector2) -> float`
+- `static func bounds(kind: String, level: int) -> AABB`
+- `func building(kind: String, x: float, z: float, yaw: float, fallback := "", before := Vector3.INF) -> void`
+- `func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void`
+- `static func paint(kind: String) -> StandardMaterial3D`
+- `func beam(a: Vector3, b: Vector3, width: float, depth: float, material: String, solid := true) -> void`
+- `func piece(mesh: Mesh, pose: Transform3D, material: String, solid: bool) -> void`
+- `func path(a: Vector2, b: Vector2, width: float, material := "road") -> void`
+- `func field(p: Vector2, length: float, rows: int) -> void`
+- `func finish() -> void`
+
+## prototype/scripts/world/marcus_arena.gd
+
+- `extends Node3D`
+- `signal leave_requested`
+- `static func originals_installed() -> bool`
+- `func request_beat(with_beat: bool = true) -> void`
+- `func set_paused(value: bool) -> void`
 
 ## prototype/scripts/world/mount_controller.gd
 
@@ -2829,6 +3526,11 @@
 - `func pelvis_world() -> Vector3`
 - `func stop() -> void`
 
+## prototype/scripts/world/pedestrian_step.gd
+
+- `extends RefCounted`
+- `static func toward(facing: Node3D, wish: Vector3, actual_speed: float, delta: float, turn_rate: float, remaining := INF, turning_pace := 0.0, settle_seconds := DEFAULT_SETTLE_SECONDS) -> Vector3`
+
 ## prototype/scripts/world/player_action_world.gd
 
 - `extends RefCounted`
@@ -2839,6 +3541,22 @@
 - `func safe_actor_motion(from: Vector2, to: Vector2) -> Vector2`
 - `func sync_personal_space() -> void`
 
+## prototype/scripts/world/port_district.gd
+
+- `extends Node3D`
+- `func build(city_id: String) -> void`
+- `func speaker() -> Node3D`
+
+## prototype/scripts/world/port_visit.gd
+
+- `extends Node3D`
+- `signal returned`
+- `static func installed(id: String) -> bool`
+- `func open(main, id: String) -> void`
+- `func remember() -> void`
+- `func pause_visit() -> void`
+- `func restore() -> void`
+
 ## prototype/scripts/world/regional_footpath.gd
 
 - `extends RefCounted`
@@ -2846,8 +3564,10 @@
 - `static func map_points() -> Array`
 - `static func add_entrance(sector: Node3D, sector_size: float) -> void`
 - `static func destination(id: String) -> Vector2`
+- `static func approaches(id: String) -> PackedVector2Array`
 - `static func route_between(start: Vector2, goal: Vector2) -> PackedVector2Array`
-- `static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void`
+- `static func track_links(highroads: Array = []) -> Array`
+- `static func add_tracks(sector: Node3D, size_m: float, height: Callable, highroads: Array = []) -> void`
 
 ## prototype/scripts/world/regional_quarry.gd
 
@@ -2862,6 +3582,8 @@
 
 - `extends Node3D`
 - `func follow(position: Vector3, quality: String, velocity: Vector3 = Vector3.ZERO) -> void`
+- `func set_earthworks(next: Dictionary) -> void`
+- `static func cut_surface(p: Vector2,cuts_by_sector: Dictionary) -> float`
 - `static func ground_color(global_point: Vector3) -> Color`
 - `static func surface_height(position: Vector2) -> float`
 - `func report() -> Dictionary`
@@ -2879,6 +3601,15 @@
 - `static func at_counter(player: Vector3) -> bool`
 - `func setup(height: Callable) -> void`
 - `func update_nearby(player: Vector3, receipt: Dictionary, delta := 1.0) -> void`
+- `func follow_architecture(point: Vector2) -> void`
+
+## prototype/scripts/world/roe_foot_placement.gd
+
+- `extends RefCounted`
+- `func ground_height(p: Vector2) -> float`
+- `func bind(actor: Node3D) -> bool`
+- `func restore() -> void`
+- `func plant(actor: Node3D, clip: String, soles: Array, desired: PackedFloat32Array) -> void`
 
 ## prototype/scripts/world/roman_quarter.gd
 
@@ -2886,6 +3617,33 @@
 - `func install(profile: String, add_imported_colliders: Callable) -> void`
 - `func tablet_reachable(player: CharacterBody3D) -> bool`
 - `func street_at(at: Vector3) -> String`
+
+## prototype/scripts/world/runway3d_quality_loader.gd
+
+- `extends RefCounted`
+- `static func lod_index(profile: String, distance_m: float) -> int`
+- `static func path_for(slug: String, profile: String, distance_m: float) -> String`
+- `static func create_visual(parent: Node3D, slug: String, profile: String, distance_m: float) -> Node3D`
+- `static func clear_cache() -> void`
+
+## prototype/scripts/world/valdora_west_trail.gd
+
+- `extends RefCounted`
+- `static func landscape_places() -> Array[Dictionary]`
+- `static func route_points() -> PackedVector2Array`
+- `static func extension_points() -> PackedVector2Array`
+- `static func is_near_route(position: Vector2, width: float = 6.0) -> bool`
+- `static func ridge_raise(position: Vector2) -> float`
+
+## prototype/scripts/world/valdora_west_woods.gd
+
+- `extends RefCounted`
+- `static func ground_tint(point: Vector2) -> Color`
+- `static func add_cell(sector: Node3D, size: float, surface_height: Callable) -> void`
+- `static func draw_batches(grove: Node3D,batch: Dictionary) -> int`
+- `static func add_plant(batch: Dictionary, stems: Array[Transform3D], origin: Vector3, point: Vector2, height: Callable, species: String, factor: float, lod: int, yaw: float, solid: bool) -> bool`
+- `static func add_collision(sector: Node3D) -> void`
+- `static func remove_collision(sector: Node3D) -> void`
 
 ## prototype/scripts/world/village/architecture/valdora_house_family.gd
 
@@ -2896,6 +3654,7 @@
 - `static func navigation_footprints(home: Dictionary) -> Array[Rect2]`
 - `static func material(profile: String, tint: Color, age_state: String) -> ShaderMaterial`
 - `static func set_wetness(value: float) -> void`
+- `static func set_snow_cover(value: float) -> void`
 - `static func register_material(material: ShaderMaterial) -> void`
 - `static func instantiate(home: Dictionary, profile: String) -> Node3D`
 - `static func instantiate_forge_shell(profile: String) -> Node3D`
@@ -2928,6 +3687,7 @@
 - `extends Node3D`
 - `func build() -> bool`
 - `func site_node(id: String) -> Node3D`
+- `func set_active(enabled: bool) -> void`
 - `func set_quality(profile: String) -> void`
 
 ## prototype/scripts/world/village/backdrop_hills.gd
@@ -2963,6 +3723,12 @@
 - `static func collision_shape(source_z: float) -> ConcavePolygonShape3D`
 - `static func water_mesh(source_z: float) -> ArrayMesh`
 
+## prototype/scripts/world/village/campfire_view.gd
+
+- `extends Node3D`
+- `func show_fire(at: Vector3, hours_left: float) -> void`
+- `func hide_fire() -> void`
+
 ## prototype/scripts/world/village/frontier_dressing.gd
 
 - `extends Node3D`
@@ -2991,9 +3757,20 @@
 - `static func items(id: String) -> Array`
 - `static func stations(id: String) -> Array`
 
+## prototype/scripts/world/village/i01_door_turn.gd
+
+- `extends RefCounted`
+- `static func body(beat_id: String, seconds: float) -> Dictionary`
+- `static func normalized(pose: Dictionary, length: float) -> float`
+
 ## prototype/scripts/world/village/i01_props.gd
 
 - `extends Node3D`
+- `signal jug_action_finished(action: String, completed: bool)`
+- `signal transfer_contact(world_id: String)`
+- `func set_world_active(active: bool) -> void`
+- `func cancel_water_presentation() -> void`
+- `func water_approach_motion(from: Vector3, delta: float) -> Dictionary`
 - `func begin_jug_action(action: String) -> void`
 - `func jug_in_hand() -> bool`
 - `func full_jug_carried() -> bool`
@@ -3005,20 +3782,38 @@
 - `func settle_film_pour() -> void`
 - `static func world_point(local: Vector3) -> Vector3`
 - `static func anchor(key: String) -> Vector3`
-- `func sync_state(state: Dictionary, figure: Node3D) -> void`
+- `func begin_handoff() -> bool`
+- `func cancel_father_handoff() -> void`
+- `func sync_state(state: Dictionary, figure: Node3D, father: Node3D = null) -> void`
 - `func cup_location(owner: String) -> String`
 - `func cup_node(owner: String) -> Node3D`
 - `func jug_node() -> Node3D`
+- `func held_cup_transform(owner: String) -> Transform3D`
+
+## prototype/scripts/world/village/i01_wake.gd
+
+- `extends RefCounted`
+- `static func body(beat_id: String, seconds: float) -> Dictionary`
+- `static func normalized(pose: Dictionary, length: float) -> float`
+- `static func yaw(place: Transform3D) -> float`
+- `static func origin(place: Transform3D, offset: Vector3, centre_height: float) -> Vector3`
+- `static func room_shift(place: Transform3D) -> Vector3`
+- `static func nearest_place(tree: SceneTree, near: Vector3, reach: float) -> Node3D`
 
 ## prototype/scripts/world/village/i01_water_motion.gd
 
 - `extends RefCounted`
+- `static func configure_operating_geometry(model: Node3D) -> void`
+- `static func configure_ring_collision(model: Node3D) -> void`
 - `func setup(parent: Node3D) -> void`
 - `func bind_well() -> bool`
+- `static func spool_contact(handle: Vector3) -> Vector3`
+- `static func winding_lift(handle: Vector3) -> float`
 - `func windlass(lift_m: float) -> Vector3`
 - `func bucket_base() -> Transform3D`
+- `func windlass_for_bucket(pose: Transform3D) -> Vector3`
 - `func bucket_at(pose: Transform3D, filled: float, tilt: float = 0.0) -> void`
-- `func water_between(start: Vector3, finish: Vector3, strength: float) -> void`
+- `func water_between(start: Vector3, finish: Vector3, strength: float, impact_radius: float = WellSplash.RING_RADIUS) -> void`
 - `func clear_stream() -> void`
 - `func finish() -> void`
 
@@ -3033,14 +3828,22 @@
 - `func attachment_error_m() -> float`
 - `func anchor(key: String) -> Vector3`
 
+## prototype/scripts/world/village/i03_family_order.gd
+
+- `extends Node3D`
+- `func sync_state(state: Dictionary, figure: Node3D) -> void`
+
 ## prototype/scripts/world/village/i03_props.gd
 
 - `extends Node3D`
+- `signal transfer_contact(world_id: String)`
 - `func anchor(key: String) -> Vector3`
-- `func sync_state(state: Dictionary, figure: Node3D) -> void`
+- `func sync_state(state: Dictionary, figure: Node3D, cassia: Node3D = null) -> void`
 - `func coins_visible() -> bool`
 - `func pot_fill() -> String`
 - `func jug_in_hand() -> bool`
+- `func begin_handoff() -> bool`
+- `func cancel_handoff() -> void`
 
 ## prototype/scripts/world/village/i04_props.gd
 
@@ -3064,6 +3867,19 @@
 - `static func hanging(prop: String) -> bool`
 - `static func collision(prop: String) -> Array`
 
+## prototype/scripts/world/village/market_jug_handoff.gd
+
+- `extends RefCounted`
+- `signal grip_confirmed`
+- `func bind(giver: Node3D, taker: Node3D) -> void`
+- `func start() -> bool`
+- `func receiver_available() -> bool`
+- `func active() -> bool`
+- `func approach() -> Dictionary`
+- `func sample(delta: float, jug: Node3D) -> String`
+- `func received(jug: Node3D) -> void`
+- `func clear() -> void`
+
 ## prototype/scripts/world/village/mission_route.gd
 
 - `extends RefCounted`
@@ -3075,6 +3891,32 @@
 - `extends Node3D`
 - `func sync_state(state: Dictionary) -> void`
 
+## prototype/scripts/world/village/resident_rounds.gd
+
+- `extends RefCounted`
+- `func away(id: String) -> bool`
+- `func walking(id: String) -> bool`
+- `func phase(id: String) -> String`
+- `func host(id: String) -> String`
+- `func forget(id: String) -> void`
+- `func keeps_post(id: String, post: Vector3) -> bool`
+- `func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String, may_leave: bool, neighbours: Dictionary, now: float, delta: float) -> float`
+- `static func beat_goals(here: Vector2, now: float) -> Array[Vector2]`
+- `func take_arrival(id: String) -> Dictionary`
+- `static func wants_stroll(id: String, activity: String, now: float) -> bool`
+- `static func stroll_goals(id: String, here: Vector2, activity: String, now: float) -> Array[Vector2]`
+
+## prototype/scripts/world/village/seat_action.gd
+
+- `extends "res://scripts/world/mounted_rider_pose.gd"`
+- `func supports(figure: Node3D) -> bool`
+- `func nearest(owner: CharacterBody3D) -> Marker3D`
+- `func begin(owner: CharacterBody3D, figure: Node3D, marker: Marker3D) -> bool`
+- `func approach(delta: float) -> Dictionary`
+- `func stand() -> void`
+- `func cancel() -> void`
+- `func advance_seat(delta: float) -> void`
+
 ## prototype/scripts/world/village/settlement_dressing.gd
 
 - `extends Node3D`
@@ -3082,6 +3924,13 @@
 - `func set_quality(profile: String) -> void`
 - `func release_household(id: String) -> void`
 - `func release_site(title: String) -> Node3D`
+
+## prototype/scripts/world/village/valdora_farm_scene.gd
+
+- `extends Node3D`
+- `func build(wheat: Mesh, sprouts: Mesh) -> void`
+- `func sync(world: Dictionary) -> void`
+- `func cue(verb: String) -> void`
 
 ## prototype/scripts/world/village/valdora_land.gd
 
@@ -3097,10 +3946,22 @@
 - `static func brook_x(z: float) -> float`
 - `static func channel_x(z: float) -> float`
 - `static func brook_half_width(z: float) -> float`
+- `static func woodland_watering_bank() -> Vector2`
 - `static func water_half_width(z: float, source_z: float) -> float`
 - `static func water_distance(p: Vector2, source_z: float) -> float`
 - `static func bed_offset(p: Vector2, source_z: float) -> float`
 - `static func water_depth(p: Vector2, source_z: float) -> float`
+
+## prototype/scripts/world/village/village_barks.gd
+
+- `extends Node3D`
+- `static func data() -> Dictionary`
+- `static func hour_of(state: Dictionary) -> float`
+- `static func stable_seed(id: String, slot: int) -> int`
+- `static func group_for(id: String, intent: Dictionary, water_stage: String, hour: float) -> String`
+- `static func line(group: String, id: String, slot: int) -> String`
+- `func update(actors: Dictionary, player: Vector3, now: float, intents: Dictionary, water: Dictionary, hour: float, enabled: bool, focused: String) -> String`
+- `func showing(id: String) -> bool`
 
 ## prototype/scripts/world/village/village_layout.gd
 
@@ -3124,10 +3985,12 @@
 - `func sync_behavior(data: Dictionary) -> void`
 - `func behavior_observations() -> Dictionary`
 - `func show_origin(id: String, time: float, recruited_count: int) -> void`
+- `func set_withhold_unseen(value: bool) -> void`
 - `func set_recruited(count: int) -> void`
 - `func set_quality(next_profile: String) -> void`
 - `func set_active(enabled: bool) -> void`
 - `func advance_to(time: float, force := false) -> void`
+- `func water_errand(id: String) -> Dictionary`
 - `func update_nearby(player_position: Vector3, show_labels: bool) -> void`
 - `func nearest_npc(position: Vector3, radius: float) -> String`
 - `func actor_position(id: String) -> Vector3`
@@ -3151,6 +4014,44 @@
 - `func palisade_bays(parent: Node3D,poses: Array) -> void`
 - `func sow_field(parent: Node3D) -> void`
 
+## prototype/scripts/world/village/village_smart_objects.gd
+
+- `extends RefCounted`
+- `static func water_station(id: String) -> Vector2`
+- `static func approach_target(id: String, at: Vector3) -> Vector3`
+- `static func well_free_for_residents(player: Vector3) -> bool`
+- `static func water_stage(id: String, activity: String, at: Vector3, player: Vector3, stage: Dictionary, elapsed: float) -> Dictionary`
+- `static func prop_for(activity: String, water: Dictionary) -> String`
+- `static func work_focus(id: String, activity: String, at: Vector3, home: Vector3) -> Vector2`
+- `static func has_covered_workplace(id: String) -> bool`
+- `static func errand_hours(id: String) -> Vector2`
+- `static func errand_label(id: String) -> String`
+- `static func market_call(id: String) -> String`
+
+## prototype/scripts/world/village/village_talks.gd
+
+- `extends Node3D`
+- `static func data() -> Dictionary`
+- `static func topic(id: String) -> Dictionary`
+- `static func pair_key(first: String, second: String) -> String`
+- `static func day_part(hour: float) -> String`
+- `static func stable_seed(text: String) -> int`
+- `static func topic_for(key: String, hour: float, meeting: int) -> String`
+- `static func talking_pairs(actors: Dictionary, intents: Dictionary) -> Array`
+- `static func join_offer(topic_id: String, first_name: String, second_name: String) -> Dictionary`
+- `static func answer(topic_id: String, reply_id: String, first_name: String, second_name: String) -> Dictionary`
+- `func update(actors: Dictionary, intents: Dictionary, player: Vector3, now: float, hour: float, enabled: bool) -> Dictionary`
+- `func active_pairs() -> Dictionary`
+
+## prototype/scripts/world/village/well_splash.gd
+
+- `extends Node3D`
+- `func flow_at(point: Vector3, strength: float, impact_radius: float = RING_RADIUS) -> void`
+- `func burst_at(point: Vector3) -> void`
+- `func stop() -> void`
+- `func reset_immediate() -> void`
+- `func active() -> bool`
+
 ## prototype/scripts/world/village_art.gd
 
 - `extends RefCounted`
@@ -3164,8 +4065,10 @@
 - `static func label(parent: Node3D, words: String, location: Vector3, color: Color = Color(0.94, 0.88, 0.72), font_size: int = 40) -> Label3D`
 - `static func roof(parent: Node3D, width: float, depth: float, wall_height: float, rise: float, paint: Material) -> MeshInstance3D`
 - `static func hut(parent: Node3D, stone: Material, timber: Material, tiles: Material, solid: bool = true) -> Node3D`
-- `static func person(parent: Node3D, role: String, home := "italia", age := 18) -> Node3D`
+- `static func person(parent: Node3D, role: String, home := "italia", age := 18, lift := 0.0) -> Node3D`
 - `static func tree(parent: Node3D, at: Vector3, height: float, bark: Material, foliage: Material, solid: bool = true) -> Node3D`
+- `static func textured_surface(texture: Texture2D, tint: Color, repeat: float, normal: Texture2D = null) -> StandardMaterial3D`
+- `static func place_model(parent: Node3D, path: String, at: Vector3, yaw: float, width: float, solid: bool = false) -> Node3D`
 
 ## prototype/scripts/world/village_life_world.gd
 
@@ -3182,6 +4085,11 @@
 - `func focus(id: String, player: Vector3) -> void`
 - `func clear_focus() -> void`
 - `func hint(position: Vector3) -> String`
+
+## prototype/scripts/world/western_doe.gd
+
+- `extends Node3D`
+- `func follow( world: Dictionary, observer: Vector3, velocity: Vector3, active: bool, delta: float, brook_source_z := -95.0 ) -> void`
 
 ## prototype/scripts/world/world_smoke.gd
 

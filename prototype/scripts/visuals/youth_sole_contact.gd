@@ -128,7 +128,7 @@ func bind(model: Node3D, level: int, report_path: String = MOTION_REPORT) -> voi
 				local.append(binds[index]*vertices[v])
 				amounts.append(w)
 			if ids.size()>0:
-				var value := {"y":vertices[v].y,"z":vertices[v].z,"d":plane_distance,
+				var value := {"y":vertices[v].y,"z":vertices[v].z,"d":plane_distance,"side":side,
 					"bones":ids,"local":local,"weights":amounts}
 				if in_band:
 					candidates[side].append(value)
@@ -194,7 +194,32 @@ func measure_lowest() -> float:
 	return lowest
 
 
-func apply_to_floor(floor_y: float, action: String, phase: float) -> void:
+## Signed distance of one foot's lowest posed sole sample to its own ground
+## plane; negative is inside the ground. side: 0 left, 1 right. INF when the
+## foot has no bound samples. Reads the current pose, changes nothing.
+func side_gap(side: int, surface: Vector3, normal: Vector3) -> float:
+	if not is_instance_valid(rig) or samples.is_empty() or not surface.is_finite() or not normal.is_finite():
+		return INF
+	rig.force_update_all_bone_transforms()
+	var poses := {}
+	var lowest := INF
+	for sample: Dictionary in samples:
+		if int(sample.get("side",-1))!=side:
+			continue
+		var point := Vector3.ZERO
+		for i in sample.bones.size():
+			var bone := int(sample.bones[i])
+			if not poses.has(bone):
+				poses[bone]=rig.global_transform*rig.get_bone_global_pose(bone)
+			point+=((poses[bone] as Transform3D)*Vector3(sample.local[i]))*float(sample.weights[i])
+		lowest=minf(lowest,(point-surface).dot(normal))
+	return lowest
+
+
+## max_raise: on uneven per-foot terrain the leg IK already placed each sole;
+## the owner passes 0 so this pass may only remove floating, never lift the
+## body off a tilted downhill sole edge. Flat ground keeps the full range.
+func apply_to_floor(floor_y: float, action: String, phase: float, max_raise: float = .16) -> void:
 	last_lowest_world_y=measure_lowest()
 	last_correction_m=0.0
 	last_target_y=INF
@@ -203,7 +228,7 @@ func apply_to_floor(floor_y: float, action: String, phase: float) -> void:
 	last_target_y=floor_y+.003+clearance(action,phase)
 	# Keep the recorded flight phase of a run. Only translate the visual
 	# pelvis, never stretch a limb, alter the capsule or move the player.
-	var correction := clampf(last_target_y-last_lowest_world_y,-.16,.16)
+	var correction := clampf(last_target_y-last_lowest_world_y,-.16,clampf(max_raise,0.0,.16))
 	if absf(correction)<.001:
 		return
 	var pelvis := rig.find_bone("Pelvis")

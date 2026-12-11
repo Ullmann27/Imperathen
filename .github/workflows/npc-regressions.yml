@@ -52,10 +52,13 @@ on:
       - 'prototype/tests/motion_mesh_clearance*.gd'
       - 'prototype/tests/motion_equipment_measurement.gd'
       - '.github/workflows/npc-regressions.yml'
+      - 'tools/integration/*family_review*'
   workflow_dispatch:
 
 permissions:
   contents: read
+  # The pinned Taberna original is an Actions artifact of this repository.
+  actions: read
 
 concurrency:
   group: npc-regressions-${{ github.event.pull_request.number || github.ref }}
@@ -98,6 +101,22 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "$RUNNER_TEMP/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the actual family for the campaign-entry regressions
+        run: bash tools/integration/stage_family_review.sh --campaign
+      # Owner decision of 10.12.2026: CI may load the commissioned Meshy boy
+      # and combat cast from archive pin b79405f4 (checked, nothing committed).
+      # natural_motion measures the boy the game shows today; he strikes with
+      # the Meshy motion packs of the same pin (only those catalog.json names).
+      - name: Stage the commissioned Meshy boy, combat cast and motion packs
+        run: python3 tools/characters/stage_combat_cast.py --with-youth --with-motions --report "$RUNNER_TEMP/combat-cast-stage.json"
+      - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/prepare_local_workplaces.py --godot "$GODOT_BIN" \
+            --cache "$RUNNER_TEMP/workplace-cache" --report "$RUNNER_TEMP/workplaces.json"
       - name: Import actual project assets
         shell: bash
         run: |

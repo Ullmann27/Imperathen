@@ -1,0 +1,98 @@
+{
+  "scope": "exact eleven-GLB workplace subset and six production scripts",
+  "files": [
+    {
+      "path": "prototype/scripts/world/village/authored_workplace_catalog.gd",
+      "bytes": 5767,
+      "sha256": "1f5d66bd7633e1812f3875f694f7aa72cfd2e7baaa35fd72309b1a052dccd13e"
+    },
+    {
+      "path": "prototype/scripts/world/village/authored_workplaces.gd",
+      "bytes": 13164,
+      "sha256": "98a618b8726e4862b4620d80752d1dca8470e6f6706cea23272089f290617997"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "bytes": 3967,
+      "sha256": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea"
+    },
+    {
+      "path": "prototype/tests/fabrica_r4_runtime_test.gd",
+      "bytes": 7213,
+      "sha256": "2aab5c71dd29d69126206f170d9ae89b1b075b2bfece47f54661a9a2093a54c5"
+    },
+    {
+      "path": "prototype/tests/authored_workplace_bellows_test.gd",
+      "bytes": 16720,
+      "sha256": "ed4bbcf11d981665be8076f246453a6fb0f3d20fb8b3a70ed5af8b01bc9f4d21"
+    },
+    {
+      "path": "tools/world/build_authored_workplaces.gd",
+      "bytes": 11363,
+      "sha256": "f83c31e0c7acace1d09b6e51cbc358e623b75f7207f366e547f36ef7b09d0a9f"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4_manifest.json",
+      "bytes": 18270,
+      "sha256": "839db869e1f5f647671feb74ed40d2ac14110a149790691ab81b2d95108c5f00"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_taberna_01.glb",
+      "bytes": 27904796,
+      "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "bytes": 26173932,
+      "sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+      "bytes": 597600,
+      "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+      "bytes": 3604628,
+      "sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+      "bytes": 4957848,
+      "sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+      "bytes": 3604608,
+      "sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+      "bytes": 3682556,
+      "sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+      "bytes": 624240,
+      "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+      "bytes": 597600,
+      "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+      "bytes": 3013188,
+      "sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+      "bytes": 3596064,
+      "sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099"
+    }
+  ],
+  "project_configuration": "config_version=5\n\n[application]\nconfig/name=\"IMPERATHEN supplemental Fabrica R4 native probe\"\n\n[physics]\ncommon/physics_ticks_per_second=60\n\n[rendering]\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n",
+  "whole_checkout_materialized": false,
+  "release_approved": false
+}

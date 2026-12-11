@@ -34,12 +34,28 @@ func _test_historical_prologue() -> void:
 	for beat: Dictionary in sequence.beats:
 		valid = valid and beat.shot_id in Opening.SHOT_IDS and str(beat.text).length() > 0 and float(beat.duration) > 0.0
 	_check(valid, "Every historical cold-open beat uses a registered camera shot")
+	# Camera-only cuts preserve the historical recordings and the existing line timing.
+	var cuts_valid := true
+	for index in [2, 3, 4]:
+		var cuts: Array = sequence.beats[index].get("cuts", [])
+		cuts_valid = cuts_valid and cuts.size() >= 2 and is_zero_approx(float(cuts[0].at))
+		var last := -1.0
+		for cut: Dictionary in cuts:
+			cuts_valid = cuts_valid and cut.shot_id in Opening.SHOT_IDS and float(cut.at) > last and float(cut.at) < 1.0
+			last = float(cut.at)
+	_check(cuts_valid and sequence.beats[2].cuts[1].shot_id == "legions_rain" and sequence.beats[3].cuts[1].shot_id == "caesar_orders" and sequence.beats[4].cuts[1].shot_id == "legions_depart", "I-00 keeps both of Caesar's lines offscreen over the actual legion")
+	_check(not sequence.beats[0].has("cuts") and not sequence.beats[1].has("cuts"), "Detail and wide rain shots stay single continuous moves")
 	_check(str(sequence.beats[2].text).contains("was du gesehen hast") and str(sequence.beats[3].text).contains("Wenn du Zweifel hast") and str(sequence.beats[4].text).contains("Brot, Wege und Befehle"), "The Caesar and Labienus production dialogue remains source-derived")
 	var serialized := JSON.stringify(sequence)
 	_check(not serialized.contains("persistenten Weltzustand") and not serialized.contains("abstrakten Menü") and not serialized.contains("HISTORICAL CORE"), "The cinematic never exposes implementation or production jargon to the player")
 	_check(sequence.get("source_mission_id", "") == "I-00" and str(sequence.get("historical_source", "")).contains("Bellum Gallicum I.10"), "I-00 retains an explicit source anchor without presenting dramatized dialogue as quotation")
 	var childhood: Dictionary = Opening.childhood()
-	_check(childhood.location.contains("58 v. Chr.") and not childhood.location.contains("100 n. Chr."), "The family opening now displays the same 58 BCE campaign date as the domain state")
+	# VID-A v4 shows no chapter or place line inside the film (Regie Abschnitt 2);
+	# the I-00 card above carries the 58 BCE date, the HUD names the house.
+	var lines := str(childhood.location) + str(childhood.chapter)
+	for beat: Dictionary in childhood.beats:
+		lines += str(beat.location) + str(beat.chapter)
+	_check(lines.is_empty() and not JSON.stringify(childhood).contains("100 n. Chr."), "The family opening runs without a chapter or place line and never shows a wrong date")
 	_check(JSON.stringify(model.data) == before, "Reading I-00 and the family opening cannot mutate the saved campaign")
 
 

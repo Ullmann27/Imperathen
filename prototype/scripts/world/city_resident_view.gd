@@ -1,9 +1,11 @@
 extends Node3D
+const PedestrianStep := preload("res://scripts/world/pedestrian_step.gd")
 ## Spatial presentation of the saved population. The commuter's clock, route,
 ## place of work and identity all belong to CityLife. Only nearby bodies exist.
 const Life = preload("res://scripts/domain/city_life.gd")
 const Population = preload("res://scripts/domain/city_population.gd")
 const Figure = preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const Activities := preload("res://scripts/visuals/resident_activity.gd")
 # Higher profiles allow denser true simulated people, not duplicate extras.
 # The limits are QA candidates, not verified Fold7 frame-time claims.
@@ -65,19 +67,19 @@ func _physics_process(delta: float) -> void:
 			_retire(person)
 			continue
 		var speed := float(life.walk_speed_cm(person)) / 100.0
-		var step := way.limit_length(speed * delta)
+		var figure: Figure = actor.get_node("Figure")
+		var local_way := global_transform.basis.inverse() * way
+		var remaining := INF if life.is_walking(person, now) else way.length()
+		# When a scheduled journey opens, the first foot can take a short
+		# weight-transfer step as the torso turns (at most 0.5 mm at 60 Hz).
+		var step := global_transform.basis * PedestrianStep.toward(figure, local_way.limit_length(speed * delta), figure.speed, delta, 4.5, remaining, 0.03)
 		actor.velocity = Vector3(step.x / delta, -0.4 if actor.is_on_floor() else actor.velocity.y - 19.6 * delta, step.z / delta)
-		var before := actor.position
 		var before_world := actor.global_position
 		actor.move_and_slide()
-		var movement := Vector2(actor.position.x - before.x, actor.position.z - before.z)
 		var world_movement := actor.global_position - before_world
-		var figure: Figure = actor.get_node("Figure")
 		var actual_speed := Vector2(world_movement.x,world_movement.z).length() / delta
 		figure.drive(actual_speed)
 		actor.set_meta("actual_speed",actual_speed)
-		if movement.length_squared() > 0.000001:
-			figure.rotation.y = rotate_toward(figure.rotation.y, atan2(-movement.x, -movement.y), delta * 4.5)
 	_social_clock += delta
 	var refresh_contact := _social_clock >= 0.20
 	if refresh_contact:
@@ -229,6 +231,8 @@ func _materialize(person: int, resident: Dictionary, point: Vector3) -> bool:
 	actor.add_child(figure)
 	var appearance := "civilian_woman" if resident.female else ("elder" if life.age(resident) >= 62 else "civilian_man")
 	figure.configure_resident(resident.origin, life.age(resident), appearance, int(resident.look), camera, Population.resident_id(person), str(resident.role), int(resident.tier))
+	if life.age(resident) >= 18:
+		CastReport.note_unnamed(figure, "city_residents", str(resident.role), Population.resident_id(person))
 	actor.set_meta("profession",str(resident.role))
 	actors[person] = actor
 	return true

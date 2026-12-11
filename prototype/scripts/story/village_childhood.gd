@@ -97,6 +97,21 @@ static func active(data: Dictionary) -> bool:
 	return enabled(data) and int(data.get("player", {}).get("age", 0)) < 18
 
 
+## Only unguided errands may consume solar time. The first morning, supervised
+## watch, authored rests and the continuous raid/aftermath keep their story time.
+static func permits_roaming_time(data: Dictionary) -> bool:
+	if not enabled(data) or data.encounter.active or data.village.raid.active:
+		return false
+	if not active(data) or oath_earned(data):
+		return true
+	var step := _current(data)
+	var id := str(step.get("id", ""))
+	var mission := str(step.get("mission", SOURCE_MISSION_BY_STEP.get(id, "")))
+	return mission in ["I-04", "I-05", "I-06", "I-07"] and not step.get("rest", false) \
+		and data.village.childhood.active_work == "" and not id.begins_with("patrol_") \
+		and not id.begins_with("watch_") and not data.village.childhood.guard_absence.active
+
+
 static func oath_earned(data: Dictionary) -> bool:
 	if not enabled(data) or not data.village.childhood is Dictionary:
 		return false
@@ -265,6 +280,8 @@ static func actor_override(data: Dictionary, id: String) -> Variant:
 			return POINTS.patrol_gate + Vector2(1.8, 0)
 	if id in ["julia", "silvanus"] and bool(I01.presentation(data).get(id + "_at_table", false)) and str(_person(data, id).get("assignment", "idle")) == "idle":
 		return I01.POINTS[id + "_table"]
+	if id == "silvanus" and bool(I01.presentation(data).get("silvanus_at_door", false)) and str(_person(data, id).get("assignment", "idle")) == "idle":
+		return I01.POINTS.silvanus_door
 	if EXTRA_NPCS.has(id) and str(_person(data, id).get("assignment", "idle")) == "idle":
 		return POINTS[EXTRA_NPCS[id].point]
 	if child.completed.size() < STEPS.size() and NEIGHBORS.has(id):
@@ -698,6 +715,10 @@ static func dialogue(data: Dictionary, npc_id: String) -> Dictionary:
 		var step := _current(data)
 		if step.get("npc", "") == npc_id:
 			text = step.text
+			if step.get("id", "") == "i01_choice":
+				# Julia has just asked aloud in the film (I01_A_BED); her
+				# question is not voiced a second time, only the choices stay.
+				text = str(step.get("label", step.text))
 			var remembered := I01.hook_lines(data, str(step.get("id", "")))
 			remembered.append_array(I03.hook_lines(data, str(step.get("id", ""))))
 			remembered.append_array(I04.hook_lines(data, str(step.get("id", ""))))
@@ -716,6 +737,8 @@ static func dialogue(data: Dictionary, npc_id: String) -> Dictionary:
 			text = companion_line.text
 		if _investigation_reason(data,npc_id).is_empty():
 			choices.append_array(RaidInvestigation.choices(data,npc_id,int(relation.get("trust",0))))
+		if step.get("npc", "") == npc_id and step.get("id", "") in ["i02_basket", "i02_correct"]:
+			return {"title":"%s · %s" % [spec.name,spec.role],"text":text,"choices":choices}
 		text += "\n\nVertrauen: %d · Erzählter Dorftag %d. Du bist weiterhin Teil deiner Familie und des Dorfes." % [int(relation.get("trust",0)),int(data.village.childhood.day)]
 	return {"title":"%s · %s" % [spec.name,spec.role],"text":text,"choices":choices}
 

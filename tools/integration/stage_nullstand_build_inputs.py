@@ -39,8 +39,15 @@ WORKPLACE_ARCHIVE_SHA256 = "0423192f39308ad5747ffd0e48839df0b1c0683fcafa2c7343bf
 WORKPLACE_ARCHIVE_BYTES = 140825581
 WORKPLACE_FILES = {
     "valdora_taberna_01.glb": ("7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376", 27904796),
-    "valdora_fabrica_01.glb": ("2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3", 24344064),
+    "valdora_fabrica_01.glb": ("3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31", 26173932),
 }
+FABRICA_MANIFEST = "prototype/assets/architecture/workplaces/fabrica_r4_manifest.json"
+FABRICA_DIRECTORY = "prototype/assets/architecture/workplaces/"
+FABRICA_PARTS = "production_payloads/fabrica_r4/"
+FABRICA_IDS = {"valdora_fabrica_01", "fabrica01_cold_chisel", "fabrica01_cross_peen_hammer",
+               "fabrica01_double_bellows", "fabrica01_hearth_poker", "fabrica01_iron_file",
+               "fabrica01_long_tongs", "fabrica01_round_punch", "fabrica01_wooden_mallet",
+               "fabrica01_work_knife"}
 REQUIRED_SOURCES = (
     "prototype/scripts/world/village/authored_workplace_catalog.gd",
     "prototype/scripts/world/village/authored_workplaces.gd",
@@ -172,15 +179,89 @@ def archive_files(data: bytes, *, max_files: int, max_bytes: int) -> dict[str, b
                 for item in infos if not item.is_dir()}
 
 
+def fabrica_manifest(root: Path) -> dict:
+    """Read the committed R4 inventory; no external or predecessor substitutions."""
+    manifest = read_json(regular(root, FABRICA_MANIFEST).read_bytes())
+    files = manifest.get("files")
+    if (manifest.get("schema_version") != 1 or manifest.get("asset_id") != "valdora_fabrica_01"
+            or manifest.get("revision") != 4 or not isinstance(files, list)
+            or len(files) != len(FABRICA_IDS) or not all(isinstance(row, dict) for row in files)
+            or {row.get("id") for row in files} != FABRICA_IDS):
+        raise ValueError("Incomplete or unsupported Fabrica R4 inventory")
+    all_parts = set()
+    for row in files:
+        identity = row["id"]
+        relative = (identity + ".glb" if identity == "valdora_fabrica_01"
+                    else "fabrica_r4/" + identity + ".glb")
+        if (row.get("path") != FABRICA_DIRECTORY + relative
+                or type(row.get("bytes")) is not int or not 0 < row["bytes"] <= 64_000_000
+                or not HASH.fullmatch(str(row.get("sha256", "")))):
+            raise ValueError("Invalid Fabrica R4 destination or byte identity")
+        if identity == "valdora_fabrica_01" and (row["sha256"], row["bytes"]) != WORKPLACE_FILES[identity + ".glb"]:
+            raise ValueError("Fabrica R4 manifest differs from the runtime building pin")
+        parts = row.get("parts")
+        if not isinstance(parts, list) or not 1 <= len(parts) <= 64:
+            raise ValueError("Missing Fabrica R4 production parts")
+        offset = 0
+        for index, part in enumerate(parts):
+            source_name = "valdora_fabrica_01_r4" if identity == "valdora_fabrica_01" else identity
+            expected_path = FABRICA_PARTS + source_name + f".glb.part{index:03d}"
+            if (not isinstance(part, dict) or part.get("repository_path") != expected_path
+                    or expected_path in all_parts or part.get("offset") != offset
+                    or type(part.get("bytes")) is not int or not 0 < part["bytes"] <= 2_097_144
+                    or not HASH.fullmatch(str(part.get("sha256", "")))):
+                raise ValueError("Invalid, duplicated or discontinuous Fabrica R4 part")
+            all_parts.add(expected_path)
+            offset += part["bytes"]
+        if offset != row["bytes"]:
+            raise ValueError("Fabrica R4 parts do not cover the complete original")
+    return manifest
+
+
+def fabrica_payload(root: Path) -> dict[str, bytes]:
+    """Assemble every original from this checkout, validating all bytes before writes."""
+    payload = {}
+    for row in fabrica_manifest(root)["files"]:
+        blocks = []
+        for part in row["parts"]:
+            path = regular(root, part["repository_path"])
+            if path.stat().st_size != part["bytes"]:
+                raise ValueError("Fabrica R4 production part size differs: " + part["repository_path"])
+            data = path.read_bytes()
+            if sha(data) != part["sha256"]:
+                raise ValueError("Fabrica R4 production part checksum differs: " + part["repository_path"])
+            blocks.append(data)
+        data = b"".join(blocks)
+        if len(data) != row["bytes"] or sha(data) != row["sha256"]:
+            raise ValueError("Fabrica R4 assembled original differs: " + row["id"])
+        payload[row["path"]] = data
+    return payload
+
+
+def workplace_input_files(root: Path) -> dict[str, tuple[str, int]]:
+    pins = dict(WORKPLACE_FILES)
+    if "valdora_fabrica_01.glb" in pins:
+        for row in fabrica_manifest(root)["files"]:
+            pins[row["path"][len(FABRICA_DIRECTORY):]] = (row["sha256"], row["bytes"])
+    return pins
+
+
 def stage_workplace_files(root: Path, payload: dict[str, bytes]) -> dict:
     directory = root / "prototype/assets/architecture/workplaces"
     if directory.exists() and (directory.is_symlink() or not directory.resolve().is_relative_to(root.resolve())):
         raise ValueError("Unsafe workplace destination")
     pending = {}
     records = []
-    for name, (expected, size) in WORKPLACE_FILES.items():
+    for name, (expected, size) in workplace_input_files(root).items():
         target = directory / name
-        matches = [data for path, data in payload.items() if PurePosixPath(path).name == name]
+        for parent in (target, *target.parents):
+            if parent == root:
+                break
+            if parent.is_symlink():
+                raise ValueError("Unsafe workplace destination")
+            if parent != target and parent.exists() and not parent.is_dir():
+                raise ValueError("Workplace destination parent is not a directory")
+        matches = [data for path, data in payload.items() if PurePosixPath(path).name == PurePosixPath(name).name]
         if len(matches) > 1:
             raise ValueError("Ambiguous authored asset in archive: " + name)
         if target.exists() or target.is_symlink():
@@ -195,9 +276,10 @@ def stage_workplace_files(root: Path, payload: dict[str, bytes]) -> dict:
         if matches and matches[0] != data:
             raise ValueError("Archive and staged source differ: " + name)
         records.append({"path": target.relative_to(root).as_posix(), "bytes": size, "sha256": expected})
-    # Validate both originals before creating either missing file.
+    # Validate both buildings and all nine reusable R4 originals before writes.
     directory.mkdir(parents=True, exist_ok=True)
     for name, data in pending.items():
+        (directory / name).parent.mkdir(parents=True, exist_ok=True)
         with (directory / name).open("xb") as output:
             output.write(data)
     return {"files": records, "release_approved": False}
@@ -205,12 +287,19 @@ def stage_workplace_files(root: Path, payload: dict[str, bytes]) -> dict:
 
 def stage_workplaces(root: Path, api: ReadOnlyGitHub) -> dict:
     directory = root / "prototype/assets/architecture/workplaces"
-    if all((directory / name).is_file() for name in WORKPLACE_FILES):
+    if all((directory / name).is_file() for name in workplace_input_files(root)):
         return {"origin": "verified_checkout", **stage_workplace_files(root, {})}
+    payload = fabrica_payload(root)
+    if (directory / "valdora_taberna_01.glb").is_file():
+        return {"origin": "verified_checkout_and_committed_r4_parts", **stage_workplace_files(root, payload)}
     data = api.fetch(f"/actions/artifacts/{WORKPLACE_ARTIFACT}/zip", WORKPLACE_ARCHIVE_BYTES)
     if len(data) != WORKPLACE_ARCHIVE_BYTES or sha(data) != WORKPLACE_ARCHIVE_SHA256:
         raise ValueError("Production workplace archive differs from its fixed size or SHA-256")
-    payload = archive_files(data, max_files=300, max_bytes=800_000_000)
+    archive = archive_files(data, max_files=300, max_bytes=800_000_000)
+    # The historical artifact remains the Taberna source only. Its R3 Fabrica
+    # must never compete with or silently replace the committed R4 originals.
+    payload.update({path: data for path, data in archive.items()
+                    if PurePosixPath(path).name == "valdora_taberna_01.glb"})
     return {"source_run": 46282150368, "source_artifact": WORKPLACE_ARTIFACT,
             "archive_sha256": WORKPLACE_ARCHIVE_SHA256, **stage_workplace_files(root, payload)}
 
@@ -236,6 +325,22 @@ def validate_workplace_bake(root: Path) -> dict:
         for suffix, field in ((".tscn", "scene_sha256"), ("_collision.tres", "collision_sha256")):
             if sha(regular(directory, name + suffix).read_bytes()) != site.get(field):
                 raise ValueError("Authored scene or collision differs from the actual bake receipt")
+    if "valdora_fabrica_01.glb" in WORKPLACE_FILES:
+        r4 = fabrica_manifest(root)
+        proof = manifest.get("fabrica_r4", {})
+        records = proof.get("files") if isinstance(proof, dict) else None
+        expected_resources = {row["id"]: row for row in r4["files"] if row["id"] != "valdora_fabrica_01"}
+        if (not isinstance(proof, dict) or proof.get("manifest_sha256") != sha(regular(root, FABRICA_MANIFEST).read_bytes())
+                or not isinstance(records, list) or len(records) != len(expected_resources)
+                or not all(isinstance(row, dict) for row in records)
+                or {row.get("id") for row in records} != set(expected_resources)):
+            raise ValueError("Missing or stale native Fabrica R4 reusable resource proof")
+        for record in records:
+            expected_resource = expected_resources[record["id"]]
+            if (record.get("passed") is not True or record.get("source_sha256") != expected_resource["sha256"]
+                    or any(record.get(key) != expected_resource[key] for key in
+                           ("meshes", "surfaces", "triangles", "required_markers", "animations"))):
+                raise ValueError("Native Fabrica R4 geometry, grip or animation contract differs")
     return {"originals": original, "bake_manifest_sha256": sha((directory / "build_manifest.json").read_bytes()),
             "sites": sites, "release_approved": False}
 
@@ -300,6 +405,15 @@ def recovery_targets(root: Path) -> dict:
 
 
 def validate_voice_outputs(root: Path, run: dict, proof: dict[str, bytes], candidates: dict[str, bytes]) -> dict:
+    receipt = validate_voice_archive_contents(root, run, proof, candidates)
+    if read_json(proof_file(proof, "production-script-hashes.json")) != production_script_hashes(root):
+        raise ValueError("Reviewed production audio scripts differ from the current checkout")
+    return receipt
+
+
+def validate_voice_archive_contents(root: Path, run: dict, proof: dict[str, bytes],
+                                    candidates: dict[str, bytes]) -> dict:
+    """Check immutable upstream evidence without granting current-runtime approval."""
     receipt_bytes = proof_file(proof, "runtime-receipt.json")
     if candidates.get("runtime-receipt.json") != receipt_bytes:
         raise ValueError("Candidate and proof runtime receipts differ")
@@ -309,8 +423,9 @@ def validate_voice_outputs(root: Path, run: dict, proof: dict[str, bytes], candi
             or proof_file(proof, "source-commit.txt").decode().strip() != run["head_sha"]):
         raise ValueError("Voice runtime receipt is not bound to the successful source")
     hashes = read_json(proof_file(proof, "production-script-hashes.json"))
-    if hashes != production_script_hashes(root):
-        raise ValueError("Reviewed production audio scripts differ from the current checkout")
+    if (not set(VOICE_SCRIPTS).issubset(hashes)
+            or any(not isinstance(value, str) or not HASH.fullmatch(value) for value in hashes.values())):
+        raise ValueError("Invalid historic production audio script hashes")
     for field, filename in (("onset_derivation_sha256", "onset-derivation.json"),
                             ("lipsync_log_sha256", "lipsync.log")):
         if receipt.get(field) != sha(proof_file(proof, filename)):
@@ -354,7 +469,8 @@ def validate_voice_outputs(root: Path, run: dict, proof: dict[str, bytes], candi
     return receipt
 
 
-def stage_voices(root: Path, api: ReadOnlyGitHub, run_id: int, output: Path) -> dict:
+def stage_voices(root: Path, api: ReadOnlyGitHub, run_id: int, output: Path, *,
+                 godot: str | None = None, evidence: Path | None = None) -> dict:
     if output.exists():
         raise ValueError("Reviewed candidate output must be a new directory")
     run = api.json(f"/actions/runs/{run_id}")
@@ -371,19 +487,40 @@ def stage_voices(root: Path, api: ReadOnlyGitHub, run_id: int, output: Path) -> 
             raise ValueError("Missing or ambiguous successful reviewed voice artifact: " + name)
         selected[kind] = matches[0]
         payloads[kind] = fetch_voice_artifact(api, matches[0], run, name)
-    receipt = validate_voice_outputs(root, run, payloads["proof"], payloads["candidates"])
+    proof, candidates = payloads["proof"], payloads["candidates"]
+    historical_hashes = read_json(proof_file(proof, "production-script-hashes.json"))
+    current_hashes = production_script_hashes(root)
+    fresh_receipt = None
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".reviewed-voice-", dir=output.parent) as temporary:
         staged = Path(temporary) / "candidates"
         staged.mkdir()
-        for relative, data in payloads["candidates"].items():
+        for relative, data in candidates.items():
             target = staged / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+        if historical_hashes == current_hashes:
+            receipt = validate_voice_outputs(root, run, proof, candidates)
+        else:
+            # The pinned archives are still the originals, not a proof for this checkout.
+            receipt = validate_voice_archive_contents(root, run, proof, candidates)
+            if not godot or evidence is None:
+                raise ValueError("Reviewed production audio scripts differ from the current checkout; "
+                                 "fresh native Godot proof and an evidence directory are required")
+            program = regular(root, "tools/integration/reprove_nullstand_voices.py")
+            spec = importlib.util.spec_from_file_location("nullstand_current_voice_proof", program)
+            reprove = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(reprove)
+            fresh_receipt = reprove.verify(root, staged, godot, evidence, current_hashes,
+                                         historical_hashes, recovery_targets(root), receipt)
+            if (fresh_receipt.get("technical_runtime_verified") is not True
+                    or fresh_receipt.get("production_script_hashes") != production_script_hashes(root)):
+                raise ValueError("Fresh native voice receipt is not bound to the current script closure")
         staged.rename(output)
     return {"run_id": run_id, "source_commit": run["head_sha"], "artifacts": {
         kind: {key: item[key] for key in ("id", "name", "digest", "size_in_bytes")}
         for kind, item in selected.items()}, "runtime_receipt": receipt,
+        "current_runtime_receipt": fresh_receipt,
         "release_approved": False, "next_gate": "existing current-authored decode, onset, coverage and lipsync gates"}
 
 
@@ -438,7 +575,9 @@ def main() -> None:
         else:
             if args.run_id <= 0:
                 parser.error("--run-id must identify an actual reviewed voice run")
-            result = stage_voices(root, api, args.run_id, args.output.resolve())
+            result = stage_voices(root, api, args.run_id, args.output.resolve(),
+                                  godot=os.environ.get("GODOT_BIN"),
+                                  evidence=args.report.resolve().parent / "recovered-current")
         save(args.report, result)
         print("NULLSTAND_INPUTS_VERIFIED " + args.command)
 

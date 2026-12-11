@@ -2,7 +2,8 @@
 """Guarded five-version retention for one IMPERATHEN GitLab QA package.
 
 Only project 89577832 / generic package imperathen-qa-apk is writable.
-No PUT, file-level DELETE, permission change, alternate project or host exists.
+Only the exact manifested APK file may be deleted. Original receipts and their
+immutable manifest stay in the original package. No package DELETE or PUT exists.
 """
 from __future__ import annotations
 
@@ -128,8 +129,8 @@ class Client:
         canonical = url
         require(method in {"GET", "DELETE"}, "Unsupported registry operation")
         if method == "DELETE":
-            require(re.fullmatch(re.escape(BASE) + r"/packages/[1-9][0-9]*", url) is not None,
-                    "DELETE target is outside the fixed package-ID endpoint")
+            require(re.fullmatch(re.escape(BASE) + r"/packages/[1-9][0-9]*/package_files/[1-9][0-9]*", url) is not None,
+                    "DELETE target is outside the fixed individual-package-file endpoint")
         for hop in range(4):
             local.https_url(url)
             headers = {"Accept-Encoding": "identity", "User-Agent": "IMPERATHEN-QA-retention/1"}
@@ -175,10 +176,11 @@ class Client:
             raw = response.read(MAX_JSON + 1)
             return parse_json(raw), dict(response.headers)
 
-    def pages(self, endpoint: str, parameters: dict | None = None) -> list[dict]:
+    def pages(self, endpoint: str, parameters: dict | None = None, *, page_size: int = 100) -> list[dict]:
+        require(type(page_size) is int and 1 <= page_size <= 100, "Invalid metadata page size")
         result, seen = [], set()
         for page in range(1, 101):
-            query = urllib.parse.urlencode({**(parameters or {}), "per_page": 100, "page": page})
+            query = urllib.parse.urlencode({**(parameters or {}), "per_page": page_size, "page": page})
             values, headers = self.json(endpoint + "?" + query)
             require(isinstance(values, list) and all(isinstance(v, dict) for v in values), "Malformed paginated metadata")
             for value in values:
@@ -189,7 +191,7 @@ class Client:
             following = headers.get("X-Next-Page") or headers.get("x-next-page")
             if following:
                 require(str(following) == str(page + 1), "Nonsequential pagination is not accepted")
-            elif len(values) < 100:
+            elif len(values) < page_size:
                 return result
         raise RegistryError("Registry pagination is incomplete")
 
@@ -219,7 +221,9 @@ class Client:
 
     def pipelines(self, package_id: int) -> list[dict]:
         require(positive(package_id), "Invalid package ID")
-        return self.pages(BASE + "/packages/" + str(package_id) + "/pipelines")
+        # Unlike package/file listings this GitLab endpoint caps per_page at
+        # 20. A larger value is rejected before provenance can be checked.
+        return self.pages(BASE + "/packages/" + str(package_id) + "/pipelines", page_size=20)
 
     def current_job(self) -> dict:
         if not self.token:
@@ -274,16 +278,22 @@ class Client:
         with self.response(file_url(version, filename), redirects=True, missing=True) as response:
             return response.status == 404
 
-    def delete(self, package_id: int, *, expected: dict, files: dict) -> int:
+    def delete_apk(self, package_id: int, *, expected: dict, files: dict,
+                   manifest: dict, apk: dict) -> int:
         require(positive(package_id), "Invalid package ID")
         actual = self.package(package_id)
         require(isinstance(actual, dict) and actual.get("id") == package_id and actual.get("name") == PACKAGE
                 and actual.get("package_type") == "generic" and actual.get("version") == expected.get("version")
                 and actual.get("created_at") == expected.get("created_at")
+                and actual.get("status", "default") == "default"
                 and VERSION.fullmatch(str(actual.get("version", ""))) is not None, "Last DELETE scope check failed")
         require(catalog(self.files(package_id), package_id) == files and MANIFEST in files,
                 "Last DELETE file-identity check failed")
-        with self.response(BASE + "/packages/" + str(package_id), method="DELETE", missing=True) as response:
+        roles = manifest_contract(manifest, actual, files)
+        require(apk == roles["apk"] and positive(apk.get("file_id")),
+                "DELETE must identify the exact manifested APK file, never a receipt")
+        endpoint = BASE + "/packages/" + str(package_id) + "/package_files/" + str(apk["file_id"])
+        with self.response(endpoint, method="DELETE", missing=True) as response:
             return response.status
 
 
@@ -300,7 +310,8 @@ def catalog(rows: list[dict], package_id: int) -> dict[str, dict]:
     return result
 
 
-def manifest_contract(value: dict, package: dict, files: dict[str, dict]) -> dict[str, dict]:
+def manifest_contract(value: dict, package: dict, files: dict[str, dict], *,
+                      allow_retired: bool = False) -> dict[str, dict]:
     require(isinstance(value, dict) and value.get("schema") == MANIFEST_SCHEMA and value.get("schema_version") == 1,
             "Missing owned immutable manifest schema")
     require(project_id(value.get("project_id")) and value.get("repository") == REPOSITORY
@@ -327,14 +338,22 @@ def manifest_contract(value: dict, package: dict, files: dict[str, dict]) -> dic
         require(isinstance(entry, dict) and entry.get("role") in ROLES and entry["role"] not in roles,
                 "Missing or repeated payload role")
         name = entry.get("filename")
-        require(name in files and name != MANIFEST, "Manifested file is missing")
-        require(entry.get("bytes") == files[name]["bytes"] and entry.get("sha256") == files[name]["sha256"],
-                "Manifest file differs from actual registry metadata")
-        roles[entry["role"]] = files[name]
+        require(isinstance(name, str) and FILENAME.fullmatch(name) and ".." not in name and name != MANIFEST
+                and positive(entry.get("bytes")) and sha256(entry.get("sha256")), "Invalid manifested file identity")
+        if name in files:
+            require(entry["bytes"] == files[name]["bytes"] and entry["sha256"] == files[name]["sha256"],
+                    "Manifest file differs from actual registry metadata")
+            roles[entry["role"]] = files[name]
+        else:
+            require(allow_retired and entry["role"] == "apk", "Manifested receipt or active APK is missing")
+            # Historical identity only: no missing file ID or fresh signer result is invented.
+            roles["apk"] = {key: entry[key] for key in ("filename", "bytes", "sha256")}
     require(set(roles) == ROLES and len({r["filename"] for r in roles.values()}) == len(ROLES),
             "Owned payload closure is incomplete")
-    require(set(files) == {MANIFEST} | {r["filename"] for r in roles.values()},
-            "Extra, foreign or unmanifested files block package deletion")
+    expected_names = {MANIFEST} | {r["filename"] for r in roles.values()}
+    if allow_retired and roles["apk"]["filename"] not in files:
+        expected_names.remove(roles["apk"]["filename"])
+    require(set(files) == expected_names, "Extra, foreign or unmanifested files block APK retirement")
     apk = value.get("apk")
     require(isinstance(apk, dict) and apk.get("filename") == roles["apk"]["filename"]
             and apk.get("sha256") == roles["apk"]["sha256"] and apk.get("bytes") == roles["apk"]["bytes"]
@@ -347,12 +366,13 @@ def manifest_contract(value: dict, package: dict, files: dict[str, dict]) -> dic
     return roles
 
 
-def public_receipts(manifest: dict, roles: dict, directory: Path, verified: dict) -> dict:
-    build = verified["build_report"]
+def public_receipts(manifest: dict, roles: dict, directory: Path, build: dict, *,
+                    fresh_signing_identity: dict | None) -> dict:
     require(build["source_commit"] == manifest["source_commit"] and build["package"] == manifest["package"],
-            "Actual APK build belongs to another source or package")
-    require(verified["fresh_signing_identity"]["signer_certificates_sha256"] == manifest["signer_certificates_sha256"],
-            "Actual APK certificate differs from registry ownership manifest")
+            "APK build receipt belongs to another source or package")
+    if fresh_signing_identity is not None:
+        require(fresh_signing_identity["signer_certificates_sha256"] == manifest["signer_certificates_sha256"],
+                "Actual APK certificate differs from registry ownership manifest")
     publication, _ = local.read_json(directory / roles["source_publication"]["filename"])
     delivery, _ = local.read_json(directory / roles["delivery_status"]["filename"])
     require(project_id(publication.get("project_id")) and publication.get("repository") == REPOSITORY
@@ -409,9 +429,38 @@ def public_receipts(manifest: dict, roles: dict, directory: Path, verified: dict
     return publication
 
 
+def archived_reports(manifest: dict, roles: dict, directory: Path) -> dict:
+    """Check preserved original records without claiming a fresh absent-APK check."""
+    build, _ = local.read_json(directory / roles["build_report"]["filename"])
+    validation, _ = local.read_json(directory / roles["validation_report"]["filename"])
+    apk = roles["apk"]
+    require(build.get("status") in {"verified_debug_apk", "verified_test_snapshot_apk"}
+            and build.get("apk") == apk["filename"] and build.get("apk_sha256") == apk["sha256"]
+            and type(build.get("apk_size_bytes")) is int and build["apk_size_bytes"] == apk["bytes"]
+            and build.get("validation_report") == roles["validation_report"]["filename"],
+            "Preserved build receipt does not bind the retired APK")
+    local.timestamp(build.get("created_utc"))
+    signing = build.get("signing_identity", {})
+    require(isinstance(signing, dict) and signing.get("status") == "verified"
+            and signing.get("apk_sha256") == apk["sha256"]
+            and signing.get("signer_certificates_sha256") == manifest["signer_certificates_sha256"],
+            "Preserved signing receipt does not bind the retired APK")
+    observed = validation.get("apk", {})
+    compiled = validation.get("manifest", {})
+    require(validation.get("schema_version") == 1 and validation.get("overall_status") == "pass"
+            and validation.get("passed") is True and isinstance(observed, dict)
+            and observed.get("sha256") == apk["sha256"] and type(observed.get("size_bytes")) is int
+            and observed["size_bytes"] == apk["bytes"] and isinstance(compiled, dict)
+            and compiled.get("package") == manifest["package"]
+            and validation.get("expected_package") == manifest["package"]
+            and validation.get("expected_abi") == build.get("abi"),
+            "Preserved validation receipt does not bind the retired APK")
+    return build
+
+
 class VerifiedPackage:
     def __init__(self, metadata: dict, files: dict, manifest: dict, roles: dict,
-                 build_created_utc: str, readbacks: list, fresh_signing_identity: dict):
+                 build_created_utc: str, readbacks: list, fresh_signing_identity: dict | None):
         self.metadata, self.files, self.manifest, self.roles = metadata, files, manifest, roles
         self.build_created_utc, self.readbacks = build_created_utc, readbacks
         self.fresh_signing_identity = fresh_signing_identity
@@ -424,6 +473,10 @@ class VerifiedPackage:
     def version(self) -> str:
         return self.metadata["version"]
 
+    @property
+    def retired(self) -> bool:
+        return self.roles["apk"]["filename"] not in self.files
+
     def rank(self):
         return (local.timestamp(self.build_created_utc),
                 local.timestamp(self.metadata["created_at"]), self.identifier)
@@ -435,7 +488,11 @@ class VerifiedPackage:
                 "pipeline_id": self.manifest["pipeline_id"], "job_id": self.manifest["job_id"],
                 "manifest": self.files[MANIFEST], "apk": self.roles["apk"],
                 "created_utc": self.build_created_utc, "package_created_at": self.metadata["created_at"],
-                "signer_certificates_sha256": self.fresh_signing_identity["signer_certificates_sha256"],
+                "signer_certificates_sha256": self.manifest["signer_certificates_sha256"],
+                "apk_state": "retired" if self.retired else "available",
+                "signature_verification_scope": ("original_preserved_receipts_only_apk_absent" if self.retired
+                                                  else "fresh_complete_apk_signature"),
+                "evidence_readback_complete": True,
                 "file_catalog_sha256": local.digest(local.encoded(self.files)),
                 "readbacks": self.readbacks, "source_tree_verified_by": "GitHub Git commit API",
                 "ci_commit_verified_by": "GitLab package pipelines API",
@@ -481,15 +538,22 @@ class Audit:
             directory = Path(temp)
             readbacks = [self.client.download(row["version"], files[MANIFEST], directory / MANIFEST)]
             manifest = parse_json((directory / MANIFEST).read_bytes())
-            roles = manifest_contract(manifest, metadata, files)
+            roles = manifest_contract(manifest, metadata, files, allow_retired=True)
             for record in roles.values():
-                readbacks.append(self.client.download(row["version"], record, directory / record["filename"]))
+                if record["filename"] in files:
+                    readbacks.append(self.client.download(row["version"], record, directory / record["filename"]))
             apk = roles["apk"]
-            verification = local.verify_reports(
-                directory / apk["filename"], directory / roles["build_report"]["filename"],
-                directory / roles["validation_report"]["filename"], apk["sha256"], apk["bytes"],
-                self.apksigner, signer_environment=self.environment)
-            publication = public_receipts(manifest, roles, directory, verification)
+            if apk["filename"] in files:
+                verification = local.verify_reports(
+                    directory / apk["filename"], directory / roles["build_report"]["filename"],
+                    directory / roles["validation_report"]["filename"], apk["sha256"], apk["bytes"],
+                    self.apksigner, signer_environment=self.environment)
+                build, signing = verification["build_report"], verification["fresh_signing_identity"]
+            else:
+                require(self.client.file_absent(row["version"], apk["filename"]),
+                        "Retired APK is still downloadable despite missing file metadata")
+                build, signing = archived_reports(manifest, roles, directory), None
+            publication = public_receipts(manifest, roles, directory, build, fresh_signing_identity=signing)
             commit = manifest["source_commit"]
             if commit not in self.trees:
                 self.trees[commit] = self.client.canonical_tree(commit)
@@ -499,8 +563,7 @@ class Audit:
                 self.workflows[key] = self.client.source_hash(*key)
             require(self.workflows[key] == manifest["workflow_sha256"], "Actual canonical workflow bytes differ")
             self.ci_binding(manifest, row["id"])
-            verified = VerifiedPackage(metadata, files, manifest, roles, verification["build_report"]["created_utc"],
-                                       readbacks, verification["fresh_signing_identity"])
+            verified = VerifiedPackage(metadata, files, manifest, roles, build["created_utc"], readbacks, signing)
         self.recheck(verified)
         return verified
 
@@ -509,6 +572,9 @@ class Audit:
         require(catalog(self.client.files(verified.identifier), verified.identifier) == verified.files,
                 "Package file IDs, names, sizes or hashes changed after full readback")
         self.ci_binding(verified.manifest, verified.identifier)
+        if verified.retired:
+            require(self.client.file_absent(verified.version, verified.roles["apk"]["filename"]),
+                    "Retired APK became readable again")
 
 
 class Journal:
@@ -594,6 +660,11 @@ def bind_receipt(receipt: dict, current: VerifiedPackage) -> None:
         actual[name] = {key: item.get(key) for key in ("filename", "file_id", "bytes", "sha256")}
         names.add(name)
         ids.add(identifier)
+    if current.retired:
+        apk = actual.pop(current.roles["apk"]["filename"], None)
+        require(isinstance(apk, dict) and all(apk[key] == current.roles["apk"][key]
+                for key in ("filename", "bytes", "sha256")),
+                "Historical upload receipt does not identify the exact retired APK")
     require(actual == current.files, "Upload receipt file IDs or bytes differ from actual registry content")
 
 
@@ -601,6 +672,7 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
         apply: bool, report: dict, journal: Journal,
         signer_environment: dict[str, str] | None = None) -> dict:
     identifier = check_receipt(receipt)
+    report["current_package_id"] = identifier
     if apply:
         job = client.current_job()
         require(isinstance(job, dict) and positive(job.get("id"))
@@ -616,7 +688,8 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
     audit = Audit(client, apksigner, token, signer_environment)
     current = audit.verify(inventory[identifier])
     bind_receipt(receipt, current)
-    verified = {identifier: current}
+    verified = {} if current.retired else {identifier: current}
+    retired = {identifier: current} if current.retired else {}
     for candidate_id, row in sorted(inventory.items()):
         if candidate_id == identifier:
             continue
@@ -629,7 +702,8 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
             continue
         # A manifest-bearing package with wrong bytes or extra files is not
         # silently reclassified as a successful candidate. Stop every deletion.
-        verified[candidate_id] = audit.verify(row, known_files=files)
+        candidate = audit.verify(row, known_files=files)
+        (retired if candidate.retired else verified)[candidate_id] = candidate
     ordered = sorted(verified.values(), key=lambda value: value.rank(), reverse=True)
     # This preserved QA recipe deliberately creates an isolated certificate per run.
     # Every certificate was freshly verified against that version's exact build,
@@ -638,6 +712,9 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
     retained, excess = ordered[:KEEP], list(reversed(ordered[KEEP:]))
     report.update(status="planned", verified_versions=len(ordered),
                   retained=[item.summary() for item in retained],
+                  retired=[item.summary() for item in retired.values()],
+                  current_state=("retired" if current.retired else "retained" if current in retained
+                                 else "retirement_pending"),
                   deletion_plan=[item.summary() for item in excess])
     require(inventory_key(client.packages()) == inventory_key(inventory), "Package inventory changed during verification")
     journal.save(report)
@@ -645,6 +722,7 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
         report["rotation_complete"] = not excess and not report["untouched"]
         report["status"] = "verified_within_limit" if report["rotation_complete"] else "planned"
         return report
+    require(not current.retired or not excess, "A retired upload receipt cannot authorize further APK removal")
     for victim in excess:
         require(len(retained) == KEEP and all(value.rank() > victim.rank() for value in retained),
                 "Five strictly newer fully verified successors are required")
@@ -652,6 +730,7 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
         for candidate in list(retained) + [victim]:
             audit.recheck(candidate)
         event = {"package_id": victim.identifier, "version": victim.version,
+                 "operation": "delete_exact_manifested_apk_file",
                  "manifest_sha256": victim.files[MANIFEST]["sha256"],
                  "file_catalog_sha256": local.digest(local.encoded(victim.files)),
                  "apk": victim.roles["apk"], "source_commit": victim.manifest["source_commit"],
@@ -660,7 +739,8 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
         report["deletion_events"].append(event)
         journal.save(report)  # No DELETE if this durable intent cannot be saved.
         try:
-            status = client.delete(victim.identifier, expected=victim.metadata, files=victim.files)
+            status = client.delete_apk(victim.identifier, expected=victim.metadata, files=victim.files,
+                                       manifest=victim.manifest, apk=victim.roles["apk"])
         except Exception:
             event["state"] = "request_outcome_unknown"
             journal.save(report)
@@ -669,22 +749,33 @@ def run(client: Client, receipt: dict, apksigner: Path, token: str | None,
         event["state"] = "delete_responded"
         journal.save(report)
         require(status == 204, "DELETE did not confirm removal; no further deletion is authorized")
-        absent = client.package(victim.identifier, missing=True) is None
-        missing_apk = client.file_absent(victim.version, victim.roles["apk"]["filename"])
-        require(absent and missing_apk, "Deleted package or APK is still readable; removal is unconfirmed")
-        inventory.pop(victim.identifier)
+        # The original package and all small evidence bytes must remain readable.
+        # A package-level 404 is a failure, never successful retention.
+        preserved = audit.verify(victim.metadata)
+        expected_files = {name: record for name, record in victim.files.items()
+                          if name != victim.roles["apk"]["filename"]}
+        require(preserved.retired and preserved.files == expected_files and preserved.manifest == victim.manifest,
+                "APK removal did not preserve the exact original receipt archive")
         actual = client.packages()
         require(inventory_key(actual) == inventory_key(inventory), "Post-delete inventory differs; completion is not established")
         for successor in retained:
             audit.recheck(successor)
         event.update(state="confirmed_absent", absence_confirmed=True,
-                     package_get_http_status=404, apk_get_http_status=404, confirmed_utc=local.now())
-        report["deleted_package_ids"].append(victim.identifier)
+                     package_get_http_status=200, apk_get_http_status=404, confirmed_utc=local.now(),
+                     package_preserved=True, evidence_readback_complete=True,
+                     preserved_files=preserved.files, preserved_readbacks=preserved.readbacks)
+        retired[victim.identifier] = preserved
+        report["retired"] = [item.summary() for item in retired.values()]
+        report["retired_package_ids"].append(victim.identifier)
+        report["deleted_apk_file_ids"].append(victim.roles["apk"]["file_id"])
+        if victim.identifier == identifier:
+            report["current_state"] = "retired"
         journal.save(report)
     require(inventory_key(client.packages()) == inventory_key(inventory), "Final namespace inventory changed")
-    for successor in retained:
-        audit.recheck(successor)
+    for candidate in list(retained) + list(retired.values()):
+        audit.recheck(candidate)
     report["verified_versions_remaining"] = len(retained)
+    report["retired_versions"] = len(retired)
     report["rotation_complete"] = not report["untouched"]
     report["status"] = "complete" if report["rotation_complete"] else "owned_complete_unmanaged_entries_remain"
     return report
@@ -696,12 +787,14 @@ def guard(receipt_path: Path, apksigner: Path, report_path: Path, *,
     """Run in the controller process; never pass the API token to product/signing subprocesses."""
     token = token if token is not None else os.environ.get("CI_JOB_TOKEN")
     report = {"schema": SCHEMA, "project_id": PROJECT_ID, "package_name": PACKAGE,
-              "scope": "only_manifest_bound_imperathen_qa_generic_packages",
+              "scope": "only_manifest_bound_imperathen_qa_apk_files_original_receipts_preserved",
               "keep_successful_versions": KEEP, "started_utc": local.now(),
               "apply_requested": bool(apply), "status": "auditing", "rotation_complete": False,
               "global_storage_limit_verified": False, "product_release_approved": False,
-              "deleted_package_ids": [], "deletion_events": [], "deletion_plan": [],
-              "retained": [], "untouched": []}
+              "deleted_package_ids": [], "retired_package_ids": [], "deleted_apk_file_ids": [],
+              "deletion_events": [], "deletion_plan": [],
+              "current_package_id": None, "current_state": "unverified",
+              "retained": [], "retired": [], "untouched": []}
     with Journal(Path(report_path)) as journal:
         journal.save(report)
         try:

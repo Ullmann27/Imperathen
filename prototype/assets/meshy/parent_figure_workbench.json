@@ -1,0 +1,14 @@
+{
+  "kit_root": "IMPERATHEN-Julia-Silvanus-Detailentwuerfe/Godot-Werkstatt/Originale",
+  "user_subdir": "model_workbench/parents",
+  "sources": {
+    "Julia": {
+      "bytes": 31245824,
+      "sha256": "c9b8706dfab6ece30eca8b0df4f12a25ae9b68c62a28859eb54dbe49c6c7d1b8"
+    },
+    "Silvanus": {
+      "bytes": 30853144,
+      "sha256": "d5210b5ca478593d06b6539e4d390d433f3266a4a2202dbce1e6290983885657"
+    }
+  }
+}

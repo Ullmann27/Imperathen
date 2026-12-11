@@ -242,9 +242,13 @@ static func hut(parent: Node3D, stone: Material, timber: Material, tiles: Materi
 	return home
 
 
-static func person(parent: Node3D, role: String, home := "italia", age := 18) -> Node3D:
+## lift: the figure's height in its parent, set before the model is seated.
+## A body that stands on a capsule is seated relative to this height, so a
+## lift applied afterwards would leave the model floating by that amount.
+static func person(parent: Node3D, role: String, home := "italia", age := 18, lift := 0.0) -> Node3D:
 	var actor := preload("res://scripts/visuals/village_person.gd").new()
 	actor.name = "Figure"
+	actor.position.y = lift
 	parent.add_child(actor)
 	actor.configure(role,home,age)
 	return actor
@@ -258,3 +262,39 @@ static func tree(parent: Node3D, at: Vector3, height: float, bark: Material, fol
 	sphere(tree_root, height * 0.31, Vector3(0, height * 0.75, 0), foliage, Vector3(1.0, 0.72, 0.88))
 	sphere(tree_root, height * 0.23, Vector3(0.5, height * 0.90, 0.1), foliage, Vector3(0.9, 1.0, 0.9))
 	return tree_root
+
+
+static func textured_surface(texture: Texture2D, tint: Color, repeat: float, normal: Texture2D = null) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = texture
+	material.albedo_color = tint
+	material.uv1_triplanar = true
+	material.uv1_world_triplanar = true
+	material.uv1_scale = Vector3.ONE * repeat
+	material.roughness = .88
+	if normal != null:
+		material.normal_enabled = true
+		material.normal_texture = normal
+		material.normal_scale = .48
+	return material
+
+
+static func place_model(parent: Node3D, path: String, at: Vector3, yaw: float, width: float, solid: bool = false) -> Node3D:
+	var original := (load(path) as PackedScene).instantiate() as Node3D
+	parent.add_child(original)
+	var bounds := AABB()
+	for item in original.find_children("*", "MeshInstance3D", true, false):
+		var mesh := item as MeshInstance3D
+		var local := original.global_transform.affine_inverse() * mesh.global_transform
+		var region := local * mesh.get_aabb()
+		bounds = bounds.merge(region) if bounds.has_volume() else region
+	if bounds.size.x < .001:
+		return original
+	var factor := width / bounds.size.x
+	original.transform = Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * factor), at)
+	original.position -= (
+		original.basis * Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z)
+	)
+	if solid:
+		box_collider(original, bounds.size, bounds.get_center())
+	return original

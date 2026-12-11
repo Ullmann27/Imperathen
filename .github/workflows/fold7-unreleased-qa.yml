@@ -9,6 +9,10 @@ on:
       - 'tools/characters/youth_anatomy.py'
       - 'tools/characters/retarget_accad_youth.py'
       - 'tools/characters/stage_youth_civil.py'
+      - 'tools/characters/stage_combat_cast.py'
+      - 'tools/characters/verify_youth_release.py'
+      - 'tools/characters/story_player_youth_release.json'
+      - 'tests/android_youth_release_test.py'
       - 'tools/characters/build_youth_civil_outfit.py'
       - 'tools/characters/clear_youth_civil_arms.py'
       - '.github/workflows/fold7-unreleased-qa.yml'
@@ -16,6 +20,8 @@ on:
 
 permissions:
   contents: write
+  # The pinned Taberna and Fabrica originals are Actions artifacts of this repository.
+  actions: read
 
 concurrency:
   group: unreleased-city-qa-${{ github.ref }}
@@ -80,6 +86,22 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/qa/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the commissioned combat cast from the approved public figure archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_combat_cast.py --report artifacts/qa/combat-cast-stage.json --with-youth --with-motions
+      # Owner decision of 11.12.2026: a QA package takes the Meshy boy from pin
+      # b79405f4 only if model, rig and all four detail levels match the
+      # released boy (tools/characters/story_player_youth_release.json). No
+      # other boy stands in and no credential is used (the pin is in this
+      # public repository). Anything missing or different stops the job here.
+      - name: Stop unless the staged Meshy boy is the released boy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/verify_youth_release.py --report artifacts/qa/youth-release.json
+          echo "IMPERATHEN_REQUIRE_MESHY_YOUTH=1" >> "$GITHUB_ENV"
       - name: Import the user's already rigged original boy without new secrets
         shell: bash
         run: |
@@ -145,6 +167,16 @@ jobs:
       - name: Complete native vegetation meshes and distance impostors
         shell: bash
         run: bash tools/integration/prepare_vegetation_assets.sh
+      - name: Stage the actual family for the campaign-entry functional gates
+        run: bash tools/integration/stage_family_review.sh --campaign
+      - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/prepare_local_workplaces.py --godot "$GODOT_BIN" \
+            --cache "$RUNNER_TEMP/workplace-cache" --report artifacts/qa/workplaces.json
       - name: Reconcile three measured kick tracks before functional gates
         shell: bash
         run: |
@@ -161,6 +193,10 @@ jobs:
               combat_actions melee_tracks melee_core melee_visual_contact melee_feedback melee_camera melee_weapons \
               frontier_people resident_catalog_bridge marcus_character village_childhood i01_slice i03_slice i04_slice mission_bridge_data band1_expansion companion_turn_motion \
             --report artifacts/qa/engine
+          # The childhood shows the released Meshy boy at every detail level, no stand-in youth.
+          IMPERATHEN_REQUIRE_MESHY_YOUTH=1 "$GODOT_BIN" --headless --path prototype --fixed-fps 60 \
+            --script res://tests/meshy_youth_release_test.gd 2>&1 | tee artifacts/qa/meshy-youth-release.log
+          grep -q MESHY_YOUTH_RELEASE_PASS artifacts/qa/meshy-youth-release.log
           "$GODOT_BIN" --headless --path prototype --script res://tests/roman_city_real_asset_test.gd \
             2>&1 | tee artifacts/qa/real-city-import.log
           grep -q ROMAN_CITY_REAL_ASSET_PASS artifacts/qa/real-city-import.log

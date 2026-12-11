@@ -1,0 +1,693 @@
+{
+ "schema": "imperathen.youth-brake-sole-drift/v2",
+ "date": "2026-12-02",
+ "base_commit": "91a257eb6142a1a821a7fdcb167cdaa975de72dd",
+ "engine": "Godot 4.7.2-stable (official)",
+ "presentation": "headless Linux, 60 Hz, LOD0, variant A",
+ "android_device_test": false,
+ "graphical": false,
+ "command": "godot --headless --path prototype --fixed-fps 60 -s res://tests/valdora_gait_comparison.gd -- --variant=A --view=boy --brake-shift=<ticks> --output=<file>",
+ "before": "figure scripts of base_commit (village_person.gd, character_motion.gd) with the --brake-shift option and brake rule",
+ "after": "this commit",
+ "source": {
+  "boy": {
+   "model": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+   "sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+   "joints": 35
+  },
+  "marcus": {
+   "model": "res://assets/characters/marcus_quality_0.glb",
+   "sha256": "adeb78aed92462223c647aa87b21e2ab38a31122085b63f960dab3c68dcc26b1",
+   "joints": 17
+  }
+ },
+ "shifts": {
+  "0": {
+   "before": {
+    "failures": [
+     "Loaded sole stays at its contact while braking: slope/brake/boy drifts 16.9 cm, hovers 11.1 cm"
+    ],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00678493082523346,
+       "sole_drift_max_m": 0.0254307705909014
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0454358868300915,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.111128076910973,
+       "sole_drift_max_m": 0.168881133198738
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0039997324347496,
+       "max_floor_gap_m": 0.0420488715171814,
+       "sole_drift_max_m": 0.00342559930868447
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.168881133198738
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00888736918568611,
+      "max_sole_drift_m": 0.00718133570626378
+     }
+    }
+   },
+   "after": {
+    "failures": [],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00562289590016007,
+       "sole_drift_max_m": 0.0119790937751532
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00184102356433868,
+       "max_floor_gap_m": 0.00157349929213524,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0270259827375412,
+       "sole_drift_max_m": 0.0308685656636953
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00311031565070152,
+       "max_floor_gap_m": 0.0285623632371426,
+       "sole_drift_max_m": 0.00268554850481451
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0513271205127239
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.012093935161829,
+      "max_sole_drift_m": 0.00807913113385439
+     }
+    }
+   }
+  },
+  "3": {
+   "before": {
+    "failures": [
+     "Loaded sole stays at its contact while braking: flat/brake/boy drifts 10.2 cm, hovers 0.6 cm",
+     "Loaded sole stays at its contact while braking: flat/brake/marcus drifts 0.0 cm, hovers 8.3 cm",
+     "Loaded sole stays at its contact while braking: slope/brake/boy drifts 5.0 cm, hovers 7.3 cm"
+    ],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00620061391964555,
+       "sole_drift_max_m": 0.102403856813908
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0825335159897804,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0733639895915985,
+       "sole_drift_max_m": 0.0497112311422825
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00330466404557228,
+       "max_floor_gap_m": 0.000374458730220795,
+       "sole_drift_max_m": 0.005615234375
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.102403856813908
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00915241613984108,
+      "max_sole_drift_m": 0.00718702748417854
+     }
+    }
+   },
+   "after": {
+    "failures": [],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00879878737032413,
+       "sole_drift_max_m": 0.0214168503880501
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.000513836741447449,
+       "max_floor_gap_m": 0.000840608030557632,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0367588698863983,
+       "sole_drift_max_m": 0.0273860171437263
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00284778326749802,
+       "max_floor_gap_m": 0.000374551862478256,
+       "sole_drift_max_m": 1.52590509969741e-05
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0513271205127239
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00915241613984108,
+      "max_sole_drift_m": 0.00807915814220905
+     }
+    }
+   }
+  },
+  "6": {
+   "before": {
+    "failures": [
+     "Loaded sole stays at its contact while braking: flat/brake/boy drifts 24.7 cm, hovers 0.8 cm",
+     "Loaded sole stays at its contact while braking: flat/brake/marcus drifts 0.0 cm, hovers 7.7 cm",
+     "Loaded sole stays at its contact while braking: slope/brake/boy drifts 0.2 cm, hovers 7.2 cm"
+    ],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00837265234440565,
+       "sole_drift_max_m": 0.247096806764603
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00341323763132095,
+       "max_floor_gap_m": 0.0774501860141754,
+       "sole_drift_max_m": 9.5367431640625e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.071650430560112,
+       "sole_drift_max_m": 0.0021699161734432
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00323507934808731,
+       "max_floor_gap_m": 0.00364122912287712,
+       "sole_drift_max_m": 0.00650787400081754
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.247096806764603
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00915241613984108,
+      "max_sole_drift_m": 0.00718702748417854
+     }
+    }
+   },
+   "after": {
+    "failures": [],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0087194936349988,
+       "sole_drift_max_m": 0.013338053599
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00821785628795624,
+       "max_floor_gap_m": 0.000840689986944199,
+       "sole_drift_max_m": 9.5367431640625e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0352812856435776,
+       "sole_drift_max_m": 0.00923905894160271
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00329205021262169,
+       "max_floor_gap_m": 0.000374250113964081,
+       "sole_drift_max_m": 7.63099887990393e-06
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0513271205127239
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00915241613984108,
+      "max_sole_drift_m": 0.00807915814220905
+     }
+    }
+   }
+  },
+  "9": {
+   "before": {
+    "failures": [
+     "Loaded sole stays at its contact while braking: flat/brake/boy drifts 19.2 cm, hovers 1.4 cm",
+     "Loaded sole stays at its contact while braking: flat/brake/marcus drifts 0.4 cm, hovers 5.1 cm",
+     "Loaded sole stays at its contact while braking: slope/brake/boy drifts 0.5 cm, hovers 8.5 cm"
+    ],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0143091659992933,
+       "sole_drift_max_m": 0.192295163869858
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0509347394108772,
+       "sole_drift_max_m": 0.00388721656054258
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.084848441183567,
+       "sole_drift_max_m": 0.00506818201392889
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00351878255605698,
+       "max_floor_gap_m": 0.0104817971587181,
+       "sole_drift_max_m": 0.00633243005722761
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.192295163869858
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00946274772286415,
+      "max_sole_drift_m": 0.00718705728650093
+     }
+    }
+   },
+   "after": {
+    "failures": [],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0084650469943881,
+       "sole_drift_max_m": 0.0119784167036414
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00549985095858574,
+       "max_floor_gap_m": 0.000843212008476257,
+       "sole_drift_max_m": 9.5367431640625e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 8.69296491146088e-06,
+       "max_floor_gap_m": 0.0327978916466236,
+       "sole_drift_max_m": 0.0101620759814978
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00319155305624008,
+       "max_floor_gap_m": 0.000372197479009628,
+       "sole_drift_max_m": 7.62975832913071e-06
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0513271205127239
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.0122256055474281,
+      "max_sole_drift_m": 0.00808433257043362
+     }
+    }
+   }
+  },
+  "12": {
+   "before": {
+    "failures": [
+     "Loaded sole stays at its contact while braking: flat/brake/marcus drifts 0.0 cm, hovers 6.9 cm",
+     "Loaded sole stays at its contact while braking: slope/brake/boy drifts 9.9 cm, hovers 3.8 cm"
+    ],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0193920861929655,
+       "sole_drift_max_m": 0.0266118440777063
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0687608271837234,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0379718691110611,
+       "sole_drift_max_m": 0.0985117629170418
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00332234799861908,
+       "max_floor_gap_m": 0.0146900396794081,
+       "sole_drift_max_m": 0.00650794059038162
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0985117629170418
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00680345669388771,
+      "max_sole_drift_m": 0.00717568211257458
+     }
+    }
+   },
+   "after": {
+    "failures": [],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00820485036820173,
+       "sole_drift_max_m": 0.0130560444667935
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.003752201795578,
+       "max_floor_gap_m": 0.000843212008476257,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 5.54881989955902e-06,
+       "max_floor_gap_m": 0.012470081448555,
+       "sole_drift_max_m": 0.0344811975955963
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00299237668514252,
+       "max_floor_gap_m": 0.000372521579265594,
+       "sole_drift_max_m": 1.52588545461185e-05
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0513271205127239
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.0100891962647438,
+      "max_sole_drift_m": 0.00807915814220905
+     }
+    }
+   }
+  },
+  "15": {
+   "before": {
+    "failures": [
+     "Loaded sole stays at its contact while braking: flat/brake/marcus drifts 0.0 cm, hovers 10.0 cm",
+     "Loaded sole stays at its contact while braking: slope/brake/boy drifts 18.8 cm, hovers 10.9 cm"
+    ],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00918251182883978,
+       "sole_drift_max_m": 0.0233493279665709
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00415916368365288,
+       "max_floor_gap_m": 0.0996362268924713,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 6.10202550888062e-06,
+       "max_floor_gap_m": 0.108992204070091,
+       "sole_drift_max_m": 0.188003584742546
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00440485402941704,
+       "max_floor_gap_m": 0.0116811711341143,
+       "sole_drift_max_m": 0.00641639856621623
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.188003584742546
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00534385442733765,
+      "max_sole_drift_m": 0.00718138506636024
+     }
+    }
+   },
+   "after": {
+    "failures": [],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00918251182883978,
+       "sole_drift_max_m": 0.000185659999260679
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00752091780304909,
+       "max_floor_gap_m": 0.00554518029093742,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0139668975025415,
+       "sole_drift_max_m": 0.0083572780713439
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00278767943382263,
+       "max_floor_gap_m": 0.000372745096683502,
+       "sole_drift_max_m": 7.62991840019822e-06
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0513271205127239
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00762026011943817,
+      "max_sole_drift_m": 0.00807925779372454
+     }
+    }
+   }
+  },
+  "18": {
+   "before": {
+    "failures": [
+     "Loaded sole stays at its contact while braking: flat/brake/boy drifts 6.1 cm, hovers 0.9 cm",
+     "Loaded sole stays at its contact while braking: slope/brake/boy drifts 32.1 cm, hovers 14.0 cm"
+    ],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00881666503846645,
+       "sole_drift_max_m": 0.0606848895549774
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0348704382777214,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 2.65985727310181e-06,
+       "max_floor_gap_m": 0.139715880155563,
+       "sole_drift_max_m": 0.321356385946274
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00278769806027412,
+       "max_floor_gap_m": 0.000372346490621567,
+       "sole_drift_max_m": 7.6305732363835e-06
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.321356385946274
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00534385442733765,
+      "max_sole_drift_m": 0.00718136550858617
+     }
+    }
+   },
+   "after": {
+    "failures": [],
+    "brake": {
+     "flat": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.00978559162467718,
+       "sole_drift_max_m": 0.000320150953484699
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00584650784730911,
+       "max_floor_gap_m": 0.00314463675022125,
+       "sole_drift_max_m": 4.76837158203125e-07
+      }
+     },
+     "slope": {
+      "boy": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.0,
+       "max_floor_gap_m": 0.0176812075078487,
+       "sole_drift_max_m": 0.00960969086736441
+      },
+      "marcus": {
+       "below_floor_025m_samples": 0,
+       "max_penetration_m": 0.00278769806027412,
+       "max_floor_gap_m": 0.000372126698493958,
+       "sole_drift_max_m": 7.6302130764816e-06
+      }
+     }
+    },
+    "all_segments": {
+     "boy": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 6.1575323343277e-05,
+      "max_sole_drift_m": 0.0513271205127239
+     },
+     "marcus": {
+      "below_floor_025m_samples": 0,
+      "max_penetration_m": 0.00774877145886421,
+      "max_sole_drift_m": 0.00808435399085283
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "schema": "imperathen.meshy-world-prop-profiles/v1",
+ "note": "One stated measure in metres per prop (height, length along x, or depth); yaw in degrees about the vertical. Sources are private downloads and are matched by SHA-256.",
+ "props": {
+  "world_stall_food": {
+   "source": "stall_food",
+   "sha256": "a55f6b0b195edc4a543b8b9498d889852e725c244e9e3aca5a018d3c70d6e2bf",
+   "height": 2.45
+  },
+  "world_stall_cloth": {
+   "source": "stall_cloth",
+   "sha256": "1014aa571d16b7ce47dea5dcb5a4ee6f7a3971902f0d3042f3b116a56c49ebc7",
+   "height": 2.5
+  },
+  "world_stall_weapons": {
+   "source": "stall_weapons",
+   "sha256": "2189c6dffb3c86b6443ec0ecfcec100e122e1441e89bbbee6ad5319da7d1a44f",
+   "height": 2.4
+  },
+  "world_amphorae_group": {
+   "source": "amphorae_group",
+   "sha256": "480304c98c2f43dff920977b1d1e36c1bf616c652c92598d6309ce0a57aa8733",
+   "height": 1.05
+  },
+  "world_crates_barrels": {
+   "source": "crates_barrels",
+   "sha256": "b81b60cc6f5ae80d1fcca325d2daa5cfd4254883861acc62bb7a924c9138860a",
+   "height": 1.15
+  },
+  "world_cart_farm": {
+   "source": "cart_farm",
+   "sha256": "ad2c23fa6c7f52123f47c5ef2b767b642ddfa23ab97f3ec23a503823d2d581ea",
+   "length": 3.1
+  },
+  "world_table_benches": {
+   "source": "table_benches",
+   "sha256": "26321a40c8e609b745b02bb306fd696317cd878dff65ade4848c8a6610b20daa",
+   "length": 2.1
+  },
+  "world_shrine_roadside": {
+   "source": "shrine_roadside",
+   "sha256": "7a10c623c8f9ef704758fa1d343e4f17026c382eec69b035fb781c40d3f05379",
+   "height": 2.1
+  },
+  "world_drystone_wall": {
+   "source": "drystone_wall",
+   "sha256": "33fdd2c9ad5b52d1406a8ff20af27da267701a1bc9ecdf52b92a016245022180",
+   "length": 4.2
+  },
+  "world_campfire_cauldron": {
+   "source": "campfire_cauldron",
+   "sha256": "37e65b9af8b451a96397ccc667f4867e1bc0c7d5a2becd0ab4248e882f322a78",
+   "height": 1.5
+  },
+  "world_weapon_rack": {
+   "source": "weapon_rack",
+   "sha256": "3382b483ee7dce9b20212cc06adf58475b6d68aded1b19a155aba9fceea29b6f",
+   "height": 2.1
+  },
+  "world_archery_butt": {
+   "source": "archery_butt",
+   "sha256": "96aba84b69148218b1891ed7541ff75b9d7b3c72bf8ccbbc9c5b90260fa074d2",
+   "height": 1.65
+  },
+  "world_training_palus": {
+   "source": "training_palus",
+   "sha256": "f8fc325b46f872f862d31bd05e87607106abeebe0fd14902189f510294a0943c",
+   "height": 1.95
+  }
+ }
+}

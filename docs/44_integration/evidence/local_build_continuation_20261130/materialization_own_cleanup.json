@@ -1,0 +1,13 @@
+{
+  "scope": "only incomplete temporary Git pack created by this failed materialization attempt",
+  "source_process_receipt": "/tmp/imperathen-local-retry-materialize-fetch-20261130.json",
+  "removed_path": "/workspace/scratch/124f9c7fe0af/imperathen-local-build/.git/objects/pack/tmp_pack_wWj0q2",
+  "bytes": 399458304,
+  "sha256": "678086b2fe25ff8b7523927271de7087ca4d09da6061c9f25d40f746c6b5e78b",
+  "mtime_utc": "2026-11-30T10:20:31.151041+00:00",
+  "workspace_free_before": 0,
+  "workspace_free_after": 399458304,
+  "valid_git_objects_removed": false,
+  "source_files_removed": false,
+  "foreign_files_removed": false
+}

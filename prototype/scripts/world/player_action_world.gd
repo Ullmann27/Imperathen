@@ -2,6 +2,7 @@ extends RefCounted
 ## Geometry adapter for the authoritative combat state. Never awards damage.
 
 const Combat = preload("res://scripts/domain/combat_actions.gd")
+const MotionRoles = preload("res://scripts/visuals/combat_motion_roles.gd")
 const MeleePose = preload("res://scripts/visuals/melee_pose.gd")
 const Tracks = preload("res://scripts/domain/melee/melee_tracks.gd")
 ## Selection margin beyond the measured reach; the swept contact decides.
@@ -36,7 +37,7 @@ func sync(data: Dictionary) -> void:
 	world._figure.set_service_gear(Combat.service_gear(data))
 	var technique := str(combat.technique)
 	if not technique.is_empty():
-		var progress := float(combat.elapsed) / float(Combat.TECHNIQUES[technique].duration)
+		var progress := float(combat.elapsed) / Combat.duration(technique, data)
 		if Combat.is_armed(technique):
 			if world._figure.sample_service_combat(technique, progress):
 				_pose_armed(technique, progress)
@@ -58,7 +59,15 @@ func sync(data: Dictionary) -> void:
 		world._dodge_remaining = 0.0
 	_guarding = guarding
 	_dodging = dodging
-	world._training_label.text = ("Übungsplatz · Gladius und Schild\nKontrollierte Treffer: %d" if Combat.service_gear(data) else "Übungsplatz\nKontrollierte Treffer: %d") % int(combat.practice_hits)
+	var measured := Combat.measured(technique, data) if not technique.is_empty() else {}
+	var selection: Dictionary = Combat.TECHNIQUES.get(selected, {})
+	var phase := MotionRoles.player_phase(combat, measured, float(selection.get("cost", 0.0)))
+	var title := "Übungsplatz · Gladius und Schild" if Combat.service_gear(data) else "Übungsplatz"
+	var stamina := clampi(floori(float(combat.stamina)), 0, 100)
+	var text := "%s\n%s · Ausdauer %d/100\nKontrollierte Treffer: %d" % [
+		title, MotionRoles.PHASE_LABELS[phase], stamina, int(combat.practice_hits)]
+	if world._training_label.text != text:
+		world._training_label.text = text
 
 
 func _pose_armed(technique: String, progress: float) -> void:
@@ -87,8 +96,7 @@ func attack() -> void:
 	var direction := Vector3.FORWARD.rotated(Vector3.UP, world._figure.rotation.y)
 	var facing := Vector2(direction.x, direction.z).normalized()
 	var source := Vector2(world._player.position.x, world._player.position.z)
-	var spec: Dictionary = Combat.TECHNIQUES[selected]
-	var strike_reach := float(Combat.measured(selected).reach) * Combat.strike_scale(state, selected)
+	var strike_reach := float(Combat.measured(selected, state).reach) * Combat.strike_scale(state, selected)
 	var targets: Array = []
 	if bool(state.village.raid.active):
 		targets.append_array(state.village.raid.enemies)
@@ -96,7 +104,7 @@ func attack() -> void:
 		targets.append_array(state.encounter.enemies)
 	var target_id := _select_enemy_target(source, facing, targets, selected)
 	var practice := Combat.PRACTICE_POINT - source
-	if target_id == "air" and practice.length() > 0.05 and practice.length() <= strike_reach + Combat.PRACTICE_RADIUS + AIM_MARGIN and facing.dot(practice.normalized()) >= float(spec.arc_dot):
+	if target_id == "air" and practice.length() > 0.05 and practice.length() <= strike_reach + Combat.PRACTICE_RADIUS + AIM_MARGIN and facing.dot(practice.normalized()) >= Combat.aim_dot(selected, state):
 		target_id = "practice"
 	world.action_requested.emit("village_unarmed_attack", {"technique":selected, "target_id":target_id, "facing_x":facing.x, "facing_z":facing.y})
 
@@ -107,8 +115,7 @@ func attack() -> void:
 ## fallback. The authoritative resolver rechecks geometry on the actual
 ## contact frame; this helper cannot book damage, practice or experience.
 func _select_enemy_target(source: Vector2, facing: Vector2, targets: Array, technique: String) -> String:
-	var spec: Dictionary = Combat.TECHNIQUES[technique]
-	var timing := Combat.measured(technique)
+	var timing := Combat.measured(technique, state)
 	var scale := Combat.strike_scale(state, technique)
 	var body := Tracks.kit("raider")
 	var radius := float(body.radius)
@@ -124,7 +131,7 @@ func _select_enemy_target(source: Vector2, facing: Vector2, targets: Array, tech
 		var point := Vector2(float(enemy.x), float(enemy.z))
 		var offset := point - source
 		var distance := offset.length()
-		if int(enemy.health) <= 0 or distance <= 0.05 or distance >= aim_limit or facing.dot(offset.normalized()) < float(spec.arc_dot):
+		if int(enemy.health) <= 0 or distance <= 0.05 or distance >= aim_limit or facing.dot(offset.normalized()) < Combat.aim_dot(technique, state):
 			continue
 		if distance < fallback_distance:
 			fallback = str(enemy.id)
@@ -133,7 +140,7 @@ func _select_enemy_target(source: Vector2, facing: Vector2, targets: Array, tech
 			continue
 		var foot := Vector3(point.x, 0.0, point.y)
 		for frame in range(maxi(1, int(timing.start)), int(timing.end) + 1):
-			var contact := Tracks.sweep_body(Combat.strike_kit(technique), technique, scale, origin, yaw, frame, foot, radius, height)
+			var contact := Tracks.sweep_body(Combat.strike_kit(technique, state), technique, scale, origin, yaw, frame, foot, radius, height)
 			if contact.is_empty():
 				continue
 			# One obstruction query per geometrically reachable candidate,

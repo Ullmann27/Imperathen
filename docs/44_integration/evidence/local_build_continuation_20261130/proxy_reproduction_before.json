@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "cloud_workflow_test.py",
+    "-k",
+    "existing_host_proxy_settings",
+    "-v"
+  ],
+  "exit_code": 1,
+  "expected_failure": true,
+  "original_adapter_sha256": "47016f1ef285ae1b9ca33c9b366a28f1b8474aade9e365f7c077c13836e1c1cb",
+  "test_sha256": "92412495e2cc0db85075762208ace5a4e8ac4b13151ef0d77e0ad46bf5583146",
+  "log_sha256": "1dd29955ae79dad3928124b50c1b51677318155f3c326e19cf7831891d3cd389"
+}

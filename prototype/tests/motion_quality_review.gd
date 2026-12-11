@@ -286,6 +286,8 @@ func _configure(actor: SourcePerson, path: String) -> void:
 		if path.contains("hero_meshy_italia_civil_"):
 			actor.configure_meshy_youth(true, "civil")
 		actor.configure("player", "italia", 28 if str(plan.kind) == "service" else 12)
+	elif path.contains("marcus_quality_"):
+		actor.configure("companion", "italia", 12)
 	elif path.contains("frontier_"):
 		var appearance := stem.trim_prefix("frontier_")
 		appearance = appearance.substr(0, appearance.length() - 2)
@@ -560,16 +562,12 @@ func _build_world_fixture() -> void:
 			obstacle.add_child(mesh)
 			stage.add_child(obstacle)
 		"cinematic_people":
-			slot.ground.queue_free()
-			slot.grid.queue_free()
-			var cinematic := Cinematic.new()
-			stage.add_child(cinematic)
-			cinematic.ensure_built()
-			cinematic.position = Vector3.ZERO
-			world_fixture["cinematic"] = cinematic
-			world_fixture["focus"] = cinematic.speaker("caesar")
-			_pause_tree(cinematic)
+			errors.append("I-00 has no admitted adult cast and cannot provide a person-render proof")
+			return
 		"distant_ranks":
+			if not Soldier.has_admitted_formation_cast():
+				errors.append("No combat roster has approved visual bodies; refused to render replacement silhouettes")
+				return
 			slot.ground.queue_free()
 			slot.grid.queue_free()
 			slot.sun.queue_free()
@@ -617,14 +615,6 @@ func _tick_world(segment: Dictionary, t: float, delta: float) -> void:
 			for actor: Node3D in village.raiders.values():
 				actor.get_node("Figure")._process(delta)
 			target = world_fixture.focus.position + Vector3(0, .9, 0)
-		"cinematic_people":
-			var cinematic: Variant = world_fixture.cinematic
-			cinematic._process(delta)
-			for id: String in ["caesar", "labienus"]:
-				var figure: Variant = cinematic.speaker(id)
-				if str(segment.action) == "world_interact": figure.keep_talking()
-				figure._process(delta)
-			target = Vector3(0, 1, -5) if str(segment.action) == "world_move" else Vector3(-2.4, 1, 2.2)
 		"distant_ranks":
 			var valley: Variant = world_fixture.valley
 			valley.paused = str(segment.action) == "world_stop"

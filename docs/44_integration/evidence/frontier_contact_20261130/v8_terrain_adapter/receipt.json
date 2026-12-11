@@ -1,0 +1,52 @@
+{
+  "scope": "isolated_real_CharacterCore_adapter_measurement_and_producer_regression",
+  "product_accepted": false,
+  "native_exit_code": 1,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": false,
+  "execution_status": "failed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v8_terrain_adapter.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 2332389,
+      "raw_sha256": "c62ea3bd81d469288db2a380238fffbfe98821b3adef592823aaa0fbe8ab8a71",
+      "bytes": 144214,
+      "sha256": "e51c2210bee1ee529c82e43a12aaf2c33bedc9bdb49862e53bf28c9537ff69dd",
+      "git_blob_sha": "466af52a05ad985675503d69231f89195e838bac",
+      "base64_length": 192288
+    },
+    {
+      "name": "v8_terrain_adapter.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 140791,
+      "raw_sha256": "0d30ec28fc9b3c723e3ad938da32458d798c85d4e5998163bf129d88d7c201ea",
+      "bytes": 1907,
+      "sha256": "84f431803353c94a3049f7b97d971c6a952fadd81c29860aa0c125e5d43ac455",
+      "git_blob_sha": "a2df11854e96e29ab51cca33b496044dd34dc2b5",
+      "base64_length": 2544
+    },
+    {
+      "name": "v8_terrain_adapter.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 92220,
+      "raw_sha256": "dd37916470e645c77830a7122c5e320801268200e43c46f11223a2d8427e59f8",
+      "bytes": 34929,
+      "sha256": "40bde5215bb71d28ee518dbbbde0537d4812daa5a24cc64f456236cb77285e47",
+      "git_blob_sha": "0d6b56e06d0c65e493676d7f686ca9c75e927b0e",
+      "base64_length": 46572
+    },
+    {
+      "name": "v8_terrain_adapter.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 46040,
+      "raw_sha256": "4a4f67f67fff33a949aa619aaaf3d3a84827010db4bb150bdf162752c5fecac1",
+      "bytes": 17523,
+      "sha256": "e611b87e9380a9026c23d491ac92fac290026fccc71d1fb3fe925146543aef91",
+      "git_blob_sha": "ee83a95e1783b05069071e1629d520d754392484",
+      "base64_length": 23364
+    }
+  ]
+}

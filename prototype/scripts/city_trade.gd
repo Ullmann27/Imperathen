@@ -10,6 +10,7 @@ const MAX_COUNT := 1000000
 const MAX_TRANSACTION := 99
 const LEGACY_EQUIPMENT_SLOTS := ["weapon","shield","body","belt"]
 const EQUIPMENT_SLOTS := LEGACY_EQUIPMENT_SLOTS + ["mount", "tack"]
+const Survival := preload("res://scripts/domain/player_survival.gd")
 const COMMAND_FIELDS := {
 	"city_trade_enable":[],
 	"city_buy":["shop_id","item_id","quantity"],
@@ -147,20 +148,28 @@ static func apply(data: Dictionary, command: String, args: Dictionary, sites: Di
 				return _result(false,"Diese Speise oder dieses Getränk trägst du nicht bei dir.")
 			if int(item.health) <= 0 and float(item.stamina) <= 0.0:
 				return _result(false,"Dieser Gegenstand ist keine Speise und kein Getränk.")
-			var health_gain := mini(int(item.health),100-int(data.player.health))
-			var stamina_gain := 0.0
-			if typeof(data.village.get("unarmed")) == TYPE_DICTIONARY:
-				stamina_gain = minf(float(item.stamina),100.0-float(data.village.unarmed.stamina))
-			if health_gain == 0 and stamina_gain <= 0.000001:
-				return _result(false,"Du bist bereits erholt. Die Ware bleibt in deinem Gepäck.")
 			if int(trade.used[id]) >= MAX_COUNT:
 				return _result(false,"Das Verbrauchsbuch ist voll.")
+			var nourished := Survival.nourish(data,id)
+			var health_gain := mini(int(item.health),100-int(data.player.health))
+			if Survival.available(data) and minf(Survival.state(data).food,Survival.state(data).water) < 25.0:
+				health_gain = 0
+			var stamina_gain := 0.0
+			if typeof(data.village.get("unarmed")) == TYPE_DICTIONARY:
+				var cap := Survival.limit(Survival.state(data)) if Survival.available(data) else 100.0
+				stamina_gain = clampf(cap-float(data.village.unarmed.stamina),0.0,float(item.stamina))
+			if not nourished and health_gain == 0 and stamina_gain <= 0.000001:
+				return _result(false,"Du bist bereits erholt. Die Ware bleibt in deinem Gepäck.")
 			trade.inventory[id] = int(trade.inventory[id])-1
 			trade.used[id] = int(trade.used[id])+1
 			data.player.health = int(data.player.health)+health_gain
 			data.village.health_delta = int(data.village.health_delta)+health_gain
 			if stamina_gain > 0.0:
 				data.village.unarmed.stamina = float(data.village.unarmed.stamina)+stamina_gain
+			if Survival.available(data):
+				Survival.settle(data)
+				if nourished:
+					return _result(true,"Du trinkst das Wasser." if id == "water" else "%s gegessen." % item.name)
 			return _result(true,"%s: %d Gesundheit und %.0f Ausdauer erholt." % [item.name,health_gain,stamina_gain])
 		"city_equip":
 			var id: String = args.item_id

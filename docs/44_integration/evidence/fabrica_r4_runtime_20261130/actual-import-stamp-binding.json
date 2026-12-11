@@ -1,0 +1,54 @@
+{
+  "scope": "completed_native_import_stamps_only",
+  "files": [
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+      "source_sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "imported": ".godot/imported/fabrica01_cold_chisel.glb-8618729cb1a4d452b73c6bac63d43d2d.scn",
+      "imported_sha256": "1a563ffed9900d1ff48177e3036aea01550c07bf9b9d3df95114571a622db23e",
+      "source_md5_verified": true,
+      "dest_md5_verified": true
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+      "source_sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4",
+      "imported": ".godot/imported/fabrica01_hearth_poker.glb-d702f351a1beaaba34cfa33318f62069.scn",
+      "imported_sha256": "42198cc06a600fb34bfb2579292393bed37cad4feade1f8190eab0eeac93d2cd",
+      "source_md5_verified": true,
+      "dest_md5_verified": true
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+      "source_sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "imported": ".godot/imported/fabrica01_long_tongs.glb-49f11de5ff93f35be3a2f018d865ca00.scn",
+      "imported_sha256": "1a27c0c8d2f25f3f144535badeb4a67bb84ebda0b9c4116fe5dd36e994b9623d",
+      "source_md5_verified": true,
+      "dest_md5_verified": true
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+      "source_sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "imported": ".godot/imported/fabrica01_round_punch.glb-dc38d95170ba17f733b823a005eeaccc.scn",
+      "imported_sha256": "f4a5cbc818c3e7a3e64e4634855191709dec10580eb10746b7a7a9dff0d5822b",
+      "source_md5_verified": true,
+      "dest_md5_verified": true
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+      "source_sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08",
+      "imported": ".godot/imported/fabrica01_wooden_mallet.glb-a09ac47f07868e8e0e2eca8bb97b7d27.scn",
+      "imported_sha256": "a90293e07e7b31f444726378453a4b342cbb2837adec8a9e7dce6a737b511213",
+      "source_md5_verified": true,
+      "dest_md5_verified": true
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+      "source_sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099",
+      "imported": ".godot/imported/fabrica01_work_knife.glb-5035a5081136e61bbd2435ac97f46a30.scn",
+      "imported_sha256": "a632364c67317b187014772436f4a6df245c2a60bdc327e241480d260e5998fa",
+      "source_md5_verified": true,
+      "dest_md5_verified": true
+    }
+  ],
+  "complete_r4_import": false
+}

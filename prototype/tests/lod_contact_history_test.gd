@@ -51,12 +51,15 @@ func _lift_boundary(kind: String, action: String, side: String, hz: float) -> vo
 	var control := _person(kind)
 	var dt := 1.0 / hz
 	var speed := 4.1 if action == "run" else 1.45
-	var stance := 0.32 if action == "run" else 0.53
 	subject.drive(speed)
 	control.drive(speed)
+	# The figure's own contact timing: where its clip puts each heel down and
+	# how long the sole is held (the Meshy clips' measured windows).
+	var stance: float = subject._contact_stance(action)
+	var strike: float = subject._contact_offset(action) + (subject._left_contact_offset(action) if side == "L" else 0.0)
 	var phase_step: float = speed * dt / subject.locomotion_stride(action)
 	# Four completed real ticks end just before this foot leaves the floor.
-	var phase := fposmod(stance - 4.4 * phase_step - (0.5 if side == "L" else 0.0), 1.0)
+	var phase := fposmod(strike + stance - 4.4 * phase_step, 1.0)
 	for person: Node3D in [subject, control]:
 		person.drive(speed)
 		person._play(action, phase, 0.0)

@@ -1,0 +1,9083 @@
+{
+ "clips": {
+  "360_power_spin_jump": {
+   "action_id": 397,
+   "category": "BodyMovements",
+   "ground_m": 0.0043,
+   "loop": false,
+   "name": "360 Power Spin Jump",
+   "pack": "acting",
+   "root_travel_m": [
+    2.314,
+    2.314
+   ],
+   "seconds": 3.033,
+   "sub_category": "Acting"
+  },
+  "agree_gesture": {
+   "action_id": 25,
+   "category": "DailyActions",
+   "ground_m": 0.0254,
+   "loop": false,
+   "name": "Agree Gesture",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.252,
+    0.223
+   ],
+   "seconds": 13.0,
+   "sub_category": "Interacting"
+  },
+  "air_squat": {
+   "action_id": 319,
+   "category": "DailyActions",
+   "ground_m": 0.0278,
+   "loop": false,
+   "name": "Air Squat",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.146,
+    0.0
+   ],
+   "seconds": 1.867,
+   "sub_category": "WorkingOut"
+  },
+  "alert": {
+   "action_id": 2,
+   "category": "DailyActions",
+   "ground_m": 0.0238,
+   "loop": false,
+   "name": "Alert",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.051,
+    0.0
+   ],
+   "seconds": 4.0,
+   "sub_category": "LookingAround"
+  },
+  "alert_quick_turn_right": {
+   "action_id": 589,
+   "category": "WalkAndRun",
+   "ground_m": 0.0213,
+   "loop": false,
+   "name": "Alert Quick Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.078,
+    0.016
+   ],
+   "seconds": 2.8,
+   "sub_category": "TurningAround"
+  },
+  "all_night_dance": {
+   "action_id": 64,
+   "category": "Dancing",
+   "ground_m": 0.0116,
+   "loop": false,
+   "name": "All Night Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.945,
+    0.0
+   ],
+   "seconds": 8.167,
+   "sub_category": "Dancing"
+  },
+  "angry_ground_stomp": {
+   "action_id": 255,
+   "category": "DailyActions",
+   "ground_m": 0.0234,
+   "loop": false,
+   "name": "Angry Ground Stomp",
+   "pack": "idle",
+   "root_travel_m": [
+    0.099,
+    0.004
+   ],
+   "seconds": 1.367,
+   "sub_category": "Idle"
+  },
+  "angry_ground_stomp_1": {
+   "action_id": 256,
+   "category": "DailyActions",
+   "ground_m": 0.0234,
+   "loop": false,
+   "name": "Angry Ground Stomp 1",
+   "pack": "idle",
+   "root_travel_m": [
+    0.099,
+    0.004
+   ],
+   "seconds": 1.367,
+   "sub_category": "Idle"
+  },
+  "angry_ground_stomp_2": {
+   "action_id": 257,
+   "category": "DailyActions",
+   "ground_m": 0.0106,
+   "loop": false,
+   "name": "Angry Ground Stomp 2",
+   "pack": "idle",
+   "root_travel_m": [
+    0.087,
+    0.001
+   ],
+   "seconds": 1.8,
+   "sub_category": "Idle"
+  },
+  "angry_stomp": {
+   "action_id": 26,
+   "category": "DailyActions",
+   "ground_m": 0.0309,
+   "loop": false,
+   "name": "Angry Stomp",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.192,
+    0.064
+   ],
+   "seconds": 8.0,
+   "sub_category": "Interacting"
+  },
+  "angry_to_tantrum_sit": {
+   "action_id": 368,
+   "category": "DailyActions",
+   "ground_m": 0.0042,
+   "loop": false,
+   "name": "Angry to Tantrum Sit",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.301,
+    0.0
+   ],
+   "seconds": 8.5,
+   "sub_category": "Transitioning"
+  },
+  "archery_aim_with_lateral_scan": {
+   "action_id": 231,
+   "category": "Fighting",
+   "ground_m": 0.0314,
+   "loop": false,
+   "name": "Archery Aim with Lateral Scan",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.063,
+    0.0
+   ],
+   "seconds": 5.0,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "archery_shot": {
+   "action_id": 224,
+   "category": "Fighting",
+   "ground_m": 0.0269,
+   "loop": false,
+   "name": "Archery Shot",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.071,
+    0.0
+   ],
+   "seconds": 5.0,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "archery_shot_1": {
+   "action_id": 225,
+   "category": "Fighting",
+   "ground_m": 0.0307,
+   "loop": false,
+   "name": "Archery Shot 1",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.051,
+    0.033
+   ],
+   "seconds": 1.0,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "archery_shot_2": {
+   "action_id": 226,
+   "category": "Fighting",
+   "ground_m": 0.0306,
+   "loop": false,
+   "name": "Archery Shot 2",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.011,
+    0.0
+   ],
+   "seconds": 3.733,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "archery_shot_3": {
+   "action_id": 227,
+   "category": "Fighting",
+   "ground_m": 0.0314,
+   "loop": false,
+   "name": "Archery Shot 3",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.033,
+    0.033
+   ],
+   "seconds": 0.667,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "arise": {
+   "action_id": 3,
+   "category": "DailyActions",
+   "ground_m": 0.0248,
+   "loop": false,
+   "name": "Arise",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.397,
+    0.063
+   ],
+   "seconds": 1.833,
+   "sub_category": "LookingAround"
+  },
+  "arm_circle_shuffle": {
+   "action_id": 63,
+   "category": "Dancing",
+   "ground_m": -0.007,
+   "loop": false,
+   "name": "Arm Circle Shuffle",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.567,
+    0.0
+   ],
+   "seconds": 9.667,
+   "sub_category": "Dancing"
+  },
+  "attack": {
+   "action_id": 4,
+   "category": "Fighting",
+   "ground_m": -0.0075,
+   "loop": false,
+   "name": "Attack",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.404,
+    0.001
+   ],
+   "seconds": 2.8,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "axe_breathe_and_look_around": {
+   "action_id": 335,
+   "category": "DailyActions",
+   "ground_m": 0.0313,
+   "loop": false,
+   "name": "Axe Breathe and Look Around",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.077,
+    0.0
+   ],
+   "seconds": 11.267,
+   "sub_category": "LookingAround"
+  },
+  "axe_spin_attack": {
+   "action_id": 238,
+   "category": "Fighting",
+   "ground_m": 0.0194,
+   "loop": false,
+   "name": "Axe Spin Attack",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.302,
+    0.0
+   ],
+   "seconds": 2.5,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "axe_stance": {
+   "action_id": 85,
+   "category": "Fighting",
+   "ground_m": -0.0172,
+   "loop": true,
+   "name": "Axe Stance",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.656,
+    0.605
+   ],
+   "seconds": 6.1,
+   "sub_category": "Transitioning"
+  },
+  "back_jump": {
+   "action_id": 468,
+   "category": "BodyMovements",
+   "ground_m": 0.003,
+   "loop": false,
+   "name": "Back Jump",
+   "pack": "jumping",
+   "root_travel_m": [
+    2.181,
+    2.181
+   ],
+   "seconds": 0.933,
+   "sub_category": "Jumping"
+  },
+  "back_jump_b": {
+   "action_id": 605,
+   "category": "BodyMovements",
+   "ground_m": 0.0091,
+   "loop": false,
+   "name": "Back Jump",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.014,
+    0.001
+   ],
+   "seconds": 0.933,
+   "sub_category": "Jumping"
+  },
+  "backflip": {
+   "action_id": 452,
+   "category": "BodyMovements",
+   "ground_m": 0.0256,
+   "loop": false,
+   "name": "Backflip",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    0.193,
+    0.003
+   ],
+   "seconds": 2.133,
+   "sub_category": "PerformingStunt"
+  },
+  "backflip_and_hooks": {
+   "action_id": 394,
+   "category": "BodyMovements",
+   "ground_m": -0.0078,
+   "loop": false,
+   "name": "Backflip and Hooks",
+   "pack": "acting",
+   "root_travel_m": [
+    1.566,
+    0.438
+   ],
+   "seconds": 5.833,
+   "sub_category": "Acting"
+  },
+  "backflip_and_rise": {
+   "action_id": 413,
+   "category": "BodyMovements",
+   "ground_m": -0.0326,
+   "loop": false,
+   "name": "Backflip and Rise",
+   "pack": "acting",
+   "root_travel_m": [
+    1.442,
+    1.442
+   ],
+   "seconds": 2.667,
+   "sub_category": "Acting"
+  },
+  "backflip_b": {
+   "action_id": 601,
+   "category": "BodyMovements",
+   "ground_m": 0.0256,
+   "loop": false,
+   "name": "Backflip",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    0.042,
+    0.0
+   ],
+   "seconds": 2.133,
+   "sub_category": "PerformingStunt"
+  },
+  "backflip_jump": {
+   "action_id": 462,
+   "category": "BodyMovements",
+   "ground_m": 0.0238,
+   "loop": false,
+   "name": "Backflip Jump",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.688,
+    0.574
+   ],
+   "seconds": 4.1,
+   "sub_category": "Jumping"
+  },
+  "backflip_sweep_kick": {
+   "action_id": 453,
+   "category": "BodyMovements",
+   "ground_m": -0.0231,
+   "loop": false,
+   "name": "Backflip Sweep Kick",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    1.079,
+    0.734
+   ],
+   "seconds": 4.833,
+   "sub_category": "PerformingStunt"
+  },
+  "backflip_sweep_kick_b": {
+   "action_id": 604,
+   "category": "BodyMovements",
+   "ground_m": -0.0231,
+   "loop": false,
+   "name": "Backflip Sweep Kick",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    0.053,
+    0.0
+   ],
+   "seconds": 4.833,
+   "sub_category": "PerformingStunt"
+  },
+  "backleft_run": {
+   "action_id": 5,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "BackLeft Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.02,
+    0.0
+   ],
+   "seconds": 0.8,
+   "sub_category": "Running"
+  },
+  "backleft_run_b": {
+   "action_id": 606,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "BackLeft Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.005,
+    0.0
+   ],
+   "seconds": 0.8,
+   "sub_category": "Running"
+  },
+  "backright_run": {
+   "action_id": 6,
+   "category": "WalkAndRun",
+   "ground_m": -0.0044,
+   "loop": true,
+   "name": "BackRight Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.021,
+    0.0
+   ],
+   "seconds": 0.567,
+   "sub_category": "Running"
+  },
+  "backright_run_b": {
+   "action_id": 607,
+   "category": "WalkAndRun",
+   "ground_m": -0.0046,
+   "loop": true,
+   "name": "BackRight Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.02,
+    0.0
+   ],
+   "seconds": 0.567,
+   "sub_category": "Running"
+  },
+  "bar_hang_idle": {
+   "action_id": 478,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Bar Hang Idle",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.041,
+    0.001
+   ],
+   "seconds": 4.667,
+   "sub_category": "HangingfromLedge"
+  },
+  "baseball_pitching": {
+   "action_id": 393,
+   "category": "BodyMovements",
+   "ground_m": 0.0199,
+   "loop": false,
+   "name": "Baseball Pitching",
+   "pack": "acting",
+   "root_travel_m": [
+    0.417,
+    0.0
+   ],
+   "seconds": 3.967,
+   "sub_category": "Acting"
+  },
+  "bass_beats": {
+   "action_id": 65,
+   "category": "Dancing",
+   "ground_m": 0.0172,
+   "loop": false,
+   "name": "Bass Beats",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.417,
+    0.0
+   ],
+   "seconds": 6.167,
+   "sub_category": "Dancing"
+  },
+  "behit_flyup": {
+   "action_id": 7,
+   "category": "Fighting",
+   "ground_m": 0.0542,
+   "loop": false,
+   "name": "BeHit FlyUp",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.018,
+    0.017
+   ],
+   "seconds": 1.5,
+   "sub_category": "GettingHit"
+  },
+  "behit_flyup_b": {
+   "action_id": 608,
+   "category": "Fighting",
+   "ground_m": 0.0542,
+   "loop": false,
+   "name": "BeHit FlyUp",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.027,
+    0.025
+   ],
+   "seconds": 1.5,
+   "sub_category": "GettingHit"
+  },
+  "bicep_curl": {
+   "action_id": 320,
+   "category": "DailyActions",
+   "ground_m": 0.0274,
+   "loop": false,
+   "name": "Bicep Curl",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.016,
+    0.0
+   ],
+   "seconds": 5.867,
+   "sub_category": "WorkingOut"
+  },
+  "bicycle_crunch": {
+   "action_id": 321,
+   "category": "DailyActions",
+   "ground_m": 0.0267,
+   "loop": false,
+   "name": "Bicycle Crunch",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.012,
+    0.0
+   ],
+   "seconds": 1.133,
+   "sub_category": "WorkingOut"
+  },
+  "big_heart_gesture": {
+   "action_id": 27,
+   "category": "BodyMovements",
+   "ground_m": 0.0242,
+   "loop": false,
+   "name": "Big Heart Gesture",
+   "pack": "acting",
+   "root_travel_m": [
+    0.097,
+    0.0
+   ],
+   "seconds": 6.167,
+   "sub_category": "Acting"
+  },
+  "big_wave_hello": {
+   "action_id": 28,
+   "category": "DailyActions",
+   "ground_m": 0.0261,
+   "loop": false,
+   "name": "Big Wave Hello",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.142,
+    0.0
+   ],
+   "seconds": 5.333,
+   "sub_category": "Interacting"
+  },
+  "block1": {
+   "action_id": 138,
+   "category": "Fighting",
+   "ground_m": 0.0322,
+   "loop": false,
+   "name": "Block1",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.141,
+    0.0
+   ],
+   "seconds": 3.467,
+   "sub_category": "Blocking"
+  },
+  "block10": {
+   "action_id": 146,
+   "category": "Fighting",
+   "ground_m": 0.0269,
+   "loop": false,
+   "name": "Block10",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.116,
+    0.116
+   ],
+   "seconds": 0.533,
+   "sub_category": "Blocking"
+  },
+  "block2": {
+   "action_id": 139,
+   "category": "Fighting",
+   "ground_m": 0.0324,
+   "loop": false,
+   "name": "Block2",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.109,
+    0.004
+   ],
+   "seconds": 1.6,
+   "sub_category": "Blocking"
+  },
+  "block3": {
+   "action_id": 140,
+   "category": "Fighting",
+   "ground_m": 0.0335,
+   "loop": false,
+   "name": "Block3",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.074,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "Blocking"
+  },
+  "block4": {
+   "action_id": 141,
+   "category": "Fighting",
+   "ground_m": 0.0322,
+   "loop": false,
+   "name": "Block4",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.144,
+    0.01
+   ],
+   "seconds": 1.5,
+   "sub_category": "Blocking"
+  },
+  "block5": {
+   "action_id": 142,
+   "category": "Fighting",
+   "ground_m": 0.0314,
+   "loop": false,
+   "name": "Block5",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.082,
+    0.001
+   ],
+   "seconds": 2.5,
+   "sub_category": "Blocking"
+  },
+  "block6": {
+   "action_id": 143,
+   "category": "Fighting",
+   "ground_m": 0.0353,
+   "loop": false,
+   "name": "Block6",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.23,
+    0.001
+   ],
+   "seconds": 1.667,
+   "sub_category": "Blocking"
+  },
+  "block8": {
+   "action_id": 144,
+   "category": "Fighting",
+   "ground_m": 0.0268,
+   "loop": false,
+   "name": "Block8",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.088,
+    0.0
+   ],
+   "seconds": 1.633,
+   "sub_category": "Blocking"
+  },
+  "block9": {
+   "action_id": 145,
+   "category": "Fighting",
+   "ground_m": 0.0373,
+   "loop": false,
+   "name": "Block9",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.03,
+    0.0
+   ],
+   "seconds": 2.8,
+   "sub_category": "Blocking"
+  },
+  "boom_dance": {
+   "action_id": 66,
+   "category": "Dancing",
+   "ground_m": 0.0264,
+   "loop": false,
+   "name": "Boom Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.221,
+    0.0
+   ],
+   "seconds": 7.133,
+   "sub_category": "Dancing"
+  },
+  "boxing_guard_prep_straight_punch": {
+   "action_id": 210,
+   "category": "Fighting",
+   "ground_m": 0.0077,
+   "loop": false,
+   "name": "Boxing Guard, Prep Straight Punch",
+   "pack": "punching",
+   "root_travel_m": [
+    0.128,
+    0.0
+   ],
+   "seconds": 3.967,
+   "sub_category": "Punching"
+  },
+  "boxing_guard_right_straight_kick": {
+   "action_id": 209,
+   "category": "Fighting",
+   "ground_m": 0.0211,
+   "loop": false,
+   "name": "Boxing Guard, Right Straight Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    0.332,
+    0.002
+   ],
+   "seconds": 1.367,
+   "sub_category": "Punching"
+  },
+  "boxing_guard_step_knee_strike": {
+   "action_id": 211,
+   "category": "Fighting",
+   "ground_m": -0.0075,
+   "loop": false,
+   "name": "Boxing Guard, Step Knee Strike",
+   "pack": "punching",
+   "root_travel_m": [
+    0.997,
+    0.0
+   ],
+   "seconds": 2.5,
+   "sub_category": "Punching"
+  },
+  "boxing_practice": {
+   "action_id": 87,
+   "category": "Fighting",
+   "ground_m": 0.0075,
+   "loop": false,
+   "name": "Boxing Practice",
+   "pack": "punching",
+   "root_travel_m": [
+    1.003,
+    0.478
+   ],
+   "seconds": 6.833,
+   "sub_category": "Punching"
+  },
+  "boxing_practice_b": {
+   "action_id": 609,
+   "category": "Fighting",
+   "ground_m": 0.0081,
+   "loop": false,
+   "name": "Boxing Practice",
+   "pack": "punching",
+   "root_travel_m": [
+    0.021,
+    0.0
+   ],
+   "seconds": 6.833,
+   "sub_category": "Punching"
+  },
+  "boxing_warm_up": {
+   "action_id": 385,
+   "category": "BodyMovements",
+   "ground_m": 0.0055,
+   "loop": false,
+   "name": "Boxing Warm-up",
+   "pack": "acting",
+   "root_travel_m": [
+    0.263,
+    0.0
+   ],
+   "seconds": 6.333,
+   "sub_category": "Acting"
+  },
+  "breakdance_1990": {
+   "action_id": 395,
+   "category": "BodyMovements",
+   "ground_m": 0.0061,
+   "loop": false,
+   "name": "Breakdance 1990",
+   "pack": "acting",
+   "root_travel_m": [
+    0.096,
+    0.0
+   ],
+   "seconds": 0.5,
+   "sub_category": "Acting"
+  },
+  "bubble_dance": {
+   "action_id": 67,
+   "category": "Dancing",
+   "ground_m": 0.0098,
+   "loop": false,
+   "name": "Bubble Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.436,
+    0.002
+   ],
+   "seconds": 8.033,
+   "sub_category": "Dancing"
+  },
+  "burpee_exercise": {
+   "action_id": 396,
+   "category": "BodyMovements",
+   "ground_m": -0.0129,
+   "loop": false,
+   "name": "Burpee Exercise",
+   "pack": "acting",
+   "root_travel_m": [
+    0.127,
+    0.0
+   ],
+   "seconds": 3.167,
+   "sub_category": "Acting"
+  },
+  "call_gesture": {
+   "action_id": 29,
+   "category": "BodyMovements",
+   "ground_m": 0.0238,
+   "loop": false,
+   "name": "Call Gesture",
+   "pack": "acting",
+   "root_travel_m": [
+    0.138,
+    0.0
+   ],
+   "seconds": 7.5,
+   "sub_category": "Acting"
+  },
+  "cardio_dance": {
+   "action_id": 70,
+   "category": "Dancing",
+   "ground_m": 0.0247,
+   "loop": false,
+   "name": "Cardio Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.111,
+    0.001
+   ],
+   "seconds": 4.3,
+   "sub_category": "Dancing"
+  },
+  "carry_heavy_cannon_forward": {
+   "action_id": 550,
+   "category": "WalkAndRun",
+   "loop": false,
+   "name": "Carry Heavy Cannon Forward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.028,
+    0.001
+   ],
+   "seconds": 0.933,
+   "sub_category": "Walking"
+  },
+  "carry_heavy_object_walk": {
+   "action_id": 551,
+   "category": "WalkAndRun",
+   "ground_m": -0.018,
+   "loop": true,
+   "name": "Carry Heavy Object Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    2.029,
+    2.029
+   ],
+   "seconds": 6.5,
+   "sub_category": "Walking"
+  },
+  "carry_heavy_object_walk_b": {
+   "action_id": 611,
+   "category": "WalkAndRun",
+   "ground_m": -0.0189,
+   "loop": true,
+   "name": "Carry Heavy Object Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.238,
+    0.0
+   ],
+   "seconds": 6.5,
+   "sub_category": "Walking"
+  },
+  "carry_water_bucket_walk": {
+   "action_id": 552,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Carry Water Bucket Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    1.496,
+    1.496
+   ],
+   "seconds": 9.267,
+   "sub_category": "Walking"
+  },
+  "carry_water_bucket_walk_b": {
+   "action_id": 612,
+   "category": "WalkAndRun",
+   "ground_m": -0.0039,
+   "loop": true,
+   "name": "Carry Water Bucket Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.015,
+    0.0
+   ],
+   "seconds": 9.267,
+   "sub_category": "Walking"
+  },
+  "casual_walk": {
+   "action_id": 30,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Casual Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.074,
+    0.003
+   ],
+   "seconds": 4.167,
+   "sub_category": "Walking"
+  },
+  "casual_walk_b": {
+   "action_id": 613,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Casual Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.072,
+    0.001
+   ],
+   "seconds": 4.167,
+   "sub_category": "Walking"
+  },
+  "catching_breath": {
+   "action_id": 31,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Catching Breath",
+   "pack": "acting",
+   "root_travel_m": [
+    5.059,
+    4.948
+   ],
+   "seconds": 7.0,
+   "sub_category": "Acting"
+  },
+  "cautious_crouch_walk_backward": {
+   "action_id": 523,
+   "category": "WalkAndRun",
+   "ground_m": 0.0197,
+   "loop": true,
+   "name": "Cautious Crouch Walk Backward",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.401,
+    1.401
+   ],
+   "seconds": 1.267,
+   "sub_category": "CrouchWalking"
+  },
+  "cautious_crouch_walk_backward_b": {
+   "action_id": 615,
+   "category": "WalkAndRun",
+   "ground_m": 0.0165,
+   "loop": true,
+   "name": "Cautious Crouch Walk Backward",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    0.082,
+    0.018
+   ],
+   "seconds": 1.267,
+   "sub_category": "CrouchWalking"
+  },
+  "cautious_crouch_walk_forward": {
+   "action_id": 524,
+   "category": "WalkAndRun",
+   "ground_m": 0.0155,
+   "loop": true,
+   "name": "Cautious Crouch Walk Forward",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.762,
+    1.762
+   ],
+   "seconds": 1.133,
+   "sub_category": "CrouchWalking"
+  },
+  "cautious_crouch_walk_forward_b": {
+   "action_id": 616,
+   "category": "WalkAndRun",
+   "ground_m": 0.017,
+   "loop": true,
+   "name": "Cautious Crouch Walk Forward",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    0.071,
+    0.005
+   ],
+   "seconds": 1.133,
+   "sub_category": "CrouchWalking"
+  },
+  "cautious_crouch_walk_left": {
+   "action_id": 525,
+   "category": "WalkAndRun",
+   "ground_m": 0.0227,
+   "loop": true,
+   "name": "Cautious Crouch Walk Left",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.47,
+    1.47
+   ],
+   "seconds": 1.167,
+   "sub_category": "CrouchWalking"
+  },
+  "cautious_crouch_walk_left_b": {
+   "action_id": 617,
+   "category": "WalkAndRun",
+   "ground_m": 0.0193,
+   "loop": true,
+   "name": "Cautious Crouch Walk Left",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    0.149,
+    0.0
+   ],
+   "seconds": 1.167,
+   "sub_category": "CrouchWalking"
+  },
+  "cautious_crouch_walk_right": {
+   "action_id": 526,
+   "category": "WalkAndRun",
+   "ground_m": 0.0093,
+   "loop": true,
+   "name": "Cautious Crouch Walk Right",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.357,
+    1.357
+   ],
+   "seconds": 1.267,
+   "sub_category": "CrouchWalking"
+  },
+  "cautious_crouch_walk_right_b": {
+   "action_id": 618,
+   "category": "WalkAndRun",
+   "ground_m": 0.0132,
+   "loop": true,
+   "name": "Cautious Crouch Walk Right",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    0.128,
+    0.006
+   ],
+   "seconds": 1.267,
+   "sub_category": "CrouchWalking"
+  },
+  "chair_sit_idle_female": {
+   "action_id": 32,
+   "category": "DailyActions",
+   "ground_m": 0.0079,
+   "loop": true,
+   "name": "Chair Sit Idle Female",
+   "pack": "idle",
+   "root_travel_m": [
+    0.023,
+    0.0
+   ],
+   "seconds": 11.333,
+   "sub_category": "Idle"
+  },
+  "chair_sit_idle_male": {
+   "action_id": 33,
+   "category": "DailyActions",
+   "ground_m": 0.0297,
+   "loop": true,
+   "name": "Chair Sit Idle Male",
+   "pack": "idle",
+   "root_travel_m": [
+    0.014,
+    0.0
+   ],
+   "seconds": 10.667,
+   "sub_category": "Idle"
+  },
+  "charged_axe_chop": {
+   "action_id": 237,
+   "category": "Fighting",
+   "loop": true,
+   "name": "Charged Axe Chop",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.52,
+    0.497
+   ],
+   "seconds": 7.667,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "charged_ground_slam": {
+   "action_id": 127,
+   "category": "Fighting",
+   "ground_m": 0.0257,
+   "loop": true,
+   "name": "Charged Ground Slam",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.176,
+    0.001
+   ],
+   "seconds": 3.0,
+   "sub_category": "CastingSpell"
+  },
+  "charged_slash": {
+   "action_id": 242,
+   "category": "Fighting",
+   "ground_m": 0.0322,
+   "loop": true,
+   "name": "Charged Slash",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.203,
+    0.001
+   ],
+   "seconds": 2.2,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "charged_spell_cast": {
+   "action_id": 125,
+   "category": "Fighting",
+   "ground_m": 0.0148,
+   "loop": true,
+   "name": "Charged Spell Cast",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.18,
+    0.0
+   ],
+   "seconds": 2.667,
+   "sub_category": "CastingSpell"
+  },
+  "charged_spell_cast_1": {
+   "action_id": 126,
+   "category": "Fighting",
+   "ground_m": 0.0202,
+   "loop": true,
+   "name": "Charged Spell Cast 1",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.494,
+    0.0
+   ],
+   "seconds": 4.3,
+   "sub_category": "CastingSpell"
+  },
+  "charged_upward_slash": {
+   "action_id": 221,
+   "category": "Fighting",
+   "ground_m": 0.0062,
+   "loop": true,
+   "name": "Charged Upward Slash",
+   "pack": "punching",
+   "root_travel_m": [
+    0.687,
+    0.0
+   ],
+   "seconds": 3.167,
+   "sub_category": "Punching"
+  },
+  "checkout_gesture": {
+   "action_id": 34,
+   "category": "DailyActions",
+   "ground_m": 0.027,
+   "loop": false,
+   "name": "Checkout Gesture",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.095,
+    0.0
+   ],
+   "seconds": 6.467,
+   "sub_category": "Interacting"
+  },
+  "cheer_with_both_hands": {
+   "action_id": 303,
+   "category": "DailyActions",
+   "ground_m": 0.0293,
+   "loop": false,
+   "name": "Cheer with Both Hands",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.072,
+    0.0
+   ],
+   "seconds": 2.933,
+   "sub_category": "Interacting"
+  },
+  "cheer_with_both_hands_1": {
+   "action_id": 301,
+   "category": "DailyActions",
+   "ground_m": 0.0273,
+   "loop": false,
+   "name": "Cheer with Both Hands 1",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.097,
+    0.002
+   ],
+   "seconds": 2.167,
+   "sub_category": "Interacting"
+  },
+  "cheer_with_both_hands_up": {
+   "action_id": 298,
+   "category": "DailyActions",
+   "ground_m": 0.0264,
+   "loop": false,
+   "name": "Cheer with Both Hands Up",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.098,
+    0.0
+   ],
+   "seconds": 1.867,
+   "sub_category": "Interacting"
+  },
+  "cheer_with_one_hand_up": {
+   "action_id": 306,
+   "category": "DailyActions",
+   "ground_m": 0.0133,
+   "loop": false,
+   "name": "Cheer with One Hand Up",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.084,
+    0.0
+   ],
+   "seconds": 1.667,
+   "sub_category": "Interacting"
+  },
+  "cherish_pop_dance": {
+   "action_id": 68,
+   "category": "Dancing",
+   "loop": false,
+   "name": "Cherish Pop Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.632,
+    0.0
+   ],
+   "seconds": 15.667,
+   "sub_category": "Dancing"
+  },
+  "chest_pound_taunt": {
+   "action_id": 88,
+   "category": "Fighting",
+   "ground_m": 0.0222,
+   "loop": false,
+   "name": "Chest Pound Taunt",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.494,
+    0.0
+   ],
+   "seconds": 4.833,
+   "sub_category": "Transitioning"
+  },
+  "circle_crunch": {
+   "action_id": 322,
+   "category": "DailyActions",
+   "ground_m": 0.0263,
+   "loop": false,
+   "name": "Circle Crunch",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.054,
+    0.0
+   ],
+   "seconds": 2.333,
+   "sub_category": "WorkingOut"
+  },
+  "clapping_run": {
+   "action_id": 35,
+   "category": "BodyMovements",
+   "ground_m": 0.0156,
+   "loop": true,
+   "name": "Clapping Run",
+   "pack": "acting",
+   "root_travel_m": [
+    0.831,
+    0.0
+   ],
+   "seconds": 13.667,
+   "sub_category": "Acting"
+  },
+  "climb_attempt_and_fall": {
+   "action_id": 498,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Attempt and Fall",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.375,
+    0.375
+   ],
+   "seconds": 1.467,
+   "sub_category": "FallingFreely"
+  },
+  "climb_attempt_and_fall_1": {
+   "action_id": 499,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Attempt and Fall 1",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.019,
+    0.008
+   ],
+   "seconds": 0.8,
+   "sub_category": "FallingFreely"
+  },
+  "climb_attempt_and_fall_2": {
+   "action_id": 500,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Attempt and Fall 2",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.059,
+    0.025
+   ],
+   "seconds": 0.8,
+   "sub_category": "FallingFreely"
+  },
+  "climb_attempt_and_fall_3": {
+   "action_id": 487,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Attempt and Fall 3",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.784,
+    0.784
+   ],
+   "seconds": 4.267,
+   "sub_category": "FallingFreely"
+  },
+  "climb_attempt_and_fall_4": {
+   "action_id": 488,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Attempt and Fall 4",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.058,
+    0.005
+   ],
+   "seconds": 0.567,
+   "sub_category": "FallingFreely"
+  },
+  "climb_attempt_and_fall_5": {
+   "action_id": 489,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Attempt and Fall 5",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.091,
+    0.088
+   ],
+   "seconds": 1.167,
+   "sub_category": "FallingFreely"
+  },
+  "climb_left_with_both_limbs": {
+   "action_id": 439,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Left with Both Limbs",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.523,
+    0.523
+   ],
+   "seconds": 1.167,
+   "sub_category": "Climbing"
+  },
+  "climb_left_with_both_limbs_b": {
+   "action_id": 619,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Left with Both Limbs",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.136,
+    0.0
+   ],
+   "seconds": 1.167,
+   "sub_category": "Climbing"
+  },
+  "climb_right_with_both_limbs": {
+   "action_id": 440,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Right with Both Limbs",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.522,
+    0.522
+   ],
+   "seconds": 1.167,
+   "sub_category": "Climbing"
+  },
+  "climb_right_with_both_limbs_b": {
+   "action_id": 620,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Right with Both Limbs",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.137,
+    0.0
+   ],
+   "seconds": 1.167,
+   "sub_category": "Climbing"
+  },
+  "climb_stairs": {
+   "action_id": 441,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Stairs",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.386,
+    0.377
+   ],
+   "seconds": 2.933,
+   "sub_category": "Climbing"
+  },
+  "climb_up_rope": {
+   "action_id": 449,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climb Up Rope",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.219,
+    0.178
+   ],
+   "seconds": 2.567,
+   "sub_category": "Climbing"
+  },
+  "climbing_down_wall": {
+   "action_id": 497,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climbing Down Wall",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.307,
+    0.001
+   ],
+   "seconds": 2.0,
+   "sub_category": "Climbing"
+  },
+  "climbing_up_wall": {
+   "action_id": 444,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Climbing Up Wall",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.309,
+    0.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Climbing"
+  },
+  "collect_object": {
+   "action_id": 284,
+   "category": "DailyActions",
+   "ground_m": 0.0593,
+   "loop": false,
+   "name": "Collect Object",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.085,
+    0.0
+   ],
+   "seconds": 6.0,
+   "sub_category": "PickingUpItem"
+  },
+  "combat_idel": {
+   "action_id": 89,
+   "category": "Fighting",
+   "ground_m": 0.0289,
+   "loop": true,
+   "name": "Combat Idel",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.014,
+    0.0
+   ],
+   "seconds": 1.667,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "combat_idle_turn_left": {
+   "action_id": 575,
+   "category": "WalkAndRun",
+   "ground_m": 0.0201,
+   "loop": false,
+   "name": "Combat Idle Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.619,
+    0.619
+   ],
+   "seconds": 1.267,
+   "sub_category": "TurningAround"
+  },
+  "confident_strut": {
+   "action_id": 107,
+   "category": "WalkAndRun",
+   "ground_m": -0.0094,
+   "loop": true,
+   "name": "Confident Strut",
+   "pack": "walking",
+   "root_travel_m": [
+    0.017,
+    0.0
+   ],
+   "seconds": 2.667,
+   "sub_category": "Walking"
+  },
+  "confident_strut_b": {
+   "action_id": 621,
+   "category": "WalkAndRun",
+   "ground_m": -0.0105,
+   "loop": true,
+   "name": "Confident Strut",
+   "pack": "walking",
+   "root_travel_m": [
+    0.017,
+    0.0
+   ],
+   "seconds": 2.667,
+   "sub_category": "Walking"
+  },
+  "confused_scratch": {
+   "action_id": 36,
+   "category": "DailyActions",
+   "ground_m": 0.0245,
+   "loop": false,
+   "name": "Confused Scratch",
+   "pack": "idle",
+   "root_travel_m": [
+    0.202,
+    0.137
+   ],
+   "seconds": 11.5,
+   "sub_category": "Idle"
+  },
+  "cough_while_sleeping": {
+   "action_id": 264,
+   "category": "DailyActions",
+   "ground_m": 0.0451,
+   "loop": true,
+   "name": "Cough While Sleeping",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.011,
+    0.0
+   ],
+   "seconds": 1.667,
+   "sub_category": "Sleeping"
+  },
+  "counterstrike": {
+   "action_id": 90,
+   "category": "Fighting",
+   "ground_m": 0.0187,
+   "loop": false,
+   "name": "Counterstrike",
+   "pack": "punching",
+   "root_travel_m": [
+    1.536,
+    0.0
+   ],
+   "seconds": 6.5,
+   "sub_category": "Punching"
+  },
+  "cowboy_quick_draw_shooting": {
+   "action_id": 232,
+   "category": "Fighting",
+   "ground_m": 0.0217,
+   "loop": false,
+   "name": "Cowboy Quick Draw Shooting",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.089,
+    0.001
+   ],
+   "seconds": 7.3,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "crawl_and_look_back": {
+   "action_id": 340,
+   "category": "DailyActions",
+   "ground_m": -0.0619,
+   "loop": false,
+   "name": "Crawl and Look Back",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    3.468,
+    3.468
+   ],
+   "seconds": 6.9,
+   "sub_category": "LookingAround"
+  },
+  "crawl_backward": {
+   "action_id": 549,
+   "category": "WalkAndRun",
+   "ground_m": -0.0661,
+   "loop": true,
+   "name": "Crawl Backward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.372,
+    0.372
+   ],
+   "seconds": 0.967,
+   "sub_category": "Walking"
+  },
+  "crawl_backward_b": {
+   "action_id": 622,
+   "category": "WalkAndRun",
+   "ground_m": -0.0635,
+   "loop": true,
+   "name": "Crawl Backward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.239,
+    0.002
+   ],
+   "seconds": 0.967,
+   "sub_category": "Walking"
+  },
+  "crouch_and_push_forward": {
+   "action_id": 262,
+   "category": "DailyActions",
+   "ground_m": 0.0266,
+   "loop": false,
+   "name": "Crouch and Push Forward",
+   "pack": "pushing",
+   "root_travel_m": [
+    0.373,
+    0.328
+   ],
+   "seconds": 3.667,
+   "sub_category": "Pushing"
+  },
+  "crouch_and_step_back": {
+   "action_id": 404,
+   "category": "BodyMovements",
+   "ground_m": 0.0198,
+   "loop": false,
+   "name": "Crouch and Step Back",
+   "pack": "acting",
+   "root_travel_m": [
+    2.065,
+    2.065
+   ],
+   "seconds": 2.667,
+   "sub_category": "Acting"
+  },
+  "crouch_charge_and_throw": {
+   "action_id": 398,
+   "category": "BodyMovements",
+   "ground_m": 0.0312,
+   "loop": true,
+   "name": "Crouch Charge and Throw",
+   "pack": "acting",
+   "root_travel_m": [
+    0.368,
+    0.002
+   ],
+   "seconds": 7.667,
+   "sub_category": "Acting"
+  },
+  "crouch_pull_and_throw": {
+   "action_id": 239,
+   "category": "Fighting",
+   "ground_m": 0.0396,
+   "loop": false,
+   "name": "Crouch Pull and Throw",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.558,
+    0.519
+   ],
+   "seconds": 5.8,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "crouch_walk_left_with_gun": {
+   "action_id": 527,
+   "category": "WalkAndRun",
+   "ground_m": 0.0075,
+   "loop": true,
+   "name": "Crouch Walk Left with Gun",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.209,
+    1.209
+   ],
+   "seconds": 1.267,
+   "sub_category": "CrouchWalking"
+  },
+  "crouch_walk_left_with_torch": {
+   "action_id": 521,
+   "category": "WalkAndRun",
+   "ground_m": 0.0153,
+   "loop": true,
+   "name": "Crouch Walk Left with Torch",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.489,
+    1.489
+   ],
+   "seconds": 1.133,
+   "sub_category": "CrouchWalking"
+  },
+  "crouch_walk_left_with_torch_b": {
+   "action_id": 624,
+   "category": "WalkAndRun",
+   "ground_m": 0.0112,
+   "loop": true,
+   "name": "Crouch Walk Left with Torch",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    0.153,
+    0.008
+   ],
+   "seconds": 1.133,
+   "sub_category": "CrouchWalking"
+  },
+  "crouch_walk_right_with_torch": {
+   "action_id": 522,
+   "category": "WalkAndRun",
+   "ground_m": -0.0042,
+   "loop": true,
+   "name": "Crouch Walk Right with Torch",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.603,
+    1.603
+   ],
+   "seconds": 1.133,
+   "sub_category": "CrouchWalking"
+  },
+  "crouch_walk_right_with_torch_b": {
+   "action_id": 625,
+   "category": "WalkAndRun",
+   "ground_m": -0.0057,
+   "loop": true,
+   "name": "Crouch Walk Right with Torch",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    0.111,
+    0.01
+   ],
+   "seconds": 1.133,
+   "sub_category": "CrouchWalking"
+  },
+  "crouch_walk_with_torch": {
+   "action_id": 520,
+   "category": "WalkAndRun",
+   "ground_m": -0.0119,
+   "loop": true,
+   "name": "Crouch Walk with Torch",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.498,
+    1.498
+   ],
+   "seconds": 1.1,
+   "sub_category": "CrouchWalking"
+  },
+  "crouchlookaroundbow": {
+   "action_id": 258,
+   "category": "DailyActions",
+   "ground_m": 0.037,
+   "loop": false,
+   "name": "Crouchlookaroundbow",
+   "pack": "idle",
+   "root_travel_m": [
+    0.076,
+    0.0
+   ],
+   "seconds": 5.833,
+   "sub_category": "Idle"
+  },
+  "crystal_beads": {
+   "action_id": 69,
+   "category": "Dancing",
+   "ground_m": -0.0054,
+   "loop": false,
+   "name": "Crystal Beads",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.473,
+    0.0
+   ],
+   "seconds": 6.167,
+   "sub_category": "Dancing"
+  },
+  "dead": {
+   "action_id": 8,
+   "category": "Fighting",
+   "ground_m": -0.0161,
+   "loop": false,
+   "name": "Dead",
+   "pack": "dying",
+   "root_travel_m": [
+    0.668,
+    0.668
+   ],
+   "seconds": 2.967,
+   "sub_category": "Dying"
+  },
+  "denim_pop_dance": {
+   "action_id": 71,
+   "category": "Dancing",
+   "ground_m": 0.0063,
+   "loop": false,
+   "name": "Denim Pop Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.806,
+    0.0
+   ],
+   "seconds": 16.0,
+   "sub_category": "Dancing"
+  },
+  "depressed_full_turn_left": {
+   "action_id": 579,
+   "category": "WalkAndRun",
+   "ground_m": 0.0151,
+   "loop": false,
+   "name": "Depressed Full Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.433,
+    0.177
+   ],
+   "seconds": 8.8,
+   "sub_category": "TurningAround"
+  },
+  "diagonal_wall_run": {
+   "action_id": 445,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Diagonal Wall Run",
+   "pack": "climbing",
+   "root_travel_m": [
+    2.159,
+    2.159
+   ],
+   "seconds": 2.0,
+   "sub_category": "Climbing"
+  },
+  "discuss_while_moving": {
+   "action_id": 37,
+   "category": "DailyActions",
+   "ground_m": -0.0101,
+   "loop": false,
+   "name": "Discuss While Moving",
+   "pack": "interacting",
+   "root_travel_m": [
+    1.401,
+    1.393
+   ],
+   "seconds": 8.0,
+   "sub_category": "Interacting"
+  },
+  "dive_down_and_land": {
+   "action_id": 506,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Dive Down and Land",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    4.411,
+    4.411
+   ],
+   "seconds": 1.6,
+   "sub_category": "FallingFreely"
+  },
+  "dive_down_and_land_1": {
+   "action_id": 507,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Dive Down and Land 1",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.442,
+    0.442
+   ],
+   "seconds": 0.367,
+   "sub_category": "FallingFreely"
+  },
+  "dive_down_and_land_b": {
+   "action_id": 508,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Dive Down and Land",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.251,
+    0.251
+   ],
+   "seconds": 3.067,
+   "sub_category": "FallingFreely"
+  },
+  "dodge_and_counter": {
+   "action_id": 93,
+   "category": "Fighting",
+   "ground_m": 0.0273,
+   "loop": false,
+   "name": "Dodge and Counter",
+   "pack": "punching",
+   "root_travel_m": [
+    1.305,
+    1.264
+   ],
+   "seconds": 9.333,
+   "sub_category": "Punching"
+  },
+  "dont_you_dare": {
+   "action_id": 72,
+   "category": "Dancing",
+   "ground_m": 0.0252,
+   "loop": false,
+   "name": "Dont You Dare",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.249,
+    0.0
+   ],
+   "seconds": 6.0,
+   "sub_category": "Dancing"
+  },
+  "double_blade_spin": {
+   "action_id": 91,
+   "category": "Fighting",
+   "ground_m": 0.0057,
+   "loop": false,
+   "name": "Double Blade Spin",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    2.004,
+    1.978
+   ],
+   "seconds": 5.667,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "double_combo_attack": {
+   "action_id": 92,
+   "category": "Fighting",
+   "ground_m": -0.0096,
+   "loop": false,
+   "name": "Double Combo Attack",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.311,
+    1.268
+   ],
+   "seconds": 2.833,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "double_kick_forward": {
+   "action_id": 414,
+   "category": "BodyMovements",
+   "ground_m": -0.0252,
+   "loop": false,
+   "name": "Double Kick Forward.",
+   "pack": "acting",
+   "root_travel_m": [
+    1.391,
+    1.389
+   ],
+   "seconds": 2.567,
+   "sub_category": "Acting"
+  },
+  "dozing_elderly": {
+   "action_id": 38,
+   "category": "DailyActions",
+   "ground_m": 0.039,
+   "loop": true,
+   "name": "Dozing Elderly",
+   "pack": "idle",
+   "root_travel_m": [
+    0.005,
+    0.0
+   ],
+   "seconds": 10.833,
+   "sub_category": "Idle"
+  },
+  "draw_and_shoot_from_back": {
+   "action_id": 222,
+   "category": "Fighting",
+   "ground_m": 0.0245,
+   "loop": false,
+   "name": "Draw and Shoot from Back",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.074,
+    0.0
+   ],
+   "seconds": 7.833,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "draw_and_shoot_from_back_1": {
+   "action_id": 223,
+   "category": "Fighting",
+   "ground_m": 0.025,
+   "loop": false,
+   "name": "Draw and Shoot from Back 1",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.074,
+    0.0
+   ],
+   "seconds": 7.833,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "draw_and_shoot_from_back_2": {
+   "action_id": 229,
+   "category": "Fighting",
+   "ground_m": 0.0245,
+   "loop": false,
+   "name": "Draw and Shoot from Back 2",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.071,
+    0.0
+   ],
+   "seconds": 5.0,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "draw_and_shoot_left": {
+   "action_id": 236,
+   "category": "Fighting",
+   "ground_m": 0.027,
+   "loop": false,
+   "name": "Draw and Shoot Left",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.04,
+    0.0
+   ],
+   "seconds": 5.333,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "dying_backwards": {
+   "action_id": 189,
+   "category": "Fighting",
+   "ground_m": 0.0357,
+   "loop": false,
+   "name": "Dying Backwards",
+   "pack": "dying",
+   "root_travel_m": [
+    0.852,
+    0.805
+   ],
+   "seconds": 2.2,
+   "sub_category": "Dying"
+  },
+  "elbow_strike": {
+   "action_id": 212,
+   "category": "Fighting",
+   "ground_m": -0.0249,
+   "loop": false,
+   "name": "Elbow Strike",
+   "pack": "punching",
+   "root_travel_m": [
+    0.175,
+    0.0
+   ],
+   "seconds": 2.467,
+   "sub_category": "Punching"
+  },
+  "elderly_shaky_walk": {
+   "action_id": 553,
+   "category": "WalkAndRun",
+   "ground_m": 0.0059,
+   "loop": true,
+   "name": "Elderly Shaky Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.551,
+    0.551
+   ],
+   "seconds": 2.833,
+   "sub_category": "Walking"
+  },
+  "elderly_shaky_walk_b": {
+   "action_id": 626,
+   "category": "WalkAndRun",
+   "ground_m": 0.0059,
+   "loop": true,
+   "name": "Elderly Shaky Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.133,
+    0.003
+   ],
+   "seconds": 2.833,
+   "sub_category": "Walking"
+  },
+  "electrocuted_fall": {
+   "action_id": 181,
+   "category": "Fighting",
+   "ground_m": -0.0395,
+   "loop": false,
+   "name": "Electrocuted Fall",
+   "pack": "dying",
+   "root_travel_m": [
+    1.065,
+    1.042
+   ],
+   "seconds": 6.333,
+   "sub_category": "Dying"
+  },
+  "electrocution_reaction": {
+   "action_id": 172,
+   "category": "Fighting",
+   "ground_m": 0.0242,
+   "loop": false,
+   "name": "Electrocution Reaction",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.164,
+    0.11
+   ],
+   "seconds": 4.667,
+   "sub_category": "GettingHit"
+  },
+  "excited_walk_female": {
+   "action_id": 39,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Excited Walk Female",
+   "pack": "acting",
+   "root_travel_m": [
+    0.372,
+    0.001
+   ],
+   "seconds": 9.733,
+   "sub_category": "Acting"
+  },
+  "excited_walk_male": {
+   "action_id": 40,
+   "category": "BodyMovements",
+   "ground_m": -0.0031,
+   "loop": true,
+   "name": "Excited Walk Male",
+   "pack": "acting",
+   "root_travel_m": [
+    0.756,
+    0.0
+   ],
+   "seconds": 10.667,
+   "sub_category": "Acting"
+  },
+  "face_punch_reaction": {
+   "action_id": 174,
+   "category": "Fighting",
+   "ground_m": 0.0243,
+   "loop": false,
+   "name": "Face Punch Reaction",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.206,
+    0.0
+   ],
+   "seconds": 2.833,
+   "sub_category": "GettingHit"
+  },
+  "face_punch_reaction_1": {
+   "action_id": 175,
+   "category": "Fighting",
+   "ground_m": 0.0118,
+   "loop": false,
+   "name": "Face Punch Reaction 1",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.18,
+    0.0
+   ],
+   "seconds": 4.5,
+   "sub_category": "GettingHit"
+  },
+  "face_punch_reaction_2": {
+   "action_id": 176,
+   "category": "Fighting",
+   "ground_m": -0.0229,
+   "loop": false,
+   "name": "Face Punch Reaction 2",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.595,
+    0.0
+   ],
+   "seconds": 5.6,
+   "sub_category": "GettingHit"
+  },
+  "fall_1": {
+   "action_id": 502,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Fall 1",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.035,
+    0.0
+   ],
+   "seconds": 4.5,
+   "sub_category": "FallingFreely"
+  },
+  "fall_2": {
+   "action_id": 503,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Fall 2",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.001,
+    0.0
+   ],
+   "seconds": 0.667,
+   "sub_category": "FallingFreely"
+  },
+  "fall_3": {
+   "action_id": 504,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Fall 3",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.438,
+    0.346
+   ],
+   "seconds": 1.3,
+   "sub_category": "FallingFreely"
+  },
+  "fall_4": {
+   "action_id": 505,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Fall 4",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    0.843,
+    0.807
+   ],
+   "seconds": 4.033,
+   "sub_category": "FallingFreely"
+  },
+  "fall_dead_from_abdominal_injury": {
+   "action_id": 188,
+   "category": "Fighting",
+   "ground_m": -0.0299,
+   "loop": false,
+   "name": "Fall Dead from Abdominal Injury",
+   "pack": "dying",
+   "root_travel_m": [
+    1.123,
+    1.06
+   ],
+   "seconds": 3.5,
+   "sub_category": "Dying"
+  },
+  "fall_down": {
+   "action_id": 490,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Fall Down",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    2.254,
+    2.254
+   ],
+   "seconds": 4.667,
+   "sub_category": "HangingfromLedge"
+  },
+  "fall_from_bar": {
+   "action_id": 491,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Fall from Bar",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.462,
+    0.42
+   ],
+   "seconds": 1.333,
+   "sub_category": "HangingfromLedge"
+  },
+  "falling_down": {
+   "action_id": 366,
+   "category": "DailyActions",
+   "ground_m": 0.0143,
+   "loop": false,
+   "name": "Falling Down",
+   "pack": "transitioning",
+   "root_travel_m": [
+    1.005,
+    0.896
+   ],
+   "seconds": 2.267,
+   "sub_category": "Transitioning"
+  },
+  "fast_ladder_climb": {
+   "action_id": 434,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Fast Ladder Climb",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.106,
+    0.025
+   ],
+   "seconds": 0.733,
+   "sub_category": "Climbing"
+  },
+  "fast_lightning": {
+   "action_id": 73,
+   "category": "Dancing",
+   "ground_m": 0.0043,
+   "loop": false,
+   "name": "Fast Lightning",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.24,
+    0.0
+   ],
+   "seconds": 10.833,
+   "sub_category": "Dancing"
+  },
+  "fast_stair_climb": {
+   "action_id": 442,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Fast Stair Climb",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.098,
+    0.025
+   ],
+   "seconds": 0.733,
+   "sub_category": "Climbing"
+  },
+  "female_bend_over_pick_up_inspect": {
+   "action_id": 281,
+   "category": "DailyActions",
+   "ground_m": 0.0084,
+   "loop": false,
+   "name": "Female Bend Over Pick Up Inspect",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.254,
+    0.015
+   ],
+   "seconds": 3.833,
+   "sub_category": "PickingUpItem"
+  },
+  "female_bow_charge_left_hand": {
+   "action_id": 514,
+   "category": "WalkAndRun",
+   "ground_m": 0.0078,
+   "loop": true,
+   "name": "Female Bow Charge Left Hand",
+   "pack": "running",
+   "root_travel_m": [
+    2.291,
+    2.291
+   ],
+   "seconds": 0.5,
+   "sub_category": "Running"
+  },
+  "female_bow_charge_left_hand_b": {
+   "action_id": 627,
+   "category": "WalkAndRun",
+   "ground_m": 0.0085,
+   "loop": true,
+   "name": "Female Bow Charge Left Hand",
+   "pack": "running",
+   "root_travel_m": [
+    0.055,
+    0.0
+   ],
+   "seconds": 0.5,
+   "sub_category": "Running"
+  },
+  "female_crouch_pick_fruit_basket_stand": {
+   "action_id": 277,
+   "category": "DailyActions",
+   "ground_m": 0.0148,
+   "loop": false,
+   "name": "Female Crouch Pick Fruit Basket Stand",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.3,
+    0.001
+   ],
+   "seconds": 7.1,
+   "sub_category": "PickingUpItem"
+  },
+  "female_crouch_pick_gun_point_forward": {
+   "action_id": 279,
+   "category": "DailyActions",
+   "ground_m": 0.0181,
+   "loop": false,
+   "name": "Female Crouch Pick Gun Point Forward",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.705,
+    0.686
+   ],
+   "seconds": 2.433,
+   "sub_category": "PickingUpItem"
+  },
+  "female_crouch_pick_throw_forward": {
+   "action_id": 280,
+   "category": "DailyActions",
+   "ground_m": 0.0368,
+   "loop": false,
+   "name": "Female Crouch Pick Throw Forward",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.495,
+    0.001
+   ],
+   "seconds": 4.867,
+   "sub_category": "PickingUpItem"
+  },
+  "female_crouch_pick_up_place_side": {
+   "action_id": 274,
+   "category": "DailyActions",
+   "ground_m": 0.035,
+   "loop": false,
+   "name": "Female Crouch Pick Up Place Side",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.148,
+    0.04
+   ],
+   "seconds": 9.533,
+   "sub_category": "PickingUpItem"
+  },
+  "female_head_down_charge": {
+   "action_id": 513,
+   "category": "WalkAndRun",
+   "ground_m": -0.0116,
+   "loop": true,
+   "name": "Female Head-down Charge",
+   "pack": "running",
+   "root_travel_m": [
+    2.715,
+    2.715
+   ],
+   "seconds": 0.5,
+   "sub_category": "Running"
+  },
+  "female_run_forward_pick_up_right": {
+   "action_id": 275,
+   "category": "DailyActions",
+   "ground_m": -0.0065,
+   "loop": false,
+   "name": "Female Run Forward Pick Up Right",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    4.903,
+    4.903
+   ],
+   "seconds": 1.2,
+   "sub_category": "PickingUpItem"
+  },
+  "female_stand_pick_fruit_basket": {
+   "action_id": 278,
+   "category": "DailyActions",
+   "ground_m": 0.0288,
+   "loop": false,
+   "name": "Female Stand Pick Fruit Basket",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.035,
+    0.0
+   ],
+   "seconds": 6.167,
+   "sub_category": "PickingUpItem"
+  },
+  "female_throwing_stance_charge": {
+   "action_id": 515,
+   "category": "WalkAndRun",
+   "ground_m": 0.0196,
+   "loop": true,
+   "name": "Female Throwing Stance Charge",
+   "pack": "running",
+   "root_travel_m": [
+    2.713,
+    2.713
+   ],
+   "seconds": 0.533,
+   "sub_category": "Running"
+  },
+  "female_throwing_stance_charge_b": {
+   "action_id": 628,
+   "category": "WalkAndRun",
+   "ground_m": 0.0252,
+   "loop": true,
+   "name": "Female Throwing Stance Charge",
+   "pack": "running",
+   "root_travel_m": [
+    0.065,
+    0.01
+   ],
+   "seconds": 0.533,
+   "sub_category": "Running"
+  },
+  "female_walk_pick_put_in_pocket": {
+   "action_id": 282,
+   "category": "DailyActions",
+   "ground_m": 0.0205,
+   "loop": false,
+   "name": "Female Walk Pick Put in Pocket",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    1.202,
+    1.072
+   ],
+   "seconds": 9.5,
+   "sub_category": "PickingUpItem"
+  },
+  "finger_wag_no": {
+   "action_id": 409,
+   "category": "BodyMovements",
+   "ground_m": 0.0292,
+   "loop": false,
+   "name": "Finger Wag No",
+   "pack": "acting",
+   "root_travel_m": [
+    0.136,
+    0.0
+   ],
+   "seconds": 5.0,
+   "sub_category": "Acting"
+  },
+  "flirty_strut": {
+   "action_id": 108,
+   "category": "WalkAndRun",
+   "ground_m": -0.0077,
+   "loop": true,
+   "name": "Flirty Strut",
+   "pack": "walking",
+   "root_travel_m": [
+    0.05,
+    0.001
+   ],
+   "seconds": 3.2,
+   "sub_category": "Walking"
+  },
+  "flying_fist_kick": {
+   "action_id": 94,
+   "category": "Fighting",
+   "ground_m": 0.0058,
+   "loop": false,
+   "name": "Flying Fist Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    2.137,
+    2.136
+   ],
+   "seconds": 4.667,
+   "sub_category": "Punching"
+  },
+  "formal_bow": {
+   "action_id": 41,
+   "category": "DailyActions",
+   "ground_m": 0.0292,
+   "loop": false,
+   "name": "Formal Bow",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.197,
+    0.0
+   ],
+   "seconds": 7.667,
+   "sub_category": "Interacting"
+  },
+  "forward_reload_subtle": {
+   "action_id": 169,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Forward Reload (subtle)",
+   "pack": "transitioning",
+   "root_travel_m": [
+    3.552,
+    3.552
+   ],
+   "seconds": 3.667,
+   "sub_category": "Transitioning"
+  },
+  "forward_roll_and_fire": {
+   "action_id": 235,
+   "category": "Fighting",
+   "ground_m": -0.0226,
+   "loop": false,
+   "name": "Forward Roll and Fire",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    2.665,
+    2.664
+   ],
+   "seconds": 3.333,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "forwardleft_run_fight": {
+   "action_id": 9,
+   "category": "Fighting",
+   "ground_m": 0.0214,
+   "loop": true,
+   "name": "ForwardLeft Run Fight",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.024,
+    0.003
+   ],
+   "seconds": 0.567,
+   "sub_category": "Transitioning"
+  },
+  "forwardleft_run_fight_b": {
+   "action_id": 630,
+   "category": "Fighting",
+   "ground_m": 0.0194,
+   "loop": true,
+   "name": "ForwardLeft Run Fight",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.024,
+    0.003
+   ],
+   "seconds": 0.567,
+   "sub_category": "Transitioning"
+  },
+  "forwardright_run_fight": {
+   "action_id": 10,
+   "category": "Fighting",
+   "ground_m": 0.02,
+   "loop": true,
+   "name": "ForwardRight Run Fight",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.048,
+    0.007
+   ],
+   "seconds": 0.567,
+   "sub_category": "Transitioning"
+  },
+  "forwardright_run_fight_b": {
+   "action_id": 631,
+   "category": "Fighting",
+   "ground_m": 0.0181,
+   "loop": true,
+   "name": "ForwardRight Run Fight",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.046,
+    0.007
+   ],
+   "seconds": 0.567,
+   "sub_category": "Transitioning"
+  },
+  "frankenstein_walk": {
+   "action_id": 112,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Frankenstein Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.057,
+    0.001
+   ],
+   "seconds": 4.1,
+   "sub_category": "Walking"
+  },
+  "frustrated_turn_right": {
+   "action_id": 588,
+   "category": "WalkAndRun",
+   "ground_m": 0.0172,
+   "loop": false,
+   "name": "Frustrated Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.096,
+    0.096
+   ],
+   "seconds": 1.2,
+   "sub_category": "TurningAround"
+  },
+  "funky_walk": {
+   "action_id": 554,
+   "category": "WalkAndRun",
+   "ground_m": -0.0142,
+   "loop": true,
+   "name": "Funky Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    2.271,
+    2.271
+   ],
+   "seconds": 1.867,
+   "sub_category": "Walking"
+  },
+  "funny_dancing_1": {
+   "action_id": 22,
+   "category": "Dancing",
+   "ground_m": 0.0165,
+   "loop": false,
+   "name": "Funny Dancing 1",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.331,
+    0.194
+   ],
+   "seconds": 7.733,
+   "sub_category": "Dancing"
+  },
+  "funny_dancing_2": {
+   "action_id": 23,
+   "category": "Dancing",
+   "ground_m": -0.0031,
+   "loop": false,
+   "name": "Funny Dancing 2",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.163,
+    0.0
+   ],
+   "seconds": 7.5,
+   "sub_category": "Dancing"
+  },
+  "funny_dancing_3": {
+   "action_id": 24,
+   "category": "Dancing",
+   "loop": false,
+   "name": "Funny Dancing 3",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.26,
+    0.004
+   ],
+   "seconds": 8.0,
+   "sub_category": "Dancing"
+  },
+  "gangnam_groove": {
+   "action_id": 74,
+   "category": "Dancing",
+   "ground_m": 0.011,
+   "loop": false,
+   "name": "Gangnam Groove",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.308,
+    0.004
+   ],
+   "seconds": 10.133,
+   "sub_category": "Dancing"
+  },
+  "gentlemans_bow": {
+   "action_id": 42,
+   "category": "DailyActions",
+   "ground_m": 0.0057,
+   "loop": false,
+   "name": "Gentlemans Bow",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.237,
+    0.001
+   ],
+   "seconds": 7.267,
+   "sub_category": "Interacting"
+  },
+  "gesture_with_hand_on_gun": {
+   "action_id": 292,
+   "category": "DailyActions",
+   "ground_m": 0.0124,
+   "loop": false,
+   "name": "Gesture with Hand on Gun",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.015,
+    0.0
+   ],
+   "seconds": 6.167,
+   "sub_category": "Interacting"
+  },
+  "golf_drive": {
+   "action_id": 323,
+   "category": "DailyActions",
+   "ground_m": -0.0144,
+   "loop": false,
+   "name": "Golf Drive",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.188,
+    0.162
+   ],
+   "seconds": 3.067,
+   "sub_category": "WorkingOut"
+  },
+  "grab_bar_and_swing_forward": {
+   "action_id": 495,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Grab Bar and Swing Forward",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    5.161,
+    5.161
+   ],
+   "seconds": 2.467,
+   "sub_category": "HangingfromLedge"
+  },
+  "grab_wall_midair_idle": {
+   "action_id": 482,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Grab Wall Midair Idle",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    1.053,
+    1.053
+   ],
+   "seconds": 2.0,
+   "sub_category": "HangingfromLedge"
+  },
+  "grip_and_throw_down": {
+   "action_id": 389,
+   "category": "BodyMovements",
+   "ground_m": 0.0349,
+   "loop": false,
+   "name": "Grip and Throw Down",
+   "pack": "acting",
+   "root_travel_m": [
+    0.165,
+    0.13
+   ],
+   "seconds": 4.667,
+   "sub_category": "Acting"
+  },
+  "groan_holding_stomach_in_sleep": {
+   "action_id": 265,
+   "category": "DailyActions",
+   "ground_m": 0.0473,
+   "loop": true,
+   "name": "Groan Holding Stomach in Sleep",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.029,
+    0.0
+   ],
+   "seconds": 2.167,
+   "sub_category": "Sleeping"
+  },
+  "groovy_walk": {
+   "action_id": 109,
+   "category": "BodyMovements",
+   "ground_m": -0.0173,
+   "loop": true,
+   "name": "Groovy Walk",
+   "pack": "acting",
+   "root_travel_m": [
+    3.412,
+    3.412
+   ],
+   "seconds": 4.967,
+   "sub_category": "Acting"
+  },
+  "ground_flip_and_sweep_up": {
+   "action_id": 392,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Ground Flip and Sweep Up",
+   "pack": "acting",
+   "root_travel_m": [
+    4.494,
+    4.479
+   ],
+   "seconds": 4.0,
+   "sub_category": "Acting"
+  },
+  "gun_hold_left_turn": {
+   "action_id": 95,
+   "category": "Fighting",
+   "ground_m": 0.0281,
+   "loop": false,
+   "name": "Gun Hold Left Turn",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.796,
+    0.796
+   ],
+   "seconds": 3.667,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "gunshot_reaction": {
+   "action_id": 177,
+   "category": "Fighting",
+   "ground_m": 0.0208,
+   "loop": false,
+   "name": "Gunshot Reaction",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.105,
+    0.099
+   ],
+   "seconds": 3.0,
+   "sub_category": "GettingHit"
+  },
+  "half_squat_with_thumb_up": {
+   "action_id": 387,
+   "category": "BodyMovements",
+   "ground_m": 0.0232,
+   "loop": false,
+   "name": "Half Squat with Thumb Up",
+   "pack": "acting",
+   "root_travel_m": [
+    0.451,
+    0.002
+   ],
+   "seconds": 3.7,
+   "sub_category": "Acting"
+  },
+  "hand_on_hip_gesture": {
+   "action_id": 315,
+   "category": "DailyActions",
+   "ground_m": 0.0331,
+   "loop": false,
+   "name": "Hand on Hip Gesture",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.145,
+    0.0
+   ],
+   "seconds": 5.0,
+   "sub_category": "Interacting"
+  },
+  "handbag_walk": {
+   "action_id": 43,
+   "category": "BodyMovements",
+   "ground_m": 0.0033,
+   "loop": true,
+   "name": "Handbag Walk",
+   "pack": "acting",
+   "root_travel_m": [
+    0.011,
+    0.001
+   ],
+   "seconds": 3.667,
+   "sub_category": "Acting"
+  },
+  "handstand_flip": {
+   "action_id": 375,
+   "category": "BodyMovements",
+   "ground_m": 0.0051,
+   "loop": false,
+   "name": "Handstand Flip",
+   "pack": "acting",
+   "root_travel_m": [
+    1.596,
+    1.046
+   ],
+   "seconds": 3.3,
+   "sub_category": "Acting"
+  },
+  "hang_and_climb_left": {
+   "action_id": 446,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Hang and Climb Left",
+   "pack": "climbing",
+   "root_travel_m": [
+    1.065,
+    0.792
+   ],
+   "seconds": 2.067,
+   "sub_category": "Climbing"
+  },
+  "hang_and_climb_rght": {
+   "action_id": 447,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Hang and Climb Rght",
+   "pack": "climbing",
+   "root_travel_m": [
+    1.065,
+    0.792
+   ],
+   "seconds": 2.067,
+   "sub_category": "Climbing"
+  },
+  "hang_and_push_with_foot": {
+   "action_id": 476,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Hang and Push with Foot",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.37,
+    0.194
+   ],
+   "seconds": 1.133,
+   "sub_category": "HangingfromLedge"
+  },
+  "happy_jump_female": {
+   "action_id": 44,
+   "category": "BodyMovements",
+   "ground_m": 0.0135,
+   "loop": false,
+   "name": "Happy Jump Female",
+   "pack": "acting",
+   "root_travel_m": [
+    0.277,
+    0.0
+   ],
+   "seconds": 9.833,
+   "sub_category": "Acting"
+  },
+  "happy_jump_male": {
+   "action_id": 61,
+   "category": "BodyMovements",
+   "ground_m": 0.013,
+   "loop": false,
+   "name": "Happy Jump Male",
+   "pack": "acting",
+   "root_travel_m": [
+    0.27,
+    0.0
+   ],
+   "seconds": 9.833,
+   "sub_category": "Acting"
+  },
+  "happy_sway_standing": {
+   "action_id": 415,
+   "category": "BodyMovements",
+   "ground_m": 0.0283,
+   "loop": false,
+   "name": "Happy Sway Standing",
+   "pack": "acting",
+   "root_travel_m": [
+    0.209,
+    0.0
+   ],
+   "seconds": 10.0,
+   "sub_category": "Acting"
+  },
+  "head_hold_in_pain": {
+   "action_id": 391,
+   "category": "BodyMovements",
+   "ground_m": 0.0271,
+   "loop": false,
+   "name": "Head Hold in Pain",
+   "pack": "acting",
+   "root_travel_m": [
+    0.118,
+    0.008
+   ],
+   "seconds": 3.7,
+   "sub_category": "Acting"
+  },
+  "headache_relief": {
+   "action_id": 316,
+   "category": "DailyActions",
+   "ground_m": 0.0344,
+   "loop": false,
+   "name": "Headache Relief",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.072,
+    0.043
+   ],
+   "seconds": 4.833,
+   "sub_category": "Interacting"
+  },
+  "heavy_hammer_swing": {
+   "action_id": 128,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Heavy Hammer Swing",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.117,
+    0.117
+   ],
+   "seconds": 1.833,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "hello_run": {
+   "action_id": 110,
+   "category": "WalkAndRun",
+   "ground_m": 0.0074,
+   "loop": true,
+   "name": "Hello Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.029,
+    0.001
+   ],
+   "seconds": 2.433,
+   "sub_category": "Running"
+  },
+  "hello_run_b": {
+   "action_id": 636,
+   "category": "WalkAndRun",
+   "ground_m": 0.0081,
+   "loop": true,
+   "name": "Hello Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.028,
+    0.001
+   ],
+   "seconds": 2.433,
+   "sub_category": "Running"
+  },
+  "high_kick": {
+   "action_id": 215,
+   "category": "Fighting",
+   "ground_m": 0.0187,
+   "loop": false,
+   "name": "High Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    1.155,
+    1.151
+   ],
+   "seconds": 2.033,
+   "sub_category": "Punching"
+  },
+  "hip_hop_dance": {
+   "action_id": 591,
+   "category": "Dancing",
+   "ground_m": 0.0385,
+   "loop": false,
+   "name": "Hip Hop Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.117,
+    0.007
+   ],
+   "seconds": 3.333,
+   "sub_category": "Dancing"
+  },
+  "hip_hop_dance_1": {
+   "action_id": 592,
+   "category": "Dancing",
+   "ground_m": 0.0385,
+   "loop": false,
+   "name": "Hip Hop Dance 1",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.117,
+    0.007
+   ],
+   "seconds": 3.333,
+   "sub_category": "Dancing"
+  },
+  "hip_hop_dance_2": {
+   "action_id": 593,
+   "category": "Dancing",
+   "loop": false,
+   "name": "Hip Hop Dance 2",
+   "pack": "dancing",
+   "root_travel_m": [
+    1.311,
+    1.311
+   ],
+   "seconds": 6.1,
+   "sub_category": "Dancing"
+  },
+  "hip_hop_dance_3": {
+   "action_id": 594,
+   "category": "Dancing",
+   "ground_m": 0.0059,
+   "loop": false,
+   "name": "Hip Hop Dance 3",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.142,
+    0.007
+   ],
+   "seconds": 4.7,
+   "sub_category": "Dancing"
+  },
+  "hip_hop_dance_b": {
+   "action_id": 597,
+   "category": "Dancing",
+   "ground_m": -0.0035,
+   "loop": false,
+   "name": "Hip Hop Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    1.278,
+    1.275
+   ],
+   "seconds": 4.867,
+   "sub_category": "Dancing"
+  },
+  "hit_in_back_while_running": {
+   "action_id": 416,
+   "category": "BodyMovements",
+   "ground_m": -0.0237,
+   "loop": false,
+   "name": "Hit in Back While Running",
+   "pack": "acting",
+   "root_travel_m": [
+    3.963,
+    3.963
+   ],
+   "seconds": 2.5,
+   "sub_category": "Acting"
+  },
+  "hit_reaction": {
+   "action_id": 178,
+   "category": "Fighting",
+   "ground_m": 0.0297,
+   "loop": false,
+   "name": "Hit Reaction",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.993,
+    0.993
+   ],
+   "seconds": 1.633,
+   "sub_category": "GettingHit"
+  },
+  "hit_reaction_1": {
+   "action_id": 179,
+   "category": "Fighting",
+   "ground_m": 0.0328,
+   "loop": false,
+   "name": "Hit Reaction 1",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.1,
+    0.0
+   ],
+   "seconds": 1.2,
+   "sub_category": "GettingHit"
+  },
+  "hit_reaction_to_waist": {
+   "action_id": 171,
+   "category": "Fighting",
+   "ground_m": 0.0294,
+   "loop": false,
+   "name": "Hit Reaction to Waist",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.185,
+    0.0
+   ],
+   "seconds": 1.633,
+   "sub_category": "Transitioning"
+  },
+  "hit_reaction_with_bow": {
+   "action_id": 150,
+   "category": "Fighting",
+   "ground_m": 0.0267,
+   "loop": false,
+   "name": "Hit Reaction with Bow",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.084,
+    0.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Blocking"
+  },
+  "hop_with_arms_raised": {
+   "action_id": 417,
+   "category": "BodyMovements",
+   "ground_m": 0.0163,
+   "loop": false,
+   "name": "Hop with Arms Raised",
+   "pack": "acting",
+   "root_travel_m": [
+    0.096,
+    0.001
+   ],
+   "seconds": 2.333,
+   "sub_category": "Acting"
+  },
+  "hot_walk": {
+   "action_id": 106,
+   "category": "WalkAndRun",
+   "ground_m": -0.0187,
+   "loop": true,
+   "name": "Hot walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.084,
+    0.003
+   ],
+   "seconds": 5.733,
+   "sub_category": "Walking"
+  },
+  "idle": {
+   "action_id": 0,
+   "category": "DailyActions",
+   "ground_m": 0.0033,
+   "loop": true,
+   "name": "Idle",
+   "pack": "idle",
+   "root_travel_m": [
+    0.026,
+    0.0
+   ],
+   "seconds": 4.0,
+   "sub_category": "Idle"
+  },
+  "idle_1": {
+   "action_id": 11,
+   "category": "DailyActions",
+   "loop": true,
+   "name": "Idle 1",
+   "pack": "idle",
+   "root_travel_m": [
+    0.003,
+    0.0
+   ],
+   "seconds": 1.867,
+   "sub_category": "Idle"
+  },
+  "idle_10": {
+   "action_id": 250,
+   "category": "DailyActions",
+   "ground_m": 0.0307,
+   "loop": true,
+   "name": "Idle 10",
+   "pack": "idle",
+   "root_travel_m": [
+    0.056,
+    0.0
+   ],
+   "seconds": 3.667,
+   "sub_category": "Idle"
+  },
+  "idle_11": {
+   "action_id": 251,
+   "category": "DailyActions",
+   "ground_m": 0.0282,
+   "loop": true,
+   "name": "Idle 11",
+   "pack": "idle",
+   "root_travel_m": [
+    0.013,
+    0.0
+   ],
+   "seconds": 1.867,
+   "sub_category": "Idle"
+  },
+  "idle_12": {
+   "action_id": 252,
+   "category": "DailyActions",
+   "ground_m": 0.0355,
+   "loop": true,
+   "name": "Idle 12",
+   "pack": "idle",
+   "root_travel_m": [
+    0.007,
+    0.0
+   ],
+   "seconds": 6.0,
+   "sub_category": "Idle"
+  },
+  "idle_13": {
+   "action_id": 253,
+   "category": "DailyActions",
+   "ground_m": 0.0237,
+   "loop": true,
+   "name": "Idle 13",
+   "pack": "idle",
+   "root_travel_m": [
+    0.13,
+    0.003
+   ],
+   "seconds": 11.367,
+   "sub_category": "Idle"
+  },
+  "idle_14": {
+   "action_id": 254,
+   "category": "DailyActions",
+   "ground_m": 0.0217,
+   "loop": true,
+   "name": "Idle 14",
+   "pack": "idle",
+   "root_travel_m": [
+    0.299,
+    0.0
+   ],
+   "seconds": 7.5,
+   "sub_category": "Idle"
+  },
+  "idle_15": {
+   "action_id": 599,
+   "category": "DailyActions",
+   "ground_m": 0.0277,
+   "loop": true,
+   "name": "Idle 15",
+   "pack": "idle",
+   "root_travel_m": [
+    0.155,
+    0.0
+   ],
+   "seconds": 7.0,
+   "sub_category": "Idle"
+  },
+  "idle_2": {
+   "action_id": 12,
+   "category": "DailyActions",
+   "ground_m": 0.0091,
+   "loop": true,
+   "name": "Idle 2",
+   "pack": "idle",
+   "root_travel_m": [
+    0.075,
+    0.0
+   ],
+   "seconds": 4.267,
+   "sub_category": "Idle"
+  },
+  "idle_3": {
+   "action_id": 243,
+   "category": "DailyActions",
+   "ground_m": 0.0279,
+   "loop": true,
+   "name": "Idle 3",
+   "pack": "idle",
+   "root_travel_m": [
+    0.053,
+    0.0
+   ],
+   "seconds": 9.967,
+   "sub_category": "Idle"
+  },
+  "idle_4": {
+   "action_id": 244,
+   "category": "DailyActions",
+   "ground_m": 0.0315,
+   "loop": true,
+   "name": "Idle 4",
+   "pack": "idle",
+   "root_travel_m": [
+    0.107,
+    0.0
+   ],
+   "seconds": 13.967,
+   "sub_category": "Idle"
+  },
+  "idle_5": {
+   "action_id": 245,
+   "category": "DailyActions",
+   "ground_m": 0.0334,
+   "loop": true,
+   "name": "Idle 5",
+   "pack": "idle",
+   "root_travel_m": [
+    0.018,
+    0.0
+   ],
+   "seconds": 1.833,
+   "sub_category": "Idle"
+  },
+  "idle_6": {
+   "action_id": 246,
+   "category": "DailyActions",
+   "ground_m": 0.0297,
+   "loop": true,
+   "name": "Idle 6",
+   "pack": "idle",
+   "root_travel_m": [
+    0.047,
+    0.0
+   ],
+   "seconds": 7.367,
+   "sub_category": "Idle"
+  },
+  "idle_7": {
+   "action_id": 247,
+   "category": "DailyActions",
+   "ground_m": 0.0269,
+   "loop": true,
+   "name": "Idle 7",
+   "pack": "idle",
+   "root_travel_m": [
+    0.018,
+    0.0
+   ],
+   "seconds": 8.733,
+   "sub_category": "Idle"
+  },
+  "idle_8": {
+   "action_id": 248,
+   "category": "DailyActions",
+   "ground_m": 0.0271,
+   "loop": true,
+   "name": "Idle 8",
+   "pack": "idle",
+   "root_travel_m": [
+    0.021,
+    0.0
+   ],
+   "seconds": 8.0,
+   "sub_category": "Idle"
+  },
+  "idle_9": {
+   "action_id": 249,
+   "category": "DailyActions",
+   "ground_m": 0.0323,
+   "loop": true,
+   "name": "Idle 9",
+   "pack": "idle",
+   "root_travel_m": [
+    0.053,
+    0.001
+   ],
+   "seconds": 2.0,
+   "sub_category": "Idle"
+  },
+  "idle_step_turn_left": {
+   "action_id": 577,
+   "category": "WalkAndRun",
+   "ground_m": 0.0093,
+   "loop": false,
+   "name": "Idle Step Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.148,
+    0.01
+   ],
+   "seconds": 1.0,
+   "sub_category": "TurningAround"
+  },
+  "idle_to_push_up": {
+   "action_id": 324,
+   "category": "DailyActions",
+   "loop": false,
+   "name": "Idle to Push Up",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.207,
+    0.163
+   ],
+   "seconds": 2.567,
+   "sub_category": "WorkingOut"
+  },
+  "idle_torch_turn_left": {
+   "action_id": 578,
+   "category": "WalkAndRun",
+   "ground_m": 0.0098,
+   "loop": false,
+   "name": "Idle Torch Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.151,
+    0.071
+   ],
+   "seconds": 1.3,
+   "sub_category": "TurningAround"
+  },
+  "idle_turn_left": {
+   "action_id": 576,
+   "category": "WalkAndRun",
+   "ground_m": 0.0096,
+   "loop": false,
+   "name": "Idle Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.154,
+    0.067
+   ],
+   "seconds": 0.933,
+   "sub_category": "TurningAround"
+  },
+  "idle_turn_right": {
+   "action_id": 586,
+   "category": "WalkAndRun",
+   "ground_m": 0.0231,
+   "loop": false,
+   "name": "Idle Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.066,
+    0.019
+   ],
+   "seconds": 1.1,
+   "sub_category": "TurningAround"
+  },
+  "indoor_play": {
+   "action_id": 45,
+   "category": "BodyMovements",
+   "ground_m": 0.0096,
+   "loop": false,
+   "name": "Indoor Play",
+   "pack": "acting",
+   "root_travel_m": [
+    3.411,
+    2.05
+   ],
+   "seconds": 6.467,
+   "sub_category": "Acting"
+  },
+  "indoor_swing": {
+   "action_id": 75,
+   "category": "Dancing",
+   "ground_m": 0.0112,
+   "loop": false,
+   "name": "Indoor Swing",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.27,
+    0.27
+   ],
+   "seconds": 8.0,
+   "sub_category": "Dancing"
+  },
+  "injured_walk": {
+   "action_id": 111,
+   "category": "WalkAndRun",
+   "ground_m": 0.0108,
+   "loop": true,
+   "name": "Injured Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.053,
+    0.0
+   ],
+   "seconds": 8.667,
+   "sub_category": "Walking"
+  },
+  "injured_walk_b": {
+   "action_id": 637,
+   "category": "WalkAndRun",
+   "ground_m": 0.0111,
+   "loop": true,
+   "name": "Injured Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.053,
+    0.0
+   ],
+   "seconds": 8.667,
+   "sub_category": "Walking"
+  },
+  "injured_walk_backward": {
+   "action_id": 540,
+   "category": "WalkAndRun",
+   "ground_m": 0.0243,
+   "loop": true,
+   "name": "Injured Walk Backward",
+   "pack": "walking",
+   "root_travel_m": [
+    1.265,
+    1.265
+   ],
+   "seconds": 1.633,
+   "sub_category": "Walking"
+  },
+  "injured_walk_backward_b": {
+   "action_id": 638,
+   "category": "WalkAndRun",
+   "ground_m": 0.0226,
+   "loop": true,
+   "name": "Injured Walk Backward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.037,
+    0.002
+   ],
+   "seconds": 1.633,
+   "sub_category": "Walking"
+  },
+  "jazz_danc": {
+   "action_id": 595,
+   "category": "Dancing",
+   "ground_m": 0.0069,
+   "loop": false,
+   "name": "Jazz Danc",
+   "pack": "dancing",
+   "root_travel_m": [
+    1.552,
+    1.552
+   ],
+   "seconds": 2.733,
+   "sub_category": "Dancing"
+  },
+  "jazz_hands": {
+   "action_id": 408,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Jazz Hands",
+   "pack": "acting",
+   "root_travel_m": [
+    1.551,
+    1.551
+   ],
+   "seconds": 2.733,
+   "sub_category": "Acting"
+  },
+  "joyful_dance_with_hand_sway": {
+   "action_id": 405,
+   "category": "BodyMovements",
+   "ground_m": 0.0258,
+   "loop": false,
+   "name": "Joyful Dance with Hand Sway",
+   "pack": "acting",
+   "root_travel_m": [
+    0.107,
+    0.001
+   ],
+   "seconds": 6.533,
+   "sub_category": "Acting"
+  },
+  "jump_and_grab_wall": {
+   "action_id": 448,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Jump and Grab Wall",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.175,
+    0.161
+   ],
+   "seconds": 1.267,
+   "sub_category": "Climbing"
+  },
+  "jump_and_hang_on_bar": {
+   "action_id": 485,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Jump and Hang on Bar",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.531,
+    0.476
+   ],
+   "seconds": 1.7,
+   "sub_category": "HangingfromLedge"
+  },
+  "jump_and_slam_back_down": {
+   "action_id": 382,
+   "category": "BodyMovements",
+   "ground_m": -0.0056,
+   "loop": false,
+   "name": "Jump and Slam Back Down",
+   "pack": "acting",
+   "root_travel_m": [
+    0.346,
+    0.241
+   ],
+   "seconds": 2.733,
+   "sub_category": "Acting"
+  },
+  "jump_attack": {
+   "action_id": 86,
+   "category": "Fighting",
+   "ground_m": 0.0235,
+   "loop": false,
+   "name": "Jump Attack",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.27,
+    1.194
+   ],
+   "seconds": 5.867,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "jump_down_from_wall": {
+   "action_id": 493,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Jump Down from Wall",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    1.567,
+    1.567
+   ],
+   "seconds": 1.267,
+   "sub_category": "HangingfromLedge"
+  },
+  "jump_over_obstacle": {
+   "action_id": 471,
+   "category": "BodyMovements",
+   "ground_m": -0.0095,
+   "loop": false,
+   "name": "Jump Over Obstacle",
+   "pack": "jumping",
+   "root_travel_m": [
+    5.397,
+    5.397
+   ],
+   "seconds": 2.0,
+   "sub_category": "Jumping"
+  },
+  "jump_over_obstacle_1": {
+   "action_id": 472,
+   "category": "BodyMovements",
+   "ground_m": 0.0124,
+   "loop": false,
+   "name": "Jump Over Obstacle 1",
+   "pack": "jumping",
+   "root_travel_m": [
+    4.514,
+    4.514
+   ],
+   "seconds": 1.167,
+   "sub_category": "Jumping"
+  },
+  "jump_over_obstacle_1_b": {
+   "action_id": 641,
+   "category": "BodyMovements",
+   "ground_m": 0.0114,
+   "loop": false,
+   "name": "Jump Over Obstacle 1",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.04,
+    0.013
+   ],
+   "seconds": 1.167,
+   "sub_category": "Jumping"
+  },
+  "jump_over_obstacle_2": {
+   "action_id": 467,
+   "category": "BodyMovements",
+   "ground_m": 0.0239,
+   "loop": false,
+   "name": "Jump Over Obstacle 2",
+   "pack": "jumping",
+   "root_travel_m": [
+    3.22,
+    3.22
+   ],
+   "seconds": 0.867,
+   "sub_category": "Jumping"
+  },
+  "jump_over_obstacle_2_b": {
+   "action_id": 642,
+   "category": "BodyMovements",
+   "ground_m": 0.0222,
+   "loop": false,
+   "name": "Jump Over Obstacle 2",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.013,
+    0.0
+   ],
+   "seconds": 0.867,
+   "sub_category": "Jumping"
+  },
+  "jump_over_obstacle_b": {
+   "action_id": 640,
+   "category": "BodyMovements",
+   "ground_m": -0.0033,
+   "loop": false,
+   "name": "Jump Over Obstacle",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.054,
+    0.008
+   ],
+   "seconds": 2.0,
+   "sub_category": "Jumping"
+  },
+  "jump_push_up": {
+   "action_id": 325,
+   "category": "DailyActions",
+   "ground_m": -0.0047,
+   "loop": false,
+   "name": "Jump Push Up",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.047,
+    0.0
+   ],
+   "seconds": 1.167,
+   "sub_category": "WorkingOut"
+  },
+  "jump_rope": {
+   "action_id": 46,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Jump Rope",
+   "pack": "acting",
+   "root_travel_m": [
+    0.18,
+    0.001
+   ],
+   "seconds": 8.533,
+   "sub_category": "Acting"
+  },
+  "jump_run": {
+   "action_id": 13,
+   "category": "WalkAndRun",
+   "ground_m": -0.0079,
+   "loop": false,
+   "name": "Jump Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.149,
+    0.03
+   ],
+   "seconds": 2.033,
+   "sub_category": "Running"
+  },
+  "jump_run_b": {
+   "action_id": 643,
+   "category": "WalkAndRun",
+   "ground_m": -0.0079,
+   "loop": false,
+   "name": "Jump Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.009,
+    0.001
+   ],
+   "seconds": 2.033,
+   "sub_category": "Running"
+  },
+  "jump_to_catch_and_fall": {
+   "action_id": 419,
+   "category": "BodyMovements",
+   "ground_m": 0.0231,
+   "loop": false,
+   "name": "Jump to Catch and Fall",
+   "pack": "acting",
+   "root_travel_m": [
+    1.357,
+    1.333
+   ],
+   "seconds": 4.167,
+   "sub_category": "Acting"
+  },
+  "jump_with_arms_and_legs_open": {
+   "action_id": 461,
+   "category": "BodyMovements",
+   "ground_m": 0.0271,
+   "loop": false,
+   "name": "Jump with Arms and Legs Open",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.151,
+    0.002
+   ],
+   "seconds": 2.5,
+   "sub_category": "Jumping"
+  },
+  "jump_with_arms_open": {
+   "action_id": 460,
+   "category": "BodyMovements",
+   "ground_m": 0.0189,
+   "loop": false,
+   "name": "Jump with Arms Open",
+   "pack": "jumping",
+   "root_travel_m": [
+    2.784,
+    2.77
+   ],
+   "seconds": 3.667,
+   "sub_category": "Jumping"
+  },
+  "jumping_down": {
+   "action_id": 470,
+   "category": "BodyMovements",
+   "ground_m": 0.0299,
+   "loop": false,
+   "name": "Jumping Down",
+   "pack": "jumping",
+   "root_travel_m": [
+    1.167,
+    1.157
+   ],
+   "seconds": 3.267,
+   "sub_category": "Jumping"
+  },
+  "jumping_head_scissor_takedown": {
+   "action_id": 456,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Jumping Head Scissor Takedown",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    5.732,
+    5.732
+   ],
+   "seconds": 3.667,
+   "sub_category": "PerformingStunt"
+  },
+  "jumping_jacks": {
+   "action_id": 326,
+   "category": "DailyActions",
+   "ground_m": 0.0229,
+   "loop": false,
+   "name": "Jumping Jacks",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.072,
+    0.0
+   ],
+   "seconds": 1.1,
+   "sub_category": "WorkingOut"
+  },
+  "jumping_punch": {
+   "action_id": 457,
+   "category": "BodyMovements",
+   "ground_m": -0.0185,
+   "loop": false,
+   "name": "Jumping Punch",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    3.42,
+    3.42
+   ],
+   "seconds": 2.667,
+   "sub_category": "PerformingStunt"
+  },
+  "kettlebell_swing": {
+   "action_id": 327,
+   "category": "DailyActions",
+   "ground_m": 0.0358,
+   "loop": false,
+   "name": "Kettlebell Swing",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.228,
+    0.201
+   ],
+   "seconds": 5.833,
+   "sub_category": "WorkingOut"
+  },
+  "kettlebell_swing_1": {
+   "action_id": 598,
+   "category": "DailyActions",
+   "ground_m": 0.0355,
+   "loop": false,
+   "name": "Kettlebell Swing 1",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.228,
+    0.201
+   ],
+   "seconds": 5.833,
+   "sub_category": "WorkingOut"
+  },
+  "kick_a_soccer_ball": {
+   "action_id": 410,
+   "category": "BodyMovements",
+   "ground_m": 0.0227,
+   "loop": false,
+   "name": "Kick a Soccer Ball",
+   "pack": "acting",
+   "root_travel_m": [
+    0.279,
+    0.0
+   ],
+   "seconds": 1.633,
+   "sub_category": "Acting"
+  },
+  "kneel_on_one_knee_and_stand": {
+   "action_id": 365,
+   "category": "DailyActions",
+   "ground_m": -0.0113,
+   "loop": false,
+   "name": "Kneel on One Knee and Stand",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.362,
+    0.273
+   ],
+   "seconds": 2.533,
+   "sub_category": "Transitioning"
+  },
+  "kneeling_reload": {
+   "action_id": 165,
+   "category": "Fighting",
+   "ground_m": 0.0284,
+   "loop": false,
+   "name": "Kneeling Reload",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.104,
+    0.0
+   ],
+   "seconds": 6.867,
+   "sub_category": "Transitioning"
+  },
+  "knock_down": {
+   "action_id": 187,
+   "category": "Fighting",
+   "ground_m": 0.0064,
+   "loop": false,
+   "name": "Knock Down",
+   "pack": "dying",
+   "root_travel_m": [
+    0.809,
+    0.736
+   ],
+   "seconds": 2.5,
+   "sub_category": "Dying"
+  },
+  "knock_down_1": {
+   "action_id": 190,
+   "category": "Fighting",
+   "ground_m": 0.0132,
+   "loop": false,
+   "name": "Knock Down 1",
+   "pack": "dying",
+   "root_travel_m": [
+    1.083,
+    1.059
+   ],
+   "seconds": 3.267,
+   "sub_category": "Dying"
+  },
+  "kung_fu_punch": {
+   "action_id": 96,
+   "category": "Fighting",
+   "ground_m": -0.0031,
+   "loop": false,
+   "name": "Kung Fu Punch",
+   "pack": "punching",
+   "root_travel_m": [
+    2.227,
+    1.494
+   ],
+   "seconds": 7.3,
+   "sub_category": "Punching"
+  },
+  "ladder_climb_finish": {
+   "action_id": 435,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Ladder Climb Finish",
+   "pack": "climbing",
+   "root_travel_m": [
+    1.185,
+    1.185
+   ],
+   "seconds": 4.0,
+   "sub_category": "Climbing"
+  },
+  "ladder_climb_loop": {
+   "action_id": 438,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Ladder Climb Loop",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.194,
+    0.194
+   ],
+   "seconds": 1.6,
+   "sub_category": "Climbing"
+  },
+  "ladder_mount_start": {
+   "action_id": 436,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Ladder Mount Start",
+   "pack": "climbing",
+   "root_travel_m": [
+    1.065,
+    1.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Climbing"
+  },
+  "large_step_then_high_kick": {
+   "action_id": 378,
+   "category": "BodyMovements",
+   "ground_m": -0.0201,
+   "loop": false,
+   "name": "Large Step, Then High Kick",
+   "pack": "acting",
+   "root_travel_m": [
+    1.348,
+    1.1
+   ],
+   "seconds": 2.0,
+   "sub_category": "Acting"
+  },
+  "lean_forward_sprint": {
+   "action_id": 509,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Lean Forward Sprint",
+   "pack": "running",
+   "root_travel_m": [
+    2.635,
+    2.635
+   ],
+   "seconds": 0.567,
+   "sub_category": "Running"
+  },
+  "lean_forward_sprint_b": {
+   "action_id": 644,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Lean Forward Sprint",
+   "pack": "running",
+   "root_travel_m": [
+    0.05,
+    0.004
+   ],
+   "seconds": 0.567,
+   "sub_category": "Running"
+  },
+  "leap_of_faith": {
+   "action_id": 501,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Leap of Faith",
+   "pack": "fallingfreely",
+   "root_travel_m": [
+    14.912,
+    14.867
+   ],
+   "seconds": 5.367,
+   "sub_category": "FallingFreely"
+  },
+  "leap_right_and_catch": {
+   "action_id": 465,
+   "category": "BodyMovements",
+   "ground_m": 0.0042,
+   "loop": false,
+   "name": "Leap Right and Catch",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.644,
+    0.5
+   ],
+   "seconds": 2.667,
+   "sub_category": "Jumping"
+  },
+  "left_hand_bitten_step_back": {
+   "action_id": 420,
+   "category": "BodyMovements",
+   "ground_m": 0.0294,
+   "loop": false,
+   "name": "Left Hand Bitten, Step Back",
+   "pack": "acting",
+   "root_travel_m": [
+    2.074,
+    2.073
+   ],
+   "seconds": 4.033,
+   "sub_category": "Acting"
+  },
+  "left_hook_from_guard": {
+   "action_id": 193,
+   "category": "Fighting",
+   "ground_m": 0.0339,
+   "loop": false,
+   "name": "Left Hook from Guard",
+   "pack": "punching",
+   "root_travel_m": [
+    0.082,
+    0.0
+   ],
+   "seconds": 1.0,
+   "sub_category": "Punching"
+  },
+  "left_jab_from_guard": {
+   "action_id": 191,
+   "category": "Fighting",
+   "ground_m": 0.0201,
+   "loop": false,
+   "name": "Left Jab from Guard",
+   "pack": "punching",
+   "root_travel_m": [
+    0.485,
+    0.0
+   ],
+   "seconds": 1.733,
+   "sub_category": "Punching"
+  },
+  "left_short_hook_from_guard": {
+   "action_id": 197,
+   "category": "Fighting",
+   "ground_m": 0.021,
+   "loop": false,
+   "name": "Left Short Hook from Guard",
+   "pack": "punching",
+   "root_travel_m": [
+    0.252,
+    0.0
+   ],
+   "seconds": 1.3,
+   "sub_category": "Punching"
+  },
+  "left_slash": {
+   "action_id": 97,
+   "category": "Fighting",
+   "ground_m": 0.0262,
+   "loop": false,
+   "name": "Left Slash",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.15,
+    0.0
+   ],
+   "seconds": 3.167,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "left_uppercut_from_guard": {
+   "action_id": 196,
+   "category": "Fighting",
+   "ground_m": 0.0171,
+   "loop": false,
+   "name": "Left Uppercut from Guard",
+   "pack": "punching",
+   "root_travel_m": [
+    0.301,
+    0.0
+   ],
+   "seconds": 1.333,
+   "sub_category": "Punching"
+  },
+  "leg_sweep": {
+   "action_id": 213,
+   "category": "Fighting",
+   "ground_m": -0.0059,
+   "loop": false,
+   "name": "Leg Sweep",
+   "pack": "punching",
+   "root_travel_m": [
+    0.541,
+    0.292
+   ],
+   "seconds": 2.467,
+   "sub_category": "Punching"
+  },
+  "lie_back_leg_swing": {
+   "action_id": 369,
+   "category": "DailyActions",
+   "ground_m": -0.0831,
+   "loop": false,
+   "name": "Lie Back Leg Swing",
+   "pack": "transitioning",
+   "root_travel_m": [
+    2.121,
+    2.093
+   ],
+   "seconds": 2.433,
+   "sub_category": "Transitioning"
+  },
+  "lie_down_hands_spread": {
+   "action_id": 266,
+   "category": "DailyActions",
+   "ground_m": 0.048,
+   "loop": false,
+   "name": "Lie Down, Hands Spread",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.001,
+    0.0
+   ],
+   "seconds": 3.7,
+   "sub_category": "Sleeping"
+  },
+  "lie_on_chair_sunbathe_and_sleep": {
+   "action_id": 272,
+   "category": "DailyActions",
+   "ground_m": 0.0624,
+   "loop": true,
+   "name": "Lie on Chair, Sunbathe and Sleep",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.001,
+    0.0
+   ],
+   "seconds": 11.5,
+   "sub_category": "Sleeping"
+  },
+  "limping_walk": {
+   "action_id": 558,
+   "category": "WalkAndRun",
+   "ground_m": -0.0079,
+   "loop": true,
+   "name": "Limping Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    2.987,
+    2.987
+   ],
+   "seconds": 3.5,
+   "sub_category": "Walking"
+  },
+  "limping_walk_1": {
+   "action_id": 555,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Limping Walk 1",
+   "pack": "walking",
+   "root_travel_m": [
+    1.146,
+    1.146
+   ],
+   "seconds": 1.5,
+   "sub_category": "Walking"
+  },
+  "limping_walk_1_b": {
+   "action_id": 646,
+   "category": "WalkAndRun",
+   "ground_m": -0.0034,
+   "loop": true,
+   "name": "Limping Walk 1",
+   "pack": "walking",
+   "root_travel_m": [
+    0.009,
+    0.009
+   ],
+   "seconds": 4.033,
+   "sub_category": "Walking"
+  },
+  "limping_walk_2": {
+   "action_id": 556,
+   "category": "WalkAndRun",
+   "ground_m": -0.0063,
+   "loop": true,
+   "name": "Limping Walk 2",
+   "pack": "walking",
+   "root_travel_m": [
+    1.885,
+    1.885
+   ],
+   "seconds": 2.433,
+   "sub_category": "Walking"
+  },
+  "limping_walk_2_b": {
+   "action_id": 647,
+   "category": "WalkAndRun",
+   "ground_m": -0.0063,
+   "loop": true,
+   "name": "Limping Walk 2",
+   "pack": "walking",
+   "root_travel_m": [
+    0.143,
+    0.006
+   ],
+   "seconds": 2.433,
+   "sub_category": "Walking"
+  },
+  "limping_walk_3": {
+   "action_id": 557,
+   "category": "WalkAndRun",
+   "ground_m": -0.0159,
+   "loop": true,
+   "name": "Limping Walk 3",
+   "pack": "walking",
+   "root_travel_m": [
+    2.858,
+    2.858
+   ],
+   "seconds": 2.867,
+   "sub_category": "Walking"
+  },
+  "limping_walk_3_b": {
+   "action_id": 648,
+   "category": "WalkAndRun",
+   "ground_m": -0.0151,
+   "loop": true,
+   "name": "Limping Walk 3",
+   "pack": "walking",
+   "root_travel_m": [
+    0.17,
+    0.001
+   ],
+   "seconds": 2.867,
+   "sub_category": "Walking"
+  },
+  "limping_walk_b": {
+   "action_id": 645,
+   "category": "WalkAndRun",
+   "ground_m": -0.0073,
+   "loop": true,
+   "name": "Limping Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.089,
+    0.028
+   ],
+   "seconds": 3.5,
+   "sub_category": "Walking"
+  },
+  "listening_gesture": {
+   "action_id": 47,
+   "category": "DailyActions",
+   "ground_m": 0.0221,
+   "loop": false,
+   "name": "Listening Gesture",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.158,
+    0.0
+   ],
+   "seconds": 9.333,
+   "sub_category": "Interacting"
+  },
+  "long_breathe_and_look_around": {
+   "action_id": 336,
+   "category": "DailyActions",
+   "ground_m": 0.0294,
+   "loop": false,
+   "name": "Long Breathe and Look Around",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.073,
+    0.0
+   ],
+   "seconds": 11.267,
+   "sub_category": "LookingAround"
+  },
+  "look_around_dumbfounded": {
+   "action_id": 333,
+   "category": "DailyActions",
+   "ground_m": 0.0317,
+   "loop": false,
+   "name": "Look Around Dumbfounded",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.074,
+    0.0
+   ],
+   "seconds": 6.333,
+   "sub_category": "LookingAround"
+  },
+  "look_back_and_sit": {
+   "action_id": 359,
+   "category": "DailyActions",
+   "ground_m": 0.0242,
+   "loop": false,
+   "name": "Look Back and Sit",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.431,
+    0.431
+   ],
+   "seconds": 2.267,
+   "sub_category": "Transitioning"
+  },
+  "love_you_pop_dance": {
+   "action_id": 76,
+   "category": "Dancing",
+   "ground_m": -0.0367,
+   "loop": false,
+   "name": "Love You Pop Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.413,
+    0.0
+   ],
+   "seconds": 10.0,
+   "sub_category": "Dancing"
+  },
+  "lower_weapon_look_raise": {
+   "action_id": 334,
+   "category": "DailyActions",
+   "ground_m": 0.0332,
+   "loop": false,
+   "name": "Lower Weapon, Look, Raise",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.062,
+    0.004
+   ],
+   "seconds": 5.167,
+   "sub_category": "LookingAround"
+  },
+  "lunge_roundhouse_kick": {
+   "action_id": 208,
+   "category": "Fighting",
+   "ground_m": -0.018,
+   "loop": false,
+   "name": "Lunge Roundhouse Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    1.916,
+    1.762
+   ],
+   "seconds": 3.0,
+   "sub_category": "Punching"
+  },
+  "lunge_roundhouse_kick_b": {
+   "action_id": 649,
+   "category": "Fighting",
+   "ground_m": -0.0157,
+   "loop": false,
+   "name": "Lunge Roundhouse Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    0.054,
+    0.019
+   ],
+   "seconds": 3.0,
+   "sub_category": "Punching"
+  },
+  "lunge_spin_kick": {
+   "action_id": 216,
+   "category": "Fighting",
+   "ground_m": -0.003,
+   "loop": false,
+   "name": "Lunge Spin Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    1.722,
+    1.663
+   ],
+   "seconds": 1.633,
+   "sub_category": "Punching"
+  },
+  "mage_soell_cast": {
+   "action_id": 129,
+   "category": "Fighting",
+   "ground_m": 0.0301,
+   "loop": false,
+   "name": "Mage Soell Cast",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.101,
+    0.0
+   ],
+   "seconds": 2.267,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_1": {
+   "action_id": 130,
+   "category": "Fighting",
+   "ground_m": 0.0326,
+   "loop": false,
+   "name": "Mage Soell Cast 1",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.49,
+    0.0
+   ],
+   "seconds": 3.5,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_2": {
+   "action_id": 131,
+   "category": "Fighting",
+   "ground_m": 0.015,
+   "loop": false,
+   "name": "Mage Soell Cast 2",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.158,
+    0.0
+   ],
+   "seconds": 3.0,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_3": {
+   "action_id": 132,
+   "category": "Fighting",
+   "ground_m": 0.0357,
+   "loop": false,
+   "name": "Mage Soell Cast 3",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.209,
+    0.0
+   ],
+   "seconds": 3.333,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_4": {
+   "action_id": 133,
+   "category": "Fighting",
+   "ground_m": 0.0262,
+   "loop": false,
+   "name": "Mage Soell Cast 4",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.167,
+    0.0
+   ],
+   "seconds": 2.2,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_5": {
+   "action_id": 134,
+   "category": "Fighting",
+   "ground_m": 0.0357,
+   "loop": false,
+   "name": "Mage Soell Cast 5",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.13,
+    0.003
+   ],
+   "seconds": 11.367,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_6": {
+   "action_id": 135,
+   "category": "Fighting",
+   "ground_m": 0.0331,
+   "loop": false,
+   "name": "Mage Soell Cast 6",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.162,
+    0.0
+   ],
+   "seconds": 2.3,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_7": {
+   "action_id": 136,
+   "category": "Fighting",
+   "ground_m": 0.0218,
+   "loop": false,
+   "name": "Mage Soell Cast 7",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.496,
+    0.0
+   ],
+   "seconds": 2.667,
+   "sub_category": "CastingSpell"
+  },
+  "mage_soell_cast_8": {
+   "action_id": 137,
+   "category": "Fighting",
+   "ground_m": 0.0378,
+   "loop": false,
+   "name": "Mage Soell Cast 8",
+   "pack": "castingspell",
+   "root_travel_m": [
+    0.121,
+    0.0
+   ],
+   "seconds": 1.333,
+   "sub_category": "CastingSpell"
+  },
+  "magic_genie": {
+   "action_id": 77,
+   "category": "Dancing",
+   "ground_m": -0.0124,
+   "loop": false,
+   "name": "Magic Genie",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.343,
+    0.0
+   ],
+   "seconds": 6.0,
+   "sub_category": "Dancing"
+  },
+  "male_bend_over_pick_up": {
+   "action_id": 276,
+   "category": "DailyActions",
+   "ground_m": 0.0328,
+   "loop": false,
+   "name": "Male Bend Over Pick Up",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.189,
+    0.0
+   ],
+   "seconds": 7.167,
+   "sub_category": "PickingUpItem"
+  },
+  "male_head_down_charge": {
+   "action_id": 512,
+   "category": "WalkAndRun",
+   "ground_m": -0.0037,
+   "loop": true,
+   "name": "Male Head-down Charge",
+   "pack": "running",
+   "root_travel_m": [
+    2.721,
+    2.721
+   ],
+   "seconds": 0.5,
+   "sub_category": "Running"
+  },
+  "male_run_forward_pick_up_left": {
+   "action_id": 273,
+   "category": "DailyActions",
+   "ground_m": -0.0047,
+   "loop": false,
+   "name": "Male Run Forward Pick Up Left",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    4.5,
+    4.5
+   ],
+   "seconds": 1.167,
+   "sub_category": "PickingUpItem"
+  },
+  "mirror_viewing": {
+   "action_id": 48,
+   "category": "DailyActions",
+   "ground_m": 0.0118,
+   "loop": false,
+   "name": "Mirror Viewing",
+   "pack": "idle",
+   "root_travel_m": [
+    0.205,
+    0.0
+   ],
+   "seconds": 7.333,
+   "sub_category": "Idle"
+  },
+  "motivational_cheer": {
+   "action_id": 49,
+   "category": "DailyActions",
+   "ground_m": 0.0193,
+   "loop": false,
+   "name": "Motivational Cheer",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.259,
+    0.0
+   ],
+   "seconds": 9.0,
+   "sub_category": "Interacting"
+  },
+  "mummy_stagger": {
+   "action_id": 113,
+   "category": "BodyMovements",
+   "ground_m": 0.0163,
+   "loop": false,
+   "name": "Mummy Stagger",
+   "pack": "acting",
+   "root_travel_m": [
+    0.11,
+    0.0
+   ],
+   "seconds": 4.833,
+   "sub_category": "Acting"
+  },
+  "neck_slashing_gesture": {
+   "action_id": 411,
+   "category": "BodyMovements",
+   "ground_m": 0.0321,
+   "loop": false,
+   "name": "Neck Slashing Gesture",
+   "pack": "acting",
+   "root_travel_m": [
+    0.064,
+    0.007
+   ],
+   "seconds": 4.2,
+   "sub_category": "Acting"
+  },
+  "omg_groove": {
+   "action_id": 79,
+   "category": "Dancing",
+   "ground_m": -0.0047,
+   "loop": false,
+   "name": "OMG Groove",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.616,
+    0.0
+   ],
+   "seconds": 13.5,
+   "sub_category": "Dancing"
+  },
+  "one_arm_handstand": {
+   "action_id": 451,
+   "category": "BodyMovements",
+   "ground_m": -0.012,
+   "loop": false,
+   "name": "One-arm Handstand",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    0.796,
+    0.061
+   ],
+   "seconds": 3.833,
+   "sub_category": "PerformingStunt"
+  },
+  "open_door": {
+   "action_id": 285,
+   "category": "DailyActions",
+   "ground_m": 0.0323,
+   "loop": false,
+   "name": "Open Door",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.041,
+    0.0
+   ],
+   "seconds": 5.2,
+   "sub_category": "Interacting"
+  },
+  "open_door_1": {
+   "action_id": 286,
+   "category": "DailyActions",
+   "ground_m": 0.0323,
+   "loop": false,
+   "name": "Open Door 1",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.041,
+    0.0
+   ],
+   "seconds": 5.2,
+   "sub_category": "Interacting"
+  },
+  "open_door_2": {
+   "action_id": 287,
+   "category": "DailyActions",
+   "ground_m": 0.0043,
+   "loop": false,
+   "name": "Open Door 2",
+   "pack": "interacting",
+   "root_travel_m": [
+    2.12,
+    2.115
+   ],
+   "seconds": 9.667,
+   "sub_category": "Interacting"
+  },
+  "open_door_3": {
+   "action_id": 288,
+   "category": "DailyActions",
+   "loop": false,
+   "name": "Open Door 3",
+   "pack": "interacting",
+   "root_travel_m": [
+    2.279,
+    2.279
+   ],
+   "seconds": 10.833,
+   "sub_category": "Interacting"
+  },
+  "open_door_4": {
+   "action_id": 289,
+   "category": "DailyActions",
+   "ground_m": -0.0058,
+   "loop": false,
+   "name": "Open Door 4",
+   "pack": "interacting",
+   "root_travel_m": [
+    3.29,
+    3.29
+   ],
+   "seconds": 8.067,
+   "sub_category": "Interacting"
+  },
+  "over_shoulder_throw": {
+   "action_id": 421,
+   "category": "BodyMovements",
+   "ground_m": 0.0479,
+   "loop": false,
+   "name": "Over Shoulder Throw",
+   "pack": "acting",
+   "root_travel_m": [
+    0.317,
+    0.194
+   ],
+   "seconds": 4.3,
+   "sub_category": "Acting"
+  },
+  "parkour_vault": {
+   "action_id": 429,
+   "category": "BodyMovements",
+   "ground_m": 0.0291,
+   "loop": false,
+   "name": "Parkour Vault",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    2.736,
+    2.712
+   ],
+   "seconds": 2.667,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "parkour_vault_1": {
+   "action_id": 431,
+   "category": "BodyMovements",
+   "ground_m": -0.0138,
+   "loop": false,
+   "name": "Parkour Vault 1",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    3.719,
+    3.719
+   ],
+   "seconds": 1.167,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "parkour_vault_2": {
+   "action_id": 432,
+   "category": "BodyMovements",
+   "ground_m": 0.0124,
+   "loop": false,
+   "name": "Parkour Vault 2",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    4.514,
+    4.514
+   ],
+   "seconds": 1.167,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "parkour_vault_3": {
+   "action_id": 433,
+   "category": "BodyMovements",
+   "ground_m": 0.0108,
+   "loop": false,
+   "name": "Parkour Vault 3",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    5.566,
+    5.566
+   ],
+   "seconds": 2.333,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "parkour_vault_with_roll": {
+   "action_id": 430,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Parkour Vault with Roll",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    5.588,
+    5.588
+   ],
+   "seconds": 2.067,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "parkour_vault_with_roll_b": {
+   "action_id": 651,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Parkour Vault with Roll",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    0.054,
+    0.003
+   ],
+   "seconds": 2.067,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "penguin_walk": {
+   "action_id": 62,
+   "category": "BodyMovements",
+   "ground_m": 0.0117,
+   "loop": true,
+   "name": "Penguin Walk",
+   "pack": "acting",
+   "root_travel_m": [
+    0.084,
+    0.005
+   ],
+   "seconds": 2.0,
+   "sub_category": "Acting"
+  },
+  "personalized_gesture": {
+   "action_id": 297,
+   "category": "DailyActions",
+   "ground_m": 0.023,
+   "loop": false,
+   "name": "Personalized Gesture",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.182,
+    0.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Interacting"
+  },
+  "phone_call_gesture": {
+   "action_id": 50,
+   "category": "DailyActions",
+   "ground_m": 0.0182,
+   "loop": false,
+   "name": "Phone Call Gesture",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.159,
+    0.002
+   ],
+   "seconds": 10.033,
+   "sub_category": "Interacting"
+  },
+  "phone_conversation": {
+   "action_id": 312,
+   "category": "DailyActions",
+   "ground_m": 0.0344,
+   "loop": false,
+   "name": "Phone Conversation",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.12,
+    0.0
+   ],
+   "seconds": 4.833,
+   "sub_category": "Interacting"
+  },
+  "pod_baby_groove": {
+   "action_id": 81,
+   "category": "Dancing",
+   "ground_m": -0.0061,
+   "loop": false,
+   "name": "Pod Baby Groove",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.365,
+    0.0
+   ],
+   "seconds": 13.333,
+   "sub_category": "Dancing"
+  },
+  "pop_dance_lsa2": {
+   "action_id": 80,
+   "category": "Dancing",
+   "loop": false,
+   "name": "Pop Dance LSA2",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.326,
+    0.006
+   ],
+   "seconds": 11.033,
+   "sub_category": "Dancing"
+  },
+  "prone_reach_help": {
+   "action_id": 372,
+   "category": "DailyActions",
+   "ground_m": -0.0091,
+   "loop": false,
+   "name": "Prone Reach Help",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.014,
+    0.0
+   ],
+   "seconds": 18.4,
+   "sub_category": "Transitioning"
+  },
+  "prone_reload": {
+   "action_id": 168,
+   "category": "Fighting",
+   "ground_m": -0.0543,
+   "loop": false,
+   "name": "Prone Reload",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.069,
+    0.0
+   ],
+   "seconds": 6.4,
+   "sub_category": "Transitioning"
+  },
+  "proud_strut": {
+   "action_id": 114,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Proud Strut",
+   "pack": "walking",
+   "root_travel_m": [
+    0.175,
+    0.0
+   ],
+   "seconds": 4.5,
+   "sub_category": "Walking"
+  },
+  "proud_strut_b": {
+   "action_id": 652,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Proud Strut",
+   "pack": "walking",
+   "root_travel_m": [
+    0.174,
+    0.0
+   ],
+   "seconds": 4.5,
+   "sub_category": "Walking"
+  },
+  "pull_radish": {
+   "action_id": 283,
+   "category": "DailyActions",
+   "ground_m": -0.0806,
+   "loop": false,
+   "name": "Pull Radish",
+   "pack": "pickingupitem",
+   "root_travel_m": [
+    0.162,
+    0.001
+   ],
+   "seconds": 4.7,
+   "sub_category": "PickingUpItem"
+  },
+  "punch_combo": {
+   "action_id": 198,
+   "category": "Fighting",
+   "ground_m": 0.0261,
+   "loop": false,
+   "name": "Punch Combo",
+   "pack": "punching",
+   "root_travel_m": [
+    0.172,
+    0.0
+   ],
+   "seconds": 2.467,
+   "sub_category": "Punching"
+  },
+  "punch_combo_1": {
+   "action_id": 200,
+   "category": "Fighting",
+   "ground_m": 0.0311,
+   "loop": false,
+   "name": "Punch Combo 1",
+   "pack": "punching",
+   "root_travel_m": [
+    0.125,
+    0.0
+   ],
+   "seconds": 2.2,
+   "sub_category": "Punching"
+  },
+  "punch_combo_2": {
+   "action_id": 201,
+   "category": "Fighting",
+   "ground_m": 0.0042,
+   "loop": false,
+   "name": "Punch Combo 2",
+   "pack": "punching",
+   "root_travel_m": [
+    2.469,
+    1.539
+   ],
+   "seconds": 5.0,
+   "sub_category": "Punching"
+  },
+  "punch_combo_3": {
+   "action_id": 203,
+   "category": "Fighting",
+   "ground_m": 0.0182,
+   "loop": false,
+   "name": "Punch Combo 3",
+   "pack": "punching",
+   "root_travel_m": [
+    0.169,
+    0.001
+   ],
+   "seconds": 3.267,
+   "sub_category": "Punching"
+  },
+  "punch_combo_4": {
+   "action_id": 204,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Punch Combo 4",
+   "pack": "punching",
+   "root_travel_m": [
+    0.67,
+    0.663
+   ],
+   "seconds": 3.8,
+   "sub_category": "Punching"
+  },
+  "punch_combo_5": {
+   "action_id": 205,
+   "category": "Fighting",
+   "ground_m": 0.0162,
+   "loop": false,
+   "name": "Punch Combo 5",
+   "pack": "punching",
+   "root_travel_m": [
+    0.191,
+    0.0
+   ],
+   "seconds": 3.833,
+   "sub_category": "Punching"
+  },
+  "punch_forward_with_both_fists": {
+   "action_id": 214,
+   "category": "Fighting",
+   "ground_m": 0.0126,
+   "loop": false,
+   "name": "Punch Forward with Both Fists",
+   "pack": "punching",
+   "root_travel_m": [
+    0.599,
+    0.0
+   ],
+   "seconds": 3.467,
+   "sub_category": "Punching"
+  },
+  "punch_pose": {
+   "action_id": 376,
+   "category": "BodyMovements",
+   "ground_m": 0.0189,
+   "loop": false,
+   "name": "Punch Pose",
+   "pack": "acting",
+   "root_travel_m": [
+    0.496,
+    0.0
+   ],
+   "seconds": 4.3,
+   "sub_category": "Acting"
+  },
+  "push_and_walk_forward": {
+   "action_id": 261,
+   "category": "DailyActions",
+   "ground_m": 0.0036,
+   "loop": true,
+   "name": "Push and Walk Forward",
+   "pack": "pushing",
+   "root_travel_m": [
+    2.87,
+    2.859
+   ],
+   "seconds": 8.0,
+   "sub_category": "Pushing"
+  },
+  "push_forward_and_stop": {
+   "action_id": 260,
+   "category": "DailyActions",
+   "ground_m": 0.0031,
+   "loop": false,
+   "name": "Push Forward and Stop",
+   "pack": "pushing",
+   "root_travel_m": [
+    0.79,
+    0.734
+   ],
+   "seconds": 2.567,
+   "sub_category": "Pushing"
+  },
+  "push_up": {
+   "action_id": 329,
+   "category": "DailyActions",
+   "ground_m": -0.0036,
+   "loop": false,
+   "name": "Push Up",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.093,
+    0.001
+   ],
+   "seconds": 1.5,
+   "sub_category": "WorkingOut"
+  },
+  "push_up_to_idle": {
+   "action_id": 328,
+   "category": "DailyActions",
+   "loop": false,
+   "name": "Push Up to Idle",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.289,
+    0.165
+   ],
+   "seconds": 3.067,
+   "sub_category": "WorkingOut"
+  },
+  "quad_climb_right": {
+   "action_id": 475,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Quad Climb Right",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    1.397,
+    1.159
+   ],
+   "seconds": 1.667,
+   "sub_category": "HangingfromLedge"
+  },
+  "quad_jump_left": {
+   "action_id": 473,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Quad Jump Left",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    1.313,
+    1.304
+   ],
+   "seconds": 1.5,
+   "sub_category": "HangingfromLedge"
+  },
+  "quad_jump_up": {
+   "action_id": 474,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Quad Jump Up",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.283,
+    0.0
+   ],
+   "seconds": 1.667,
+   "sub_category": "HangingfromLedge"
+  },
+  "quick_step_and_spin_dodge": {
+   "action_id": 384,
+   "category": "BodyMovements",
+   "ground_m": -0.0106,
+   "loop": false,
+   "name": "Quick Step and Spin Dodge",
+   "pack": "acting",
+   "root_travel_m": [
+    1.797,
+    1.797
+   ],
+   "seconds": 1.167,
+   "sub_category": "Acting"
+  },
+  "quick_walk": {
+   "action_id": 115,
+   "category": "WalkAndRun",
+   "ground_m": -0.0287,
+   "loop": true,
+   "name": "Quick Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.015,
+    0.0
+   ],
+   "seconds": 3.0,
+   "sub_category": "Walking"
+  },
+  "reaping_swing": {
+   "action_id": 99,
+   "category": "Fighting",
+   "ground_m": -0.0219,
+   "loop": false,
+   "name": "Reaping Swing",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.652,
+    0.456
+   ],
+   "seconds": 5.9,
+   "sub_category": "Transitioning"
+  },
+  "red_carpet_walk": {
+   "action_id": 117,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Red Carpet Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.033,
+    0.0
+   ],
+   "seconds": 5.967,
+   "sub_category": "Walking"
+  },
+  "regular_jump": {
+   "action_id": 466,
+   "category": "BodyMovements",
+   "ground_m": 0.0337,
+   "loop": false,
+   "name": "Regular Jump",
+   "pack": "jumping",
+   "root_travel_m": [
+    0.073,
+    0.0
+   ],
+   "seconds": 1.867,
+   "sub_category": "Jumping"
+  },
+  "relax_arms_then_strike_battle_pose": {
+   "action_id": 377,
+   "category": "BodyMovements",
+   "ground_m": 0.018,
+   "loop": false,
+   "name": "Relax Arms, Then Strike Battle Pose",
+   "pack": "acting",
+   "root_travel_m": [
+    0.473,
+    0.0
+   ],
+   "seconds": 4.0,
+   "sub_category": "Acting"
+  },
+  "rhythmic_dance": {
+   "action_id": 78,
+   "category": "Dancing",
+   "loop": false,
+   "name": "Rhythmic Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.466,
+    0.05
+   ],
+   "seconds": 7.0,
+   "sub_category": "Dancing"
+  },
+  "rifle_aim_turn_right": {
+   "action_id": 585,
+   "category": "WalkAndRun",
+   "ground_m": 0.0272,
+   "loop": false,
+   "name": "Rifle Aim Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.435,
+    0.412
+   ],
+   "seconds": 1.8,
+   "sub_category": "TurningAround"
+  },
+  "rifle_charge": {
+   "action_id": 511,
+   "category": "WalkAndRun",
+   "ground_m": -0.0032,
+   "loop": true,
+   "name": "Rifle Charge",
+   "pack": "running",
+   "root_travel_m": [
+    3.212,
+    3.212
+   ],
+   "seconds": 0.5,
+   "sub_category": "Running"
+  },
+  "rifle_turn_left": {
+   "action_id": 573,
+   "category": "WalkAndRun",
+   "ground_m": 0.0235,
+   "loop": false,
+   "name": "Rifle Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.214,
+    0.212
+   ],
+   "seconds": 1.5,
+   "sub_category": "TurningAround"
+  },
+  "right_hand_sword_slash": {
+   "action_id": 219,
+   "category": "Fighting",
+   "ground_m": 0.013,
+   "loop": false,
+   "name": "Right-hand Sword Slash",
+   "pack": "punching",
+   "root_travel_m": [
+    0.199,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "Punching"
+  },
+  "right_jab_from_guard": {
+   "action_id": 192,
+   "category": "Fighting",
+   "ground_m": 0.0371,
+   "loop": false,
+   "name": "Right Jab from Guard",
+   "pack": "punching",
+   "root_travel_m": [
+    0.263,
+    0.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Punching"
+  },
+  "right_upper_hook_from_guard": {
+   "action_id": 195,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Right Upper Hook from Guard",
+   "pack": "punching",
+   "root_travel_m": [
+    0.623,
+    0.0
+   ],
+   "seconds": 1.733,
+   "sub_category": "Punching"
+  },
+  "right_uppercut_from_guard": {
+   "action_id": 194,
+   "category": "Fighting",
+   "ground_m": 0.0281,
+   "loop": false,
+   "name": "Right Uppercut from Guard",
+   "pack": "punching",
+   "root_travel_m": [
+    0.145,
+    0.008
+   ],
+   "seconds": 1.0,
+   "sub_category": "Punching"
+  },
+  "rising_flying_kick": {
+   "action_id": 422,
+   "category": "BodyMovements",
+   "ground_m": 0.0552,
+   "loop": false,
+   "name": "Rising Flying Kick",
+   "pack": "acting",
+   "root_travel_m": [
+    1.958,
+    1.958
+   ],
+   "seconds": 1.5,
+   "sub_category": "Acting"
+  },
+  "roll_behind_cover": {
+   "action_id": 426,
+   "category": "BodyMovements",
+   "ground_m": 0.0207,
+   "loop": false,
+   "name": "Roll Behind Cover",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    2.93,
+    2.771
+   ],
+   "seconds": 3.5,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "roll_dodge": {
+   "action_id": 158,
+   "category": "Fighting",
+   "ground_m": 0.0248,
+   "loop": false,
+   "name": "Roll Dodge",
+   "pack": "transitioning",
+   "root_travel_m": [
+    3.308,
+    3.308
+   ],
+   "seconds": 1.833,
+   "sub_category": "Transitioning"
+  },
+  "roll_dodge_1": {
+   "action_id": 159,
+   "category": "Fighting",
+   "ground_m": -0.0072,
+   "loop": false,
+   "name": "Roll Dodge 1",
+   "pack": "transitioning",
+   "root_travel_m": [
+    5.324,
+    5.324
+   ],
+   "seconds": 1.267,
+   "sub_category": "Transitioning"
+  },
+  "roll_dodge_2": {
+   "action_id": 160,
+   "category": "Fighting",
+   "ground_m": 0.0205,
+   "loop": false,
+   "name": "Roll Dodge 2",
+   "pack": "transitioning",
+   "root_travel_m": [
+    4.278,
+    4.278
+   ],
+   "seconds": 2.0,
+   "sub_category": "Transitioning"
+  },
+  "roll_dodge_3": {
+   "action_id": 161,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Roll Dodge 3",
+   "pack": "transitioning",
+   "root_travel_m": [
+    3.325,
+    3.325
+   ],
+   "seconds": 1.633,
+   "sub_category": "Transitioning"
+  },
+  "roll_dodge_4": {
+   "action_id": 163,
+   "category": "Fighting",
+   "ground_m": 0.0061,
+   "loop": false,
+   "name": "Roll Dodge 4",
+   "pack": "transitioning",
+   "root_travel_m": [
+    3.705,
+    3.705
+   ],
+   "seconds": 3.133,
+   "sub_category": "Transitioning"
+  },
+  "rope_hang_backflip_to_crouch": {
+   "action_id": 496,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Rope Hang Backflip to Crouch",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    4.383,
+    4.383
+   ],
+   "seconds": 1.867,
+   "sub_category": "HangingfromLedge"
+  },
+  "rope_hang_idle": {
+   "action_id": 477,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Rope Hang Idle",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.013,
+    0.001
+   ],
+   "seconds": 2.567,
+   "sub_category": "HangingfromLedge"
+  },
+  "roundhouse_kick": {
+   "action_id": 207,
+   "category": "Fighting",
+   "ground_m": 0.0128,
+   "loop": false,
+   "name": "Roundhouse Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    1.976,
+    1.976
+   ],
+   "seconds": 2.667,
+   "sub_category": "Punching"
+  },
+  "run_2": {
+   "action_id": 14,
+   "category": "WalkAndRun",
+   "ground_m": -0.0091,
+   "loop": true,
+   "name": "Run 2",
+   "pack": "running",
+   "root_travel_m": [
+    0.02,
+    0.006
+   ],
+   "seconds": 0.7,
+   "sub_category": "Running"
+  },
+  "run_3": {
+   "action_id": 15,
+   "category": "WalkAndRun",
+   "ground_m": 0.0097,
+   "loop": true,
+   "name": "Run 3",
+   "pack": "running",
+   "root_travel_m": [
+    0.017,
+    0.001
+   ],
+   "seconds": 0.8,
+   "sub_category": "Running"
+  },
+  "run_and_jump": {
+   "action_id": 463,
+   "category": "BodyMovements",
+   "ground_m": 0.0169,
+   "loop": false,
+   "name": "Run and Jump",
+   "pack": "jumping",
+   "root_travel_m": [
+    5.565,
+    5.565
+   ],
+   "seconds": 2.333,
+   "sub_category": "Jumping"
+  },
+  "run_and_leap": {
+   "action_id": 402,
+   "category": "BodyMovements",
+   "ground_m": -0.009,
+   "loop": true,
+   "name": "Run and Leap",
+   "pack": "acting",
+   "root_travel_m": [
+    3.894,
+    3.894
+   ],
+   "seconds": 2.667,
+   "sub_category": "Acting"
+  },
+  "run_and_leap_b": {
+   "action_id": 656,
+   "category": "BodyMovements",
+   "ground_m": -0.0096,
+   "loop": true,
+   "name": "Run and Leap",
+   "pack": "acting",
+   "root_travel_m": [
+    0.01,
+    0.0
+   ],
+   "seconds": 2.667,
+   "sub_category": "Acting"
+  },
+  "run_and_shoot": {
+   "action_id": 98,
+   "category": "Fighting",
+   "ground_m": 0.0118,
+   "loop": true,
+   "name": "Run and Shoot",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.396,
+    1.396
+   ],
+   "seconds": 0.667,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "run_fast": {
+   "action_id": 16,
+   "category": "WalkAndRun",
+   "ground_m": -0.0233,
+   "loop": true,
+   "name": "Run Fast",
+   "pack": "running",
+   "root_travel_m": [
+    0.016,
+    0.001
+   ],
+   "seconds": 0.467,
+   "sub_category": "Running"
+  },
+  "run_fast_10": {
+   "action_id": 538,
+   "category": "WalkAndRun",
+   "ground_m": 0.0136,
+   "loop": true,
+   "name": "Run Fast 10",
+   "pack": "running",
+   "root_travel_m": [
+    1.911,
+    1.911
+   ],
+   "seconds": 0.8,
+   "sub_category": "Running"
+  },
+  "run_fast_10_b": {
+   "action_id": 657,
+   "category": "WalkAndRun",
+   "ground_m": 0.0145,
+   "loop": true,
+   "name": "Run Fast 10",
+   "pack": "running",
+   "root_travel_m": [
+    0.047,
+    0.003
+   ],
+   "seconds": 0.8,
+   "sub_category": "Running"
+  },
+  "run_fast_2": {
+   "action_id": 539,
+   "category": "WalkAndRun",
+   "ground_m": 0.01,
+   "loop": true,
+   "name": "Run Fast 2",
+   "pack": "running",
+   "root_travel_m": [
+    3.236,
+    3.236
+   ],
+   "seconds": 0.533,
+   "sub_category": "Running"
+  },
+  "run_fast_2_b": {
+   "action_id": 658,
+   "category": "WalkAndRun",
+   "ground_m": 0.0113,
+   "loop": true,
+   "name": "Run Fast 2",
+   "pack": "running",
+   "root_travel_m": [
+    0.009,
+    0.0
+   ],
+   "seconds": 0.533,
+   "sub_category": "Running"
+  },
+  "run_fast_3": {
+   "action_id": 530,
+   "category": "WalkAndRun",
+   "ground_m": 0.0052,
+   "loop": true,
+   "name": "Run Fast 3",
+   "pack": "running",
+   "root_travel_m": [
+    2.196,
+    2.196
+   ],
+   "seconds": 0.733,
+   "sub_category": "Running"
+  },
+  "run_fast_3_b": {
+   "action_id": 659,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Run Fast 3",
+   "pack": "running",
+   "root_travel_m": [
+    0.048,
+    0.023
+   ],
+   "seconds": 0.733,
+   "sub_category": "Running"
+  },
+  "run_fast_4": {
+   "action_id": 532,
+   "category": "WalkAndRun",
+   "ground_m": 0.0215,
+   "loop": true,
+   "name": "Run Fast 4",
+   "pack": "running",
+   "root_travel_m": [
+    3.063,
+    3.063
+   ],
+   "seconds": 0.667,
+   "sub_category": "Running"
+  },
+  "run_fast_4_b": {
+   "action_id": 660,
+   "category": "WalkAndRun",
+   "ground_m": 0.0191,
+   "loop": true,
+   "name": "Run Fast 4",
+   "pack": "running",
+   "root_travel_m": [
+    0.015,
+    0.0
+   ],
+   "seconds": 0.667,
+   "sub_category": "Running"
+  },
+  "run_fast_5": {
+   "action_id": 533,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Run Fast 5",
+   "pack": "running",
+   "root_travel_m": [
+    4.203,
+    4.203
+   ],
+   "seconds": 1.833,
+   "sub_category": "Running"
+  },
+  "run_fast_5_b": {
+   "action_id": 661,
+   "category": "WalkAndRun",
+   "ground_m": 0.0047,
+   "loop": true,
+   "name": "Run Fast 5",
+   "pack": "running",
+   "root_travel_m": [
+    0.006,
+    0.0
+   ],
+   "seconds": 1.833,
+   "sub_category": "Running"
+  },
+  "run_fast_6": {
+   "action_id": 534,
+   "category": "WalkAndRun",
+   "ground_m": 0.006,
+   "loop": true,
+   "name": "Run Fast 6",
+   "pack": "running",
+   "root_travel_m": [
+    1.904,
+    1.904
+   ],
+   "seconds": 0.833,
+   "sub_category": "Running"
+  },
+  "run_fast_6_b": {
+   "action_id": 662,
+   "category": "WalkAndRun",
+   "ground_m": 0.0081,
+   "loop": true,
+   "name": "Run Fast 6",
+   "pack": "running",
+   "root_travel_m": [
+    0.063,
+    0.0
+   ],
+   "seconds": 0.833,
+   "sub_category": "Running"
+  },
+  "run_fast_7": {
+   "action_id": 535,
+   "category": "WalkAndRun",
+   "ground_m": 0.021,
+   "loop": true,
+   "name": "Run Fast 7",
+   "pack": "running",
+   "root_travel_m": [
+    2.784,
+    2.784
+   ],
+   "seconds": 0.867,
+   "sub_category": "Running"
+  },
+  "run_fast_7_b": {
+   "action_id": 663,
+   "category": "WalkAndRun",
+   "ground_m": 0.0226,
+   "loop": true,
+   "name": "Run Fast 7",
+   "pack": "running",
+   "root_travel_m": [
+    0.086,
+    0.011
+   ],
+   "seconds": 0.867,
+   "sub_category": "Running"
+  },
+  "run_fast_8": {
+   "action_id": 536,
+   "category": "WalkAndRun",
+   "ground_m": 0.0139,
+   "loop": true,
+   "name": "Run Fast 8",
+   "pack": "running",
+   "root_travel_m": [
+    1.961,
+    1.961
+   ],
+   "seconds": 0.7,
+   "sub_category": "Running"
+  },
+  "run_fast_8_b": {
+   "action_id": 664,
+   "category": "WalkAndRun",
+   "ground_m": 0.0138,
+   "loop": true,
+   "name": "Run Fast 8",
+   "pack": "running",
+   "root_travel_m": [
+    0.067,
+    0.003
+   ],
+   "seconds": 0.7,
+   "sub_category": "Running"
+  },
+  "run_fast_9": {
+   "action_id": 537,
+   "category": "WalkAndRun",
+   "ground_m": -0.0043,
+   "loop": true,
+   "name": "Run Fast 9",
+   "pack": "running",
+   "root_travel_m": [
+    2.678,
+    2.678
+   ],
+   "seconds": 0.633,
+   "sub_category": "Running"
+  },
+  "run_fast_9_b": {
+   "action_id": 665,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Run Fast 9",
+   "pack": "running",
+   "root_travel_m": [
+    0.006,
+    0.0
+   ],
+   "seconds": 0.633,
+   "sub_category": "Running"
+  },
+  "run_jump_and_roll": {
+   "action_id": 459,
+   "category": "BodyMovements",
+   "ground_m": 0.0144,
+   "loop": false,
+   "name": "Run, Jump, and Roll",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    3.942,
+    3.942
+   ],
+   "seconds": 3.433,
+   "sub_category": "PerformingStunt"
+  },
+  "run_sharp_turn_right": {
+   "action_id": 581,
+   "category": "WalkAndRun",
+   "ground_m": 0.0059,
+   "loop": false,
+   "name": "Run Sharp Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    3.429,
+    3.429
+   ],
+   "seconds": 1.167,
+   "sub_category": "TurningAround"
+  },
+  "run_to_walk_transition": {
+   "action_id": 116,
+   "category": "WalkAndRun",
+   "ground_m": -0.0096,
+   "loop": false,
+   "name": "Run to Walk Transition",
+   "pack": "walking",
+   "root_travel_m": [
+    3.87,
+    3.87
+   ],
+   "seconds": 2.267,
+   "sub_category": "Walking"
+  },
+  "run_to_walk_transition_b": {
+   "action_id": 667,
+   "category": "WalkAndRun",
+   "ground_m": -0.007,
+   "loop": false,
+   "name": "Run to Walk Transition",
+   "pack": "walking",
+   "root_travel_m": [
+    0.01,
+    0.009
+   ],
+   "seconds": 2.267,
+   "sub_category": "Walking"
+  },
+  "run_turn_left": {
+   "action_id": 571,
+   "category": "WalkAndRun",
+   "loop": false,
+   "name": "Run Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    2.317,
+    2.317
+   ],
+   "seconds": 1.6,
+   "sub_category": "TurningAround"
+  },
+  "run_turn_right": {
+   "action_id": 582,
+   "category": "WalkAndRun",
+   "ground_m": 0.0059,
+   "loop": false,
+   "name": "Run Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    2.837,
+    2.837
+   ],
+   "seconds": 1.6,
+   "sub_category": "TurningAround"
+  },
+  "running_reload": {
+   "action_id": 166,
+   "category": "Fighting",
+   "ground_m": 0.014,
+   "loop": false,
+   "name": "Running Reload",
+   "pack": "transitioning",
+   "root_travel_m": [
+    10.489,
+    10.489
+   ],
+   "seconds": 3.667,
+   "sub_category": "Transitioning"
+  },
+  "scheming_hand_rub": {
+   "action_id": 318,
+   "category": "DailyActions",
+   "ground_m": 0.0267,
+   "loop": false,
+   "name": "Scheming Hand Rub",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.145,
+    0.0
+   ],
+   "seconds": 3.3,
+   "sub_category": "Interacting"
+  },
+  "seated_fist_pump": {
+   "action_id": 304,
+   "category": "DailyActions",
+   "ground_m": 0.0283,
+   "loop": false,
+   "name": "Seated Fist Pump",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.01,
+    0.0
+   ],
+   "seconds": 3.267,
+   "sub_category": "Interacting"
+  },
+  "shake_it_off_dance": {
+   "action_id": 82,
+   "category": "Dancing",
+   "ground_m": 0.0143,
+   "loop": false,
+   "name": "Shake It Off Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.668,
+    0.005
+   ],
+   "seconds": 16.267,
+   "sub_category": "Dancing"
+  },
+  "shield_push_left": {
+   "action_id": 220,
+   "category": "Fighting",
+   "ground_m": 0.007,
+   "loop": false,
+   "name": "Shield Push Left",
+   "pack": "punching",
+   "root_travel_m": [
+    0.237,
+    0.001
+   ],
+   "seconds": 2.367,
+   "sub_category": "Punching"
+  },
+  "short_breathe_and_look_around": {
+   "action_id": 338,
+   "category": "DailyActions",
+   "ground_m": 0.0298,
+   "loop": false,
+   "name": "Short Breathe and Look Around",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.024,
+    0.0
+   ],
+   "seconds": 7.833,
+   "sub_category": "LookingAround"
+  },
+  "shot_and_blown_back": {
+   "action_id": 182,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Shot and Blown Back",
+   "pack": "dying",
+   "root_travel_m": [
+    4.441,
+    4.43
+   ],
+   "seconds": 2.667,
+   "sub_category": "Dying"
+  },
+  "shot_and_fall_backward": {
+   "action_id": 183,
+   "category": "Fighting",
+   "ground_m": 0.0358,
+   "loop": false,
+   "name": "Shot and Fall Backward",
+   "pack": "dying",
+   "root_travel_m": [
+    1.149,
+    1.119
+   ],
+   "seconds": 3.5,
+   "sub_category": "Dying"
+  },
+  "shot_and_fall_forward": {
+   "action_id": 184,
+   "category": "Fighting",
+   "ground_m": -0.052,
+   "loop": false,
+   "name": "Shot and Fall Forward",
+   "pack": "dying",
+   "root_travel_m": [
+    0.957,
+    0.94
+   ],
+   "seconds": 2.167,
+   "sub_category": "Dying"
+  },
+  "shot_and_slow_fall_backward": {
+   "action_id": 185,
+   "category": "Fighting",
+   "ground_m": 0.0217,
+   "loop": false,
+   "name": "Shot and Slow Fall Backward",
+   "pack": "dying",
+   "root_travel_m": [
+    1.043,
+    1.01
+   ],
+   "seconds": 4.4,
+   "sub_category": "Dying"
+  },
+  "shot_in_the_back_and_fall": {
+   "action_id": 180,
+   "category": "Fighting",
+   "ground_m": -0.0429,
+   "loop": false,
+   "name": "Shot in the Back and Fall",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    1.256,
+    1.228
+   ],
+   "seconds": 4.667,
+   "sub_category": "GettingHit"
+  },
+  "shouting_angrily": {
+   "action_id": 51,
+   "category": "BodyMovements",
+   "ground_m": 0.0282,
+   "loop": false,
+   "name": "Shouting Angrily",
+   "pack": "acting",
+   "root_travel_m": [
+    0.198,
+    0.0
+   ],
+   "seconds": 7.167,
+   "sub_category": "Acting"
+  },
+  "show_both_arm_muscles": {
+   "action_id": 388,
+   "category": "BodyMovements",
+   "ground_m": 0.0263,
+   "loop": false,
+   "name": "Show Both Arm Muscles",
+   "pack": "acting",
+   "root_travel_m": [
+    0.058,
+    0.002
+   ],
+   "seconds": 1.867,
+   "sub_category": "Acting"
+  },
+  "shrug": {
+   "action_id": 317,
+   "category": "DailyActions",
+   "ground_m": 0.0295,
+   "loop": false,
+   "name": "Shrug",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.01,
+    0.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Interacting"
+  },
+  "side_jumps_in_horse_stance": {
+   "action_id": 379,
+   "category": "BodyMovements",
+   "ground_m": 0.0254,
+   "loop": true,
+   "name": "Side Jumps in Horse Stance.",
+   "pack": "acting",
+   "root_travel_m": [
+    2.134,
+    0.0
+   ],
+   "seconds": 7.333,
+   "sub_category": "Acting"
+  },
+  "side_shot": {
+   "action_id": 104,
+   "category": "Fighting",
+   "ground_m": 0.0236,
+   "loop": false,
+   "name": "Side Shot",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.394,
+    0.0
+   ],
+   "seconds": 4.0,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "sidelying_reach_help": {
+   "action_id": 367,
+   "category": "DailyActions",
+   "ground_m": 0.0105,
+   "loop": true,
+   "name": "Sidelying Reach Help",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.06,
+    0.052
+   ],
+   "seconds": 14.667,
+   "sub_category": "Transitioning"
+  },
+  "simple_kick": {
+   "action_id": 103,
+   "category": "Fighting",
+   "ground_m": 0.0153,
+   "loop": false,
+   "name": "Simple Kick",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.878,
+    1.873
+   ],
+   "seconds": 2.333,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "sit_and_doze_off": {
+   "action_id": 268,
+   "category": "DailyActions",
+   "ground_m": 0.0342,
+   "loop": true,
+   "name": "Sit and Doze Off",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.011,
+    0.0
+   ],
+   "seconds": 17.3,
+   "sub_category": "Sleeping"
+  },
+  "sit_and_drink": {
+   "action_id": 343,
+   "category": "DailyActions",
+   "ground_m": 0.0389,
+   "loop": false,
+   "name": "Sit and Drink",
+   "pack": "drinking",
+   "root_travel_m": [
+    0.028,
+    0.0
+   ],
+   "seconds": 11.167,
+   "sub_category": "Drinking"
+  },
+  "sit_cheer_with_left_hand": {
+   "action_id": 300,
+   "category": "DailyActions",
+   "ground_m": 0.0315,
+   "loop": false,
+   "name": "Sit Cheer with Left Hand",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.02,
+    0.0
+   ],
+   "seconds": 2.667,
+   "sub_category": "Interacting"
+  },
+  "sit_cross_legged": {
+   "action_id": 362,
+   "category": "DailyActions",
+   "ground_m": 0.0439,
+   "loop": false,
+   "name": "Sit Cross-legged",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.001,
+    0.0
+   ],
+   "seconds": 9.533,
+   "sub_category": "Transitioning"
+  },
+  "sit_cross_legged_on_floor": {
+   "action_id": 363,
+   "category": "DailyActions",
+   "ground_m": 0.0383,
+   "loop": false,
+   "name": "Sit Cross-legged on Floor",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.0,
+    0.0
+   ],
+   "seconds": 2.5,
+   "sub_category": "Transitioning"
+  },
+  "sit_dodge": {
+   "action_id": 361,
+   "category": "DailyActions",
+   "ground_m": 0.0219,
+   "loop": false,
+   "name": "Sit Dodge",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.037,
+    0.0
+   ],
+   "seconds": 8.867,
+   "sub_category": "Transitioning"
+  },
+  "sit_finger_wag_no": {
+   "action_id": 355,
+   "category": "DailyActions",
+   "ground_m": 0.0398,
+   "loop": false,
+   "name": "Sit Finger Wag No",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.029,
+    0.0
+   ],
+   "seconds": 3.967,
+   "sub_category": "Transitioning"
+  },
+  "sit_hands_on_head_lean_back": {
+   "action_id": 356,
+   "category": "DailyActions",
+   "ground_m": 0.0328,
+   "loop": false,
+   "name": "Sit Hands on Head Lean Back",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.025,
+    0.0
+   ],
+   "seconds": 4.8,
+   "sub_category": "Transitioning"
+  },
+  "sit_lie_bed": {
+   "action_id": 371,
+   "category": "DailyActions",
+   "ground_m": 0.0345,
+   "loop": false,
+   "name": "Sit Lie Bed",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.036,
+    0.001
+   ],
+   "seconds": 7.633,
+   "sub_category": "Transitioning"
+  },
+  "sit_on_chair_arms_crossed": {
+   "action_id": 364,
+   "category": "DailyActions",
+   "ground_m": 0.029,
+   "loop": false,
+   "name": "Sit on Chair Arms Crossed",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.034,
+    0.003
+   ],
+   "seconds": 2.367,
+   "sub_category": "Transitioning"
+  },
+  "sit_shout_hands_on_mouth": {
+   "action_id": 358,
+   "category": "DailyActions",
+   "ground_m": 0.0244,
+   "loop": false,
+   "name": "Sit Shout Hands on Mouth",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.032,
+    0.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Transitioning"
+  },
+  "sit_thumbs_up_right": {
+   "action_id": 357,
+   "category": "DailyActions",
+   "ground_m": 0.0357,
+   "loop": false,
+   "name": "Sit Thumbs Up Right",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.034,
+    0.0
+   ],
+   "seconds": 3.833,
+   "sub_category": "Transitioning"
+  },
+  "sit_to_stand_transition_female": {
+   "action_id": 52,
+   "category": "DailyActions",
+   "ground_m": 0.0286,
+   "loop": false,
+   "name": "Sit to Stand Transition Female",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.398,
+    0.374
+   ],
+   "seconds": 4.7,
+   "sub_category": "Transitioning"
+  },
+  "sit_to_stand_transition_male": {
+   "action_id": 53,
+   "category": "DailyActions",
+   "ground_m": 0.0149,
+   "loop": false,
+   "name": "Sit to Stand Transition Male",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.498,
+    0.466
+   ],
+   "seconds": 6.167,
+   "sub_category": "Transitioning"
+  },
+  "sit_to_standtransition_female_2": {
+   "action_id": 360,
+   "category": "DailyActions",
+   "ground_m": 0.0387,
+   "loop": false,
+   "name": "Sit to Standtransition Female 2",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.424,
+    0.424
+   ],
+   "seconds": 2.267,
+   "sub_category": "Transitioning"
+  },
+  "sitting_answering_questions": {
+   "action_id": 307,
+   "category": "DailyActions",
+   "ground_m": 0.0268,
+   "loop": false,
+   "name": "Sitting Answering Questions",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.021,
+    0.0
+   ],
+   "seconds": 9.667,
+   "sub_category": "Interacting"
+  },
+  "sitting_clap": {
+   "action_id": 354,
+   "category": "DailyActions",
+   "ground_m": 0.0291,
+   "loop": false,
+   "name": "Sitting Clap",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.003,
+    0.0
+   ],
+   "seconds": 3.333,
+   "sub_category": "Transitioning"
+  },
+  "situps": {
+   "action_id": 330,
+   "category": "DailyActions",
+   "ground_m": 0.0275,
+   "loop": false,
+   "name": "Situps",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.116,
+    0.0
+   ],
+   "seconds": 2.267,
+   "sub_category": "WorkingOut"
+  },
+  "skill_1": {
+   "action_id": 17,
+   "category": "BodyMovements",
+   "ground_m": 0.0484,
+   "loop": false,
+   "name": "Skill 1",
+   "pack": "acting",
+   "root_travel_m": [
+    0.188,
+    0.186
+   ],
+   "seconds": 1.067,
+   "sub_category": "Acting"
+  },
+  "skill_2": {
+   "action_id": 18,
+   "category": "BodyMovements",
+   "ground_m": -0.0489,
+   "loop": false,
+   "name": "Skill 2",
+   "pack": "acting",
+   "root_travel_m": [
+    0.286,
+    0.215
+   ],
+   "seconds": 1.3,
+   "sub_category": "Acting"
+  },
+  "skill_3": {
+   "action_id": 19,
+   "category": "BodyMovements",
+   "ground_m": -0.0111,
+   "loop": false,
+   "name": "Skill 3",
+   "pack": "acting",
+   "root_travel_m": [
+    0.499,
+    0.242
+   ],
+   "seconds": 1.633,
+   "sub_category": "Acting"
+  },
+  "skip_forward": {
+   "action_id": 118,
+   "category": "WalkAndRun",
+   "loop": false,
+   "name": "Skip Forward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.029,
+    0.004
+   ],
+   "seconds": 2.833,
+   "sub_category": "Walking"
+  },
+  "skip_forward_b": {
+   "action_id": 668,
+   "category": "WalkAndRun",
+   "ground_m": 0.0039,
+   "loop": false,
+   "name": "Skip Forward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.029,
+    0.0
+   ],
+   "seconds": 2.833,
+   "sub_category": "Walking"
+  },
+  "slap_reaction": {
+   "action_id": 173,
+   "category": "Fighting",
+   "ground_m": 0.0213,
+   "loop": false,
+   "name": "Slap Reaction",
+   "pack": "gettinghit",
+   "root_travel_m": [
+    0.118,
+    0.003
+   ],
+   "seconds": 4.833,
+   "sub_category": "GettingHit"
+  },
+  "sleep": {
+   "action_id": 269,
+   "category": "DailyActions",
+   "loop": true,
+   "name": "Sleep",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.394,
+    0.392
+   ],
+   "seconds": 5.7,
+   "sub_category": "Sleeping"
+  },
+  "sleep_normally": {
+   "action_id": 267,
+   "category": "DailyActions",
+   "ground_m": 0.0509,
+   "loop": true,
+   "name": "Sleep Normally",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.0,
+    0.0
+   ],
+   "seconds": 1.7,
+   "sub_category": "Sleeping"
+  },
+  "sleep_on_desk": {
+   "action_id": 263,
+   "category": "DailyActions",
+   "ground_m": 0.0358,
+   "loop": true,
+   "name": "Sleep on Desk",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.016,
+    0.001
+   ],
+   "seconds": 23.833,
+   "sub_category": "Sleeping"
+  },
+  "slide_light": {
+   "action_id": 516,
+   "category": "WalkAndRun",
+   "ground_m": 0.0112,
+   "loop": false,
+   "name": "Slide Light",
+   "pack": "running",
+   "root_travel_m": [
+    5.782,
+    5.782
+   ],
+   "seconds": 1.5,
+   "sub_category": "Running"
+  },
+  "slide_right": {
+   "action_id": 517,
+   "category": "WalkAndRun",
+   "ground_m": -0.0089,
+   "loop": false,
+   "name": "Slide Right",
+   "pack": "running",
+   "root_travel_m": [
+    4.068,
+    4.068
+   ],
+   "seconds": 1.733,
+   "sub_category": "Running"
+  },
+  "sliding_rool": {
+   "action_id": 518,
+   "category": "WalkAndRun",
+   "ground_m": -0.0075,
+   "loop": false,
+   "name": "Sliding Rool",
+   "pack": "running",
+   "root_travel_m": [
+    7.111,
+    7.111
+   ],
+   "seconds": 2.733,
+   "sub_category": "Running"
+  },
+  "sliding_stumble": {
+   "action_id": 519,
+   "category": "WalkAndRun",
+   "ground_m": -0.0417,
+   "loop": false,
+   "name": "Sliding Stumble",
+   "pack": "running",
+   "root_travel_m": [
+    2.257,
+    1.779
+   ],
+   "seconds": 11.367,
+   "sub_category": "Running"
+  },
+  "slow_bar_hang_left": {
+   "action_id": 483,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Slow Bar Hang Left",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.299,
+    0.299
+   ],
+   "seconds": 1.367,
+   "sub_category": "HangingfromLedge"
+  },
+  "slow_bar_hang_right": {
+   "action_id": 484,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Slow Bar Hang Right",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.366,
+    0.365
+   ],
+   "seconds": 1.367,
+   "sub_category": "HangingfromLedge"
+  },
+  "slow_ladder_climb": {
+   "action_id": 437,
+   "category": "BodyMovements",
+   "loop": true,
+   "name": "Slow Ladder Climb",
+   "pack": "climbing",
+   "root_travel_m": [
+    0.385,
+    0.38
+   ],
+   "seconds": 3.0,
+   "sub_category": "Climbing"
+  },
+  "slow_orc_walk": {
+   "action_id": 119,
+   "category": "WalkAndRun",
+   "ground_m": 0.0428,
+   "loop": true,
+   "name": "Slow Orc Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.365,
+    0.0
+   ],
+   "seconds": 5.5,
+   "sub_category": "Walking"
+  },
+  "slow_walk_reload": {
+   "action_id": 167,
+   "category": "Fighting",
+   "ground_m": -0.028,
+   "loop": true,
+   "name": "Slow Walk Reload",
+   "pack": "transitioning",
+   "root_travel_m": [
+    3.596,
+    3.596
+   ],
+   "seconds": 4.1,
+   "sub_category": "Transitioning"
+  },
+  "sneaky_walk": {
+   "action_id": 559,
+   "category": "WalkAndRun",
+   "ground_m": -0.005,
+   "loop": true,
+   "name": "Sneaky Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    1.092,
+    1.092
+   ],
+   "seconds": 2.833,
+   "sub_category": "Walking"
+  },
+  "sneaky_walk_b": {
+   "action_id": 671,
+   "category": "WalkAndRun",
+   "ground_m": -0.0066,
+   "loop": true,
+   "name": "Sneaky Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.184,
+    0.013
+   ],
+   "seconds": 2.833,
+   "sub_category": "Walking"
+  },
+  "spartan_kick": {
+   "action_id": 206,
+   "category": "Fighting",
+   "ground_m": 0.0245,
+   "loop": false,
+   "name": "Spartan Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    0.466,
+    0.002
+   ],
+   "seconds": 1.4,
+   "sub_category": "Punching"
+  },
+  "spear_walk": {
+   "action_id": 560,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Spear Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.028,
+    0.001
+   ],
+   "seconds": 1.1,
+   "sub_category": "Walking"
+  },
+  "spear_walk_b": {
+   "action_id": 672,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Spear Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.027,
+    0.001
+   ],
+   "seconds": 1.1,
+   "sub_category": "Walking"
+  },
+  "spin_down_and_stand_up": {
+   "action_id": 100,
+   "category": "Fighting",
+   "ground_m": 0.0123,
+   "loop": false,
+   "name": "Spin Down and Stand Up",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.916,
+    0.0
+   ],
+   "seconds": 8.0,
+   "sub_category": "Transitioning"
+  },
+  "sprint_and_sudden_stop": {
+   "action_id": 531,
+   "category": "WalkAndRun",
+   "ground_m": 0.013,
+   "loop": false,
+   "name": "Sprint and Sudden Stop",
+   "pack": "running",
+   "root_travel_m": [
+    3.843,
+    3.843
+   ],
+   "seconds": 2.0,
+   "sub_category": "Running"
+  },
+  "sprint_roll_and_flip": {
+   "action_id": 401,
+   "category": "BodyMovements",
+   "ground_m": 0.0093,
+   "loop": true,
+   "name": "Sprint, Roll, and Flip",
+   "pack": "acting",
+   "root_travel_m": [
+    7.139,
+    7.139
+   ],
+   "seconds": 2.733,
+   "sub_category": "Acting"
+  },
+  "squat_stance": {
+   "action_id": 54,
+   "category": "Dancing",
+   "ground_m": 0.0193,
+   "loop": true,
+   "name": "Squat Stance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.437,
+    0.0
+   ],
+   "seconds": 4.733,
+   "sub_category": "Dancing"
+  },
+  "stage_walk": {
+   "action_id": 55,
+   "category": "WalkAndRun",
+   "ground_m": -0.0183,
+   "loop": true,
+   "name": "Stage Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    4.595,
+    4.496
+   ],
+   "seconds": 6.667,
+   "sub_category": "Walking"
+  },
+  "stand_and_chat": {
+   "action_id": 56,
+   "category": "DailyActions",
+   "ground_m": 0.0299,
+   "loop": false,
+   "name": "Stand and Chat",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.2,
+    0.0
+   ],
+   "seconds": 5.167,
+   "sub_category": "Interacting"
+  },
+  "stand_and_drink": {
+   "action_id": 342,
+   "category": "DailyActions",
+   "ground_m": 0.027,
+   "loop": false,
+   "name": "Stand and Drink",
+   "pack": "drinking",
+   "root_travel_m": [
+    0.016,
+    0.0
+   ],
+   "seconds": 8.867,
+   "sub_category": "Drinking"
+  },
+  "stand_cheer_and_sit_down": {
+   "action_id": 305,
+   "category": "DailyActions",
+   "ground_m": 0.0297,
+   "loop": false,
+   "name": "Stand Cheer and Sit Down",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.389,
+    0.0
+   ],
+   "seconds": 3.467,
+   "sub_category": "Interacting"
+  },
+  "stand_clap_and_sit_down": {
+   "action_id": 299,
+   "category": "DailyActions",
+   "ground_m": 0.0273,
+   "loop": false,
+   "name": "Stand Clap and Sit Down",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.382,
+    0.0
+   ],
+   "seconds": 4.167,
+   "sub_category": "Interacting"
+  },
+  "stand_dodge": {
+   "action_id": 156,
+   "category": "Fighting",
+   "ground_m": 0.0273,
+   "loop": false,
+   "name": "Stand Dodge",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.12,
+    0.002
+   ],
+   "seconds": 1.4,
+   "sub_category": "Transitioning"
+  },
+  "stand_dodge_1": {
+   "action_id": 157,
+   "category": "Fighting",
+   "ground_m": 0.0309,
+   "loop": false,
+   "name": "Stand Dodge 1",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.685,
+    0.685
+   ],
+   "seconds": 1.267,
+   "sub_category": "Transitioning"
+  },
+  "stand_dodge_2": {
+   "action_id": 162,
+   "category": "Fighting",
+   "ground_m": 0.0292,
+   "loop": false,
+   "name": "Stand Dodge 2",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.456,
+    0.456
+   ],
+   "seconds": 2.267,
+   "sub_category": "Transitioning"
+  },
+  "stand_dodge_3": {
+   "action_id": 164,
+   "category": "Fighting",
+   "ground_m": 0.0037,
+   "loop": false,
+   "name": "Stand Dodge 3",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.974,
+    0.965
+   ],
+   "seconds": 4.333,
+   "sub_category": "Transitioning"
+  },
+  "stand_on_pole_and_balance": {
+   "action_id": 390,
+   "category": "BodyMovements",
+   "ground_m": -0.0121,
+   "loop": false,
+   "name": "Stand on Pole and Balance",
+   "pack": "acting",
+   "root_travel_m": [
+    0.231,
+    0.0
+   ],
+   "seconds": 1.833,
+   "sub_category": "Acting"
+  },
+  "stand_talking_angry": {
+   "action_id": 311,
+   "category": "DailyActions",
+   "ground_m": 0.0269,
+   "loop": false,
+   "name": "Stand Talking Angry",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.097,
+    0.0
+   ],
+   "seconds": 20.8,
+   "sub_category": "Interacting"
+  },
+  "stand_to_side_lying": {
+   "action_id": 370,
+   "category": "DailyActions",
+   "ground_m": 0.03,
+   "loop": false,
+   "name": "Stand to Side Lying",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.89,
+    0.89
+   ],
+   "seconds": 9.667,
+   "sub_category": "Transitioning"
+  },
+  "stand_to_sit_transition_male": {
+   "action_id": 57,
+   "category": "DailyActions",
+   "ground_m": 0.0155,
+   "loop": false,
+   "name": "Stand to Sit Transition Male",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.403,
+    0.401
+   ],
+   "seconds": 4.733,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_1": {
+   "action_id": 344,
+   "category": "DailyActions",
+   "ground_m": 0.0268,
+   "loop": false,
+   "name": "Stand Up 1",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.7,
+    0.7
+   ],
+   "seconds": 8.267,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_10": {
+   "action_id": 353,
+   "category": "DailyActions",
+   "loop": false,
+   "name": "Stand Up 10",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.52,
+    0.497
+   ],
+   "seconds": 7.667,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_2": {
+   "action_id": 345,
+   "category": "DailyActions",
+   "ground_m": 0.049,
+   "loop": false,
+   "name": "Stand Up 2",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.123,
+    0.071
+   ],
+   "seconds": 3.067,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_3": {
+   "action_id": 346,
+   "category": "DailyActions",
+   "ground_m": 0.0141,
+   "loop": false,
+   "name": "Stand Up 3",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.256,
+    0.093
+   ],
+   "seconds": 6.033,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_4": {
+   "action_id": 347,
+   "category": "DailyActions",
+   "ground_m": 0.036,
+   "loop": false,
+   "name": "Stand Up 4",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.846,
+    0.846
+   ],
+   "seconds": 1.667,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_5": {
+   "action_id": 348,
+   "category": "DailyActions",
+   "ground_m": -0.0784,
+   "loop": false,
+   "name": "Stand Up 5",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.176,
+    0.048
+   ],
+   "seconds": 11.367,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_6": {
+   "action_id": 349,
+   "category": "DailyActions",
+   "ground_m": -0.0248,
+   "loop": false,
+   "name": "Stand Up 6",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.488,
+    0.217
+   ],
+   "seconds": 6.667,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_7": {
+   "action_id": 350,
+   "category": "DailyActions",
+   "ground_m": 0.0264,
+   "loop": false,
+   "name": "Stand Up 7",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.082,
+    0.047
+   ],
+   "seconds": 2.7,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_8": {
+   "action_id": 351,
+   "category": "DailyActions",
+   "ground_m": -0.0437,
+   "loop": false,
+   "name": "Stand Up 8",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.339,
+    0.339
+   ],
+   "seconds": 2.333,
+   "sub_category": "Transitioning"
+  },
+  "stand_up_9": {
+   "action_id": 352,
+   "category": "DailyActions",
+   "ground_m": 0.0317,
+   "loop": false,
+   "name": "Stand Up 9",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.368,
+    0.131
+   ],
+   "seconds": 2.433,
+   "sub_category": "Transitioning"
+  },
+  "stand_wave_and_sit_down": {
+   "action_id": 302,
+   "category": "DailyActions",
+   "ground_m": 0.0296,
+   "loop": false,
+   "name": "Stand Wave and Sit Down",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.389,
+    0.0
+   ],
+   "seconds": 3.467,
+   "sub_category": "Interacting"
+  },
+  "standard_forward_charge": {
+   "action_id": 510,
+   "category": "WalkAndRun",
+   "ground_m": 0.0042,
+   "loop": true,
+   "name": "Standard Forward Charge",
+   "pack": "running",
+   "root_travel_m": [
+    3.264,
+    3.264
+   ],
+   "seconds": 0.633,
+   "sub_category": "Running"
+  },
+  "standard_forward_charge_b": {
+   "action_id": 673,
+   "category": "WalkAndRun",
+   "ground_m": 0.0077,
+   "loop": true,
+   "name": "Standard Forward Charge",
+   "pack": "running",
+   "root_travel_m": [
+    0.037,
+    0.004
+   ],
+   "seconds": 0.633,
+   "sub_category": "Running"
+  },
+  "standing_reload": {
+   "action_id": 170,
+   "category": "Fighting",
+   "ground_m": 0.031,
+   "loop": false,
+   "name": "Standing Reload",
+   "pack": "transitioning",
+   "root_travel_m": [
+    0.046,
+    0.0
+   ],
+   "seconds": 3.3,
+   "sub_category": "Transitioning"
+  },
+  "step_back": {
+   "action_id": 543,
+   "category": "WalkAndRun",
+   "ground_m": 0.0263,
+   "loop": false,
+   "name": "Step Back",
+   "pack": "walking",
+   "root_travel_m": [
+    0.529,
+    0.529
+   ],
+   "seconds": 0.867,
+   "sub_category": "Walking"
+  },
+  "step_forward_and_push": {
+   "action_id": 259,
+   "category": "DailyActions",
+   "ground_m": 0.0253,
+   "loop": false,
+   "name": "Step Forward and Push",
+   "pack": "pushing",
+   "root_travel_m": [
+    1.197,
+    1.197
+   ],
+   "seconds": 4.7,
+   "sub_category": "Pushing"
+  },
+  "step_hip_hop_dance": {
+   "action_id": 561,
+   "category": "WalkAndRun",
+   "ground_m": 0.0112,
+   "loop": false,
+   "name": "Step Hip Hop Dance",
+   "pack": "walking",
+   "root_travel_m": [
+    0.88,
+    0.88
+   ],
+   "seconds": 2.567,
+   "sub_category": "Walking"
+  },
+  "step_in_high_kick": {
+   "action_id": 218,
+   "category": "Fighting",
+   "ground_m": -0.0112,
+   "loop": false,
+   "name": "Step-in High Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    0.647,
+    0.003
+   ],
+   "seconds": 1.3,
+   "sub_category": "Punching"
+  },
+  "step_right_for_exercise": {
+   "action_id": 381,
+   "category": "BodyMovements",
+   "ground_m": 0.0169,
+   "loop": false,
+   "name": "Step Right for Exercise",
+   "pack": "acting",
+   "root_travel_m": [
+    1.329,
+    1.329
+   ],
+   "seconds": 2.5,
+   "sub_category": "Acting"
+  },
+  "step_step_turn_kick": {
+   "action_id": 399,
+   "category": "BodyMovements",
+   "ground_m": 0.0058,
+   "loop": false,
+   "name": "Step Step Turn Kick",
+   "pack": "acting",
+   "root_travel_m": [
+    1.368,
+    0.765
+   ],
+   "seconds": 2.0,
+   "sub_category": "Acting"
+  },
+  "step_to_sit_transition": {
+   "action_id": 58,
+   "category": "DailyActions",
+   "ground_m": 0.0073,
+   "loop": false,
+   "name": "Step to Sit Transition",
+   "pack": "transitioning",
+   "root_travel_m": [
+    1.323,
+    1.323
+   ],
+   "seconds": 5.667,
+   "sub_category": "Transitioning"
+  },
+  "strangled_and_fall_forward": {
+   "action_id": 186,
+   "category": "Fighting",
+   "ground_m": -0.0452,
+   "loop": false,
+   "name": "Strangled and Fall Forward",
+   "pack": "dying",
+   "root_travel_m": [
+    1.179,
+    1.17
+   ],
+   "seconds": 9.333,
+   "sub_category": "Dying"
+  },
+  "stumble_walk": {
+   "action_id": 562,
+   "category": "WalkAndRun",
+   "ground_m": -0.0094,
+   "loop": true,
+   "name": "Stumble Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    3.13,
+    3.13
+   ],
+   "seconds": 2.567,
+   "sub_category": "Walking"
+  },
+  "stumble_walk_b": {
+   "action_id": 674,
+   "category": "WalkAndRun",
+   "ground_m": -0.0069,
+   "loop": true,
+   "name": "Stumble Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.009,
+    0.005
+   ],
+   "seconds": 2.567,
+   "sub_category": "Walking"
+  },
+  "stylish_walk": {
+   "action_id": 563,
+   "category": "WalkAndRun",
+   "ground_m": -0.0055,
+   "loop": true,
+   "name": "Stylish Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    2.607,
+    2.607
+   ],
+   "seconds": 3.5,
+   "sub_category": "Walking"
+  },
+  "stylish_walk_b": {
+   "action_id": 675,
+   "category": "WalkAndRun",
+   "ground_m": -0.0035,
+   "loop": true,
+   "name": "Stylish Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.099,
+    0.013
+   ],
+   "seconds": 3.5,
+   "sub_category": "Walking"
+  },
+  "sumo_high_pull": {
+   "action_id": 331,
+   "category": "DailyActions",
+   "ground_m": 0.0153,
+   "loop": false,
+   "name": "Sumo High Pull",
+   "pack": "workingout",
+   "root_travel_m": [
+    0.215,
+    0.001
+   ],
+   "seconds": 2.567,
+   "sub_category": "WorkingOut"
+  },
+  "superlove_pop_dance": {
+   "action_id": 83,
+   "category": "Dancing",
+   "ground_m": 0.0129,
+   "loop": false,
+   "name": "Superlove Pop Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.331,
+    0.0
+   ],
+   "seconds": 8.5,
+   "sub_category": "Dancing"
+  },
+  "sweep_kick": {
+   "action_id": 455,
+   "category": "BodyMovements",
+   "ground_m": -0.0258,
+   "loop": false,
+   "name": "Sweep Kick",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    1.891,
+    1.124
+   ],
+   "seconds": 4.033,
+   "sub_category": "PerformingStunt"
+  },
+  "sweeping_kick": {
+   "action_id": 217,
+   "category": "Fighting",
+   "ground_m": 0.0261,
+   "loop": false,
+   "name": "Sweeping Kick",
+   "pack": "punching",
+   "root_travel_m": [
+    0.316,
+    0.0
+   ],
+   "seconds": 2.333,
+   "sub_category": "Punching"
+  },
+  "swim_forward": {
+   "action_id": 569,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Swim Forward",
+   "pack": "swimming",
+   "root_travel_m": [
+    1.92,
+    1.92
+   ],
+   "seconds": 4.5,
+   "sub_category": "Swimming"
+  },
+  "swim_idle": {
+   "action_id": 568,
+   "category": "WalkAndRun",
+   "loop": true,
+   "name": "Swim Idle",
+   "pack": "swimming",
+   "root_travel_m": [
+    0.013,
+    0.0
+   ],
+   "seconds": 3.0,
+   "sub_category": "Swimming"
+  },
+  "swimming_to_edge": {
+   "action_id": 570,
+   "category": "WalkAndRun",
+   "loop": false,
+   "name": "Swimming to Edge",
+   "pack": "swimming",
+   "root_travel_m": [
+    0.908,
+    0.874
+   ],
+   "seconds": 5.0,
+   "sub_category": "Swimming"
+  },
+  "swing_on_rope_to_ground": {
+   "action_id": 494,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Swing on Rope to Ground",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    4.078,
+    4.078
+   ],
+   "seconds": 4.333,
+   "sub_category": "HangingfromLedge"
+  },
+  "sword_and_shield_alert_turn_left": {
+   "action_id": 580,
+   "category": "WalkAndRun",
+   "ground_m": 0.0315,
+   "loop": false,
+   "name": "Sword and Shield Alert Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.288,
+    0.255
+   ],
+   "seconds": 1.333,
+   "sub_category": "TurningAround"
+  },
+  "sword_and_shield_alert_turn_right": {
+   "action_id": 590,
+   "category": "WalkAndRun",
+   "ground_m": 0.0161,
+   "loop": false,
+   "name": "Sword and Shield Alert Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.659,
+    0.0
+   ],
+   "seconds": 3.333,
+   "sub_category": "TurningAround"
+  },
+  "sword_judgment": {
+   "action_id": 102,
+   "category": "Fighting",
+   "ground_m": 0.0265,
+   "loop": false,
+   "name": "Sword Judgment",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.124,
+    1.118
+   ],
+   "seconds": 4.333,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "sword_parry": {
+   "action_id": 147,
+   "category": "Fighting",
+   "ground_m": 0.028,
+   "loop": false,
+   "name": "Sword Parry",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.018,
+    0.0
+   ],
+   "seconds": 1.833,
+   "sub_category": "Blocking"
+  },
+  "sword_parry_backward": {
+   "action_id": 148,
+   "category": "Fighting",
+   "ground_m": 0.0297,
+   "loop": false,
+   "name": "Sword Parry Backward",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.082,
+    0.0
+   ],
+   "seconds": 1.333,
+   "sub_category": "Blocking"
+  },
+  "sword_parry_backward_1": {
+   "action_id": 151,
+   "category": "Fighting",
+   "ground_m": 0.0304,
+   "loop": false,
+   "name": "Sword Parry Backward 1",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.006,
+    0.0
+   ],
+   "seconds": 1.367,
+   "sub_category": "Blocking"
+  },
+  "sword_parry_backward_2": {
+   "action_id": 152,
+   "category": "Fighting",
+   "ground_m": 0.0353,
+   "loop": false,
+   "name": "Sword Parry Backward 2",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.237,
+    0.237
+   ],
+   "seconds": 0.533,
+   "sub_category": "Blocking"
+  },
+  "sword_parry_backward_3": {
+   "action_id": 153,
+   "category": "Fighting",
+   "ground_m": 0.0367,
+   "loop": false,
+   "name": "Sword Parry Backward 3",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.031,
+    0.0
+   ],
+   "seconds": 0.833,
+   "sub_category": "Blocking"
+  },
+  "sword_parry_backward_4": {
+   "action_id": 154,
+   "category": "Fighting",
+   "ground_m": 0.0331,
+   "loop": false,
+   "name": "Sword Parry Backward 4",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.046,
+    0.001
+   ],
+   "seconds": 0.733,
+   "sub_category": "Blocking"
+  },
+  "sword_parry_backward_5": {
+   "action_id": 155,
+   "category": "Fighting",
+   "ground_m": 0.0217,
+   "loop": false,
+   "name": "Sword Parry Backward 5",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.851,
+    0.82
+   ],
+   "seconds": 3.0,
+   "sub_category": "Blocking"
+  },
+  "sword_shout": {
+   "action_id": 101,
+   "category": "BodyMovements",
+   "ground_m": 0.0213,
+   "loop": false,
+   "name": "Sword Shout",
+   "pack": "acting",
+   "root_travel_m": [
+    0.593,
+    0.581
+   ],
+   "seconds": 6.167,
+   "sub_category": "Acting"
+  },
+  "talk_passionately": {
+   "action_id": 308,
+   "category": "DailyActions",
+   "ground_m": 0.0347,
+   "loop": false,
+   "name": "Talk Passionately",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.061,
+    0.0
+   ],
+   "seconds": 10.267,
+   "sub_category": "Interacting"
+  },
+  "talk_with_hands_open": {
+   "action_id": 313,
+   "category": "DailyActions",
+   "ground_m": 0.029,
+   "loop": false,
+   "name": "Talk with Hands Open",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.073,
+    0.0
+   ],
+   "seconds": 3.967,
+   "sub_category": "Interacting"
+  },
+  "talk_with_left_hand_on_hip": {
+   "action_id": 309,
+   "category": "DailyActions",
+   "ground_m": 0.0381,
+   "loop": false,
+   "name": "Talk with Left Hand on Hip",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.008,
+    0.0
+   ],
+   "seconds": 5.167,
+   "sub_category": "Interacting"
+  },
+  "talk_with_left_hand_raised": {
+   "action_id": 310,
+   "category": "DailyActions",
+   "ground_m": 0.0283,
+   "loop": false,
+   "name": "Talk with Left Hand Raised",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.041,
+    0.032
+   ],
+   "seconds": 4.633,
+   "sub_category": "Interacting"
+  },
+  "talk_with_right_hand_open": {
+   "action_id": 314,
+   "category": "DailyActions",
+   "ground_m": 0.0292,
+   "loop": false,
+   "name": "Talk with Right Hand Open",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.019,
+    0.0
+   ],
+   "seconds": 3.733,
+   "sub_category": "Interacting"
+  },
+  "texting_walk": {
+   "action_id": 122,
+   "category": "WalkAndRun",
+   "ground_m": -0.0254,
+   "loop": true,
+   "name": "Texting Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.038,
+    0.0
+   ],
+   "seconds": 2.0,
+   "sub_category": "Walking"
+  },
+  "thomas_flair_to_jump_up": {
+   "action_id": 406,
+   "category": "BodyMovements",
+   "ground_m": 0.0046,
+   "loop": false,
+   "name": "Thomas Flair to Jump Up",
+   "pack": "acting",
+   "root_travel_m": [
+    0.41,
+    0.121
+   ],
+   "seconds": 2.5,
+   "sub_category": "Acting"
+  },
+  "thoughtful_walk": {
+   "action_id": 121,
+   "category": "WalkAndRun",
+   "ground_m": 0.0064,
+   "loop": true,
+   "name": "Thoughtful Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.034,
+    0.001
+   ],
+   "seconds": 4.7,
+   "sub_category": "Walking"
+  },
+  "thrust_slash": {
+   "action_id": 240,
+   "category": "Fighting",
+   "ground_m": 0.0057,
+   "loop": false,
+   "name": "Thrust Slash",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.907,
+    0.312
+   ],
+   "seconds": 3.0,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "tightrope_walk": {
+   "action_id": 564,
+   "category": "WalkAndRun",
+   "ground_m": 0.0235,
+   "loop": true,
+   "name": "Tightrope Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.794,
+    0.794
+   ],
+   "seconds": 5.167,
+   "sub_category": "Walking"
+  },
+  "tightrope_walk_b": {
+   "action_id": 677,
+   "category": "WalkAndRun",
+   "ground_m": 0.0241,
+   "loop": true,
+   "name": "Tightrope Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.157,
+    0.0
+   ],
+   "seconds": 5.167,
+   "sub_category": "Walking"
+  },
+  "torch_look_around": {
+   "action_id": 337,
+   "category": "DailyActions",
+   "ground_m": 0.0374,
+   "loop": false,
+   "name": "Torch Look Around",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.082,
+    0.0
+   ],
+   "seconds": 9.333,
+   "sub_category": "LookingAround"
+  },
+  "toss_and_turn": {
+   "action_id": 270,
+   "category": "DailyActions",
+   "ground_m": -0.0354,
+   "loop": false,
+   "name": "Toss and Turn",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.172,
+    0.0
+   ],
+   "seconds": 17.633,
+   "sub_category": "Sleeping"
+  },
+  "touch_and_run": {
+   "action_id": 120,
+   "category": "WalkAndRun",
+   "ground_m": 0.0046,
+   "loop": true,
+   "name": "Touch and Run",
+   "pack": "running",
+   "root_travel_m": [
+    0.054,
+    0.005
+   ],
+   "seconds": 3.167,
+   "sub_category": "Running"
+  },
+  "triple_combo_attack": {
+   "action_id": 105,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Triple Combo Attack",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.648,
+    1.57
+   ],
+   "seconds": 4.333,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "two_handed_parry": {
+   "action_id": 149,
+   "category": "Fighting",
+   "ground_m": 0.0368,
+   "loop": false,
+   "name": "Two-handed Parry",
+   "pack": "blocking",
+   "root_travel_m": [
+    0.122,
+    0.0
+   ],
+   "seconds": 1.333,
+   "sub_category": "Blocking"
+  },
+  "unarmed_vault": {
+   "action_id": 428,
+   "category": "BodyMovements",
+   "ground_m": -0.0111,
+   "loop": false,
+   "name": "Unarmed Vault",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    3.071,
+    3.071
+   ],
+   "seconds": 0.833,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "unicycle_jump_dismount": {
+   "action_id": 458,
+   "category": "BodyMovements",
+   "ground_m": 0.0127,
+   "loop": false,
+   "name": "Unicycle Jump Dismount",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    2.356,
+    2.287
+   ],
+   "seconds": 2.8,
+   "sub_category": "PerformingStunt"
+  },
+  "unsteady_walk": {
+   "action_id": 123,
+   "category": "WalkAndRun",
+   "ground_m": 0.0099,
+   "loop": true,
+   "name": "Unsteady Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.137,
+    0.001
+   ],
+   "seconds": 2.967,
+   "sub_category": "Walking"
+  },
+  "unsteady_walk_b": {
+   "action_id": 678,
+   "category": "WalkAndRun",
+   "ground_m": 0.0103,
+   "loop": true,
+   "name": "Unsteady Walk",
+   "pack": "walking",
+   "root_travel_m": [
+    0.135,
+    0.001
+   ],
+   "seconds": 2.967,
+   "sub_category": "Walking"
+  },
+  "upside_down_rope_hang": {
+   "action_id": 479,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Upside Down Rope Hang",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.208,
+    0.099
+   ],
+   "seconds": 2.367,
+   "sub_category": "HangingfromLedge"
+  },
+  "upside_down_rope_hang_1": {
+   "action_id": 480,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Upside Down Rope Hang 1",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.0,
+    0.0
+   ],
+   "seconds": 2.733,
+   "sub_category": "HangingfromLedge"
+  },
+  "upside_down_rope_hang_2": {
+   "action_id": 481,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Upside Down Rope Hang 2",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.107,
+    0.099
+   ],
+   "seconds": 1.533,
+   "sub_category": "HangingfromLedge"
+  },
+  "vault_and_land": {
+   "action_id": 427,
+   "category": "BodyMovements",
+   "ground_m": 0.0081,
+   "loop": false,
+   "name": "Vault and Land",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    1.496,
+    1.486
+   ],
+   "seconds": 3.033,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "vault_with_rifle": {
+   "action_id": 425,
+   "category": "BodyMovements",
+   "ground_m": -0.0144,
+   "loop": false,
+   "name": "Vault with Rifle",
+   "pack": "vaultingoverobstacle",
+   "root_travel_m": [
+    2.527,
+    2.527
+   ],
+   "seconds": 0.8,
+   "sub_category": "VaultingOverObstacle"
+  },
+  "victory": {
+   "action_id": 412,
+   "category": "BodyMovements",
+   "ground_m": 0.0276,
+   "loop": false,
+   "name": "Victory",
+   "pack": "acting",
+   "root_travel_m": [
+    0.048,
+    0.0
+   ],
+   "seconds": 8.533,
+   "sub_category": "Acting"
+  },
+  "victory_cheer": {
+   "action_id": 59,
+   "category": "BodyMovements",
+   "ground_m": 0.0217,
+   "loop": false,
+   "name": "Victory Cheer",
+   "pack": "acting",
+   "root_travel_m": [
+    0.211,
+    0.0
+   ],
+   "seconds": 9.333,
+   "sub_category": "Acting"
+  },
+  "victory_fist_pump": {
+   "action_id": 403,
+   "category": "BodyMovements",
+   "ground_m": 0.0261,
+   "loop": false,
+   "name": "Victory Fist Pump",
+   "pack": "acting",
+   "root_travel_m": [
+    0.07,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "Acting"
+  },
+  "wake_up_and_look_up": {
+   "action_id": 271,
+   "category": "DailyActions",
+   "ground_m": 0.0061,
+   "loop": false,
+   "name": "Wake Up and Look Up",
+   "pack": "sleeping",
+   "root_travel_m": [
+    0.004,
+    0.002
+   ],
+   "seconds": 3.5,
+   "sub_category": "Sleeping"
+  },
+  "walk_backward": {
+   "action_id": 544,
+   "category": "WalkAndRun",
+   "ground_m": 0.0217,
+   "loop": true,
+   "name": "Walk Backward",
+   "pack": "walking",
+   "root_travel_m": [
+    1.096,
+    1.096
+   ],
+   "seconds": 0.867,
+   "sub_category": "Walking"
+  },
+  "walk_backward_b": {
+   "action_id": 679,
+   "category": "WalkAndRun",
+   "ground_m": 0.0216,
+   "loop": true,
+   "name": "Walk Backward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.038,
+    0.004
+   ],
+   "seconds": 0.867,
+   "sub_category": "Walking"
+  },
+  "walk_backward_while_shooting": {
+   "action_id": 233,
+   "category": "Fighting",
+   "ground_m": -0.0135,
+   "loop": true,
+   "name": "Walk Backward While Shooting",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.004,
+    1.004
+   ],
+   "seconds": 1.267,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "walk_backward_with_bow": {
+   "action_id": 545,
+   "category": "WalkAndRun",
+   "ground_m": 0.0173,
+   "loop": true,
+   "name": "Walk Backward with Bow",
+   "pack": "walking",
+   "root_travel_m": [
+    1.226,
+    1.226
+   ],
+   "seconds": 1.5,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_bow_1": {
+   "action_id": 547,
+   "category": "WalkAndRun",
+   "ground_m": 0.0332,
+   "loop": true,
+   "name": "Walk Backward with Bow 1",
+   "pack": "walking",
+   "root_travel_m": [
+    1.226,
+    1.226
+   ],
+   "seconds": 1.5,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_bow_1_b": {
+   "action_id": 682,
+   "category": "WalkAndRun",
+   "ground_m": 0.0353,
+   "loop": true,
+   "name": "Walk Backward with Bow 1",
+   "pack": "walking",
+   "root_travel_m": [
+    0.066,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_bow_aimed": {
+   "action_id": 230,
+   "category": "Fighting",
+   "ground_m": 0.0202,
+   "loop": true,
+   "name": "Walk Backward with Bow Aimed",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.075,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "walk_backward_with_bow_aimed_b": {
+   "action_id": 683,
+   "category": "Fighting",
+   "ground_m": 0.0202,
+   "loop": true,
+   "name": "Walk Backward with Bow Aimed",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.075,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "walk_backward_with_bow_b": {
+   "action_id": 681,
+   "category": "WalkAndRun",
+   "ground_m": 0.0188,
+   "loop": true,
+   "name": "Walk Backward with Bow",
+   "pack": "walking",
+   "root_travel_m": [
+    0.063,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_grenade": {
+   "action_id": 542,
+   "category": "WalkAndRun",
+   "ground_m": 0.0192,
+   "loop": true,
+   "name": "Walk Backward with Grenade",
+   "pack": "walking",
+   "root_travel_m": [
+    1.285,
+    1.285
+   ],
+   "seconds": 1.2,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_gun": {
+   "action_id": 529,
+   "category": "WalkAndRun",
+   "ground_m": -0.0119,
+   "loop": true,
+   "name": "Walk Backward with Gun",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.097,
+    1.097
+   ],
+   "seconds": 1.0,
+   "sub_category": "CrouchWalking"
+  },
+  "walk_backward_with_gun_1": {
+   "action_id": 541,
+   "category": "WalkAndRun",
+   "ground_m": 0.0181,
+   "loop": true,
+   "name": "Walk Backward with Gun 1",
+   "pack": "walking",
+   "root_travel_m": [
+    1.301,
+    1.301
+   ],
+   "seconds": 1.0,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_sword": {
+   "action_id": 546,
+   "category": "WalkAndRun",
+   "ground_m": 0.0264,
+   "loop": true,
+   "name": "Walk Backward with Sword",
+   "pack": "walking",
+   "root_travel_m": [
+    1.125,
+    1.125
+   ],
+   "seconds": 1.333,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_sword_b": {
+   "action_id": 687,
+   "category": "WalkAndRun",
+   "ground_m": 0.0276,
+   "loop": true,
+   "name": "Walk Backward with Sword",
+   "pack": "walking",
+   "root_travel_m": [
+    0.128,
+    0.005
+   ],
+   "seconds": 1.333,
+   "sub_category": "Walking"
+  },
+  "walk_backward_with_sword_shield": {
+   "action_id": 548,
+   "category": "WalkAndRun",
+   "ground_m": 0.0143,
+   "loop": true,
+   "name": "Walk Backward with Sword & Shield",
+   "pack": "walking",
+   "root_travel_m": [
+    1.259,
+    1.259
+   ],
+   "seconds": 1.267,
+   "sub_category": "Walking"
+  },
+  "walk_fight_back": {
+   "action_id": 20,
+   "category": "WalkAndRun",
+   "ground_m": -0.0064,
+   "loop": true,
+   "name": "Walk Fight Back",
+   "pack": "walking",
+   "root_travel_m": [
+    0.042,
+    0.003
+   ],
+   "seconds": 1.7,
+   "sub_category": "Walking"
+  },
+  "walk_fight_back_b": {
+   "action_id": 688,
+   "category": "WalkAndRun",
+   "ground_m": -0.0061,
+   "loop": true,
+   "name": "Walk Fight Back",
+   "pack": "walking",
+   "root_travel_m": [
+    0.042,
+    0.003
+   ],
+   "seconds": 1.7,
+   "sub_category": "Walking"
+  },
+  "walk_fight_forward": {
+   "action_id": 21,
+   "category": "WalkAndRun",
+   "ground_m": -0.0308,
+   "loop": true,
+   "name": "Walk Fight Forward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.042,
+    0.002
+   ],
+   "seconds": 1.7,
+   "sub_category": "Walking"
+  },
+  "walk_fight_forward_b": {
+   "action_id": 689,
+   "category": "WalkAndRun",
+   "ground_m": -0.0307,
+   "loop": true,
+   "name": "Walk Fight Forward",
+   "pack": "walking",
+   "root_travel_m": [
+    0.042,
+    0.002
+   ],
+   "seconds": 1.7,
+   "sub_category": "Walking"
+  },
+  "walk_forward_while_shooting": {
+   "action_id": 234,
+   "category": "Fighting",
+   "ground_m": 0.0083,
+   "loop": true,
+   "name": "Walk Forward While Shooting",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.099,
+    0.001
+   ],
+   "seconds": 3.267,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "walk_forward_with_bow_aimed": {
+   "action_id": 228,
+   "category": "Fighting",
+   "ground_m": 0.0196,
+   "loop": true,
+   "name": "Walk Forward with Bow Aimed",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.075,
+    0.0
+   ],
+   "seconds": 1.2,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "walk_forward_with_bow_aimed_b": {
+   "action_id": 691,
+   "category": "Fighting",
+   "ground_m": 0.0196,
+   "loop": true,
+   "name": "Walk Forward with Bow Aimed",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    0.075,
+    0.0
+   ],
+   "seconds": 1.2,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "walk_left_with_gun": {
+   "action_id": 528,
+   "category": "WalkAndRun",
+   "ground_m": 0.0107,
+   "loop": true,
+   "name": "Walk Left with Gun",
+   "pack": "crouchwalking",
+   "root_travel_m": [
+    1.071,
+    1.071
+   ],
+   "seconds": 1.2,
+   "sub_category": "CrouchWalking"
+  },
+  "walk_slowly_and_look_around": {
+   "action_id": 341,
+   "category": "DailyActions",
+   "loop": true,
+   "name": "Walk Slowly and Look Around",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    0.204,
+    0.0
+   ],
+   "seconds": 23.8,
+   "sub_category": "LookingAround"
+  },
+  "walk_to_sit": {
+   "action_id": 60,
+   "category": "DailyActions",
+   "ground_m": -0.0033,
+   "loop": false,
+   "name": "Walk to Sit",
+   "pack": "transitioning",
+   "root_travel_m": [
+    2.787,
+    2.009
+   ],
+   "seconds": 8.333,
+   "sub_category": "Transitioning"
+  },
+  "walk_turn_left": {
+   "action_id": 572,
+   "category": "WalkAndRun",
+   "ground_m": -0.0153,
+   "loop": false,
+   "name": "Walk Turn Left",
+   "pack": "turningaround",
+   "root_travel_m": [
+    1.808,
+    1.808
+   ],
+   "seconds": 2.0,
+   "sub_category": "TurningAround"
+  },
+  "walk_turn_left_with_weapon": {
+   "action_id": 574,
+   "category": "WalkAndRun",
+   "ground_m": -0.0134,
+   "loop": false,
+   "name": "Walk Turn Left with Weapon",
+   "pack": "turningaround",
+   "root_travel_m": [
+    2.582,
+    2.582
+   ],
+   "seconds": 2.2,
+   "sub_category": "TurningAround"
+  },
+  "walk_turn_right": {
+   "action_id": 583,
+   "category": "WalkAndRun",
+   "ground_m": 0.0069,
+   "loop": false,
+   "name": "Walk Turn Right",
+   "pack": "turningaround",
+   "root_travel_m": [
+    2.111,
+    2.111
+   ],
+   "seconds": 2.167,
+   "sub_category": "TurningAround"
+  },
+  "walk_turn_right_female": {
+   "action_id": 584,
+   "category": "WalkAndRun",
+   "ground_m": 0.003,
+   "loop": false,
+   "name": "Walk Turn Right (female)",
+   "pack": "turningaround",
+   "root_travel_m": [
+    1.104,
+    0.718
+   ],
+   "seconds": 3.667,
+   "sub_category": "TurningAround"
+  },
+  "walk_turn_right_idle_style": {
+   "action_id": 587,
+   "category": "WalkAndRun",
+   "loop": false,
+   "name": "Walk Turn Right (idle Style)",
+   "pack": "turningaround",
+   "root_travel_m": [
+    0.943,
+    0.943
+   ],
+   "seconds": 1.133,
+   "sub_category": "TurningAround"
+  },
+  "walk_with_umbrella": {
+   "action_id": 565,
+   "category": "WalkAndRun",
+   "ground_m": -0.0139,
+   "loop": true,
+   "name": "Walk with Umbrella",
+   "pack": "walking",
+   "root_travel_m": [
+    1.102,
+    1.102
+   ],
+   "seconds": 1.333,
+   "sub_category": "Walking"
+  },
+  "walk_with_walker_support": {
+   "action_id": 567,
+   "category": "WalkAndRun",
+   "ground_m": 0.0096,
+   "loop": true,
+   "name": "Walk with Walker Support",
+   "pack": "walking",
+   "root_travel_m": [
+    0.444,
+    0.444
+   ],
+   "seconds": 3.667,
+   "sub_category": "Walking"
+  },
+  "walk_with_walker_support_b": {
+   "action_id": 696,
+   "category": "WalkAndRun",
+   "ground_m": 0.0114,
+   "loop": true,
+   "name": "Walk with Walker Support",
+   "pack": "walking",
+   "root_travel_m": [
+    0.116,
+    0.003
+   ],
+   "seconds": 3.667,
+   "sub_category": "Walking"
+  },
+  "walking_2": {
+   "action_id": 566,
+   "category": "WalkAndRun",
+   "ground_m": 0.0044,
+   "loop": true,
+   "name": "Walking 2",
+   "pack": "walking",
+   "root_travel_m": [
+    1.318,
+    1.318
+   ],
+   "seconds": 1.167,
+   "sub_category": "Walking"
+  },
+  "walking_2_b": {
+   "action_id": 692,
+   "category": "WalkAndRun",
+   "ground_m": 0.0044,
+   "loop": true,
+   "name": "Walking 2",
+   "pack": "walking",
+   "root_travel_m": [
+    0.04,
+    0.007
+   ],
+   "seconds": 1.167,
+   "sub_category": "Walking"
+  },
+  "walking_scan_with_sudden_look_back": {
+   "action_id": 339,
+   "category": "DailyActions",
+   "ground_m": 0.0279,
+   "loop": false,
+   "name": "Walking Scan with Sudden Look Back",
+   "pack": "lookingaround",
+   "root_travel_m": [
+    4.135,
+    4.135
+   ],
+   "seconds": 6.7,
+   "sub_category": "LookingAround"
+  },
+  "walking_with_phone": {
+   "action_id": 124,
+   "category": "WalkAndRun",
+   "ground_m": -0.0097,
+   "loop": true,
+   "name": "Walking with Phone",
+   "pack": "walking",
+   "root_travel_m": [
+    0.064,
+    0.0
+   ],
+   "seconds": 2.5,
+   "sub_category": "Walking"
+  },
+  "walking_woman": {
+   "action_id": 1,
+   "category": "WalkAndRun",
+   "ground_m": 0.0035,
+   "loop": true,
+   "name": "Walking Woman",
+   "pack": "walking",
+   "root_travel_m": [
+    0.058,
+    0.0
+   ],
+   "seconds": 0.967,
+   "sub_category": "Walking"
+  },
+  "wall_flip": {
+   "action_id": 450,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Wall Flip",
+   "pack": "performingstunt",
+   "root_travel_m": [
+    1.62,
+    1.19
+   ],
+   "seconds": 2.0,
+   "sub_category": "PerformingStunt"
+  },
+  "wall_push_jump_and_flip": {
+   "action_id": 407,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Wall Push Jump and Flip",
+   "pack": "acting",
+   "root_travel_m": [
+    1.62,
+    1.193
+   ],
+   "seconds": 2.0,
+   "sub_category": "Acting"
+  },
+  "wall_support_jump_to_ground": {
+   "action_id": 492,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Wall Support, Jump to Ground",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.494,
+    0.416
+   ],
+   "seconds": 1.667,
+   "sub_category": "HangingfromLedge"
+  },
+  "wall_support_to_step_down": {
+   "action_id": 486,
+   "category": "BodyMovements",
+   "loop": false,
+   "name": "Wall Support to Step Down",
+   "pack": "hangingfromledge",
+   "root_travel_m": [
+    0.099,
+    0.078
+   ],
+   "seconds": 0.867,
+   "sub_category": "HangingfromLedge"
+  },
+  "wave_for_help": {
+   "action_id": 291,
+   "category": "DailyActions",
+   "ground_m": 0.0404,
+   "loop": false,
+   "name": "Wave for Help",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.087,
+    0.001
+   ],
+   "seconds": 5.033,
+   "sub_category": "Interacting"
+  },
+  "wave_for_help_1": {
+   "action_id": 293,
+   "category": "DailyActions",
+   "ground_m": 0.0301,
+   "loop": false,
+   "name": "Wave for Help 1",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.006,
+    0.0
+   ],
+   "seconds": 0.533,
+   "sub_category": "Interacting"
+  },
+  "wave_for_help_2": {
+   "action_id": 294,
+   "category": "DailyActions",
+   "ground_m": 0.0289,
+   "loop": false,
+   "name": "Wave for Help 2",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.103,
+    0.0
+   ],
+   "seconds": 1.5,
+   "sub_category": "Interacting"
+  },
+  "wave_for_help_3": {
+   "action_id": 295,
+   "category": "DailyActions",
+   "ground_m": 0.0311,
+   "loop": false,
+   "name": "Wave for Help 3",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.065,
+    0.0
+   ],
+   "seconds": 3.167,
+   "sub_category": "Interacting"
+  },
+  "wave_for_help_4": {
+   "action_id": 296,
+   "category": "DailyActions",
+   "ground_m": 0.0274,
+   "loop": false,
+   "name": "Wave for Help 4",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.02,
+    0.0
+   ],
+   "seconds": 4.7,
+   "sub_category": "Interacting"
+  },
+  "wave_one_hand": {
+   "action_id": 290,
+   "category": "DailyActions",
+   "ground_m": 0.0302,
+   "loop": false,
+   "name": "Wave One Hand",
+   "pack": "interacting",
+   "root_travel_m": [
+    0.017,
+    0.0
+   ],
+   "seconds": 4.1,
+   "sub_category": "Interacting"
+  },
+  "weapon_combo": {
+   "action_id": 199,
+   "category": "Fighting",
+   "ground_m": 0.0181,
+   "loop": false,
+   "name": "Weapon Combo",
+   "pack": "punching",
+   "root_travel_m": [
+    1.981,
+    1.279
+   ],
+   "seconds": 3.667,
+   "sub_category": "Punching"
+  },
+  "weapon_combo_1": {
+   "action_id": 202,
+   "category": "Fighting",
+   "loop": false,
+   "name": "Weapon Combo 1",
+   "pack": "punching",
+   "root_travel_m": [
+    2.171,
+    2.169
+   ],
+   "seconds": 3.5,
+   "sub_category": "Punching"
+  },
+  "weapon_combo_2": {
+   "action_id": 241,
+   "category": "Fighting",
+   "ground_m": -0.005,
+   "loop": false,
+   "name": "Weapon Combo 2",
+   "pack": "attackingwithweapon",
+   "root_travel_m": [
+    1.252,
+    1.029
+   ],
+   "seconds": 4.5,
+   "sub_category": "AttackingwithWeapon"
+  },
+  "ymca_dance": {
+   "action_id": 596,
+   "category": "Dancing",
+   "ground_m": 0.0243,
+   "loop": false,
+   "name": "Ymca Dance",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.062,
+    0.0
+   ],
+   "seconds": 4.5,
+   "sub_category": "Dancing"
+  },
+  "you_groove": {
+   "action_id": 84,
+   "category": "Dancing",
+   "ground_m": -0.0109,
+   "loop": false,
+   "name": "You Groove",
+   "pack": "dancing",
+   "root_travel_m": [
+    0.44,
+    0.0
+   ],
+   "seconds": 13.5,
+   "sub_category": "Dancing"
+  },
+  "zombie_scream": {
+   "action_id": 386,
+   "category": "BodyMovements",
+   "ground_m": 0.0447,
+   "loop": false,
+   "name": "Zombie Scream",
+   "pack": "acting",
+   "root_travel_m": [
+    0.104,
+    0.001
+   ],
+   "seconds": 2.8,
+   "sub_category": "Acting"
+  }
+ },
+ "donor": "story_severus",
+ "note": "Clips of Meshy's animation library, ordered once on the donor rig named here and carried over to every figure on Meshy's rig.",
+ "schema": "imperathen.meshy-motion-catalog/v1"
+}

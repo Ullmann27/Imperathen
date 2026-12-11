@@ -1,0 +1,219 @@
+{
+  "format": "imperathen-evolution-recovery-evidence-v1",
+  "source_base": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+  "support_parent": "6caff0efb36acf741a4f2dcc336eb98e4b466f51",
+  "records": [
+    {
+      "file": "combat-01/youth_combat_entry.json",
+      "bytes": 25071,
+      "sha256": "658a90d7391d45e6e67b228255c10a7d988aaa1f0dadc0e57f23b3b7301d8a4c"
+    },
+    {
+      "file": "combat-01/youth_combat_entry.log",
+      "bytes": 58948,
+      "sha256": "87637533e5db75798125a8459dcd1ca205675af42ee4268916255d491e2ef8cb"
+    },
+    {
+      "file": "combat-01/youth_combat_profile.json",
+      "bytes": 2372,
+      "sha256": "a226ec4241b68053ec3f2f17a1825259e9a9a8f85ae99c3e2566da022fa7d24e"
+    },
+    {
+      "file": "combat-01/youth_combat_profile.log",
+      "bytes": 13553,
+      "sha256": "03c51ea16fceb8d489e0c52a0027a23a375dc107f4d234ddaed3eef1b1b9b4b2"
+    },
+    {
+      "file": "combat-01/youth_melee_presenter.json",
+      "bytes": 904,
+      "sha256": "02cbbec2c3a5caddcf10063379db4edf764d3baac7393122f5c2a5e19a530033"
+    },
+    {
+      "file": "combat-01/youth_melee_presenter.log",
+      "bytes": 780,
+      "sha256": "f39dd2e5590b7e84b0f81000ebd5ea719859775b7bf49b170ba44ae578358110"
+    },
+    {
+      "file": "combat-02/city_training.log",
+      "bytes": 204,
+      "sha256": "3bdc3d52624721b58251cce15259cc0fa9bd1b1731ac89557762e1457b430a83"
+    },
+    {
+      "file": "combat-02/combat_actions.log",
+      "bytes": 137,
+      "sha256": "5fb3e5a5e45e06289da1eea8b7bbebb62cfa421469f83af46135d44e4a3f16ed"
+    },
+    {
+      "file": "combat-02/melee_strike_bake.log",
+      "bytes": 11199,
+      "sha256": "c0af1767faa4525d53694f4af1df4369a3518e581e0a4454131dd0d33a3ad80d"
+    },
+    {
+      "file": "combat-02/youth_authored_support.json",
+      "bytes": 38582,
+      "sha256": "6a4e8202cc38382ba9d80893a43a477fe5d28a796ee00133d0cc7aa0864dcd65"
+    },
+    {
+      "file": "combat-02/youth_authored_support.log",
+      "bytes": 30853,
+      "sha256": "b804e39448a9d71449c3291a7faad10122063be73aabf7cee3f66de1cd4bf1c0"
+    },
+    {
+      "file": "combat-02/youth_combat_entry.json",
+      "bytes": 17499,
+      "sha256": "102343a0a2bf462b5da16401c49aea2c0f621c8b888ac95eddd82634fb2e98bd"
+    },
+    {
+      "file": "combat-02/youth_combat_entry.log",
+      "bytes": 14550,
+      "sha256": "09cba648341830ed07238057faf3ebcc23b34b2001118b56e0245b528245c449"
+    },
+    {
+      "file": "combat-02/youth_combat_profile.json",
+      "bytes": 517,
+      "sha256": "091b23af95f0f9b24e845cc3f37cfc15b9e0996eab48b77ead283b1f8457988c"
+    },
+    {
+      "file": "combat-02/youth_combat_profile.log",
+      "bytes": 2320,
+      "sha256": "f2de2e75baf780a9e159ebea368178d786eba06d92075b79e40b04b9cb8aee5e"
+    },
+    {
+      "file": "combat-02/youth_melee_presenter.json",
+      "bytes": 904,
+      "sha256": "02cbbec2c3a5caddcf10063379db4edf764d3baac7393122f5c2a5e19a530033"
+    },
+    {
+      "file": "combat-02/youth_melee_presenter.log",
+      "bytes": 780,
+      "sha256": "f39dd2e5590b7e84b0f81000ebd5ea719859775b7bf49b170ba44ae578358110"
+    },
+    {
+      "file": "combat-03/youth_combat_profile.json",
+      "bytes": 517,
+      "sha256": "091b23af95f0f9b24e845cc3f37cfc15b9e0996eab48b77ead283b1f8457988c"
+    },
+    {
+      "file": "combat-03/youth_combat_profile.log",
+      "bytes": 528,
+      "sha256": "c9f9eaebe6aae930f8e6241fd37fa8ea5d37ab87181b752e97cbe313724d3b27"
+    },
+    {
+      "file": "melee-measurement/bake-01.log",
+      "bytes": 11171,
+      "sha256": "fcb08f9d025ad6b2884213bb864ca606fc6c4b1db219b7731184ccb5bed387aa"
+    },
+    {
+      "file": "melee-measurement/bake-02.log",
+      "bytes": 11171,
+      "sha256": "fcb08f9d025ad6b2884213bb864ca606fc6c4b1db219b7731184ccb5bed387aa"
+    },
+    {
+      "file": "melee-measurement/reconcile-02.json",
+      "bytes": 8396,
+      "sha256": "2203cd39603fbd89a8b6ff3f8f00801febd17d53b441174618262af888201711"
+    },
+    {
+      "file": "world-inputs/bake-receipt.json",
+      "bytes": 14387,
+      "sha256": "a2699ea2fedf341d01c6f12c6da684c47e302084d919e9933d86e597757bf422"
+    },
+    {
+      "file": "world-inputs/import-after.log",
+      "bytes": 1065,
+      "sha256": "401b37fc5223bf108aa68163de7feae8073a148bdf29dd418816660bfac8a66b"
+    },
+    {
+      "file": "world-inputs/import-before.log",
+      "bytes": 34124,
+      "sha256": "45a0e4a62d94c36d44d0ead236b0a65ed22d314742d6f658da8766094939dde4"
+    },
+    {
+      "file": "world-inputs/routes.log",
+      "bytes": 456,
+      "sha256": "8b9cbe5461d76b9998bcec6658485cf9aab8fed1a9c33c2da466e9a07bafe8fb"
+    },
+    {
+      "file": "world-inputs/workplace-bake.log",
+      "bytes": 121,
+      "sha256": "f267748e304c02c2b13866610c1a84662ef03e0f1feb4bbe45222ac5c4562010"
+    },
+    {
+      "file": "world-inputs/workplace-verify.log",
+      "bytes": 34,
+      "sha256": "57d3a50f4958df1bfdea2b05914e79d47bf1a92552cc4c69d2831f95301a27a1"
+    },
+    {
+      "file": "import-01.log",
+      "bytes": 280942,
+      "sha256": "5c83668894eaa8c7cafdb11aed2896a913e674a6a3428143b2ad6711de74ce64"
+    },
+    {
+      "file": "asset-recovery/original-youth-status.json",
+      "bytes": 1491,
+      "sha256": "3eb80dbfe2904feb28166500665c5ecb26c2dfed63a9a9c1bb5e590fd189a4e8"
+    },
+    {
+      "file": "asset-recovery/workplace-input-receipt.json",
+      "bytes": 2573,
+      "sha256": "e087a978f7f86d1e02862e9b74ca06a0dff208aa053d6044dcca37a710ee3321"
+    },
+    {
+      "file": "asset-recovery/youth-stage-0.log",
+      "bytes": 22782,
+      "sha256": "b064ed51a67a6e13f205a0254fbfb82714a5bb04098e4c7b4f8e871ba8445053"
+    },
+    {
+      "file": "asset-recovery/youth-stage-1.log",
+      "bytes": 15913,
+      "sha256": "2281b4fdb2b89b6924105c9c6e64b006e937c0e4aef725a47e6d56ed46c67deb"
+    },
+    {
+      "file": "asset-recovery/youth-civil/youth-civil-build.json",
+      "bytes": 11903,
+      "sha256": "df55cbf30315ce7633e1b871d66c3976176de797f643373716a693b861e6057a"
+    },
+    {
+      "file": "asset-recovery/youth-civil/youth-civil-arms.json",
+      "bytes": 6900,
+      "sha256": "91a526722d9fb57b7c5753fcf54a6151e68679e92dc49e9a351e3a816b126083"
+    },
+    {
+      "file": "asset-recovery/marcus/marcus-build.json",
+      "bytes": 14519,
+      "sha256": "ae387b1a285d795214a600e3bdf965bfc1c5ae5905d6dbddbc6bc1d3782656f9"
+    },
+    {
+      "file": "asset-recovery/marcus/validation.json",
+      "bytes": 31788,
+      "sha256": "c7aac79ea990a7b11fc5e5bf06f039a023aeffc8a4d50c9d663bdf094c4bc733"
+    },
+    {
+      "file": "asset-recovery/marcus/export.log",
+      "bytes": 8186,
+      "sha256": "4e7a1c3d454b14671e9b73490c0c2c7a96a1c1fdb4a0a36084655375d8d865fb"
+    },
+    {
+      "file": "asset-recovery/marcus/validation.log",
+      "bytes": 380,
+      "sha256": "3bdae528950e9ae9a089da33ddcf07b47266e1b4c460dadce9352207741f8294"
+    },
+    {
+      "file": "asset-recovery/meshy-recovery.json",
+      "bytes": 30114,
+      "sha256": "545a910fe8c8c357904407c5e25e004da9899b4cb8448310e9eca5fab3bbd73e"
+    },
+    {
+      "file": "asset-recovery/sextus-stage.json",
+      "bytes": 1096,
+      "sha256": "03187accce5898152261c2342ee2cd9e415e85a6ec2e7398d2992d12e43326b0"
+    },
+    {
+      "file": "asset-recovery/vibius-stage.json",
+      "bytes": 1116,
+      "sha256": "114a2010c5692a924fd7aaff2d5b0a31a1d492ad1018e7b608ca64edc1dffd0d"
+    }
+  ],
+  "release_approved": false,
+  "apk_created": false
+}

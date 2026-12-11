@@ -1,0 +1,1394 @@
+[
+  {
+    "path": "tests/camera_collision_test.gd",
+    "bytes": 19534,
+    "sha256": "c73571ba48413a7c6f4d5cee79f9811621c009aba94706198ade6a2ec86fd334",
+    "origin": "/tmp/imperathen-support-20261130/prototype/tests/camera_collision_test.gd"
+  },
+  {
+    "path": "scripts/world/game_world.gd",
+    "bytes": 87390,
+    "sha256": "48d4070f351f1b0277fd1b7dccb6c471968e409ffd6a25afb98a850ff57fd77f",
+    "origin": "support_worktree"
+  },
+  {
+    "path": "assets/village/timber_billet.glb",
+    "bytes": 14012,
+    "sha256": "39d81ba45c415de9652b44ef12d4db83e466a547686571c9bb31c96d03e9d536",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/timber_billet.glb"
+  },
+  {
+    "path": "scripts/world/regional_waystation.gd",
+    "bytes": 16211,
+    "sha256": "f7a149ab2bceac229a735372d08a55a00ec2262cb29175ad14129f4c4dc2f04b",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/regional_waystation.gd"
+  },
+  {
+    "path": "scripts/world_expansion/settlement_view.gd",
+    "bytes": 8712,
+    "sha256": "131c5488f9f164829d4443e8835cdc9c611831eb41c614ada89dc902a2c3ff7c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world_expansion/settlement_view.gd"
+  },
+  {
+    "path": "scripts/world_expansion/asset_library.gd",
+    "bytes": 7543,
+    "sha256": "268f13947a94dfb0e232a5e3415f5221190dc70c589e4cd9cd0ad68ac21b1221",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world_expansion/asset_library.gd"
+  },
+  {
+    "path": "scripts/world_expansion/environment_controller.gd",
+    "bytes": 6003,
+    "sha256": "cc397f99a1030bbd21ed13c1ae0fd050c92e3c51c47990db76121c903254f3e2",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world_expansion/environment_controller.gd"
+  },
+  {
+    "path": "shaders/world_expansion/vegetation_wind.gdshader",
+    "bytes": 2875,
+    "sha256": "07d25eca0c9ec40e9e5943d7fc591b19496619b1dccdc7c56f1bf15187f3fe71",
+    "origin": "/tmp/imperathen-support-20261130/prototype/shaders/world_expansion/vegetation_wind.gdshader"
+  },
+  {
+    "path": "scripts/visuals/village_person.gd",
+    "bytes": 60390,
+    "sha256": "d84db7a13fc9cccee33924870e854ae3529cdda253adfb1449a5a20c9e294566",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/village_person.gd"
+  },
+  {
+    "path": "scripts/visuals/roman_faces.gd",
+    "bytes": 6275,
+    "sha256": "dcad02e921663a5ff31b9507d557a5b75bf7385935adc0c5a2921ec32b44cda4",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/roman_faces.gd"
+  },
+  {
+    "path": "scripts/visuals/resident_look.gd",
+    "bytes": 11371,
+    "sha256": "dc76e27529d21aa996dff70f27a7d654a688d2773a4055314823b0d8ed494ffd",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/resident_look.gd"
+  },
+  {
+    "path": "shaders/resident_eye.gdshader",
+    "bytes": 832,
+    "sha256": "2e6a78bc095ca70098e7398ed35a990d046634e2d8391fba80840bf1b443475b",
+    "origin": "/tmp/imperathen-support-20261130/prototype/shaders/resident_eye.gdshader"
+  },
+  {
+    "path": "shaders/resident_hair_cards.gdshader",
+    "bytes": 1641,
+    "sha256": "d7d5b0fb3c24dc85719a903b53a6c6ce76de25c1018a5d9fd64fdc6cdfd1f139",
+    "origin": "/tmp/imperathen-support-20261130/prototype/shaders/resident_hair_cards.gdshader"
+  },
+  {
+    "path": "shaders/resident_hair.gdshader",
+    "bytes": 1452,
+    "sha256": "63b52f2562c6f144e24d753fc16ba974dc0b07c187302161843965b14d4e3a47",
+    "origin": "/tmp/imperathen-support-20261130/prototype/shaders/resident_hair.gdshader"
+  },
+  {
+    "path": "shaders/resident_skin.gdshader",
+    "bytes": 2518,
+    "sha256": "6b88cec65e1bcd5fe5d4f8ec8312f11c5606885e2a38026ffdc91ec01cb6d42d",
+    "origin": "/tmp/imperathen-support-20261130/prototype/shaders/resident_skin.gdshader"
+  },
+  {
+    "path": "scripts/visuals/resident_activity.gd",
+    "bytes": 3123,
+    "sha256": "808fd6f0b2f20e82d132994cabaee978ef2ec8b75c709de797f9164035dc55b4",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/resident_activity.gd"
+  },
+  {
+    "path": "scripts/visuals/marcus_model.gd",
+    "bytes": 1375,
+    "sha256": "e64e83a098158d96931718ed57c7211711a1c94d030227ab8931372bb2de1250",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/marcus_model.gd"
+  },
+  {
+    "path": "scripts/domain/raider_strike.gd",
+    "bytes": 3766,
+    "sha256": "43fccaa465381ed2669b3221519fef1a9e29da0173593ddf0841d750ee499a9c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/raider_strike.gd"
+  },
+  {
+    "path": "scripts/visuals/meshy_equipment.gd",
+    "bytes": 3869,
+    "sha256": "d0cf93dbcadad4143ba96c38c646aef3dc1b32fc4bdf2002d86956c0ef1ddf21",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/meshy_equipment.gd"
+  },
+  {
+    "path": "scripts/visuals/meshy_character_registry.gd",
+    "bytes": 1585,
+    "sha256": "b4476c17daed56f276ecb3c23ddc3a916e9941fa61c497e04ea83ce4bdd426f3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/meshy_character_registry.gd"
+  },
+  {
+    "path": "scripts/visuals/gear_visuals.gd",
+    "bytes": 10314,
+    "sha256": "e2a849e0aa51d557bd6bc6617c82c23d8c746dc0e71efd0b67ec8d431f02a8a0",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/gear_visuals.gd"
+  },
+  {
+    "path": "scripts/domain/gear_market.gd",
+    "bytes": 32886,
+    "sha256": "87dcabe671b86ca2dada1da2a19f1b64deb46d40225095717fbd7ab50a9e8c72",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/gear_market.gd"
+  },
+  {
+    "path": "scripts/domain/tribal_world.gd",
+    "bytes": 201233,
+    "sha256": "0d20244187231ea39f732a90dd0a5da33f1545987d2d9d9eee3245fe1e286ee3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/tribal_world.gd"
+  },
+  {
+    "path": "scripts/domain/world_calendar.gd",
+    "bytes": 20126,
+    "sha256": "548d5d144a67a78423dae16c9f805430d11c9fb5ea57b8e506994b06c49b99e2",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/world_calendar.gd"
+  },
+  {
+    "path": "scripts/domain/actor_relations.gd",
+    "bytes": 10055,
+    "sha256": "c37195f1ee4147b482b6f28eab2333d775562180dae79de94fdc255012523e3d",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/actor_relations.gd"
+  },
+  {
+    "path": "scripts/city_trade.gd",
+    "bytes": 32674,
+    "sha256": "fe78afd5aa813aed3b0754d748f558f47437ddcf86499d6d51ec6f34c1f299ac",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/city_trade.gd"
+  },
+  {
+    "path": "scripts/domain/era_registry.gd",
+    "bytes": 12605,
+    "sha256": "44360595d6ca09669aec868a56bb35d62a0ca80aa108865468169814faf3d7a3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/era_registry.gd"
+  },
+  {
+    "path": "scripts/city_trade_catalog.gd",
+    "bytes": 5870,
+    "sha256": "ebb60334103a1b7745ca169660f3b16b69e5c89a79f375ca2293043f2c7a3c24",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/city_trade_catalog.gd"
+  },
+  {
+    "path": "scripts/visuals/service_gear.gd",
+    "bytes": 2490,
+    "sha256": "581f227c99fa6295c6ed22fa6778abf4fc486177776f74f46612e26ec0ea3575",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/service_gear.gd"
+  },
+  {
+    "path": "scripts/visuals/resident_footwear.gd",
+    "bytes": 3831,
+    "sha256": "6bf0c0c3af428e0a5d56f3dcb67048508a3c06dea44c84dbf70bb7746e00b585",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/resident_footwear.gd"
+  },
+  {
+    "path": "scripts/visuals/practice_gear.gd",
+    "bytes": 2168,
+    "sha256": "e9f01e23ee7d702658d4b3855f4c5ab2095e8ed070651e1c47aca9e11263a2f5",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/practice_gear.gd"
+  },
+  {
+    "path": "scripts/world/village_art.gd",
+    "bytes": 10589,
+    "sha256": "519b02e8a7fffddec978dba083deac100cca20ed2987a7753424e4daa22fba3c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village_art.gd"
+  },
+  {
+    "path": "scripts/rendering/village_surfaces.gd",
+    "bytes": 3078,
+    "sha256": "3e465f8e98eda7a5a3274b9fb5cf3fd79f196eb41e30d766d52db5c05f58541d",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/village_surfaces.gd"
+  },
+  {
+    "path": "assets/village/look/wear_detail_normal.png",
+    "bytes": 230309,
+    "sha256": "d7345eefc7adfef1a3c269b254f2837052f91e13e510c2809a9fce65343a9a5b",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/wear_detail_normal.png"
+  },
+  {
+    "path": "assets/village/look/wear_detail_albedo.png",
+    "bytes": 85289,
+    "sha256": "1c525a5f4ae733a9e8e3e9493fe141e1435e93bd583f2420b60640fc285bcd33",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/wear_detail_albedo.png"
+  },
+  {
+    "path": "assets/village/look/lime_plaster_mask.png",
+    "bytes": 1074303,
+    "sha256": "c59414455ebcc2168bd82857688c20de31167bb145b8ccf87ca8c86b0df3b840",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/lime_plaster_mask.png"
+  },
+  {
+    "path": "assets/village/look/lime_plaster_normal.png",
+    "bytes": 1126762,
+    "sha256": "fec3771b2f9b075fe86e9e28d3e86c29542916abb780363d2caada7a2f8deef0",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/lime_plaster_normal.png"
+  },
+  {
+    "path": "assets/village/look/lime_plaster_albedo.png",
+    "bytes": 297866,
+    "sha256": "171d1c3531a1ecfab3ac9c16ca46a43d97739f08910c0388f3599048ce3ea160",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/lime_plaster_albedo.png"
+  },
+  {
+    "path": "scripts/world/village/lime_plaster.gdshader",
+    "bytes": 3099,
+    "sha256": "b80a3a762f71a6c848e990b1fdf876419812da5c8b059e14923495f7b698ef08",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/lime_plaster.gdshader"
+  },
+  {
+    "path": "scripts/visuals/party_gear.gd",
+    "bytes": 3613,
+    "sha256": "104dd9be57c915ddda4111562c2f85cafd14c7520580765c3fbf88a207e166df",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/party_gear.gd"
+  },
+  {
+    "path": "scripts/visuals/hand_pose.gd",
+    "bytes": 4286,
+    "sha256": "566f0f7d99c955465a7b710e1cfead7b1480a6e0edc3d3951de8d722cf8a88d5",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/hand_pose.gd"
+  },
+  {
+    "path": "scripts/visuals/authored_ground.gd",
+    "bytes": 2443,
+    "sha256": "d69e4f06062915dad429f4e7cfade05fdd28fc59d8f9390e6108b12bb98513f6",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/authored_ground.gd"
+  },
+  {
+    "path": "scripts/visuals/youth_sole_contact.gd",
+    "bytes": 8641,
+    "sha256": "43718b9bbb00503ce40fa3221003022f6e3ea3bf929188a444abbdeeda8f130c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/youth_sole_contact.gd"
+  },
+  {
+    "path": "scripts/visuals/character_motion.gd",
+    "bytes": 39899,
+    "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/character_motion.gd"
+  },
+  {
+    "path": "scripts/visuals/cc0_gestures.gd",
+    "bytes": 1918,
+    "sha256": "eefda79be5ee3b5d8ea13966011dd566d537b5e92c51d365f8ac228edc285af8",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/cc0_gestures.gd"
+  },
+  {
+    "path": "scripts/visuals/resident_identity.gd",
+    "bytes": 32871,
+    "sha256": "24faf9c180acd4f84d37382f5825fb5c227ee063485b73bc70b356a4e2e1f781",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/resident_identity.gd"
+  },
+  {
+    "path": "scripts/visuals/social_focus.gd",
+    "bytes": 4852,
+    "sha256": "a2d9d62629b1f41bd72b66ac46536195a1e817e349a677db9d335b7addf06c25",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/social_focus.gd"
+  },
+  {
+    "path": "scripts/visuals/pose_dress.gd",
+    "bytes": 6331,
+    "sha256": "0990c645bf5e9288e88ce5d25fba1c2aeded69b21e215cbe7cf42058a114cbed",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/pose_dress.gd"
+  },
+  {
+    "path": "scripts/visuals/head_gaze.gd",
+    "bytes": 10531,
+    "sha256": "89d55c0e7aa13479a8e57bac289212c37dd3ecf0ef0ac93b16162ead900b8581",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/head_gaze.gd"
+  },
+  {
+    "path": "scripts/visuals/facial_motion.gd",
+    "bytes": 4314,
+    "sha256": "0a51ab6ac45d29b5d45a8a3a3a457dd7f1475a40feb6545cefc0fcea1b556f5f",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/facial_motion.gd"
+  },
+  {
+    "path": "scripts/world/regional_footpath.gd",
+    "bytes": 6517,
+    "sha256": "03555cf09dcec620396d8426ff5350f92a9838d82815a5b7404985e110acdfaa",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/regional_footpath.gd"
+  },
+  {
+    "path": "scripts/world/world_stream_plan.gd",
+    "bytes": 11840,
+    "sha256": "ca6c0c54f9fe5ec4eac01ef3aa9af5947e5afc70bef8cf7ca972a694fa8b4a21",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/world_stream_plan.gd"
+  },
+  {
+    "path": "scripts/domain/regional_freight.gd",
+    "bytes": 3256,
+    "sha256": "742e86cb764b84f704d20b20bb594235329271a295746c9c144896c1ee0452df",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/regional_freight.gd"
+  },
+  {
+    "path": "scripts/domain/village_economy.gd",
+    "bytes": 30314,
+    "sha256": "6f8d65950f5a535ff8e0641e6a62648c23d7bce1ba2087767796adcf271bda1b",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/village_economy.gd"
+  },
+  {
+    "path": "scripts/story/chapter_abilities.gd",
+    "bytes": 4116,
+    "sha256": "536bf2deb762463fe76ecf3881af168517d8d7959418bb3f24eee010c2ccb600",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/chapter_abilities.gd"
+  },
+  {
+    "path": "scripts/world/village/mission_route.gd",
+    "bytes": 5708,
+    "sha256": "aa0e66b9ee29c5ea624da463cfe8433d09c862ed5dd6197b16a8311498907d9a",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/mission_route.gd"
+  },
+  {
+    "path": "scripts/world/village/i04_props.gd",
+    "bytes": 14680,
+    "sha256": "c42b3cf606594c6254361ac5550317ef45845f836c8bfdc2f195ddf83bfda844",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/i04_props.gd"
+  },
+  {
+    "path": "scripts/story/i04_workshop.gd",
+    "bytes": 13854,
+    "sha256": "2df67d1caed33b6b48560e1833702b5e9d1c7c0999dc266ea5d027587c35f731",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/i04_workshop.gd"
+  },
+  {
+    "path": "scripts/story/mission_event_batch.gd",
+    "bytes": 2162,
+    "sha256": "bd0b89ad9b9da1424852f21cf5c7a877c0a280926d9fd8ef6ccae05d0f46659a",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/mission_event_batch.gd"
+  },
+  {
+    "path": "scripts/story/mission_documents.gd",
+    "bytes": 5643,
+    "sha256": "bcd20c81fa741f074760f63f53896a00a18582bf48dfe9c9595e2b9e72f5a959",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/mission_documents.gd"
+  },
+  {
+    "path": "scripts/story/i01_three_cups.gd",
+    "bytes": 29745,
+    "sha256": "dd1ee5d74f7e865f6a13f3a5247bb031b14661269d0bc3244b992029c7766d78",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/i01_three_cups.gd"
+  },
+  {
+    "path": "scripts/world/village/i03_props.gd",
+    "bytes": 13402,
+    "sha256": "63cff42f69e2e7553d081ad677c670dffe44fa9b5e9f495d75986128e4a0ddac",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/i03_props.gd"
+  },
+  {
+    "path": "assets/legio/water_pitcher.glb",
+    "bytes": 30456,
+    "sha256": "fd889cb6f5e11eb8cbbc4560af13adc3e61cb769e7c423e48aeb7521517a49a7",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/legio/water_pitcher.glb"
+  },
+  {
+    "path": "scripts/story/i03_shortcut.gd",
+    "bytes": 24287,
+    "sha256": "0c1f8827aad31336190075b6e4208f60165c70f72d7a671499375a4a4966a7ac",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/i03_shortcut.gd"
+  },
+  {
+    "path": "scripts/world/village/i02_props.gd",
+    "bytes": 5199,
+    "sha256": "56626176ee920555357130766278d5115ca6124cf817edc6b0c42dab08193562",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/i02_props.gd"
+  },
+  {
+    "path": "scripts/world/village/i01_props.gd",
+    "bytes": 20201,
+    "sha256": "b16734fa02e818bd83ed46bfb663662b4132c1bc11246d0663b4c4a7f6458ca9",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/i01_props.gd"
+  },
+  {
+    "path": "scripts/world/village/i01_water_motion.gd",
+    "bytes": 8121,
+    "sha256": "40a17dbc531fc37ee1396184280a10c795219270c4f06fa7f8dcf0d72a9daf52",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/i01_water_motion.gd"
+  },
+  {
+    "path": "scripts/world/village/opening_props.gd",
+    "bytes": 8212,
+    "sha256": "09f6e37d1fb91aeba7dcc0377c79299c1ea2021e90ebfcbf7cde7c729df47b3d",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/opening_props.gd"
+  },
+  {
+    "path": "assets/weapons/scutum_lod0_linen_roughness.png",
+    "bytes": 140915,
+    "sha256": "3b125719a8184838dbcfb0f33f41fc4a4e1e28fd8ed94f4dbda2b439afbd661a",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/weapons/scutum_lod0_linen_roughness.png"
+  },
+  {
+    "path": "assets/weapons/scutum_lod0_linen_normal.png",
+    "bytes": 330013,
+    "sha256": "d62f8e8870d0a15c6df4c96c2f513c205d28666f18ecff2769db9836ebd7d162",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/weapons/scutum_lod0_linen_normal.png"
+  },
+  {
+    "path": "assets/weapons/scutum_lod0_linen_basecolor.png",
+    "bytes": 172622,
+    "sha256": "7c2713a515d1fb427e4615a61259ba42728ce5289fd221d26b3ca0ef8d6192d9",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/weapons/scutum_lod0_linen_basecolor.png"
+  },
+  {
+    "path": "assets/weapons/gladius_lod0_oak_roughness.png",
+    "bytes": 146455,
+    "sha256": "39fe9197bdc7f35ac2bf06f2db685f8a35e9d105cab7f3718dfd961d86db5e64",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/weapons/gladius_lod0_oak_roughness.png"
+  },
+  {
+    "path": "assets/weapons/gladius_lod0_oak_normal.png",
+    "bytes": 364306,
+    "sha256": "95490774efffb1e6950d670e3add0d676685fe89bd0f91d7412add5dcd68527a",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/weapons/gladius_lod0_oak_normal.png"
+  },
+  {
+    "path": "assets/weapons/gladius_lod0_oak_basecolor.png",
+    "bytes": 115206,
+    "sha256": "1e9663cc3281731afdbc412c12dd76e27d2fad9d7f2bf1b724bb233643698d8d",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/weapons/gladius_lod0_oak_basecolor.png"
+  },
+  {
+    "path": "scripts/rendering/village_look.gd",
+    "bytes": 32753,
+    "sha256": "e2b222b94c5071c4cd9574fe3a6600fb2615c9f26689dcceceff041b5adfa94f",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/village_look.gd"
+  },
+  {
+    "path": "assets/village/look/look_values.json",
+    "bytes": 8515,
+    "sha256": "bc3ca4b7914eea64ca09f102c3b0630a265de33083677bdac8ed1dad50446fd1",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/look_values.json"
+  },
+  {
+    "path": "scripts/rendering/fire_flame.gdshader",
+    "bytes": 1968,
+    "sha256": "50ebb44af61979319e5b3073a173e7910339b36cd0195c8cc13a55475c8021a6",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/fire_flame.gdshader"
+  },
+  {
+    "path": "scripts/rendering/window_glow.gdshader",
+    "bytes": 619,
+    "sha256": "1fb3ead4e2ff6d62f3652b9ca66fb325ac1af05f540cc890d77e345ea9c376c8",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/window_glow.gdshader"
+  },
+  {
+    "path": "scripts/rendering/sun_shaft.gdshader",
+    "bytes": 971,
+    "sha256": "da47c166964137aee677cc595a5988e4a6145ae4e009a29affa91c028d94b927",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/sun_shaft.gdshader"
+  },
+  {
+    "path": "scripts/world/village/village_layout.gd",
+    "bytes": 12551,
+    "sha256": "dc8c960fda2ea951fcb87a02c0b76a651b7a584d51be60f89b3e6b42ab7c05fc",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/village_layout.gd"
+  },
+  {
+    "path": "scripts/world/village/authored_workplace_catalog.gd",
+    "bytes": 5767,
+    "sha256": "1f5d66bd7633e1812f3875f694f7aa72cfd2e7baaa35fd72309b1a052dccd13e",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/authored_workplace_catalog.gd"
+  },
+  {
+    "path": "assets/quality_profiles.json",
+    "bytes": 6109,
+    "sha256": "d8f08c9bec60a652c4aa367bd7b65cc84336dfb22ae9dd64c426577a380b445d",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/quality_profiles.json"
+  },
+  {
+    "path": "scripts/rendering/route_fire_lights.gd",
+    "bytes": 11048,
+    "sha256": "9e1691a05a182c577927e81c3fbbb6273b7cec94fd9b4e1779fff75ade4406dd",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/route_fire_lights.gd"
+  },
+  {
+    "path": "scripts/world/village/valdora_land.gd",
+    "bytes": 6163,
+    "sha256": "52b902c5f39c6c1838e09671f442792620ce3771b0720345c75b4a3bbace42e8",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/valdora_land.gd"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_safe.gd",
+    "bytes": 8312,
+    "sha256": "a31862e71fe1f59a16073f86917cbd91fc8743ba840cd816e19139a574d2703e",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_safe.gd"
+  },
+  {
+    "path": "scripts/vegetation/safe_impostor.gdshader",
+    "bytes": 748,
+    "sha256": "d2ed30cd1944b82dad5c5161fd5155d928ff2eacad8deffc914224105bbb47da",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/safe_impostor.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/safe_grass.gdshader",
+    "bytes": 1091,
+    "sha256": "c7170d4911d17e998f2e8d55bf81e758aeb49ea2f1ab0edef08765598b14fdf9",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/safe_grass.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/safe_card.gdshader",
+    "bytes": 1327,
+    "sha256": "651fa6544edd5f7944f5e4a039c0975fc74ef68738adbdda8449f504124b1e91",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/safe_card.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/safe_leaf.gdshader",
+    "bytes": 1215,
+    "sha256": "bb8a2c2a3a63d0dbc0fa7b827f72b73fcf1ad3bceea2b909f8cb8e70b85b55b8",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/safe_leaf.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/safe_bark.gdshader",
+    "bytes": 1179,
+    "sha256": "4bf72ea70c9e62c1b5d88981d02c43a71244225a2c799f43e52547f776d93607",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/safe_bark.gdshader"
+  },
+  {
+    "path": "scripts/world/village/village_scenery.gd",
+    "bytes": 25507,
+    "sha256": "bf3e6820f7f15805e9a0e6f07ac04111ddc3c29caa1192640988d10fa8237afe",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/village_scenery.gd"
+  },
+  {
+    "path": "assets/village/palisade_silhouette.glb",
+    "bytes": 8896,
+    "sha256": "1fc4c22df47795e2f9e3209ed9cd22c1c7253fa5bc970d62a0b57955746459ac",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/palisade_silhouette.glb"
+  },
+  {
+    "path": "assets/village/palisade_bay.glb",
+    "bytes": 29448,
+    "sha256": "9928ab252666766bab6b20481b02d6963a9c5a0fda13048b43ec879cac8e1975",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/palisade_bay.glb"
+  },
+  {
+    "path": "assets/village/storehouse.glb",
+    "bytes": 190076,
+    "sha256": "8c85a0d5c0bf416dda54c03de9ec4d5bad3ffc68b5ffd9b5605dba90b9bd423d",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/storehouse.glb"
+  },
+  {
+    "path": "assets/village/workshop.glb",
+    "bytes": 287528,
+    "sha256": "4f33b5dcfb6a9f7e3e8c347ad9ffd892f18ea2cd79c253fd0eac8d56b1a2712d",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/workshop.glb"
+  },
+  {
+    "path": "assets/village/market.glb",
+    "bytes": 238844,
+    "sha256": "d02562f7d191671cd28c411a61c4f4a6c2d285d99fe63b6231f31aca1dbaedfe",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/market.glb"
+  },
+  {
+    "path": "assets/village/sky_clouds.png",
+    "bytes": 111604,
+    "sha256": "bd91813b1128bd5253eb588d6c444e7b25313b83be27cbe4a1c0f31045d33554",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/sky_clouds.png"
+  },
+  {
+    "path": "scripts/world/village/clouds.gdshader",
+    "bytes": 1909,
+    "sha256": "f6e23c60ae8d9bfa7ad7cea80155d207b06e1b60218ac201f320995bfd381efb",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/clouds.gdshader"
+  },
+  {
+    "path": "scripts/world/village/drizzle.gdshader",
+    "bytes": 724,
+    "sha256": "0424b060ce5aa65d64bfe28626ccc9be068ad3f5935066b074e9d91c23bb3507",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/drizzle.gdshader"
+  },
+  {
+    "path": "scripts/world/village/breeze.gdshader",
+    "bytes": 2487,
+    "sha256": "b71a74ae277344a67a1e1674e7d7e613c814d5d0d6d59b0d37625faa8bc83095",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/breeze.gdshader"
+  },
+  {
+    "path": "assets/landscape/water_ripple.png",
+    "bytes": 138845,
+    "sha256": "aa1a629cd7731dc1660fa9177f92fb588ee5c59380d43f03b0d7ca55fc84cc98",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/landscape/water_ripple.png"
+  },
+  {
+    "path": "scripts/world/village/water.gdshader",
+    "bytes": 2337,
+    "sha256": "9804e1a513a47b994a9f73408dae8488905dd201174288d56c048c52c496c8da",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/water.gdshader"
+  },
+  {
+    "path": "assets/village/look/meadow_sod_relief.png",
+    "bytes": 860644,
+    "sha256": "f147e355b89ac14be17f3d0db51395ca8f444f58b13fc636280c3a8c7ae37e1c",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/meadow_sod_relief.png"
+  },
+  {
+    "path": "assets/village/look/trodden_earth_relief.png",
+    "bytes": 1324021,
+    "sha256": "01f16dbf69dea6b1d00b9b2377389904326e20e4175a10d9ce1889f2739d2171",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/trodden_earth_relief.png"
+  },
+  {
+    "path": "assets/village/look/meadow_sod_color.png",
+    "bytes": 2177094,
+    "sha256": "afeffb3604d92ef4fabcc1b957dbdd624b08befc65c2e76f439585991acb9709",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/meadow_sod_color.png"
+  },
+  {
+    "path": "assets/village/look/trodden_earth_color.png",
+    "bytes": 1169649,
+    "sha256": "527198c6938ba0c7426b4ca4051a19918a7f078ada442336476ac18d6a229c37",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/look/trodden_earth_color.png"
+  },
+  {
+    "path": "scripts/world/village/ground.gdshader",
+    "bytes": 4196,
+    "sha256": "f810f584c0493a0c935ea8f996759d29cf10a55697497e482d12c08cf853807a",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/ground.gdshader"
+  },
+  {
+    "path": "scripts/world/land/land_surface.gdshaderinc",
+    "bytes": 4700,
+    "sha256": "999382b49faee8aee526b6a7913cc71559e312ac014a02039c8ff88fa1761b96",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/land/land_surface.gdshaderinc"
+  },
+  {
+    "path": "scripts/visuals/grove.gd",
+    "bytes": 6660,
+    "sha256": "c542d8e5ef27760fc84ae67d44e25f3bdb974f3370b65719b7836f0b870ee835",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/grove.gd"
+  },
+  {
+    "path": "scripts/visuals/canopy_wind.gdshader",
+    "bytes": 1697,
+    "sha256": "7baef596f7e9ebbf6745cc10822168d2db02f72c2d2da8caae661c5af940b1a2",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/canopy_wind.gdshader"
+  },
+  {
+    "path": "scripts/world/village/architecture/valdora_house_family.gd",
+    "bytes": 13204,
+    "sha256": "3a010e91059d41a61df7fed56feba793945a63d5bde9db7e43d42e16fa499224",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/architecture/valdora_house_family.gd"
+  },
+  {
+    "path": "assets/architecture/valdora/valdora_family.json",
+    "bytes": 34090,
+    "sha256": "7ccd0cef3a189157d7af5510a52c0f89388ef07a6800ba2af996124403a2cbdc",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/architecture/valdora/valdora_family.json"
+  },
+  {
+    "path": "scripts/world/village/architecture/valdora_house.gdshader",
+    "bytes": 4896,
+    "sha256": "85f2a456e896f7932fcdc82d1214a6e523e572c3f5a73e8db4cccf350a20e729",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/architecture/valdora_house.gdshader"
+  },
+  {
+    "path": "scripts/world/village/brook.gd",
+    "bytes": 7876,
+    "sha256": "fe7563d3fca3a5f571720e8a8d23539c8fada4209a7def9d2eef0a538d075316",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/brook.gd"
+  },
+  {
+    "path": "scripts/world/land/land_surface.gd",
+    "bytes": 6222,
+    "sha256": "4c86b3c849dc4036b4b295fa74fdd7d0ff8fa686a066adb28a2891178dfa65eb",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/land/land_surface.gd"
+  },
+  {
+    "path": "assets/landscape/brook_bed.png",
+    "bytes": 398285,
+    "sha256": "fc59a7d5817e67ccbd86c52a2b7a047fe3f6ab874034425ef3043760b06a837d",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/landscape/brook_bed.png"
+  },
+  {
+    "path": "assets/landscape/terrain_macro.png",
+    "bytes": 100234,
+    "sha256": "840e6659b89e52e377909007a08bfb6b172234328796e6c7d09b93fba827529b",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/landscape/terrain_macro.png"
+  },
+  {
+    "path": "assets/landscape/scree_color.png",
+    "bytes": 407271,
+    "sha256": "d372cc876771f844f3ba6122bc91d8035ce3d434e9667d65fcec0467870b1677",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/landscape/scree_color.png"
+  },
+  {
+    "path": "assets/village/verge_relief.png",
+    "bytes": 390583,
+    "sha256": "d7fd64fc66de89d1c4ab99b5e4e890514a37f2067f32b41e6f9780eb23f8a602",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/verge_relief.png"
+  },
+  {
+    "path": "assets/village/track_relief.png",
+    "bytes": 373980,
+    "sha256": "5027f8271717822e2ec0fa31e44fd9290469ab1aa3b32ab5fdbf8b5a2167ce00",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/track_relief.png"
+  },
+  {
+    "path": "assets/village/verge_color.png",
+    "bytes": 433457,
+    "sha256": "785a50ebdb1321306bdd3ff48103f0246f50dabc692aee4869278f45cf55c8b1",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/verge_color.png"
+  },
+  {
+    "path": "assets/village/track_color.png",
+    "bytes": 395291,
+    "sha256": "1afdf9851d80128863e99556220bdb33882c1405b064ea0165b49f19692d08d3",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/track_color.png"
+  },
+  {
+    "path": "scripts/rendering/cc0_material_library.gd",
+    "bytes": 3375,
+    "sha256": "baf120ba71fa6910268d5bc5341f3af4e414a2640fec9e0fbfc891c1c7847e5c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/cc0_material_library.gd"
+  },
+  {
+    "path": "scripts/world/land/far_relief.gdshader",
+    "bytes": 882,
+    "sha256": "1df4f35baa01e780cff47feafd5bf85174f574ee52c9525f7a391e030ea040d6",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/land/far_relief.gdshader"
+  },
+  {
+    "path": "scripts/world/land/terrain.gdshader",
+    "bytes": 3064,
+    "sha256": "ebad022cd4cd65a03a97c65dd07f1e10bf898e2582b29f13dcdd9fb157bdb539",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/land/terrain.gdshader"
+  },
+  {
+    "path": "scripts/world/village/backdrop_hills.gd",
+    "bytes": 5735,
+    "sha256": "867e20b4ae49acd88494b2324bd91d3fd670bbc4a7e8418024e530cfb78c98e7",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/backdrop_hills.gd"
+  },
+  {
+    "path": "scripts/world/regional_terrain.gd",
+    "bytes": 14113,
+    "sha256": "e53a67493e00030b4e58d9958991cd94ceb4033169a7463ffec5cf82150d438e",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/regional_terrain.gd"
+  },
+  {
+    "path": "scripts/world/regional_quarry.gd",
+    "bytes": 3047,
+    "sha256": "387b8e2075620adea6622815e70252a702f3ccb464e8f82549d70d5b1ae6d78d",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/regional_quarry.gd"
+  },
+  {
+    "path": "scripts/visuals/meshy_world_props.gd",
+    "bytes": 1103,
+    "sha256": "e850e1b8ef911baab459cd6c631a574b9037e93b2cfcb744b7529dc1243fea11",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/meshy_world_props.gd"
+  },
+  {
+    "path": "scripts/world/regional_village.gd",
+    "bytes": 12088,
+    "sha256": "8791d436a9bd5fdc4ce28187bb6ec047947904311e6de1bbf471c32081f5de1c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/regional_village.gd"
+  },
+  {
+    "path": "scripts/world/village/house_interiors.gd",
+    "bytes": 29024,
+    "sha256": "177c4463d57be472a8342b230c6b54af4c0977b569db03d8692028c3613aec4c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/house_interiors.gd"
+  },
+  {
+    "path": "shaders/interior_flame.gdshader",
+    "bytes": 1061,
+    "sha256": "ca56ff64a51e1c8a63013a94402e62e4df0c69fd0672e635c34680f3154dc6a2",
+    "origin": "/tmp/imperathen-support-20261130/prototype/shaders/interior_flame.gdshader"
+  },
+  {
+    "path": "scripts/world/village/household_designs.gd",
+    "bytes": 37785,
+    "sha256": "33087bff3e3ee6ab08400d9935d0461707fc3e71891fdf98035de9035996b767",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/household_designs.gd"
+  },
+  {
+    "path": "scripts/world/village/interior_kit.gd",
+    "bytes": 9985,
+    "sha256": "3149d9d65751bfad78e15ba80f56a6fd8d61150108da258ba5728a3964d2ef49",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/interior_kit.gd"
+  },
+  {
+    "path": "assets/operation_prima/breakfast_bread.gd",
+    "bytes": 563,
+    "sha256": "cdacb87d35e137017dd4a2d8133b498d50e09e827fb93eda500259bd821bdb96",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/operation_prima/breakfast_bread.gd"
+  },
+  {
+    "path": "scripts/world/village/authored_workplaces.gd",
+    "bytes": 13164,
+    "sha256": "98a618b8726e4862b4620d80752d1dca8470e6f6706cea23272089f290617997",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/authored_workplaces.gd"
+  },
+  {
+    "path": "scripts/visuals/gltf_vertex_colors.gd",
+    "bytes": 3967,
+    "sha256": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/gltf_vertex_colors.gd"
+  },
+  {
+    "path": "scripts/world/village/architecture/valdora_paving.gd",
+    "bytes": 14590,
+    "sha256": "c8ca279f86b5b11127934c53d8cacb636c7b8d979d0e7c0425484fbddfc37f53",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/architecture/valdora_paving.gd"
+  },
+  {
+    "path": "scripts/world/village/architecture/valdora_paving.gdshader",
+    "bytes": 5422,
+    "sha256": "6c4cad1bb659e27c3eefc4439dea3cd2bd90618de7dc4ebd68f0f2737987b1ec",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/architecture/valdora_paving.gdshader"
+  },
+  {
+    "path": "scripts/world/village/settlement_dressing.gd",
+    "bytes": 12829,
+    "sha256": "e3dc5ba0929ab3565f55a017cb7c2f44c26f3e90874f7dcd6269ff4048d89bec",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/settlement_dressing.gd"
+  },
+  {
+    "path": "scripts/world/village/frontier_dressing.gd",
+    "bytes": 7204,
+    "sha256": "217caf0538c5b2acb55570e917298fdcf4b31fc84b939f989e0b8728e19b2deb",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/frontier_dressing.gd"
+  },
+  {
+    "path": "scripts/strategy/origins.gd",
+    "bytes": 1431,
+    "sha256": "9fd501a065cf7f1763384da16ba5d0741ac04bed27c4269a3e90fc8859afadf6",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/strategy/origins.gd"
+  },
+  {
+    "path": "scripts/world/village/village_population.gd",
+    "bytes": 26967,
+    "sha256": "6e48e4dff82d1c45032adf8b16827a3449062e357edc5a2cb0891ef6dcc3ba9a",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/village_population.gd"
+  },
+  {
+    "path": "scripts/world/village/village_local_navigation.gd",
+    "bytes": 1521,
+    "sha256": "69cf4d9b7a5572470791cd5c453de4d8a665a2b0a72d00ce2b8007a68b3c57c6",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/village_local_navigation.gd"
+  },
+  {
+    "path": "scripts/domain/npc_behavior.gd",
+    "bytes": 30577,
+    "sha256": "ff83b15a1b4992538e4d24f3151c9ca32ffa783886cf04b1e4e96a732df8672d",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/npc_behavior.gd"
+  },
+  {
+    "path": "scripts/domain/npc_social_memory.gd",
+    "bytes": 9260,
+    "sha256": "84bf46eb44ef911b6292012f8907fa91880180c18fac35aaaed052c1dfb5891e",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/npc_social_memory.gd"
+  },
+  {
+    "path": "scripts/domain/local_weather.gd",
+    "bytes": 3771,
+    "sha256": "4323b03b02984460e8cec0df2bb19dbf06b8651ef392dbf38b4b3bf36eb576e3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/local_weather.gd"
+  },
+  {
+    "path": "scripts/story/village_childhood.gd",
+    "bytes": 68269,
+    "sha256": "c4082bc39cb57e88ee91224f59c26846b195d8aa1f49e6d621862548d9608275",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/village_childhood.gd"
+  },
+  {
+    "path": "scripts/story/raid_investigation.gd",
+    "bytes": 8782,
+    "sha256": "af37bd5d4c21ed01e61402bcb6483d1c7fe0ac07810240f1a56ccaeb5eb7b58b",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/raid_investigation.gd"
+  },
+  {
+    "path": "assets/story/investigation/valdora_raid.json",
+    "bytes": 67207,
+    "sha256": "27e7a7fdc4796a9bf3f02a4047efe37cedff5afed7676c866deed5dfb716f64c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/assets/story/investigation/valdora_raid.json"
+  },
+  {
+    "path": "scripts/story/companion_story.gd",
+    "bytes": 6309,
+    "sha256": "b51c98bdafa45ec8fdc3420eb1669ea1a840199d56d84fd9ab7a9ed27001d04f",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/companion_story.gd"
+  },
+  {
+    "path": "scripts/story/mission_data.gd",
+    "bytes": 2747,
+    "sha256": "74ce3a39f5cef2b7b545c9384b4a40df21a3a2d013731d71be674de86f59e907",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/mission_data.gd"
+  },
+  {
+    "path": "scripts/domain/party_conversations.gd",
+    "bytes": 9407,
+    "sha256": "51d6719839ac2b979be40065a4b8455df60404b54a63181d95170574f9e27a72",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/party_conversations.gd"
+  },
+  {
+    "path": "scripts/story/campaign_bible.gd",
+    "bytes": 3141,
+    "sha256": "0e741d71d4bc1dcbc344ed2f03b7f6cfda8addc0bf8b18a30d6af8d82dda832e",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/campaign_bible.gd"
+  },
+  {
+    "path": "scripts/story/village_life.gd",
+    "bytes": 49342,
+    "sha256": "1bffba9ef149cc318a4df507cfc706d31c03393b6948564869ea0d0df663d001",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/village_life.gd"
+  },
+  {
+    "path": "scripts/domain/world_clock.gd",
+    "bytes": 18335,
+    "sha256": "df8e0102b64caf86797bc5fb2a3698647ea362a00dfc3b0a1ed107412d061053",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/world_clock.gd"
+  },
+  {
+    "path": "scripts/domain/raid_route.gd",
+    "bytes": 14049,
+    "sha256": "779df33e4c422eeb8d400173374f4c57d3e7881e71a91b82737fdf7a671f4f8b",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/raid_route.gd"
+  },
+  {
+    "path": "scripts/domain/person_registry.gd",
+    "bytes": 8512,
+    "sha256": "155e4ae0ff640056d6b59c815f7d10ccacf16324b2e001cfef7de0e8f67c0779",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/person_registry.gd"
+  },
+  {
+    "path": "scripts/domain/world_state.gd",
+    "bytes": 21161,
+    "sha256": "e1290135dca79eb9729521ed76f764c1bab51020d18d199318fc199c7a7b8963",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/world_state.gd"
+  },
+  {
+    "path": "scripts/domain/city_checkpoint.gd",
+    "bytes": 2007,
+    "sha256": "1ae2ce1392a3fae5a25794c75a3cdc46c4accdaa36842627513a9bc24c18a464",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/city_checkpoint.gd"
+  },
+  {
+    "path": "scripts/domain/city_life.gd",
+    "bytes": 84149,
+    "sha256": "a015f7ed2ac8602bf479914e1a27bb52b1df2d1a31deecf71945bb82b39c1b58",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/city_life.gd"
+  },
+  {
+    "path": "scripts/domain/city_social.gd",
+    "bytes": 4806,
+    "sha256": "622a3ccbdd7f3d56bf6b80028f74f9e00b20ed5824d1e49ff56269e7908fd9e0",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/city_social.gd"
+  },
+  {
+    "path": "scripts/domain/city_population.gd",
+    "bytes": 18070,
+    "sha256": "288df09949d93f27288cf92711de41a5a644ad1e536a164174f668c0f56bc8b1",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/city_population.gd"
+  },
+  {
+    "path": "scripts/domain/city_anchors.gd",
+    "bytes": 10397,
+    "sha256": "5726c05679b337e4b7e3fb5edd260ec3933022e1d457347afc6aa7d82bce2432",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/city_anchors.gd"
+  },
+  {
+    "path": "scripts/domain/city_streets.gd",
+    "bytes": 4660,
+    "sha256": "6e660d3420cc57c60137dc12666709100e9f768c6e16d3e415a733768a5dcf7b",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/city_streets.gd"
+  },
+  {
+    "path": "scripts/domain/travel_party.gd",
+    "bytes": 32152,
+    "sha256": "c1a8723ffad506b082b71dad3eef7c06675bd95a7673198ae1869a505615fb97",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/travel_party.gd"
+  },
+  {
+    "path": "scripts/domain/travel_provisions.gd",
+    "bytes": 2261,
+    "sha256": "106a43f99cdafccaac07e7d59c73e156502016b11da17a9cd9cc705d3aeba721",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/travel_provisions.gd"
+  },
+  {
+    "path": "scripts/domain/campaign_allegiance.gd",
+    "bytes": 8978,
+    "sha256": "e34078468e088efff98438fb32a92233b5a0b4e9dda3916f496ce256e1dbeba0",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/campaign_allegiance.gd"
+  },
+  {
+    "path": "scripts/domain/valdora_politics.gd",
+    "bytes": 10309,
+    "sha256": "6ce31f999243068e5846d3b4a3a57bb012ca9b67d31635c2a946b822ff76cea9",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/valdora_politics.gd"
+  },
+  {
+    "path": "scripts/domain/city_watch.gd",
+    "bytes": 6630,
+    "sha256": "af1662bfb0692b59051da252372e83843595c8ecbcffd4557bcd4ce05265a25c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/city_watch.gd"
+  },
+  {
+    "path": "scripts/battle/soldier_roster.gd",
+    "bytes": 15049,
+    "sha256": "6fd749338b0f54b0d7b74fb9849ed16f7d0c83d184e53a87deefdb9eb37c342f",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/battle/soldier_roster.gd"
+  },
+  {
+    "path": "scripts/battle/troop_catalog.gd",
+    "bytes": 34775,
+    "sha256": "8e91369da79c6684e5611a1e2eab1d26cf5ac62e2a179fda660df6d87d9810e9",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/battle/troop_catalog.gd"
+  },
+  {
+    "path": "scripts/domain/combat_actions.gd",
+    "bytes": 23157,
+    "sha256": "7d8938d30dfa0b94be055bcc5b14340319874465ee0233420b398bd3c5cc9f60",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/combat_actions.gd"
+  },
+  {
+    "path": "scripts/domain/melee/melee_tracks.gd",
+    "bytes": 5131,
+    "sha256": "b8f7e2c5070dfd3775e5d7960cf09f83ec9685e1872e00ace8c7f1216dd66be2",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/melee_tracks.gd"
+  },
+  {
+    "path": "scripts/domain/melee/melee_geometry.gd",
+    "bytes": 3609,
+    "sha256": "e7595f55e39ebbf1a560fb33f60e6baa3c52041b3f1453c626d49cfc2b5fe83c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/melee_geometry.gd"
+  },
+  {
+    "path": "scripts/domain/melee/melee_track_data.gd",
+    "bytes": 101557,
+    "sha256": "310b002bef3014b766ce3518ae6c95abf18f3660c808f3f5eeb2a0d9c32abd57",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/melee_track_data.gd"
+  },
+  {
+    "path": "scripts/battle/soldier_life.gd",
+    "bytes": 7919,
+    "sha256": "2c8b2b0a28d129df68c49f35ac9d8bb44e400ca1a8b87ad648ce8861477a30b3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/battle/soldier_life.gd"
+  },
+  {
+    "path": "scripts/story/frontier_chapter.gd",
+    "bytes": 20736,
+    "sha256": "004c55ca7b647a721970289049e04a0990eeec446b59ab5b5dd9a1fdb8eeaae3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/frontier_chapter.gd"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_ground.gd",
+    "bytes": 3416,
+    "sha256": "f08f8d7ae0dccd3f9a6b82862bd27387d6f4c0f74eb2cd3d8832e421324356dd",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_ground.gd"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_field.gd",
+    "bytes": 20682,
+    "sha256": "ca78ce49a609e3a57a502115ed9adb83d89441e8cac734fe306b32d42bfd9131",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_field.gd"
+  },
+  {
+    "path": "assets/vegetation/vegetation_profiles.json",
+    "bytes": 2818,
+    "sha256": "7f612a4ed116bdd2827a05c4660fc7de8a2395d182b253ae45a886bf2a9c20df",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/vegetation/vegetation_profiles.json"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_grass.gd",
+    "bytes": 9885,
+    "sha256": "4b6009fa6af5e71c4eb5b0302400a877a8eebc0464e5a28c5040f7c98f6f0adf",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_grass.gd"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_library.gd",
+    "bytes": 9932,
+    "sha256": "7fd613be2ab16e6de311a58c4ceb88ddedaa1f4dd830006f1c920904c91e8e81",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_library.gd"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_grass.gdshader",
+    "bytes": 3875,
+    "sha256": "239092aa26294998165dd6071755bee7959a1699e97e81ce53c985e8da9b51f3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_grass.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_wind.gdshaderinc",
+    "bytes": 4094,
+    "sha256": "88af898d6e443e8ed53a4d099faddeb5951552aec15a2df5622ae2eb56246629",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_wind.gdshaderinc"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_card.gdshader",
+    "bytes": 2560,
+    "sha256": "46d9e1109a0d3395f19e748e4cd29d4a62138631f0327d29efe1b3411e9c2d18",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_card.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_impostor.gdshader",
+    "bytes": 2946,
+    "sha256": "0a487f16d4c15667815809573d9252c63eaf138ac4f374f35825a7696c3ef1ca",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_impostor.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_leaf.gdshader",
+    "bytes": 2209,
+    "sha256": "27851d21937c9f31734a481352fe4f501788749382ea620e3ae69595eb3b9171",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_leaf.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_bark.gdshader",
+    "bytes": 1713,
+    "sha256": "fdf7e4dcad22e84a4d360295b324634825dae644c38838cfcc34c504ee50ec7f",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_bark.gdshader"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_ecology.gd",
+    "bytes": 32015,
+    "sha256": "4a638337d38abd968747c3788bd3c58f16ceec69e97b75b8beec838dffd50110",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/vegetation/vegetation_ecology.gd"
+  },
+  {
+    "path": "scripts/world/camera_obstruction.gd",
+    "bytes": 8091,
+    "sha256": "549fdf5955b4f7fb9ba669fd31ec355267a99fedbceb9f85b06af0a77578c47b",
+    "origin": "support_worktree"
+  },
+  {
+    "path": "scripts/world/player_action_world.gd",
+    "bytes": 12391,
+    "sha256": "aa971262df6d514d4d88a280c3aa9c1f883d41b5606aba4f4c389d151041728c",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/player_action_world.gd"
+  },
+  {
+    "path": "scripts/visuals/melee_pose.gd",
+    "bytes": 35275,
+    "sha256": "8960023fb5e963b853f589d8e36f550a4a7a1ad99100a7eba82463099ddc0866",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/melee_pose.gd"
+  },
+  {
+    "path": "scripts/domain/melee/melee_core.gd",
+    "bytes": 51035,
+    "sha256": "1ec314c4f38f27c0a66c0e7801de46be60d7517e93d5ad4a9fe6ecbdd5a04be3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/melee_core.gd"
+  },
+  {
+    "path": "scripts/domain/melee/combat_impacts.gd",
+    "bytes": 6096,
+    "sha256": "bf70bf72245165422db0ec32334ddca0aac9afeac2e1153dfa657c0f230413a2",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/combat_impacts.gd"
+  },
+  {
+    "path": "scripts/domain/melee/combat_impact_hub.gd",
+    "bytes": 250,
+    "sha256": "0b4bb1855adf106ea200f21a6e267bd5291fdab0b3bec1adc51ee60cbbb01440",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/combat_impact_hub.gd"
+  },
+  {
+    "path": "scripts/domain/melee/melee_feedback.gd",
+    "bytes": 3493,
+    "sha256": "f1350e770e982ff576b09d79430408a98e0e069d18cc90748d026509ebeb75f3",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/melee_feedback.gd"
+  },
+  {
+    "path": "scripts/domain/melee/weapon_catalog.gd",
+    "bytes": 6788,
+    "sha256": "886943be45f66f2f8c034e7b49c349d519cc1334aee24eed4d72204c6ca5f072",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/weapon_catalog.gd"
+  },
+  {
+    "path": "scripts/battle/combat_formula.gd",
+    "bytes": 18716,
+    "sha256": "6d415a44904b672abde031ad3632d5e3cbf26a30a3cd4f7344df74eb7309060a",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/battle/combat_formula.gd"
+  },
+  {
+    "path": "scripts/domain/melee/melee_ranged.gd",
+    "bytes": 4757,
+    "sha256": "e9f7e37ca5e21380071e74cad91b9ebf6b5225a7af60d6edaf83d2ae0b41801f",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/melee_ranged.gd"
+  },
+  {
+    "path": "scripts/domain/melee/melee_damage.gd",
+    "bytes": 4121,
+    "sha256": "f493dcbc9fd6f47b608e4c6feece636cab682ae1adb19fc9e2ecdd832bff1a7f",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/domain/melee/melee_damage.gd"
+  },
+  {
+    "path": "scripts/rendering/confirmed_impact_camera.gd",
+    "bytes": 844,
+    "sha256": "e355e5752849b9f83d9ddec980a9aa883e9abfaf7bdabddeb2437ee01d25bba9",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/rendering/confirmed_impact_camera.gd"
+  },
+  {
+    "path": "scripts/world/land/far_relief.gd",
+    "bytes": 7437,
+    "sha256": "cd3086e8f835df182abb3617d37af078ea97f55792317d05ead3f75d65817ff2",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/land/far_relief.gd"
+  },
+  {
+    "path": "scripts/world/companion_world.gd",
+    "bytes": 11571,
+    "sha256": "3d4b29d6895a48ca3a4d17497ccf8cab74426ca17c5aebbc65665b81ddfc4a70",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/companion_world.gd"
+  },
+  {
+    "path": "scripts/story/companion_follow.gd",
+    "bytes": 13309,
+    "sha256": "0bd4acdb0843fca10a17c897956fd4010583bafba8521f6fa7028a1893b06c95",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/story/companion_follow.gd"
+  },
+  {
+    "path": "scripts/visuals/youth_outfit.gd",
+    "bytes": 1103,
+    "sha256": "83cacb0284bca4731a351f7718c94a00b118b1d9c8d89f78c6a04cd00230f3f5",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/youth_outfit.gd"
+  },
+  {
+    "path": "scripts/world/village_life_world.gd",
+    "bytes": 34289,
+    "sha256": "61804c803485a191df52c775921d1cfc39795428ea9032a5de9557b84d181abb",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village_life_world.gd"
+  },
+  {
+    "path": "scripts/world/village/breakfast_acting.gd",
+    "bytes": 5213,
+    "sha256": "b893b1a8d2cb74813abac5aab5e1830a65f8db295e950bc079a5e8d4bea1f7e9",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/world/village/breakfast_acting.gd"
+  },
+  {
+    "path": "scripts/audio/dialogue_player.gd",
+    "bytes": 5996,
+    "sha256": "327ac9be62f8805fb028102d35b3643832d0d7716acd2a44d70288721b6ce8f1",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/audio/dialogue_player.gd"
+  },
+  {
+    "path": "scripts/audio/audio_buses.gd",
+    "bytes": 2496,
+    "sha256": "affc5d6e2d38f3bf029b3e65ba63efc289802ac809f82632d0a1e8f336e94522",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/audio/audio_buses.gd"
+  },
+  {
+    "path": "scripts/audio/voice_lines.gd",
+    "bytes": 5517,
+    "sha256": "82129be17372e39ba20a5aab807693ed7df1a0cbb35349c7af7aac9f81748936",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/audio/voice_lines.gd"
+  },
+  {
+    "path": "scripts/audio/face_driver.gd",
+    "bytes": 8969,
+    "sha256": "1204b727a938d99a04352f032b10d2665abd4b13e55e4e4c135eb88e167369d5",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/audio/face_driver.gd"
+  },
+  {
+    "path": "scripts/visuals/workplace_stock.gd",
+    "bytes": 2123,
+    "sha256": "c4493f51a2d39219a60f8c7478d3dd499931d663b353241f7ab5816cadcff299",
+    "origin": "/tmp/imperathen-support-20261130/prototype/scripts/visuals/workplace_stock.gd"
+  },
+  {
+    "path": "scripts/world/village/valdora_land.gdshaderinc",
+    "bytes": 2754,
+    "sha256": "5b49fd6f304c0e0eec493073fec6ec30c3d0c6a997db21b88cac122254c2e164",
+    "origin": "/tmp/imperathen-evolution/prototype/scripts/world/village/valdora_land.gdshaderinc"
+  },
+  {
+    "path": "assets/village/valdorf_color.png",
+    "bytes": 526491,
+    "sha256": "66766588c6cf421b51e4cbce9d6d627067468e0033e6f6ad635dda3b98659e3e",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/valdorf_color.png"
+  },
+  {
+    "path": "assets/village/valdorf_normal.png",
+    "bytes": 492765,
+    "sha256": "9b36c4e8aca2445ca5ad94cf80e9470498a3ca8d0279fa5cd144a1fcf56745ed",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/valdorf_normal.png"
+  },
+  {
+    "path": "assets/village/valdorf_orm.png",
+    "bytes": 9508,
+    "sha256": "a8699bab88c3fd9f9585197523908a713bb7729641a1ff023ecfe430bfa2a349",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/village/valdorf_orm.png"
+  },
+  {
+    "path": "assets/story/missions/band1/index.json",
+    "bytes": 490,
+    "sha256": "896dbd60799af9e88cdedc7b47845b7ced46a30c935d432158bafc0f5c4f38a4",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/index.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-14.json",
+    "bytes": 1117,
+    "sha256": "b49b3984612bf0596a3ace24b126e85dee0c73ff0c1489387a3649bcbbbc1fdb",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-14.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-13.json",
+    "bytes": 1608,
+    "sha256": "306ce7e9d9c3146de6d723a34c44ec87823ae2e6e3acdc6001040a44a5b3e766",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-13.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-12.json",
+    "bytes": 1273,
+    "sha256": "600f60b0fd020ab95527b962f73c7c69a9ffd59558d37ff58af71e88cd8843b6",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-12.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-11.json",
+    "bytes": 1103,
+    "sha256": "4fd8098f5d8c7d0990db08e9caca6cc3950005d57ee18409fa6a66d127ad2e49",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-11.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-10.json",
+    "bytes": 1225,
+    "sha256": "db8a25e47187853e08806db4a61d08366a16e63e94ddf482f8101128003daaaf",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-10.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-09.json",
+    "bytes": 2801,
+    "sha256": "235e1b242c5fd85e7c66c6f8e8c459bc034f397df0e4f778538d881fe04eece6",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-09.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-08.json",
+    "bytes": 2608,
+    "sha256": "566b6a009642bf0c1d5d1279079efc841263d4a3c67857aea358505cda15bba6",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-08.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-07.json",
+    "bytes": 9953,
+    "sha256": "2f96076e8155783debc0944de52c379e7d3670bdbf6136819c161eecb8869fb5",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-07.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-06.json",
+    "bytes": 3991,
+    "sha256": "394adb0a0c81037e83a17c706c978df447b0c0ed84297de0c3808f6a50b57d48",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-06.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-05.json",
+    "bytes": 2326,
+    "sha256": "236b10467142cdb2c119d3d48b68308dac84dc9ea147709af61904a748a77bb4",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-05.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-04.json",
+    "bytes": 16234,
+    "sha256": "4e49a0100cdddecc65d850410536db8f2bf82127d531664cb9a607fcc3fe8e8a",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-04.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-03.json",
+    "bytes": 19818,
+    "sha256": "b57023f4626f3abb40e4f73a8a0e2416ecc92023fcc5c14b601c642d3fddc486",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-03.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-02.json",
+    "bytes": 1667,
+    "sha256": "78133aa00ff39052da5ddaac6eb879a9418e9ca81af465be24b019d24d6a98a6",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-02.json"
+  },
+  {
+    "path": "assets/story/missions/band1/I-01.json",
+    "bytes": 17800,
+    "sha256": "a8a6c53bec8a07d25e093a73d86098dfe3cc1c7900a2a470a3ee8af306a4bb4b",
+    "origin": "/tmp/imperathen-evolution/prototype/assets/story/missions/band1/I-01.json"
+  }
+]

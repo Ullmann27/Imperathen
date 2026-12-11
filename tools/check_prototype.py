@@ -20,6 +20,7 @@ import tempfile
 import time
 
 from motion_quality_gate import source_fingerprint as motion_fingerprint, source_commit
+from android_test_snapshot_evidence import RESULT_FILES, validate_native_result
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "prototype"
@@ -28,15 +29,34 @@ FAILURE = re.compile(r"SCRIPT ERROR:|Parse Error:|^ERROR:|^USER ERROR:", re.MULT
 
 def run_check(engine, name, arguments, marker, environment, report):
     started = time.monotonic()
+    report.mkdir(parents=True, exist_ok=True)
+    if name in RESULT_FILES:
+        # A previous invocation must not supply a missing result to this run.
+        (report / RESULT_FILES[name]).unlink(missing_ok=True)
+    result_error = None
     # The full authored-world traversal took 164.74 s in the unaccelerated
     # native run. Its process budget must not truncate the unchanged checks.
-    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "meshy_core": 420, "authored_workplaces": 300, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240}.get(name, 120)
+    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "meshy_core": 420, "authored_workplaces": 300, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240,
+               # Measured 24.2 s / 22.9 s in the unloaded final-42 runs
+               # (docs/44_integration/evidence/evolution_recovery_20261201/final-42,
+               # action_world_phase_20261201); on the shared box at load ~50 on
+               # 8 cores it exceeded 120 s (Bot A #238, Bot C 01.12.2026).
+               # i01_playthrough: 68.5 s / 68.8 s unloaded in the same runs.
+               "i01_flow": 300, "childhood_integration": 300, "i01_playthrough": 300}.get(name, 120)
+    # Shared or throttled machines may scale every budget; CI keeps 1.0.
+    timeout = int(timeout * max(1.0, float(os.environ.get("IMPERATHEN_CHECK_TIMEOUT_SCALE", "1") or 1)))
     try:
         result = subprocess.run([engine, "--headless", "--path", str(PROJECT), *arguments],
                                 cwd=ROOT, env=environment, text=True, encoding="utf-8",
                                 errors="replace", capture_output=True, timeout=timeout)
         combined = result.stdout + result.stderr
         success = result.returncode == 0 and FAILURE.search(combined) is None and (marker is None or marker in combined)
+        if success:
+            try:
+                validate_native_result(name, combined, report)
+            except (OSError, ValueError) as error:
+                success = False
+                result_error = str(error)
         code = result.returncode
     except subprocess.TimeoutExpired as exc:
         stdout = (exc.stdout or b"").decode("utf-8", errors="replace")
@@ -50,8 +70,12 @@ def run_check(engine, name, arguments, marker, environment, report):
               "elapsed_seconds": round(time.monotonic() - started, 3),
               "expected_marker": marker, "log": f"{name}.log",
               "warnings": [line for line in combined.splitlines() if "WARNING:" in line]}
+    if result_error is not None:
+        record["result_error"] = result_error
     print(f"{'PASS' if success else 'FAIL'} {name}: exit={code}", flush=True)
     if not success:
+        if result_error is not None:
+            print(result_error, flush=True)
         print(combined[-6000:], flush=True)
     return record
 
@@ -77,6 +101,15 @@ def main():
     checked_fingerprint = None
     checked_commit = source_commit(ROOT)
     start_fingerprint = motion_fingerprint(ROOT)
+    workplace_scenes = [PROJECT / f"assets/architecture/workplaces/valdora_{site}_01.tscn" for site in ("taberna", "fabrica")]
+    if not all(scene.is_file() for scene in workplace_scenes):
+        # Every check that builds the Valdora village then fails on
+        # "Missing offline workplace bake"; CI bakes before this runner.
+        print("IMPERATHEN_WORKPLACE_BAKE_MISSING run first: python3 tools/integration/prepare_local_workplaces.py --godot "
+              + args.godot, flush=True)
+    if not (PROJECT / "assets/characters/hero_meshy_italia_0.glb").is_file():
+        print("IMPERATHEN_LOCAL_ORIGINALS_MISSING original-youth checks (e.g. melee_tracks) cannot pass; run: "
+              "python3 tools/integration/stage_local_originals.py --source <dir>", flush=True)
     report.mkdir(parents=True, exist_ok=True)
     (report / "motion-measurements.json").unlink(missing_ok=True)
     (report / "motion-gate.json").unlink(missing_ok=True)
@@ -87,7 +120,18 @@ def main():
         checks = [
             ("import", ["--import"], None),
             ("domain", ["--script", "res://tests/domain_test.gd"], "DOMAIN_TEST_PASS"),
+            ("marcus_arena", ["--fixed-fps", "60", "--script", "res://tests/marcus_arena_play_test.gd", "--", f"--output={report / 'marcus-arena.json'}"], "MARCUS_ARENA_NATIVE"),
+            ("formation_overview", ["--fixed-fps", "60", "--script", "res://tests/formation_overview_test.gd", "--", f"--output={report / 'formation-overview.json'}"], "FORMATION_OVERVIEW_RESULT"),
+            ("formation_overview_menu", ["--fixed-fps", "60", "--script", "res://tests/formation_overview_test.gd", "--", "--menu"], "FORMATION_OVERVIEW_MAIN"),
+            ("military_cast_gate", ["--fixed-fps", "60", "--script", "res://tests/military_cast_gate_test.gd"], "MILITARY_CAST_GATE"),
+            ("player_survival", ["--script", "res://tests/player_survival_test.gd"], "PLAYER_SURVIVAL "),
+            ("player_survival_main", ["--fixed-fps", "60", "--script", "res://tests/player_survival_main_test.gd"], "PLAYER_SURVIVAL_MAIN "),
+            ("adult_cast_entry", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_entry_test.gd"], "ADULT_CAST_ENTRY"),
+            ("adult_cast_inventory", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_inventory_test.gd", "--", f"--report={report / 'adult-cast-inventory.json'}"], "ADULT_CAST_INVENTORY"),
+            ("combat_motion_roles", ["--fixed-fps", "60", "--script", "res://tests/combat_motion_roles_test.gd"], '"errors":[]'),
             ("combat_actions", ["--script", "res://tests/combat_actions_test.gd"], "COMBAT_ACTIONS_PASS"),
+            ("combat_reaction_variants", ["--script", "res://tests/combat_reaction_variants_test.gd"], "COMBAT_REACTIONS_PASS"),
+            ("city_training", ["--fixed-fps", "60", "--script", "res://tests/city_training_test.gd"], "CITY_TRAINING_PASS"),
             ("combat_model", ["--script", "res://tests/combat_model_integration_test.gd"], "COMBAT_MODEL_PASS"),
             ("melee_tracks", ["--fixed-fps", "60", "--script", "res://tests/melee_strike_bake.gd"], "MELEE_TRACKS_PASS"),
             ("melee_core", ["--script", "res://tests/melee_core_test.gd"], "MELEE_CORE_PASS"),
@@ -96,6 +140,8 @@ def main():
             ("melee_camera", ["--script", "res://tests/melee_camera_test.gd"], "MELEE_CAMERA_PASS"),
             ("melee_weapons", ["--script", "res://tests/melee_weapons_test.gd"], "MELEE_WEAPONS_PASS"),
             ("village_economy", ["--script", "res://tests/village_economy_test.gd"], "VILLAGE_ECONOMY_PASS"),
+            ("village_provisions", ["--script", "res://tests/village_provisions_test.gd"], "VILLAGE_PROVISIONS_PASS"),
+            ("resident_rounds", ["--fixed-fps", "60", "--script", "res://tests/resident_rounds_test.gd"], "RESIDENT_ROUNDS_PASS"),
             ("commerce_transaction", ["--script", "res://tests/commerce_transaction_test.gd"], "COMMERCE_TRANSACTION_PASS"),
             ("city_trade", ["--script", "res://tests/city_trade_test.gd"], "CITY_TRADE_PASS"),
             ("horse_commerce", ["--script", "res://tests/horse_commerce_test.gd"], "HORSE_COMMERCE_PASS"),
@@ -120,10 +166,17 @@ def main():
             ("village_model", ["--script", "res://tests/village_model_test.gd"], "VILLAGE_MODEL_PASS"),
             ("village_childhood", ["--script", "res://tests/village_childhood_test.gd"], "VILLAGE_CHILDHOOD_PASS"),
             ("npc_behavior", ["--script", "res://tests/npc_behavior_test.gd"], "checks passed"),
+            ("valdora_resident_gestures", ["--fixed-fps", "60", "--script", "res://tests/valdora_resident_gestures_test.gd"], "VALDORA_RESIDENT_GESTURES"),
+            ("valdora_workplace_weather", ["--fixed-fps", "60", "--script", "res://tests/valdora_workplace_weather_test.gd"], "VALDORA_WORKPLACE_WEATHER_RESULT failures=0"),
+            ("valdora_workplace_stopping", ["--fixed-fps", "60", "--script", "res://tests/valdora_workplace_stopping_test.gd"], "VALDORA_WORKPLACE_STOPPING_RESULT failures=0"),
+            ("valdora_trade_routines", ["--fixed-fps", "60", "--script", "res://tests/valdora_trade_routines_test.gd"], "VALDORA_TRADE_ROUTINES_RESULT failures=0"),
+            ("valdora_household_members", ["--fixed-fps", "60", "--script", "res://tests/valdora_household_members_test.gd"], "VALDORA_HOUSEHOLD_MEMBERS_RESULT failures=0"),
             ("npc_social_memory", ["--script", "res://tests/npc_social_memory_test.gd"], "checks passed"),
             ("npc_physical_conversation", ["--fixed-fps", "60", "--script", "res://tests/npc_physical_conversation_test.gd"], "NPC_PHYSICAL_CONVERSATION_PASS"),
             ("team_b_integration", ["--fixed-fps", "60", "--script", "res://tests/team_b_integration_test.gd"], "TEAM_B_INTEGRATION_PASS"),
             ("npc_behavior_world", ["--fixed-fps", "60", "--script", "res://tests/npc_behavior_world_test.gd"], "checks passed"),
+            ("village_absent_cast", ["--fixed-fps", "60", "--script", "res://tests/village_absent_cast_test.gd"], "VILLAGE_ABSENT_CAST_PASS"),
+            ("adult_cast_report", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_report_test.gd"], "ADULT_CAST_REPORT_PASS"),
             ("raid_route_world_a", ["--fixed-fps", "60", "--script", "res://tests/raid_route_world_test.gd", "--", "part=a"], "checks, 0 failed"),
             ("raid_route_world_b", ["--fixed-fps", "60", "--script", "res://tests/raid_route_world_test.gd", "--", "part=b"], "checks, 0 failed"),
             ("raid_route_world_c", ["--fixed-fps", "60", "--script", "res://tests/raid_route_world_test.gd", "--", "part=c"], "checks, 0 failed"),
@@ -132,6 +185,18 @@ def main():
             ("unarmed_combat", ["--script", "res://tests/unarmed_combat_test.gd"], "UNARMED_COMBAT_PASS"),
             ("childhood_integration", ["--fixed-fps", "60", "--script", "res://tests/childhood_integration_test.gd"], "CHILDHOOD_INTEGRATION_PASS"),
             ("locomotion_regression", ["--fixed-fps", "60", "--script", "res://tests/locomotion_regression_test.gd"], "LOCOMOTION_PASS"),
+            ("evolution_locomotion", ["--fixed-fps", "60", "--script", "res://tests/evolution_locomotion_test.gd"], "EVOLUTION_LOCOMOTION_RESULT"),
+            # Bot B wave 1 (#240 @51b57282): locomotion phases and village-person phases;
+            # both tests arrive with #240 and are absent on C's branch until integration.
+            ("locomotion_phase", ["--fixed-fps", "60", "--script", "res://tests/locomotion_phase_test.gd"], "LOCOMOTION_PHASE_PASS"),
+            ("village_person_phase", ["--fixed-fps", "60", "--script", "res://tests/village_person_phase_test.gd"], "VILLAGE_PERSON_PHASE_PASS"),
+            # Bot C wave 1: village smart objects, water errands, approach barks, well splash.
+            ("village_smart_objects", ["--script", "res://tests/village_smart_objects_test.gd"], "VILLAGE_SMART_OBJECTS_PASS"),
+            ("youth_authored_support", ["--fixed-fps", "60", "--script", "res://tests/youth_authored_support_test.gd", "--", f"--output={report / 'youth-authored-support.json'}"], "YOUTH_AUTHORED_SUPPORT_RESULT"),
+            ("youth_combat_profile", ["--fixed-fps", "60", "--script", "res://tests/youth_combat_profile_test.gd", "--", f"--output={report / 'youth-combat-profile.json'}"], "YOUTH_COMBAT_PROFILE_RESULT"),
+            ("youth_combat_entry", ["--fixed-fps", "60", "--script", "res://tests/youth_combat_entry_test.gd", "--", f"--output={report / 'youth-combat-entry.json'}"], "YOUTH_COMBAT_ENTRY_RESULT"),
+            ("youth_melee_presenter", ["--fixed-fps", "60", "--script", "res://tests/youth_melee_presenter_test.gd", "--", f"--output={report / 'youth-melee-presenter.json'}"], "YOUTH_MELEE_PRESENTER_RESULT"),
+            ("unmet_companion_ground", ["--fixed-fps", "60", "--script", "res://tests/unmet_companion_ground_test.gd"], "UNMET_COMPANION_RESULT"),
             ("npc_behavior_ui", ["--fixed-fps", "60", "--script", "res://tests/npc_behavior_ui_test.gd"], "NPC_BEHAVIOR_UI_PASS"),
             ("world_stream_plan", ["--script", "res://tests/world_stream_plan_test.gd"], "failures=0"),
             ("regional_terrain", ["--fixed-fps", "60", "--script", "res://tests/regional_terrain_test.gd"], "failures=0"),
@@ -145,6 +210,8 @@ def main():
             ("settlement_geometry", ["--fixed-fps", "60", "--script", "res://tests/settlement_geometry_test.gd"], "SETTLEMENT_GEOMETRY_PASS"),
             ("village_collision", ["--fixed-fps", "60", "--script", "res://tests/village_collision_test.gd"], "VILLAGE_COLLISION_PASS"),
             ("authored_workplaces", ["--fixed-fps", "60", "--script", "res://tests/authored_workplaces_test.gd"], "AUTHORED_WORKPLACES_PASS"),
+            ("fabrica_r4_runtime", ["--fixed-fps", "60", "--script", "res://tests/fabrica_r4_runtime_test.gd"], "FABRICA_R4_RUNTIME PASS"),
+            ("authored_workplace_bellows", ["--fixed-fps", "60", "--script", "res://tests/authored_workplace_bellows_test.gd"], "AUTHORED_WORKPLACE_BELLOWS PASS"),
             ("village_backdrop", ["--fixed-fps", "60", "--script", "res://tests/village_backdrop_test.gd"], "VILLAGE_BACKDROP_PASS"),
             ("house_interiors", ["--fixed-fps", "60", "--script", "res://tests/house_interiors_test.gd"], "HOUSE_INTERIORS_PASS"),
             ("operation_prima_art", ["--fixed-fps", "60", "--script", "res://tests/operation_prima_art_test.gd"], "OPERATION_PRIMA_ART_PASS"),
@@ -170,10 +237,22 @@ def main():
             ("mission_result_voice", ["--fixed-fps", "60", "--script", "res://tests/mission_result_voice_test.gd"], "MISSION_RESULT_VOICE_PASS"),
             ("dialogue_lipsync", ["--fixed-fps", "60", "--script", "res://tests/dialogue_lipsync_test.gd"], "DIALOGUE_LIPSYNC_PASS"),
             ("i00_stage", ["--script", "res://tests/i00_stage_test.gd"], "I00_STAGE_PASS"),
+            ("i00_weather", ["--fixed-fps", "60", "--script", "res://tests/i00_weather_test.gd", "--", f"--output={report / 'i00-weather.json'}"], "I00_WEATHER_RESULT"),
+            ("motion18_gallery", ["--fixed-fps", "60", "--script", "res://tests/motion18_gallery_test.gd"], "MOTION18_GALLERY"),
+            ("i00_command_acting", ["--fixed-fps", "60", "--script", "res://tests/i00_command_acting_test.gd"], "I00_COMMAND_ACTING_RESULT failures=0"),
             ("campaign_bible", ["--script", "res://tests/campaign_bible_test.gd"], "CAMPAIGN_BIBLE_TEST"),
             ("band1_alignment", ["--script", "res://tests/band1_alignment_test.gd"], "BAND1_ALIGNMENT_PASS"),
             ("i01_slice", ["--script", "res://tests/i01_slice_test.gd"], "I01_SLICE_PASS"),
+            ("valdora_seat", ["--fixed-fps", "60", "--script", "res://tests/valdora_seat_test.gd"], "VALDORA_SEAT_RESULT"),
+            ("i01_family_eyeline", ["--fixed-fps", "60", "--script", "res://tests/i01_family_eyeline_test.gd"], "I01_FAMILY_EYELINE"),
+            ("i01_family_eyeline_alternate", ["--fixed-fps", "60", "--script", "res://tests/i01_family_eyeline_test.gd", "--", "--alternate"], "I01_FAMILY_EYELINE"),
             ("i01_flow", ["--fixed-fps", "60", "--script", "res://tests/i01_flow_test.gd"], "I01_FLOW_PASS"),
+            ("i01_wake", ["--fixed-fps", "60", "--script", "res://tests/i01_wake_test.gd"], "I01_WAKE_PASS"),
+            ("i01_water_interaction", ["--fixed-fps", "60", "--script", "res://tests/i01_water_interaction_test.gd"], "I01_WATER_INTERACTION_PASS"),
+            ("i01_well_asset_contract", ["--script", "res://tests/i01_well_asset_contract_test.gd"], "I01_WELL_ASSET_PASS"),
+            ("well_rope_splash", ["--fixed-fps", "60", "--script", "res://tests/well_rope_splash_test.gd"], "WELL_ROPE_SPLASH_PASS"),
+            ("i01_water_fx_native", ["--fixed-fps", "60", "--script", "res://tests/i01_water_fx_native_test.gd"], "I01_NATIVE_FX_PASS"),
+            ("i01_playthrough", ["--fixed-fps", "60", "--script", "res://tests/i01_playthrough_test.gd", "--", "--bis-marcus"], "I01_PLAYTHROUGH_PASS"),
             ("i03_slice", ["--script", "res://tests/i03_slice_test.gd"], "I03_SLICE_PASS"),
             ("i03_flow", ["--fixed-fps", "60", "--script", "res://tests/i03_flow_test.gd"], "I03_FLOW_PASS"),
             ("i04_slice", ["--script", "res://tests/i04_slice_test.gd"], "I04_SLICE_PASS"),
@@ -186,6 +265,7 @@ def main():
             ("band1_expansion", ["--script", "res://tests/band1_expansion_test.gd"], "BAND1_EXPANSION_PASS"),
             ("opening_props", ["--script", "res://tests/opening_props_test.gd"], "failures=0"),
             ("opening_director", ["--script", "res://tests/opening_director_test.gd"], "checks []"),
+            ("opening_well_camera", ["--fixed-fps", "60", "--script", "res://tests/opening_well_camera_test.gd"], "OPENING_WELL_CAMERA_PASS"),
             ("opening_overlay", ["--fixed-fps", "60", "--script", "res://tests/opening_overlay_test.gd"], "failures=0"),
             ("opening_flow", ["--fixed-fps", "60", "--script", "res://tests/opening_flow_test.gd"], "OPENING_FLOW_PASS"),
             ("ui", ["--fixed-fps", "60", "--script", "res://scripts/ui/ui_smoke.gd"], "UI_SMOKE_PASS"),
@@ -194,6 +274,8 @@ def main():
             ("world_expansion", ["--fixed-fps", "60", "--script", "res://tests/world_expansion_environment_test.gd"], "WORLD_EXPANSION_TESTS"),
             ("roman_hud", ["--fixed-fps", "60", "--script", "res://tests/roman_hud_test.gd"], "ROMAN_HUD_PASS"),
             ("camera_collision", ["--fixed-fps", "60", "--script", "res://tests/camera_collision_test.gd"], "CAMERA_COLLISION_PASS"),
+            ("camera_shoulder_framing", ["--fixed-fps", "60", "--script", "res://tests/camera_shoulder_framing_test.gd"], "CAMERA_SHOULDER_FRAMING_PASS"),
+            ("companion_dialog_camera", ["--fixed-fps", "60", "--script", "res://tests/companion_dialog_camera_test.gd"], "COMPANION_DIALOG_CAMERA_PASS"),
             ("runtime_display_lifecycle", ["--fixed-fps", "60", "--script", "res://tests/runtime_display_lifecycle_test.gd"], "RUNTIME_DISPLAY_LIFECYCLE_PASS"),
             ("fold7_graphics_policy", ["--fixed-fps", "60", "--script", "res://tests/fold7_graphics_policy_test.gd"], "FOLD7_GRAPHICS_POLICY_PASS"),
             ("render_profile", ["--fixed-fps", "60", "--script", "res://tests/render_profile_test.gd"], "RENDER_PROFILE_PASS"),
@@ -214,10 +296,12 @@ def main():
             ("soldier_gait", ["--fixed-fps", "60", "--script", "res://tests/soldier_gait_test.gd"], "failures=0"),
             ("tribal_lod_contract", ["--fixed-fps", "60", "--script", "res://tests/tribal_lod_contract_test.gd"], "TRIBAL_LOD_PASS"),
             ("formation_stride_contact", ["--fixed-fps", "60", "--script", "res://tests/formation_stride_contact_test.gd"], "FORMATION_STRIDE_PASS"),
+            ("formation_slot_authority", ["--fixed-fps", "60", "--script", "res://tests/formation_slot_authority_test.gd"], "FORMATION_SLOT_AUTHORITY_PASS"),
             ("formation_agents", ["--fixed-fps", "60", "--script", "res://tests/formation_agents_test.gd"], "FORMATION_AGENTS_PASS"),
             ("formation_levels", ["--fixed-fps", "60", "--script", "res://tests/formation_agents_test.gd", "++", "large"], "FORMATION_AGENTS_PASS"),
             ("village_people", ["--fixed-fps", "60", "--script", "res://tests/village_person_test.gd"], "checks, 0 failed"),
             ("youth_outfit_skin", ["--script", "res://tests/youth_outfit_skin_test.gd"], "YOUTH_OUTFIT_SKIN_PASS"),
+            ("runway3d_import", ["--script", "res://tests/runway_3d_import_acceptance.gd"], "RUNWAY3D_GODOT_IMPORT_PASS"),
             ("youth_outfit", ["--script", "res://tests/youth_outfit_test.gd"], "YOUTH_OUTFIT_PASS"),
             ("meshy_registry", ["--script", "res://tests/meshy_asset_registry_test.gd"], "MESHY_ASSET_REGISTRY"),
             ("meshy_characters", ["--fixed-fps", "60", "--script", "res://tests/meshy_character_test.gd"], "MESHY_CHARACTERS_PASS"),
@@ -230,6 +314,7 @@ def main():
             ("village_static_art", ["--script", "res://tests/village_static_art_test.gd"], "checks, 0 failed"),
             ("hero_faces", ["--fixed-fps", "60", "--script", "res://tests/hero_face_test.gd"], "checks, 0 failed"),
             ("facial_lifecycle", ["--fixed-fps", "60", "--script", "res://tests/facial_motion_lifecycle_test.gd"], "FACIAL_LOD_PASS"),
+            ("facial_persona", ["--fixed-fps", "60", "--script", "res://tests/facial_persona_test.gd"], "FACIAL_PERSONA_PASS"),
             ("hero_cloth_grounding", ["--fixed-fps", "60", "--script", "res://tests/hero_cloth_grounding_test.gd"], "checks; 0 failed"),
             ("village_scenery", ["--script", str(ROOT / "art/village/verify.gd")], "VILLAGE_SCENERY errors []"),
             ("village_look", ["--script", "res://tests/village_look_test.gd"], "VILLAGE_LOOK_PASS"),
@@ -240,6 +325,7 @@ def main():
             ("world_calendar", ["--script", "res://tests/world_calendar_test.gd"], "WORLD_CALENDAR_PASS"),
             ("era_registry", ["--script", "res://tests/era_registry_test.gd"], "ERA_REGISTRY_PASS"),
             ("colosseum_era_gate", ["--script", "res://tests/colosseum_era_gate_test.gd"], "COLOSSEUM_ERA_GATE_PASS"),
+            ("arena_rehearsal", ["--fixed-fps", "60", "--script", "res://tests/arena_rehearsal_test.gd"], "ARENA_REHEARSAL_RESULT"),
             ("colosseum_walkthrough", ["--fixed-fps", "60", "--script", "res://tests/colosseum_walkthrough_test.gd"], "COLOSSEUM_WALKTHROUGH_PASS"),
             ("colosseum_city_integration", ["--fixed-fps", "60", "--script", "res://tests/colosseum_city_integration_test.gd"], "COLOSSEUM_CITY_INTEGRATION_PASS"),
             ("mission_timeline", ["--script", "res://tests/mission_timeline_test.gd"], "MISSION_TIMELINE_PASS"),

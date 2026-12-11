@@ -1,0 +1,48 @@
+{
+  "schema": "imperathen.apt-network-probe-source-readback/v1",
+  "github": {
+    "branch": "ops/fix-apt-network-probe-20261130",
+    "commit": "f5539ed92c9caf5f46bdb825843cfcebcb925dcf",
+    "parent": "7b7650fc18209d042328d7e515b8f628b0821376",
+    "tree": "92571bac82134cb3655bf1f1ece22d4e6edfa5f3",
+    "full_tree_matches_local": true
+  },
+  "gitlab": {
+    "branch": "fix/nullstand-gitlab-apt-network-probe-20261130",
+    "commit": "54e9cb9bccf54d1b7c6d8a4d9b5d059d5b3bc80d",
+    "parent": "bccf254ffe092d5293c7d36fb3f095894e067977"
+  },
+  "files": [
+    {
+      "path": ".gitlab-ci.yml",
+      "bytes": 292,
+      "sha256": "791827fcbe545bec6affd1e2b6da7286f40b89b9cd3d41816aff21105aa6d7e3",
+      "git_blob_sha": "1e7de7c146e7432e64919d2befc8c03d15ac9f2a",
+      "github_exact_readback": true,
+      "gitlab_exact_readback": true
+    },
+    {
+      "path": ".gitlab/ci/apt-network-probe.yml",
+      "bytes": 14836,
+      "sha256": "8b48665f4d40abaf69e52a72e71a59f41378982ec2a36b9ce8402aaa75b2fbad",
+      "git_blob_sha": "19b345a8afb441d3183cbac860d3646bc07d42e5",
+      "github_exact_readback": true,
+      "gitlab_exact_readback": true
+    },
+    {
+      "path": "tests/apt_network_probe_test.py",
+      "bytes": 11734,
+      "sha256": "8563f9deef9300ef2bb200ea385de78c550e3817af12115450b2ea1bbbd3efda",
+      "git_blob_sha": "e5b191365ce072df8b81f508ea605c9c3f7eeaba",
+      "github_exact_readback": true,
+      "gitlab_exact_readback": true
+    }
+  ],
+  "syntax_passed": true,
+  "local_simulated_transport_tests": 8,
+  "actual_runner_probe_started": false,
+  "actual_route_accepted": false,
+  "product_execution": false,
+  "release_approved": false,
+  "scope": "Diagnostic branches only; never merge the reduced root CI stub into production/integration branches."
+}

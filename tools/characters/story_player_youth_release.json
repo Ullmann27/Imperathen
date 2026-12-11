@@ -1,0 +1,289 @@
+{
+ "family": "story_player_youth",
+ "released": "Der Meshy-Dorfjunge, am 05.12.2026 bei Meshy mit Fingern neu geriggt und seit e188da73 im Spiel (docs/44_integration/handover_20261205/GESAMTINVENTAR_PROMPT_20261206.md, Z. 51 und 108). Laufzeitdateien im Archiv-Pin b79405f4, vom Eigentümer am 10.12.2026 für CI und am 11.12.2026 unter Bedingungen für den APK-Workflow freigegeben. Gesichtsformen sind nicht Teil dieser Freigabe.",
+ "archive": {
+  "repository": "https://github.com/Ullmann27/Imperathen.git",
+  "branch": "figuren-archiv-20261205",
+  "commit": "b79405f4a886c5ec20aabf6e380f8275a1cac758",
+  "manifest_sha256": "1a719fe4574ce2780020284761520b3231fcf8e60ededf7f815235fe6234e5b7"
+ },
+ "rig": {
+  "joints": 70,
+  "joint_names": [
+   "Pelvis",
+   "Spine",
+   "Chest",
+   "UpperChest",
+   "Neck",
+   "Head",
+   "head_end",
+   "headfront",
+   "Clavicle_L",
+   "Arm_L",
+   "Forearm_L",
+   "Hand_L",
+   "LeftHandThumb1",
+   "LeftHandThumb2",
+   "LeftHandThumb3",
+   "mixamorig:LeftHandThumb4",
+   "LeftHandPinky1",
+   "LeftHandPinky2",
+   "LeftHandPinky3",
+   "mixamorig:LeftHandPinky4",
+   "LeftHandRing1",
+   "LeftHandRing2",
+   "LeftHandRing3",
+   "mixamorig:LeftHandRing4",
+   "LeftHandIndex1",
+   "LeftHandIndex2",
+   "LeftHandIndex3",
+   "mixamorig:LeftHandIndex4",
+   "LeftHandMiddle1",
+   "LeftHandMiddle2",
+   "LeftHandMiddle3",
+   "LeftHand_End",
+   "ForearmTwist1_L",
+   "ForearmTwist2_L",
+   "Clavicle_R",
+   "Arm_R",
+   "Forearm_R",
+   "Hand_R",
+   "RightHandThumb1",
+   "RightHandThumb2",
+   "RightHandThumb3",
+   "mixamorig:RightHandThumb4",
+   "RightHandPinky1",
+   "RightHandPinky2",
+   "RightHandPinky3",
+   "mixamorig:RightHandPinky4",
+   "RightHandIndex1",
+   "RightHandIndex2",
+   "RightHandIndex3",
+   "mixamorig:RightHandIndex4",
+   "RightHandRing1",
+   "RightHandRing2",
+   "RightHandRing3",
+   "mixamorig:RightHandRing4",
+   "RightHandMiddle1",
+   "RightHandMiddle2",
+   "RightHandMiddle3",
+   "RightHand_End",
+   "ForearmTwist1_R",
+   "ForearmTwist2_R",
+   "Thigh_L",
+   "Shin_L",
+   "Foot_L",
+   "Toe_L",
+   "LeftToe_end",
+   "Thigh_R",
+   "Shin_R",
+   "Foot_R",
+   "Toe_R",
+   "RightToe_end"
+  ]
+ },
+ "files": {
+  "story_player_youth_0.glb": "4bdb715a226158625e42fc398944918d093f87fe2f3fa1c449b33c3737d518fe",
+  "story_player_youth_0.glb.import": "465ca5f8604ff7c61917ff541660a941cb3879a2ef17d06af618af003534d618",
+  "story_player_youth_0_Image_0.jpg": "221d54032c39316cd4472854ba9ecff5fb53202b9af2d7979eee1c5669bdedbe",
+  "story_player_youth_0_Image_0.jpg.import": "3e8831b96a02150376dc811c0341a47ccde6c63bd402d512b050db709426979d",
+  "story_player_youth_0_Image_1.jpg": "dc02015eccb3a7b979ec35ad3e436b49fd21c3d5d96fd03f08619420d30ca8d4",
+  "story_player_youth_0_Image_1.jpg.import": "2739ee4250719ffa6b176f200d5fac8b58da2f7c82fb47551884035ba96e0a3d",
+  "story_player_youth_0_normal.jpg": "275999f0fb79dd2078e05f23c2560c5b1836cd92074397d2f8ac992821516855",
+  "story_player_youth_0_normal.jpg.import": "74b8ae323cdc1724e9f838669b82005764f76805db77bc0c42ca780baa58dbb9",
+  "story_player_youth_1.glb": "c2143e499f16359e0429cc1e139760cac6a4d7d61d8e5109175c0399cd746740",
+  "story_player_youth_1.glb.import": "ac070b3b4fd79f2cc96da7a28f471e6337aa51bf91b2fcab7e099dfa05d71196",
+  "story_player_youth_1_Image_0.jpg": "d561fae663d7e649936ea767bb4c3a4f303bfd0e16bbe2aa8c336f06fa97ce7b",
+  "story_player_youth_1_Image_0.jpg.import": "31d69e682374f78640dfee70f9ec0e6a96ee61d48edb0ad5a0d93491a1b80f4f",
+  "story_player_youth_1_Image_1.jpg": "aa618314fcff691d68f44fce7dbfba8f0be90ec645868729a9ec5151bf4284cb",
+  "story_player_youth_1_Image_1.jpg.import": "f3c1468c6b19ea073924af19f25253acf72c6b957c60eff45d4b344d03f29435",
+  "story_player_youth_1_normal.jpg": "7ea4ef960a1045bbb8440297fa1e65887861ad8f39c8da68b3f63b5d921c1b15",
+  "story_player_youth_1_normal.jpg.import": "d7bb30c54b47443bf3dc454b3aef581e668deb40b93401d8232b1d6f84897032",
+  "story_player_youth_2.glb": "0f46a0077af0130593e88f515201c677bf119403f02e94413e565a005808b1a8",
+  "story_player_youth_2.glb.import": "9c941ffb2fa6265c2660401715a2eee62ce6a8e713aec07d69c809d275eb1d04",
+  "story_player_youth_2_Image_0.jpg": "7080dcb604e2eaaddf8a432f65575c50f9b7b1541bc94a686fe881200c944c2e",
+  "story_player_youth_2_Image_0.jpg.import": "14450ae7ad329363d196b9142c51857646e120ba68a0dd814b5daf5fb0d93a15",
+  "story_player_youth_2_Image_1.jpg": "c718c645a528a4bbbc35d8c9b20a74837c4167dc927612a655e95fe8e1231e1a",
+  "story_player_youth_2_Image_1.jpg.import": "ad697e15ab5e0c18bee6dd6b8683600ef4c535eb736f1c5fcde3e088a3a09684",
+  "story_player_youth_2_normal.jpg": "86877cbc93efea393987bb6d42998fb93cba1fcfae67e4e4e319120ded9c890e",
+  "story_player_youth_2_normal.jpg.import": "1b225fc301dcee38e6d89a4caa9c05285359b5393eee02b7a0f540533b07de43",
+  "story_player_youth_3.glb": "96cbbbb956342121d6447e99f006e713d4e1744a2a1ef5e0fe97bea47ccb44e0",
+  "story_player_youth_3.glb.import": "002bda7a5319721717a30a788fcf0fca49f3a68717c0611cc22af10313534f27",
+  "story_player_youth_3_Image_0.jpg": "b646c43c86882b99156a281af5acc6add9bd4819232855e39407e9cf1d2f2bd9",
+  "story_player_youth_3_Image_0.jpg.import": "cc3a38cd0b07fb3fb722f92d2367c3365275cac2d223becd28632655b68818ee",
+  "story_player_youth_3_Image_1.jpg": "edd35c058ae2cf6f6ad205b9f9dfba25cb5b591ac9d8bcdc64e06e91272d6fc8",
+  "story_player_youth_3_Image_1.jpg.import": "ea61673c99431da0d8eaa54781a525380be3027a9171da6ce5e19e4daf5bf046",
+  "story_player_youth_3_normal.jpg": "7b5e5494a41eb7292c0c3050221029d71adf97a1089032f1914abc09ef03d664",
+  "story_player_youth_3_normal.jpg.import": "89b79ef32d333cca203514af74efff334e861330ba6f020487f79c383daf1a19"
+ },
+ "levels": [
+  {
+   "skins": [
+    {
+     "joints": 70,
+     "joint_names_sha256": "703aacdff68c98099bf8d6299908d0723404b306a0c303f013ac2a85575a0b0c",
+     "hierarchy_sha256": "ff914ed8f42b19af3cd39052f2f41d5453813563c25744ac5caeb795517c8255",
+     "inverse_bind_sha256": "cce82dbde0eb66271e481efb77e70d4d60af5bc67317b24e4f20716d559e4bc3"
+    }
+   ],
+   "meshes": [
+    {
+     "primitives": [
+      {
+       "vertices": 22808,
+       "indices": 96000,
+       "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+       ],
+       "shape_keys": 0
+      }
+     ],
+     "shape_key_names": []
+    }
+   ],
+   "animations": [
+    "idle",
+    "look",
+    "march",
+    "run",
+    "wave",
+    "catch_breath",
+    "kneel"
+   ],
+   "materials": [
+    "Meshy_story_player_youth"
+   ],
+   "images": 3
+  },
+  {
+   "skins": [
+    {
+     "joints": 70,
+     "joint_names_sha256": "703aacdff68c98099bf8d6299908d0723404b306a0c303f013ac2a85575a0b0c",
+     "hierarchy_sha256": "ff914ed8f42b19af3cd39052f2f41d5453813563c25744ac5caeb795517c8255",
+     "inverse_bind_sha256": "cce82dbde0eb66271e481efb77e70d4d60af5bc67317b24e4f20716d559e4bc3"
+    }
+   ],
+   "meshes": [
+    {
+     "primitives": [
+      {
+       "vertices": 10150,
+       "indices": 36000,
+       "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+       ],
+       "shape_keys": 0
+      }
+     ],
+     "shape_key_names": []
+    }
+   ],
+   "animations": [
+    "idle",
+    "look",
+    "march",
+    "run",
+    "wave",
+    "catch_breath",
+    "kneel"
+   ],
+   "materials": [
+    "Meshy_story_player_youth"
+   ],
+   "images": 3
+  },
+  {
+   "skins": [
+    {
+     "joints": 70,
+     "joint_names_sha256": "703aacdff68c98099bf8d6299908d0723404b306a0c303f013ac2a85575a0b0c",
+     "hierarchy_sha256": "ff914ed8f42b19af3cd39052f2f41d5453813563c25744ac5caeb795517c8255",
+     "inverse_bind_sha256": "cce82dbde0eb66271e481efb77e70d4d60af5bc67317b24e4f20716d559e4bc3"
+    }
+   ],
+   "meshes": [
+    {
+     "primitives": [
+      {
+       "vertices": 4227,
+       "indices": 12000,
+       "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+       ],
+       "shape_keys": 0
+      }
+     ],
+     "shape_key_names": []
+    }
+   ],
+   "animations": [
+    "idle",
+    "look",
+    "march",
+    "run",
+    "wave",
+    "catch_breath",
+    "kneel"
+   ],
+   "materials": [
+    "Meshy_story_player_youth"
+   ],
+   "images": 3
+  },
+  {
+   "skins": [
+    {
+     "joints": 70,
+     "joint_names_sha256": "703aacdff68c98099bf8d6299908d0723404b306a0c303f013ac2a85575a0b0c",
+     "hierarchy_sha256": "ff914ed8f42b19af3cd39052f2f41d5453813563c25744ac5caeb795517c8255",
+     "inverse_bind_sha256": "cce82dbde0eb66271e481efb77e70d4d60af5bc67317b24e4f20716d559e4bc3"
+    }
+   ],
+   "meshes": [
+    {
+     "primitives": [
+      {
+       "vertices": 1925,
+       "indices": 4200,
+       "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+       ],
+       "shape_keys": 0
+      }
+     ],
+     "shape_key_names": []
+    }
+   ],
+   "animations": [
+    "idle",
+    "look",
+    "march",
+    "run",
+    "wave",
+    "catch_breath",
+    "kneel"
+   ],
+   "materials": [
+    "Meshy_story_player_youth"
+   ],
+   "images": 3
+  }
+ ]
+}

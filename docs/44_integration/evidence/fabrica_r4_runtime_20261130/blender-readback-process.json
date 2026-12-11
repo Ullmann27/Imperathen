@@ -1,0 +1,15 @@
+{
+  "command": [
+    "blender",
+    "--background",
+    "--factory-startup",
+    "--python",
+    "/tmp/imperathen-fabrica-r4-20261130/tools/art/valdora_fabrica01/verify_revision4.py",
+    "--",
+    "--output",
+    "/tmp/imperathen-fabrica-r4-inputs-20261130/fabrica_revision4"
+  ],
+  "exit_code": 0,
+  "seconds": 2.1707239540000955,
+  "scope": "fresh_original_blend_and_ten_glb_imports"
+}

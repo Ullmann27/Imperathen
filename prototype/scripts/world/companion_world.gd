@@ -10,7 +10,7 @@ const I03 = preload("res://scripts/story/i03_shortcut.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const Gear = preload("res://scripts/visuals/party_gear.gd")
 var world: Node3D
-var controllers: Dictionary = {"marcus":Follow.new(), "silvanus":Follow.new()}
+var controllers: Dictionary = {"marcus":Follow.new(true), "silvanus":Follow.new(true)}
 # Recent player footfalls let a group file through the same doorway. Only
 # local actors have controllers. No persistent count depends on this trail.
 var _trail: Array[Vector3] = []
@@ -29,9 +29,13 @@ func actor(id: String) -> CharacterBody3D:
 func home(id: String) -> Vector3:
 	# During the open I-01 morning Silvanus sits at the breakfast table on the
 	# raised house floor; afterwards he walks out to his door work.
-	if id == "silvanus" and bool(I01.presentation(world._state).get("silvanus_at_table", false)):
+	var morning: Dictionary = I01.presentation(world._state) if id == "silvanus" else {}
+	if bool(morning.get("silvanus_at_table", false)):
 		var seat: Vector2 = I01.POINTS.silvanus_table
 		return Vector3(seat.x, Layout.HOUSE_FLOOR, seat.y)
+	if bool(morning.get("silvanus_at_door", false)):
+		var door: Vector2 = I01.POINTS.silvanus_door
+		return Vector3(door.x, Layout.HOUSE_FLOOR, door.y)
 	if id not in Story.ACTORS:
 		if Childhood.EXTRA_NPCS.has(id):
 			var at: Vector2 = Childhood.POINTS[Childhood.EXTRA_NPCS[id].point]
@@ -49,7 +53,7 @@ func sync(data: Dictionary) -> void:
 	for uid: String in members:
 		var id := "marcus" if uid == "pc:companion" else uid.trim_prefix("vil:")
 		if not controllers.has(id) and actor(id) != null:
-			controllers[id] = Follow.new()
+			controllers[id] = Follow.new(true)
 	for id: String in controllers:
 		var body := actor(id)
 		if body != null:
@@ -83,6 +87,9 @@ func reset(data: Dictionary) -> void:
 			continue
 		# Einmalige Platzierung beim Neu-/Laden, niemals beim normalen State-Sync.
 		body.global_position = Story.restored_position(data, id, world.to_global(home(id)))
+		if id == "silvanus" and bool(I01.presentation(data).get("silvanus_at_door", false)):
+			# The first film may start before play: he already faces the post.
+			_face_door_work(body, 0.0, true)
 
 
 func pause() -> void:
@@ -123,6 +130,32 @@ func advance(delta: float) -> void:
 		var available := Story.available(data, id)
 		var recovering: bool = not available and membership.get("status", "") == "active" and membership.order == "home" and body.get_meta("companion_controlled", false)
 		if not available and station == "home" and not recovering:
+			if id == "marcus":
+				# Acquaintance gates party orders, not gravity or an embodied
+				# child. The old early return left his capsule suspended at its
+				# reset height until I-03 assigned the first errand. Keep his
+				# authored lane station and the existing physical controller.
+				var before := body.global_position
+				controllers[id].move(body, world.to_global(home(id)), delta, 0.85, 0.15)
+				var moved := body.global_position - before
+				var measured := Vector2(moved.x, moved.z).length() / maxf(delta, 0.0001)
+				var figure: Node3D = body.get_node("Figure")
+				figure.drive(measured)
+				body.set_meta("companion_mode", "home")
+				body.set_meta("activity", "march" if measured > 0.05 else "rest")
+				# Brief attention uses the same visibility/range/occlusion gate;
+				# it neither meets the companion nor advances a story event.
+				if body.global_position.distance_to(player) < 3.0:
+					figure.set_gaze_target(world._figure)
+				else:
+					figure.clear_gaze_target()
+			continue
+		if id == "silvanus" and is_instance_valid(world.i01_props) and world.i01_props.handoff.active():
+			# The real father can still be on his way from breakfast to the
+			# door. His usual swept mover brakes before the son's offering.
+			controllers[id].move(body, body.global_position, delta, 0.0, 0.05)
+			body.get_node("Figure").drive(controllers[id].actual_speed)
+			body.set_meta("activity", "rest")
 			continue
 		var night_call: bool = id in ["silvanus", "julia", "sextus"] and (night == "pending" or str(step.get("id", "")) in ["family_evening", "night_rest", "i11_forge", "i12_father"])
 		if night == "pending" and not night_call:
@@ -226,6 +259,20 @@ func advance(delta: float) -> void:
 				activity = "work"
 				body.get_node("Figure").keep_working()
 		body.set_meta("activity", activity)
+		if id == "silvanus" and activity == "rest" and controllers[id].status == "arrived" \
+				and bool(I01.presentation(data).get("silvanus_at_door", false)):
+			_face_door_work(body, delta)
+
+
+## At the door Silvanus works with his back to the room: he turns to the west
+## hinge post at the follower's turn rate and his gaze rests on it.
+func _face_door_work(body: CharacterBody3D, delta: float, instant := false) -> void:
+	var post := world.to_global(I01.DOOR_POST)
+	var offset := post - body.global_position
+	if Vector2(offset.x, offset.z).length() > 0.05:
+		var yaw := atan2(-offset.x, -offset.z)
+		body.rotation.y = yaw if instant else rotate_toward(body.rotation.y, yaw, minf(delta, 0.1) * Follow.MAX_TURN_RATE)
+	body.get_node("Figure").set_work_gaze(post)
 
 
 ## Freeze only the village return anchors. The market receives the existing

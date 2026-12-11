@@ -7,11 +7,31 @@ signal shot_finished(shot_id: String)
 
 const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
+const RegionalTerrain := preload("res://scripts/world/regional_terrain.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
-const SHOT_IDS := ["aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
+const I01 = preload("res://scripts/story/i01_three_cups.gd")
+const LineMoods = preload("res://scripts/story/line_moods.gd")
+## Figures whose faces may keep a line's feeling during a film.
+const MOOD_CAST := ["player", "julia", "silvanus", "marcus"]
+const I01Wake = preload("res://scripts/world/village/i01_wake.gd")
+const GazeMark = preload("res://scripts/cinematic/gaze_mark.gd")
+const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
+## Authored framings assume 16:9. On a narrower screen (Fold7 inner display
+## 1968x2184) a fixed vertical field left half the width: Silvanus filled the
+## I-04 close-up (09.12.2026). Widen the vertical field by the square root of
+## the lost width, so a close-up keeps air beside the head without shrinking
+## the face to a long shot.
+const AUTHORED_ASPECT := 16.0 / 9.0
+const MAX_ASPECT_FOV := 65.0
+const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
+const SHOT_IDS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "i01_room_door", "i01_door_ots", "i01_julia_door", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
 ## I-01 shots inside the real family home (HB S. 13): table, cups and hands,
 ## the shelf, the boy's bed, the breakfast table and the table-talk choice.
-const I01_SHOTS := ["i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia"]
+const I01_SHOTS := ["i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "i01_room_door", "i01_door_ots", "i01_julia_door"]
+## VID-A v4 (docs/16_opening/I01_BECHER_EINSTIEG_REGIE_20261210.md): Silvanus
+## works at the door post with his back to the room and is never turned to the
+## family; Julia keeps her eyes on the bread until a gaze cue lifts them.
+const I01_DOOR_BEATS := ["i01_a_room", "i01_a_wake", "i01_a_joke", "i01_a_wait", "i01_a_clink", "i01_a_hush", "i01_a_call", "i01_a_bed"]
 ## Shot sizes of the table talk (VID-B): insert (cups), close (speaker),
 ## reaction close (boy, Julia), medium two-shot, wide (i01_table_wide).
 ## Interior film light: daylight through the north window (shadowed key),
@@ -23,6 +43,8 @@ const INTERIOR_RIG_RADIUS := 6.5
 ## boy, over-the-shoulder, insert on the speaker's hands and an insert on a
 ## named prop anchor (focus_key).
 const DUO_SHOTS := ["duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
+## Narrowest lens a pulled-back close-up may use (authored lenses stay 30-65).
+const MIN_PULLED_FOV := 30.0
 const DEFAULT_ANCHORS := {
 	"road": Vector3(0, 0, 18),
 	"market": Vector3(-14, 0, 4),
@@ -31,6 +53,15 @@ const DEFAULT_ANCHORS := {
 	"player": Vector3(0, 1, 8),
 	"training": Vector3(0, 0, -7),
 }
+
+## The historical entry keeps its original silent timing, now on the real
+## camp and centre standard. It no longer replays a generic title formation.
+const INTRO_BRIDGE_SHOT := "legions_halt"
+const INTRO_BRIDGE_HOLD := 0.6
+const INTRO_BRIDGE_DISSOLVE := 0.8
+const INTRO_BRIDGE_SECONDS := 4.6
+## Under the opening overlay (35), above the 3D picture.
+const INTRO_BRIDGE_LAYER := 34
 
 var camera: Camera3D
 var active := false
@@ -48,14 +79,21 @@ var _speaker: Node3D
 var mission_actor_id := ""
 var _speaker_actor := ""
 var _mission_rotations: Array[Dictionary] = []
+var _family_rotations: Dictionary = {}
+var _breakfast_table_yaw := INF
 var _cinematic_cast: Array[Node3D] = []
 var _sun: DirectionalLight3D
 var _environment: Environment
 var _film_environment: Environment
+var _i00_environment: Environment
+var _original_camera_environment: Environment
 var _vegetation_hidden := false
 var _vegetation_was_visible := true
 var _lighting: Dictionary = {}
 var _i00_stage: Node3D
+var _intro_bridge: CanvasLayer
+var intro_bridge_from_title := false
+var _i00_beat_origin := 0.0
 var _rig: Node3D
 var _forge_glow: OmniLight3D
 ## Anchor key of the prop framed by "prop_insert" (set by the film owner).
@@ -63,12 +101,22 @@ var focus_key := ""
 ## False during silent pause and reaction beats (set by the film owner).
 var speaking := true
 var _speaker_posed := false
+var _acting_listener: Node3D
+var _performance_cue := ""
+var _line_duration := 0.0
 # Main owns the absolute beat clock and the identity of the spoken line.
 # Standalone playback/review retains its original shot-clock contract.
 var _beat_owned := false
 var _line_actor_id := ""
+var _line_beat_id := ""
 var _acting_seconds := 0.0
 var _interior_film := false
+# VID-A v4 gaze cues of the current beat ([{at, who, to}]) and the standing
+# gazes left by earlier beats; sampled on the beat clock every frame.
+var _film_cues: Array = []
+var _standing_gaze: Dictionary = {}
+var _gaze_applied: Dictionary = {}
+var _gaze_marks: Dictionary = {}
 
 
 func setup(world: Node3D) -> bool:
@@ -103,6 +151,8 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 	paused = false
 	_completed = false
 	_acting_seconds = beat_seconds if beat_seconds >= 0.0 else elapsed
+	if not _beat_owned:
+		_i00_beat_origin = 0.0
 	_apply_sample(elapsed / duration)
 	# Main drives beat-owned shots explicitly, including the first frame
 	# of a reaction cut. Standalone playback still owns its own process.
@@ -113,10 +163,81 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 
 ## Establish the line identity separately from the actor framed by the camera.
 ## The following cuts can change framing without resetting the same speaker.
-func begin_beat(actor_id: String) -> void:
+## Gaze cues of the next beat and the gazes earlier beats left standing.
+func set_film_cues(cues: Array, standing_gaze: Dictionary) -> void:
+	_film_cues.clear()
+	for cue: Variant in cues:
+		if cue is Dictionary and str(cue.get("kind", "")) == "gaze":
+			_film_cues.append(cue.duplicate())
+	_standing_gaze = standing_gaze.duplicate()
+	_gaze_applied.clear()
+
+
+func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void:
+	_stop_listening()
+	_line_duration = line_duration
+	_performance_cue = beat_id if line_id.is_empty() else line_id.to_lower()
+	_i00_beat_origin = float(_i00_stage.get("_legion_clock")) if active and is_instance_valid(_i00_stage) else 0.0
 	_beat_owned = true
 	_line_actor_id = actor_id
+	_line_beat_id = beat_id
 	speaking = not actor_id.is_empty()
+	# A spoken line sets the speaker's feeling and how the boy takes it; both
+	# stay on the faces through the silent reaction after it (owner request
+	# 11.12.2026, scripts/story/line_moods.gd).
+	if not line_id.is_empty() and not actor_id.is_empty():
+		_set_face_mood(actor_id, LineMoods.of(_performance_cue, true))
+		if actor_id != "player":
+			_set_face_mood("player", LineMoods.of(_performance_cue, false))
+
+
+func _set_face_mood(actor_id: String, mood: String) -> void:
+	var figure := _mission_figure(actor_id)
+	if is_instance_valid(figure) and figure.has_method("set_face_mood"):
+		figure.set_face_mood(mood)
+
+
+## Keep the silent camera beat and its timing, not the rejected title cast.
+func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool:
+	end_intro_bridge()
+	ImperialIntro.consume_halt_seen()
+	begin_beat("")
+	if not play(INTRO_BRIDGE_SHOT, INTRO_BRIDGE_SECONDS, reduce_motion, 0.0):
+		_beat_owned = false
+		return false
+	_intro_bridge = CanvasLayer.new()
+	_intro_bridge.name = "IntroBridge"
+	_intro_bridge.layer = INTRO_BRIDGE_LAYER
+	add_child(_intro_bridge)
+	sample_intro_bridge(0.0)
+	return true
+
+
+## Opacity of the 2D halt frame at bridge time: hold, then dissolve; reduced
+## motion replaces the dissolve by one hard cut at the same mark.
+static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float:
+	if seconds < INTRO_BRIDGE_HOLD:
+		return 1.0
+	if reduce_motion:
+		return 0.0
+	return 1.0 - smoothstep(INTRO_BRIDGE_HOLD, INTRO_BRIDGE_HOLD + INTRO_BRIDGE_DISSOLVE, seconds)
+
+
+func sample_intro_bridge(seconds: float) -> float:
+	sample(INTRO_BRIDGE_SHOT, clampf(seconds / INTRO_BRIDGE_SECONDS, 0.0, 1.0), maxf(0.0, seconds))
+	return 0.0
+
+
+func intro_bridge_active() -> bool:
+	return is_instance_valid(_intro_bridge)
+
+
+func end_intro_bridge() -> void:
+	if is_instance_valid(_intro_bridge):
+		_intro_bridge.queue_free()
+		remove_child(_intro_bridge)
+	_intro_bridge = null
+	intro_bridge_from_title = false
 
 
 func set_paused(value: bool) -> void:
@@ -149,12 +270,17 @@ func snapshot() -> Dictionary:
 
 func finish() -> void:
 	set_process(false)
+	end_intro_bridge()
 	if not active:
 		return
 	active = false
+	for actor_id: String in MOOD_CAST:
+		_set_face_mood(actor_id, "neutral")
 	_release_speaker()
+	_release_family()
 	_beat_owned = false
 	_line_actor_id = ""
+	_line_beat_id = ""
 	_acting_seconds = 0.0
 	_release_cinematic_cast()
 	_interior_film = false
@@ -162,8 +288,11 @@ func finish() -> void:
 	_lighting.clear()
 	_restore_film_vegetation()
 	if is_instance_valid(camera):
-		camera.environment = null
+		camera.environment = _original_camera_environment
 	_film_environment = null
+	_i00_environment = null
+	_original_camera_environment = null
+	_i00_beat_origin = 0.0
 	if is_instance_valid(_i00_stage):
 		_i00_stage.visible = false
 	paused = false
@@ -187,11 +316,16 @@ func _begin() -> void:
 		return
 	active = true
 	_original_camera_current = _game_camera.current
+	_original_camera_environment = camera.environment
+	_i00_beat_origin = 0.0
 	_sun = _world.get_node_or_null("AfternoonSun") as DirectionalLight3D
 	var environments := _world.find_children("*", "WorldEnvironment", true, false)
 	_environment = (environments[0] as WorldEnvironment).environment if not environments.is_empty() else null
 	if _sun:
 		_lighting["sun_color"] = _sun.light_color
+		_lighting["sun_energy"] = _sun.light_energy
+		_lighting["sun_shadow_opacity"] = _sun.shadow_opacity
+		_lighting["sun_sky_mode"] = _sun.sky_mode
 	if _environment:
 		_lighting["ambient_energy"] = _environment.ambient_light_energy
 	_labels.clear()
@@ -219,9 +353,41 @@ func _ensure_i00_stage() -> Node3D:
 		_i00_stage.name = "I00AquileiaStage"
 		add_child(_i00_stage)
 		_i00_stage.call("ensure_built")
+		_i00_stage.set_process(false)
 	_i00_stage.visible = true
 	_i00_stage.call("set_presentation_paused",paused)
 	return _i00_stage
+
+
+## The menu can hide the entire gameplay world when its cast is missing.
+## Share the streamer's ground meshes with the film, never its actors or props.
+func prepare_preview_ground(terrain: RegionalTerrain, quality: String) -> void:
+	var stage := _ensure_i00_stage()
+	var patch := Node3D.new()
+	patch.name = "PreviewGround"
+	stage.add_child(patch)
+	var focus := stage.global_position
+	var center := RegionalTerrain.Plan.sector_for_position(focus)
+	var waiting := []
+	for z in range(-1,2):
+		for x in range(-1,2):
+			waiting.append(RegionalTerrain.Plan.sector_id(center+Vector2i(x,z)))
+	for frame in range(120):
+		if not active or not stage.visible or waiting.is_empty(): return
+		terrain.follow(focus,quality)
+		for id: String in waiting.duplicate():
+			if not terrain.sectors.has(id): continue
+			var source := terrain.sectors[id].get_node("Ground") as MeshInstance3D
+			if not source.is_visible_in_tree():
+				var visible_ground := MeshInstance3D.new()
+				visible_ground.name = "Ground_"+id.replace(":","_")
+				visible_ground.mesh = source.mesh
+				visible_ground.material_override = source.material_override
+				patch.add_child(visible_ground)
+				visible_ground.global_transform = source.global_transform
+			waiting.erase(id)
+		if not waiting.is_empty(): await get_tree().process_frame
+	if not waiting.is_empty(): push_error("Nicht geladene Geländesektoren der Prologvorschau: "+str(waiting))
 
 
 func _anchor(key: String) -> Vector3:
@@ -246,6 +412,10 @@ func _anchor(key: String) -> Vector3:
 
 
 func _apply_sample(normalized_time: float) -> void:
+	if is_finite(_breakfast_table_yaw) and _line_beat_id in I01_DOOR_BEATS:
+		_turn_to_son_before_breakfast()
+	if _line_beat_id in I01_DOOR_BEATS:
+		_sample_door_morning()
 	var t := clampf(normalized_time, 0.0, 1.0)
 	# A calm, fixed composition replaces all camera travel in reduced-motion mode.
 	if reduced_motion:
@@ -253,7 +423,7 @@ func _apply_sample(normalized_time: float) -> void:
 	var eased := t * t * (3.0 - 2.0 * t)
 	# Hand framing must observe this exact beat pose, rather than the
 	# previous sample's wrist transform. Other shots retain their order.
-	if shot_id == "duo_hands":
+	if shot_id in ["duo_hands", "well"]:
 		_sample_speaker_pose()
 	var start: Vector3
 	var end: Vector3
@@ -261,10 +431,23 @@ func _apply_sample(normalized_time: float) -> void:
 	var target_end: Vector3
 	var fov_start := 49.0
 	var fov_end := 46.0
+	# Distance of the chosen lens relative to the authored one. A pulled-back
+	# alternate narrows the lens by the same ratio so the face keeps its size.
+	var lens_reach := 1.0
 	match shot_id:
+		"legions_halt":
+			# A fixed tableau of the real centre field sign and camp. The
+			# bridge never substitutes a procedural or generic adult rank.
+			var anchor := _anchor("i00_centre_standard")
+			start = anchor + Vector3(1.0, 2.45, 10.1)
+			end = start
+			target_start = anchor + Vector3(0.0, 2.12, -0.5)
+			target_end = target_start
+			fov_start = 56.0
+			fov_end = 56.0
 		"aquileia_detail":
 			var anchor := _anchor("i00_standard")
-			# Compose around the real fabric, then pull back to reveal the ranks.
+			# Compose around the real fabric, then reveal the camp.
 			start = anchor+Vector3(.32,2.53,1.50)
 			end = anchor+Vector3(1.25,2.26,3.60)
 			target_start = anchor+Vector3(0,2.48,.13)
@@ -273,33 +456,45 @@ func _apply_sample(normalized_time: float) -> void:
 			fov_end = 49.0
 		"legions_rain":
 			var anchor := _anchor("i00_legions")
-			# Retain all three actual rank blocks throughout the wide shot,
-			# including the narrower 1180x1312 Fold-style viewport.
+			# Reveal the actual campsite and its standards in the storm.
 			start = anchor+Vector3(10.0,7.8,29.0)
 			end = anchor+Vector3(4.0,5.7,25.0)
 			target_start = anchor+Vector3(0,1.3,-.25)
 			target_end = anchor+Vector3(0,1.2,-.25)
 			fov_start = 57.0
 			fov_end = 55.0
+			# The licensed, exact cast candidate is mounted only by the
+			# isolated I-00 review; normal intro stays on the campsite.
+			var review := _i00_stage.get_node_or_null("MeshyMailSoldierReview") as Node3D
+			if is_instance_valid(review):
+				var mark := review.global_position
+				start = mark + Vector3(.32,1.53,2.52)
+				end = mark + Vector3(.24,1.48,2.44)
+				target_start = mark + Vector3(0,1.0,0)
+				target_end = target_start
+				fov_start = 46.0
+				fov_end = 46.0
 		"caesar_orders":
-			var anchor := _anchor("i00_caesar")
-			start = anchor + Vector3(3.2, 1.95, 3.1)
-			end = anchor + Vector3(2.45, 1.72, 2.55)
-			target_start = anchor + Vector3(0.0, 1.35, 0.0)
-			target_end = anchor + Vector3(0.0, 1.42, 0.0)
-			fov_start = 48.0
-			fov_end = 43.0
+			# The legacy shot ID still resolves when loading an old checkpoint.
+			# Hold the central field sign and tent line, not an actor mark.
+			var anchor := _anchor("i00_centre_standard")
+			start = anchor + Vector3(3.9, 2.85, 8.1)
+			end = anchor + Vector3(3.1, 2.48, 6.7)
+			target_start = anchor + Vector3(-0.15, 1.82, -0.75)
+			target_end = anchor + Vector3(-0.3, 1.78, -0.55)
+			fov_start = 50.0
+			fov_end = 47.0
 		"labienus_orders":
-			var anchor := _anchor("i00_labienus")
-			start = anchor + Vector3(-3.0, 1.9, 3.0)
-			end = anchor + Vector3(-2.35, 1.68, 2.45)
-			target_start = anchor + Vector3(0.0, 1.35, 0.0)
-			target_end = anchor + Vector3(0.0, 1.40, 0.0)
-			fov_start = 48.0
-			fov_end = 44.0
+			# A separate look from the left over the actual outer field sign.
+			var anchor := _anchor("i00_standard")
+			start = anchor + Vector3(-3.3, 2.43, 7.5)
+			end = anchor + Vector3(-2.2, 2.10, 6.3)
+			target_start = anchor + Vector3(0.1, 1.85, -0.68)
+			target_end = anchor + Vector3(0.05, 1.77, -0.48)
+			fov_start = 46.0
+			fov_end = 43.0
 		"legions_depart":
-			# The old road anchor let the lens travel beyond the formation
-			# and finish on an empty field. Keep the route behind the ranks.
+			# Retain the camp in the foreground and look along the road.
 			var anchor := _anchor("i00_legions")
 			start = anchor + Vector3(-10.0, 9.0, 29.0)
 			end = anchor + Vector3(-4.0, 7.0, 26.0)
@@ -327,10 +522,17 @@ func _apply_sample(normalized_time: float) -> void:
 			fov_end = 49.0
 		"well":
 			var anchor := _anchor("companion")
+			var figure := _well_figure()
 			start = anchor + Vector3(3.4, 1.85, -3.4)
 			end = anchor + Vector3(2.5, 1.55, -2.9)
 			target_start = anchor + Vector3(-0.5, 0.86, 0.0)
 			target_end = anchor + Vector3(-0.25, 0.90, 0.0)
+			if is_instance_valid(figure):
+				# The well speaker uses the same live rig contract as dialogue.
+				# Preserve the authored travel; frame the actual child's eye line.
+				var face := _face_anchor(figure, figure.global_position + Vector3.UP * 0.42)
+				target_start = face - Vector3.UP * 0.25
+				target_end = face - Vector3.UP * 0.18
 			fov_start = 49.0
 			fov_end = 45.0
 		"plot":
@@ -366,7 +568,7 @@ func _apply_sample(normalized_time: float) -> void:
 			target_end = face + Vector3.UP * 0.02
 			fov_start = 43.0
 			fov_end = 38.0
-		"i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia":
+		"i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "i01_room_door", "i01_door_ots", "i01_julia_door":
 			var framing := _i01_framing(shot_id)
 			start = framing[0]
 			end = framing[1]
@@ -401,7 +603,7 @@ func _apply_sample(normalized_time: float) -> void:
 		var handle_b := ground + Vector3(-3.0, 1.9, 3.3)
 		camera.global_position = start.bezier_interpolate(handle_a, handle_b, end, eased)
 	var target := target_start.lerp(target_end, eased)
-	if shot_id in ["mission_dialogue","mission_reaction"] or shot_id in I01_SHOTS or shot_id in DUO_SHOTS:
+	if shot_id in ["mission_dialogue","mission_reaction","well"] or shot_id in I01_SHOTS or shot_id in DUO_SHOTS:
 		# First protect the authored placement against scenery. Close shots
 		# additionally need actor clearance: the scenery mask does not include
 		# the live dialogue cast and the old point ray could place a lens inside
@@ -416,15 +618,17 @@ func _apply_sample(normalized_time: float) -> void:
 			var shortened := hit-direction*0.16
 			if shortened.distance_to(target)>0.26:
 				camera.global_position = shortened
-		if shot_id in ["mission_dialogue","mission_reaction","duo_close","duo_react","duo_hands","i01_close_speaker","i01_react_julia","i01_react_boy"]:
+		if shot_id in ["mission_dialogue","mission_reaction","duo_close","duo_react","duo_hands","i01_close_speaker","i01_react_julia","i01_react_boy","well"]:
 			var subject_id := mission_actor_id
-			if shot_id in ["mission_reaction","duo_react","i01_react_boy"]:
+			if shot_id == "well":
+				subject_id = "marcus"
+			elif shot_id in ["mission_reaction","duo_react","i01_react_boy"]:
 				subject_id = "player"
 			elif shot_id == "i01_react_julia":
 				subject_id = "julia"
 			elif shot_id == "i01_close_speaker" and subject_id not in ["julia","silvanus"]:
 				subject_id = "silvanus"
-			var subject := _mission_figure(subject_id)
+			var subject := _well_figure() if shot_id == "well" else _mission_figure(subject_id)
 			var partner := _mission_figure("player" if subject_id != "player" else mission_actor_id)
 			if shot_id == "i01_react_boy" and mission_actor_id not in ["julia","silvanus"]:
 				partner = _mission_figure("silvanus")
@@ -449,14 +653,43 @@ func _apply_sample(normalized_time: float) -> void:
 			clearance.margin = 0.015
 			clearance.collide_with_areas = false
 			var candidates: Array[Vector3] = [camera.global_position]
+			var reaches: Array[float] = [1.0]
 			for angle: float in [0.0,20.0,-20.0,40.0,-40.0,60.0,-60.0,80.0,-80.0]:
 				var alternate := offset.rotated(Vector3.UP,deg_to_rad(angle))
 				if absf(authored_side)>0.001 and alternate.dot(side)*authored_side<0.0:
 					continue
 				candidates.append(target+alternate)
+				reaches.append(1.0)
 				if angle != 0.0:
 					candidates.append(target+alternate*0.80+Vector3.UP*0.08)
-			for candidate: Vector3 in candidates:
+					reaches.append(1.0)
+			if is_instance_valid(partner) and is_instance_valid(subject):
+				# At an arm's length the rotations above only clear the listener
+				# 40-60 degrees off the eye line, so the speaker looks past the
+				# viewer (I-03, Fold7). Further back, finer angles clear him
+				# nearer the eye line; the lens narrows to keep the face size.
+				for pull: float in [1.5, 2.0]:
+					for angle: float in [10.0,-10.0,15.0,-15.0,20.0,-20.0,25.0,-25.0,30.0,-30.0,35.0,-35.0]:
+						var alternate := offset.rotated(Vector3.UP,deg_to_rad(angle))*pull
+						if absf(authored_side)>0.001 and alternate.dot(side)*authored_side<0.0:
+							continue
+						candidates.append(target+alternate)
+						reaches.append(pull)
+			var order: Array = range(candidates.size())
+			if is_instance_valid(partner) and is_instance_valid(subject) and candidates.size() > 1:
+				# The authored lens stays first. Among the alternates the one
+				# nearest the subject's eye line to the partner wins; a pulled-back
+				# lens pays a small penalty so a near one is kept when equal.
+				var face_2d := Vector2(target.x,target.z)
+				var look := Vector2(partner.global_position.x,partner.global_position.z)-face_2d
+				var scores: Array[float] = []
+				for index: int in candidates.size():
+					var lens_dir := Vector2(candidates[index].x,candidates[index].z)-face_2d
+					var off_line := rad_to_deg(absf(look.angle_to(lens_dir))) if look.length()>0.01 and lens_dir.length()>0.01 else 180.0
+					scores.append(-1.0 if index == 0 else off_line+(reaches[index]-1.0)*6.0)
+				order.sort_custom(func(a: int, b: int) -> bool: return scores[a] < scores[b] or (scores[a] == scores[b] and a < b))
+			for index: int in order:
+				var candidate: Vector3 = candidates[index]
 				if not candidate.is_finite() or candidate.distance_to(target)<0.70:
 					continue
 				var start_2d := Vector2(target.x,target.z)
@@ -479,16 +712,35 @@ func _apply_sample(normalized_time: float) -> void:
 				query.hit_from_inside = true
 				if not space.intersect_ray(query).is_empty():
 					continue
+				if shot_id == "well" and is_instance_valid(subject):
+					# A clear torso ray alone can leave a low canopy over the face.
+					var eyes := _face_anchor(subject, target)
+					var eye_query := PhysicsRayQueryParameters3D.create(eyes, candidate, 1)
+					eye_query.hit_from_inside = true
+					if not space.intersect_ray(eye_query).is_empty():
+						continue
 				clearance.transform = Transform3D(Basis.IDENTITY,candidate)
 				if not space.intersect_shape(clearance,1).is_empty():
 					continue
 				camera.global_position = candidate
+				lens_reach = reaches[index]
 				break
+	# Keep the speaking mouth and the listening eyes above the touch subtitle panel.
+	# Offset the aim after obstruction selection so the ray to the face stays intact.
+	if shot_id in ["i01_close_speaker", "i01_react_julia", "i01_react_boy"]:
+		var half_height := tan(deg_to_rad(_aspect_fov(lerpf(fov_start, fov_end, eased))) * 0.5) * camera.global_position.distance_to(target)
+		target.y -= half_height * 0.35
 	if camera.global_position.distance_squared_to(target) > 0.001:
 		camera.look_at(target, Vector3.UP)
-	camera.fov = lerpf(fov_start, fov_end, eased)
+	var vertical_fov := lerpf(fov_start, fov_end, eased)
+	if lens_reach > 1.0:
+		# Same face size from further back, but never a telephoto flattening.
+		vertical_fov = maxf(rad_to_deg(2.0 * atan(tan(deg_to_rad(vertical_fov) * 0.5) / lens_reach)), MIN_PULLED_FOV)
+	camera.fov = _aspect_fov(vertical_fov) if shot_id != "player" else vertical_fov
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
-	if shot_id != "duo_hands":
+	if shot_id in I00_SHOTS and is_instance_valid(_i00_stage):
+		_i00_stage.call("sample_presentation", _i00_beat_origin + _acting_seconds)
+	if shot_id not in ["duo_hands", "well"]:
 		_sample_speaker_pose()
 	if shot_id == "player" and t >= 1.0:
 		# Exact handoff, including any aspect-dependent camera basis. No jump.
@@ -496,10 +748,38 @@ func _apply_sample(normalized_time: float) -> void:
 		camera.fov = _game_camera.fov
 
 
+func _aspect_fov(vertical_fov: float) -> float:
+	var size := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(16.0, 9.0)
+	var aspect := size.x / maxf(size.y, 1.0)
+	if aspect >= AUTHORED_ASPECT or aspect <= 0.0:
+		return vertical_fov
+	var widen := sqrt(AUTHORED_ASPECT / aspect)
+	var widened := rad_to_deg(2.0 * atan(tan(deg_to_rad(vertical_fov) * 0.5) * widen))
+	# Past the authored lens range faces bulge in close-ups; a square screen
+	# keeps 65 degrees instead of the 70 the formula asks for at 56.
+	return minf(widened, maxf(vertical_fov, MAX_ASPECT_FOV))
+
+
 func _sample_speaker_pose() -> void:
+	var historical := shot_id in I00_SHOTS
+	if historical and (paused or not is_visible_in_tree()):
+		return
 	if is_instance_valid(_speaker):
 		if speaking:
-			_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
+			var gestures := _beat_owned and _line_duration>0 and _speaker.has_method("sample_dialogue_performance") and shot_id in ["i01_close_speaker","i01_react_boy","i01_bed","duo_close","duo_react","duo_ots","mission_dialogue","mission_reaction"] and _line_beat_id!="i01_b_table"
+			if gestures:
+				_speaker.sample_dialogue_performance(true, _performance_cue, _acting_seconds, _line_duration)
+				var listener := _mission_figure("player")
+				if listener != _speaker and is_instance_valid(listener) and listener.has_method("sample_dialogue_performance"):
+					if listener.sample_dialogue_performance(false, _performance_cue, _acting_seconds, _line_duration):
+						_acting_listener = listener
+			else:
+				_stop_listening()
+				# The figure's own Meshy talk clip at its recorded speed.
+				if _speaker.has_method("sample_dialogue_body"):
+					_speaker.sample_dialogue_body(true, _acting_seconds)
+				else:
+					_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
 			_speaker_posed = true
 		elif _speaker_posed:
 			# A silent pause or reaction: nobody mouths a line.
@@ -521,6 +801,12 @@ func _i01_framing(id: String) -> Array:
 			return [shelf + Vector3(1.45, 0.25, -0.55), shelf + Vector3(1.0, 0.12, -0.30),
 				shelf + Vector3(0.0, 0.05, 0.0), shelf + Vector3(0.0, 0.02, 0.02), 44.0, 36.0]
 		"i01_table_wide":
+			if _line_beat_id == "i01_a_room":
+				# From the bedside the father's silhouette hides Julia behind the table.
+				# See the family across the table while she turns away from the cups.
+				var family := table + Vector3(0.55, 0.18, -0.12)
+				return [table + Vector3(3.30, 0.98, -0.50), table + Vector3(3.05, 0.90, -0.42),
+					family, family, 60.0, 57.0]
 			return [table + Vector3(2.85, 1.10, 2.55), table + Vector3(2.55, 0.95, 2.30),
 				table + Vector3(0.0, -0.10, 0.0), table + Vector3(-0.15, -0.05, 0.0), 58.0, 54.0]
 		"i01_cups_insert":
@@ -530,7 +816,9 @@ func _i01_framing(id: String) -> Array:
 			if not reduced_motion and is_instance_valid(props) and props.has_method("cinematic_pour_focus"):
 				var focus: Vector3 = props.call("cinematic_pour_focus")
 				if focus.is_finite():
-					return [focus + Vector3(-0.82, 0.39, 1.15), focus + Vector3(-0.74, 0.34, 1.05),
+					# The child serves from the south edge. The tabletop side
+					# sees the pitcher and both hands in front of his chest.
+					return [focus + Vector3(-0.58, 0.44, -0.82), focus + Vector3(-0.53, 0.40, -0.75),
 						focus, focus, 33.0, 30.5]
 			return [table + Vector3(-0.62, 0.30, 0.86), table + Vector3(-0.50, 0.26, 0.74),
 				table + Vector3(0.32, 0.07, 0.30), table + Vector3(0.30, 0.07, 0.34), 33.0, 30.5]
@@ -544,6 +832,21 @@ func _i01_framing(id: String) -> Array:
 			toward.y = 0.0
 			toward = toward.normalized() if toward.length() > 0.1 else Vector3.BACK
 			var side := Vector3.UP.cross(toward).normalized() * (0.34 if subject_id == "silvanus" else -0.34)
+			# Hold a medium shot through Julia's two-handed phrase. The camera
+			# moves closer only once her hands settle and the child answers.
+			if id == "i01_close_speaker" and _line_beat_id == "i01_a_react":
+				var chest := face - Vector3.UP * .20
+				return [face + toward * 1.90 + side, face + toward * 1.62 + side * .92,
+					chest, chest + Vector3.UP * .10, 46.0, 38.0]
+			if id == "i01_react_julia" and _line_beat_id == "i01_a_joke":
+				# VID-A E4 „Brot / Julia hält den Kopf unten und arbeitet
+				# weiter“: from above and wider than the close shot, her eyes
+				# going down to the bread. Her Meshy face smiles even at rest
+				# (owner decision pending); the close frame showed that smile
+				# larger (judged on the render, 11.12.2026).
+				var work := face.lerp(_anchor("i01_bread"), 0.12)
+				return [face + toward * 1.34 + side * 0.9 + Vector3.UP * 0.36, face + toward * 1.20 + side * 0.85 + Vector3.UP * 0.33,
+					work, work + Vector3.UP * 0.01, 38.0, 36.0]
 			return [face + toward * 1.42 + side + Vector3.UP * 0.03, face + toward * 1.20 + side * 0.85 + Vector3.UP * 0.02,
 				face, face + Vector3.UP * 0.015, 35.0 if id == "i01_close_speaker" else 33.0, 31.5 if id == "i01_close_speaker" else 31.0]
 		"i01_react_boy":
@@ -574,11 +877,76 @@ func _i01_framing(id: String) -> Array:
 			var beside := Vector3.UP.cross(ahead).normalized()
 			return [from - ahead * 1.05 - beside * 0.55 + Vector3.UP * 0.52, from - ahead * 0.90 - beside * 0.50 + Vector3.UP * 0.50,
 				middle, middle, 50.0, 47.0]
-		"i01_bed", "i01_choice", "i01_topic_choice":
+		"i01_topic_choice":
+			# The choice can stay open indefinitely. Keep Silvanus readable
+			# instead of holding a near, magnified view of the boy's head.
 			var boy := _mission_figure("player")
+			var father := _mission_figure("silvanus")
+			var from := boy.global_position if is_instance_valid(boy) else _anchor("i01_player_table") + Vector3.UP * 0.9
+			var to := father.global_position if is_instance_valid(father) else _anchor("i01_silvanus") + Vector3.UP * 0.9
+			var toward := to - from
+			toward.y = 0.0
+			var separation := toward.length()
+			toward = toward / separation if separation > 0.1 else Vector3.FORWARD
+			var side := Vector3.UP.cross(toward).normalized()
+			var eyes := _face_anchor(father, to + Vector3.UP * 0.42)
+			var spread := clampf(separation * .63, .82, 1.26)
+			var aim := eyes - Vector3.UP * .19
+			return [eyes - toward * spread + side * .54 + Vector3.UP * .02,
+				eyes - toward * (spread * .92) + side * .50 + Vector3.UP * .02,
+				aim, aim, 49.0, 46.0]
+		"i01_room_door", "i01_julia_door":
+			# VID-A v4: the open south door is the axis of the morning. From the
+			# wet threshold Silvanus stands at the hinge post in the grey light,
+			# deep inside Julia works at the warm table: one frame holds the
+			# father waiting and the mother not answering. Fixed lens, no pan.
+			var door := _anchor("i01_door")
+			var mother := _mission_figure("julia")
+			var seat := mother.global_position if is_instance_valid(mother) else _anchor("i01_julia") + Vector3.UP * 0.9
+			var face := _face_anchor(mother, seat + Vector3.UP * 0.42)
+			if id == "i01_room_door":
+				# On the threshold, right of the axis: from 2.6 m out Silvanus
+				# stood exactly in the line to Julia and hid her; further right
+				# the jamb and the outer wall filled a third of the frame.
+				var aim := face.lerp(door, 0.40) - Vector3.UP * 0.08
+				return [door + Vector3(0.58, 0.62, 1.08), door + Vector3(0.55, 0.60, 1.00), aim, aim, 48.0, 45.0]
+			var deep := face - Vector3.UP * 0.12
+			return [door + Vector3(0.55, 0.60, 1.00), door + Vector3(0.53, 0.59, 0.95), deep, deep, 41.0, 40.0]
+		"i01_door_ots":
+			# Over the boy's shoulder to his father at the door; Silvanus speaks
+			# over his shoulder, the grey yard behind him.
+			var boy := _mission_figure("player")
+			var father := _mission_figure("silvanus")
 			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
-			var partner := _mission_figure("silvanus" if id == "i01_topic_choice" else "julia")
-			var facing := partner.global_position if is_instance_valid(partner) else _anchor("i01_silvanus" if id == "i01_topic_choice" else "i01_julia") + Vector3.UP * 0.9
+			var at := father.global_position if is_instance_valid(father) else Vector3(I01.POINTS.silvanus_door.x, I01Props.FLOOR + 0.9, I01.POINTS.silvanus_door.y)
+			var direction := at - origin
+			direction.y = 0.0
+			direction = direction.normalized() if direction.length() > 0.1 else Vector3.BACK
+			var lateral := Vector3.UP.cross(direction).normalized()
+			var shoulder := origin + Vector3.UP * 0.32
+			var face := _face_anchor(father, at + Vector3.UP * 0.42) - Vector3.UP * 0.10
+			return [shoulder - direction * 0.95 + lateral * 0.40 + Vector3.UP * 0.08, shoulder - direction * 0.90 + lateral * 0.37 + Vector3.UP * 0.08,
+				face, face, 42.0, 41.0]
+		"i01_bed", "i01_choice":
+			var boy := _mission_figure("player")
+			var place: Node3D = I01Wake.nearest_place(get_tree(), boy.global_position, 3.0) if id == "i01_bed" and is_instance_valid(boy) and str(boy.get("clip")) in I01Wake.CLIPS else null
+			if place != null:
+				# E2 „Junge am Lager“: close on his face from the room side of
+				# the pallet, a little toward his feet; the head end is the
+				# place's +X, the room its +Z (wall props face the room).
+				# Since the body lies I01Wake.ROOM_SHIFT further into the room,
+				# the table edge stands 0.24 m beside his eyes: the old lens
+				# 0.78 m out looked at the planks of the table top (10.12.2026).
+				# Within that edge the line to his eyes stays clear.
+				var head := _face_anchor(boy, boy.global_position)
+				var along := place.global_basis.x.normalized()
+				var room := place.global_basis.z.normalized()
+				var eye := head - along * 0.10 - Vector3.UP * 0.02
+				return [head + room * 0.22 - along * 0.40 + Vector3.UP * 0.40, head + room * 0.21 - along * 0.38 + Vector3.UP * 0.38,
+					eye, eye, 40.0, 37.0]
+			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
+			var partner := _mission_figure("julia")
+			var facing := partner.global_position if is_instance_valid(partner) else _anchor("i01_julia") + Vector3.UP * 0.9
 			var direction := facing - origin
 			direction.y = 0.0
 			direction = direction.normalized() if direction.length() > 0.1 else Vector3.FORWARD
@@ -613,16 +981,26 @@ func _duo_framing(id: String) -> Array:
 			return [middle + side * back - axis * 0.5 + Vector3.UP * 0.50, middle + side * (back - 0.35) - axis * 0.4 + Vector3.UP * 0.46,
 				middle, middle, 52.0, 49.0]
 		"duo_close":
-			return [speaker_face - axis * 1.40 + side * 0.36 + Vector3.UP * 0.03, speaker_face - axis * 1.20 + side * 0.30 + Vector3.UP * 0.02,
+			# The lens stays in front of the listener: at an arm's length
+			# apart, 1.4 m back would put his shoulder into the picture.
+			var close_back := clampf(gap - 0.55, 0.85, 1.40)
+			# Near the eye line: the speaker looks just past the lens at the
+			# listener. At 0.36 m beside the axis Marcus visibly talked to
+			# someone off to the side (I-03, Fold7, 09.12.2026).
+			return [speaker_face - axis * close_back + side * 0.22 + Vector3.UP * 0.03, speaker_face - axis * (close_back - 0.20) + side * 0.18 + Vector3.UP * 0.02,
 				speaker_face, speaker_face + Vector3.UP * 0.015, 35.0, 32.0]
 		"duo_react":
 			# Shot/reverse-shot: stay on the same side of the dialogue axis
 			# as duo_close, duo_wide and duo_ots to preserve screen direction.
-			return [boy_face + axis * 1.12 + side * 0.30 + Vector3.UP * 0.06, boy_face + axis * 1.02 + side * 0.27 + Vector3.UP * 0.05,
+			var react_back := clampf(gap - 0.55, 0.80, 1.12)
+			return [boy_face + axis * react_back + side * 0.20 + Vector3.UP * 0.06, boy_face + axis * (react_back - 0.10) + side * 0.17 + Vector3.UP * 0.05,
 				boy_face, boy_face + Vector3.UP * 0.01, 36.0, 34.0]
 		"duo_ots":
 			var shoulder := boy_at + Vector3.UP * 0.32
-			return [shoulder - axis * 0.95 + side * 0.42 + Vector3.UP * 0.10, shoulder - axis * 0.80 + side * 0.36 + Vector3.UP * 0.10,
+			# Over the shoulder: the boy's shoulder stands at the edge of the
+			# picture and the speaker is free. Closer to his back axis, his
+			# own back covered the person he was talking to.
+			return [shoulder - axis * 0.78 + side * 0.76 + Vector3.UP * 0.10, shoulder - axis * 0.70 + side * 0.70 + Vector3.UP * 0.10,
 				speaker_face, speaker_face + Vector3.UP * 0.03, 46.0, 42.0]
 		"duo_hands":
 			var hands := _hand_anchor(speaker, speaker_at - axis * 0.22 - Vector3.UP * 0.10)
@@ -688,6 +1066,15 @@ func _mission_figure(actor_id: String) -> Node3D:
 	return null
 
 
+func _well_figure() -> Node3D:
+	var figure := _mission_figure("marcus")
+	# Legacy review worlds predate the public cast lookup. Never override an
+	# authoritative absence with an independently created or hidden stand-in.
+	if is_instance_valid(_world) and not _world.has_method("get_cinematic_figure"):
+		figure = _world.get_node_or_null("Marcus/Figure") as Node3D
+	return figure if is_instance_valid(figure) and figure.is_visible_in_tree() else null
+
+
 func _face_mission_pair(actor_id: String) -> void:
 	var npc := _mission_figure(actor_id)
 	var player := _mission_figure("player")
@@ -709,6 +1096,117 @@ func _face_mission_pair(actor_id: String) -> void:
 		figure.global_rotation=angle
 
 
+## Stage the three people for the whole breakfast. A camera cut or answer
+## prompt may change who listens without resetting anyone to their spawn yaw.
+func _face_family(adult_id: String) -> void:
+	var boy := _mission_figure("player")
+	var mother := _mission_figure("julia")
+	var father := _mission_figure("silvanus")
+	var adult := father if adult_id == "silvanus" else mother
+	var door_morning := _line_beat_id in I01_DOOR_BEATS
+	for figure: Node3D in [boy, mother, father]:
+		if not is_instance_valid(figure) or not figure.has_method("set_gaze_target"):
+			continue
+		if door_morning and figure == father:
+			# He stays at the hinge post; _sample_door_morning keeps his
+			# eyes on the work.
+			continue
+		var partner := adult if figure != adult else boy
+		if not is_instance_valid(partner) or partner == figure:
+			continue
+		if not _family_rotations.has(figure):
+			var heading := Vector3.ZERO
+			for other: Node3D in [boy, mother, father]:
+				if other == figure or not is_instance_valid(other):
+					continue
+				var offset := other.global_position - figure.global_position
+				offset.y = 0.0
+				if offset.length() >= 0.25 and offset.length() <= 5.5:
+					heading += offset.normalized()
+			if heading.length_squared() < 0.01:
+				continue
+			_family_rotations[figure] = figure.rotation
+			var angle := figure.global_rotation
+			angle.y = atan2(-heading.x, -heading.z)
+			if figure == mother and door_morning:
+				var table := _anchor("i01_table") - mother.global_position
+				_breakfast_table_yaw = atan2(-table.x, -table.z)
+				angle.y = _breakfast_table_yaw
+			figure.global_rotation = angle
+		if door_morning and figure == mother:
+			continue
+		figure.set_gaze_target(partner)
+
+
+## The opening room beat is silent. Julia turns from the cups to the live
+## boy on that clock. Skipping the establishing shot lands on its settled pose.
+func _turn_to_son_before_breakfast() -> void:
+	var mother := _mission_figure("julia")
+	var boy := _mission_figure("player")
+	if not is_instance_valid(mother) or not is_instance_valid(boy):
+		return
+	var to_boy := (boy.global_position - mother.global_position).slide(Vector3.UP)
+	if to_boy.length() < 0.25 or to_boy.length() > 5.5:
+		return
+	# VID-A v4: she works at the table through the hush and turns to the boy
+	# only with her question (i01_a_bed).
+	var progress := smoothstep(0.0, 0.9, _acting_seconds) if _line_beat_id == "i01_a_bed" else 0.0
+	var angle := mother.global_rotation
+	angle.y = lerp_angle(_breakfast_table_yaw, atan2(-to_boy.x, -to_boy.z), progress)
+	mother.global_rotation = angle
+
+
+## VID-A v4 on the beat clock: Silvanus' eyes on the hinge post, Julia's on the
+## bread unless a gaze cue (or one left standing by an earlier beat) sends them
+## to someone; the boy follows his cues. Gaze targets change only on a cue.
+func _sample_door_morning() -> void:
+	var father := _mission_figure("silvanus")
+	if is_instance_valid(father) and father.has_method("set_work_gaze"):
+		father.set_work_gaze(_world.to_global(I01.DOOR_POST))
+	var wanted := _standing_gaze.duplicate()
+	if not wanted.has("julia"):
+		wanted["julia"] = "work"
+	for cue: Dictionary in _film_cues:
+		if float(cue.get("at", 0.0)) <= _acting_seconds + 0.0001:
+			wanted[str(cue.who)] = str(cue.to)
+	for who: String in wanted:
+		var figure := _mission_figure(who)
+		if not is_instance_valid(figure) or not figure.has_method("set_gaze_target"):
+			continue
+		var to := str(wanted[who])
+		if to == "work":
+			if who == "julia" and figure.has_method("set_work_gaze"):
+				figure.set_work_gaze(_anchor("i01_bread"))
+			if _gaze_applied.get(who, "") != to:
+				figure.clear_gaze_target()
+		elif _gaze_applied.get(who, "") != to:
+			var target: Node3D = _gaze_mark(to) if to in ["shelf", "door"] else _mission_figure(to)
+			if is_instance_valid(target) and target != figure:
+				figure.set_gaze_target(target)
+		_gaze_applied[who] = to
+
+
+func _gaze_mark(key: String) -> Node3D:
+	var mark: Node3D = _gaze_marks.get(key)
+	if not is_instance_valid(mark):
+		mark = GazeMark.new()
+		mark.name = "GazeMark_" + key
+		add_child(mark)
+		_gaze_marks[key] = mark
+	mark.global_position = _anchor("i01_shelf") if key == "shelf" else _world.to_global(I01.DOOR_POST)
+	return mark
+
+
+func _release_family() -> void:
+	_breakfast_table_yaw = INF
+	_gaze_applied.clear()
+	for figure: Variant in _family_rotations:
+		if is_instance_valid(figure):
+			figure.clear_gaze_target()
+			figure.rotation = _family_rotations[figure]
+	_family_rotations.clear()
+
+
 ## Keep the actual live rig stable throughout the film, including reaction
 ## cuts. Replacing a LOD after FaceDriver.bind() invalidates its mesh targets.
 func prepare_cinematic_cast(next_shot: String, actor_id: String) -> void:
@@ -717,8 +1215,10 @@ func prepare_cinematic_cast(next_shot: String, actor_id: String) -> void:
 		ids = ["player", "julia", "silvanus"]
 	elif next_shot in DUO_SHOTS or next_shot in ["mission_dialogue", "mission_reaction"]:
 		ids = ["player", actor_id]
+	elif next_shot == "well":
+		ids = ["marcus"]
 	for id: String in ids:
-		var figure := _mission_figure(id)
+		var figure := _well_figure() if next_shot == "well" else _mission_figure(id)
 		if is_instance_valid(figure) and figure.has_method("set_cinematic_detail") and not _cinematic_cast.has(figure):
 			figure.set_cinematic_detail(true)
 			_cinematic_cast.append(figure)
@@ -738,6 +1238,9 @@ func _change_speaker(next_shot: String) -> void:
 		# with a cut to Marcus). Keep the line actor's real rig and gaze.
 		var pair_actor := _line_actor_id if not _line_actor_id.is_empty() else mission_actor_id
 		prepare_cinematic_cast(next_shot, pair_actor)
+		var family_scene := next_shot in I01_SHOTS or (_interior_film and next_shot in ["mission_dialogue", "mission_reaction"])
+		if family_scene and pair_actor not in ["julia", "silvanus"]:
+			pair_actor = "silvanus" if next_shot == "i01_topic_choice" else "julia"
 		var line_figure := _mission_figure(_line_actor_id)
 		if is_instance_valid(line_figure) and (not line_figure.has_method("sample_pose") or not line_figure.has_method("reset_motion")):
 			line_figure = null
@@ -745,19 +1248,24 @@ func _change_speaker(next_shot: String) -> void:
 			return
 		_release_speaker()
 		_speaker_actor = pair_actor
-		_face_mission_pair(pair_actor)
+		if family_scene:
+			_face_family(pair_actor)
+		else:
+			_release_family()
+			_face_mission_pair(pair_actor)
 		_speaker = line_figure
 		return
-	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]):
+	_release_family()
+	if next_shot in I00_SHOTS:
+		# Both historical lines play offscreen. A prior cut's actor, if
+		# any, may not survive this boundary as an apparent speaker.
+		_release_speaker()
+		return
+	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]) and (next_shot != "well" or _speaker == _well_figure()):
 		return
 	_release_speaker()
 	_speaker_actor = mission_actor_id
-	if next_shot in ["caesar_orders", "labienus_orders"]:
-		var historical_id := "caesar" if next_shot == "caesar_orders" else "labienus"
-		var figure := _ensure_i00_stage().call("speaker", historical_id) as Node3D
-		if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
-			_speaker = figure
-	elif next_shot in I01_SHOTS or next_shot in DUO_SHOTS:
+	if next_shot in I01_SHOTS or next_shot in DUO_SHOTS:
 		# The named speaker of an I-01 shot uses the existing talk pose and
 		# turns toward the boy (restored when the film releases the figures).
 		_face_mission_pair(mission_actor_id)
@@ -771,12 +1279,19 @@ func _change_speaker(next_shot: String) -> void:
 			if is_instance_valid(figure) and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
 				_speaker = figure
 	elif next_shot == "well":
-		var figure := _world.get_node_or_null("Marcus/Figure") as Node3D
+		var figure := _well_figure()
 		if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
 			_speaker = figure
 
 
+func _stop_listening() -> void:
+	if is_instance_valid(_acting_listener):
+		_acting_listener.reset_motion()
+	_acting_listener=null
+
+
 func _release_speaker() -> void:
+	_stop_listening()
 	if is_instance_valid(_speaker):
 		_speaker.reset_motion()
 	_speaker = null
@@ -794,11 +1309,11 @@ func _apply_grade(amount: float) -> void:
 	# Exterior shots reuse the existing sun and ambient fill. Interior I-01
 	# shots add the film rig below; no quality-profile override is introduced.
 	var weight := clampf(amount, 0.0, 1.0)
-	var historical := shot_id in ["aquileia_detail","legions_rain","caesar_orders","labienus_orders","legions_depart"]
+	var historical := shot_id in I00_SHOTS
 	var interior := _interior_weight()
 	# The historical camp is a separate authored stage, not the Valdora
 	# ecology. Do not draw village plants across the cinematic platform.
-	if SafeVegetation.active() and active and historical and weight > 0.001:
+	if active and historical and weight > 0.001:
 		var plants := _world.get("vegetation") as Node3D
 		if is_instance_valid(plants) and not _vegetation_hidden:
 			_vegetation_was_visible = plants.visible
@@ -812,6 +1327,10 @@ func _apply_grade(amount: float) -> void:
 		var grade := Color(0.70, 0.76, 0.83) if historical else Color(1.0, 0.89, 0.75)
 		var strength := 0.42 if historical else 0.26
 		_sun.light_color = (_lighting.sun_color as Color).lerp(grade, strength * weight)
+		var rain_weight := weight if historical and active else 0.0
+		_sun.light_energy = float(_lighting.sun_energy) * lerpf(1.0, 0.42, rain_weight)
+		_sun.shadow_opacity = float(_lighting.sun_shadow_opacity) * lerpf(1.0, 0.35, rain_weight)
+		_sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY if rain_weight > 0.001 else int(_lighting.sun_sky_mode)
 	if _environment and _lighting.has("ambient_energy"):
 		var floor_level := 0.72 if historical else lerpf(0.90, INTERIOR_AMBIENT, interior)
 		_environment.ambient_light_energy = float(_lighting.ambient_energy) * lerpf(1.0, floor_level, weight)
@@ -833,8 +1352,11 @@ func _restore_film_vegetation() -> void:
 func _apply_safe_camera_grade(weight: float,historical: bool,interior: float) -> void:
 	if not is_instance_valid(camera):
 		return
+	if historical and active and weight > 0.001:
+		camera.environment = _historical_environment()
+		return
 	if not SafeVegetation.active() or not active or weight <= .001 or (not historical and interior < .5) or _environment == null:
-		camera.environment = null
+		camera.environment = _original_camera_environment
 		return
 	if _film_environment == null:
 		_film_environment = _environment.duplicate() as Environment
@@ -850,6 +1372,35 @@ func _apply_safe_camera_grade(weight: float,historical: bool,interior: float) ->
 	_film_environment.adjustment_enabled = false
 	_film_environment.fog_enabled = historical and _environment.fog_enabled
 	camera.environment = _film_environment
+
+
+func _historical_environment() -> Environment:
+	if _i00_environment == null:
+		_i00_environment = _environment.duplicate() as Environment if _environment != null else Environment.new()
+		# This camera owns the storm sky. Never recolour the shared village sky
+		# resource or leave a sunny directional disc in the rain composition.
+		var sky := Sky.new()
+		var clouds := ProceduralSkyMaterial.new()
+		clouds.sky_top_color = Color("56616d")
+		clouds.sky_horizon_color = Color("8b969f")
+		clouds.ground_bottom_color = Color("333b42")
+		clouds.ground_horizon_color = Color("8b969f")
+		sky.sky_material = clouds
+		sky.radiance_size = Sky.RADIANCE_SIZE_64
+		_i00_environment.background_mode = Environment.BG_SKY
+		_i00_environment.sky = sky
+		_i00_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		_i00_environment.ambient_light_color = Color("aab8c7")
+		_i00_environment.ambient_light_sky_contribution = 0.0
+		_i00_environment.ambient_light_energy = 0.62
+		_i00_environment.tonemap_exposure = 0.94
+		_i00_environment.fog_enabled = true
+		_i00_environment.fog_density = 0.006
+		_i00_environment.fog_light_color = Color("788893")
+		_i00_environment.glow_enabled = false
+		_i00_environment.ssao_enabled = false
+		_i00_environment.adjustment_enabled = false
+	return _i00_environment
 
 
 const INTERIOR_AMBIENT := 0.50
@@ -912,8 +1463,10 @@ func _apply_interior_rig(weight: float) -> void:
 		window.name = "WindowKey"
 		window.light_color = Color(1.0, 0.95, 0.86)
 		window.spot_range = 8.0
-		window.spot_angle = 46.0
-		window.spot_angle_attenuation = 0.8
+		# Narrow and soft-edged: a 46° cone painted a clipped arc on the west
+		# wall behind the table (VID-A stills 10.12.2026).
+		window.spot_angle = 32.0
+		window.spot_angle_attenuation = 1.8
 		window.spot_attenuation = 0.9
 		window.shadow_enabled = true
 		window.shadow_bias = 0.06
@@ -935,11 +1488,15 @@ func _apply_interior_rig(weight: float) -> void:
 	var table := _world.to_global(I01Props.anchor("i01_table"))
 	var key := _rig.get_node("WindowKey") as SpotLight3D
 	key.global_position = table + Vector3(1.15, 1.45, -1.75)
-	key.look_at(table + Vector3(-0.1, 0.25, 0.55), Vector3.UP)
+	# Onto the table top towards the room: aimed further west, the beam axis
+	# ended on the cup shelf and the west wall (washed-out VID-A stills).
+	key.look_at(table + Vector3(0.35, 0.0, 0.30), Vector3.UP)
 	key.shadow_enabled = not SafeVegetation.active()
-	key.light_energy = (0.85 if SafeVegetation.active() else 2.6) * weight
+	key.light_energy = (0.85 if SafeVegetation.active() else 2.2) * weight
 	var hearth_light := _rig.get_node("HearthWarm") as OmniLight3D
-	hearth_light.global_position = table + Vector3(-1.25, 0.55, 1.95)
+	# At the real hearth (SE corner). The former offset from the table put the
+	# glow on the west wall at the cup shelf and burnt it out white.
+	hearth_light.global_position = _world.to_global(I01Props.anchor("i01_hearth"))
 	# A slow, shallow breathing of the fire; no flicker in reduced motion.
 	var breathe := 1.0 if reduced_motion else 1.0 + 0.05 * sin(elapsed * 2.3) + 0.03 * sin(elapsed * 5.1 + 1.0)
 	hearth_light.light_energy = (0.45 if SafeVegetation.active() else 1.25) * weight * breathe

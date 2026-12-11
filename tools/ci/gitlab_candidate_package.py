@@ -239,6 +239,8 @@ class RegistryClient:
             files = self.list_all(API_ROOT + "/" + str(package_id) + "/package_files")
             require(all(row.get("file_name") != filename for row in files),
                     "An existing registry filename has unavailable bytes; never overwrite it")
+            require(all(row.get("file_name") != MANIFEST_NAME for row in files),
+                    "A completed registry version has missing bytes; never resurrect a retired APK or alter its evidence")
 
     def ensure_file(self, version: str, directory: Path, record: dict) -> dict:
         path = regular(directory, record["filename"])
@@ -332,8 +334,18 @@ def prepare_manifest(directory: Path, publication: dict) -> dict:
     proof_path = regular(directory, "certificate-proof.txt")
     require(proof_path.stat().st_size <= MAX_RECEIPT, "Signer proof exceeds the small-evidence bound")
     proof = proof_path.read_text(encoding="utf-8")
-    found = re.findall(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", proof)
-    require(sorted(value.lower() for value in found) == sorted(signers), "Actual apksigner text differs from the signer receipt")
+    found = re.findall(r"^Signer #([1-9][0-9]*) certificate SHA-256 digest:[ \t]*([0-9a-fA-F]{64})[ \t]*$",
+                       proof, re.MULTILINE)
+    require(found and sorted(int(index) for index, _ in found) == list(range(1, len(found) + 1)),
+            "Actual apksigner text has incomplete or malformed signing identities")
+    require(sorted(value.lower() for _, value in found) == sorted(signers),
+            "Actual apksigner text differs from the signer receipt")
+    # Keep the integration-side whole-text check as well: any additional
+    # certificate digest line (for example a stamp or lineage signer) that is
+    # not an exact receipt signer still blocks publication.
+    anywhere = re.findall(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", proof)
+    require(sorted(value.lower() for value in anywhere) == sorted(signers),
+            "Actual apksigner text differs from the signer receipt")
     expected_receipts = {row["file"]: row for row in publication.get("receipts", [])}
     for filename, role in roles:
         if role not in ("apk", "source_publication"):

@@ -16,6 +16,12 @@ const MetalShader = preload("res://shaders/imperial_metal.gdshader")
 ## Atlas layout written by tools/ui/render_legion_silhouettes.py.
 const ATLAS_FRAMES := 12
 const ATLAS_CELL := Vector2(192, 288)
+## Halt (B, 01.12.2026): march cells 3 and 10 have the most closed feet; a
+## 13th column (cell 12) holds the standing pose in all three role rows. The
+## cycle stays ATLAS_FRAMES = 12; cell 12 is only used when the loaded atlas
+## really is at least 13 cells wide, otherwise a halted figure keeps 3 or 10.
+const CLOSED_CELLS: Array[int] = [3, 10]
+const STAND_CELL := 12
 const CELL_METRES := 2.6
 const STRIDE_METRES := 1.3
 const ROLE_HEAVY := 0
@@ -134,6 +140,10 @@ class LegionColumn extends Node2D:
 	var roles: Array[int] = []
 	var offsets: Array[float] = []
 	var lift: Array[float] = []
+	## Seconds since the march clock stood still; < 0 = marching.
+	var settle := -1.0
+	## Reduced motion: every figure stands from the start.
+	var stand_now := false
 	var _atlas: Texture2D
 
 	func _init() -> void:
@@ -173,6 +183,38 @@ class LegionColumn extends Node2D:
 		clock = seconds
 		queue_redraw()
 
+	## Halt state: settle_seconds since the march clock froze (< 0: marching);
+	## standing makes every figure stand at once (reduced motion).
+	func set_halt(settle_seconds: float, standing := false) -> void:
+		settle = settle_seconds
+		stand_now = standing
+		queue_redraw()
+
+	func set_atlas(texture: Texture2D) -> void:
+		_atlas = texture
+		queue_redraw()
+
+	## True when the loaded atlas has the 13th (standing) column.
+	func has_stand_cell() -> bool:
+		return _atlas != null and _atlas.get_width() >= int(ATLAS_CELL.x) * (STAND_CELL + 1)
+
+	## The cell a standing figure shows: 12 with the stand column, else 3.
+	func stand_cell() -> int:
+		return STAND_CELL if has_stand_cell() else CLOSED_CELLS[0]
+
+	## Cycle distance from a phase to the start of the next closed cell (3/10);
+	## zero while the figure already is in a closed cell.
+	static func closed_distance(phase: float) -> float:
+		var p := fposmod(phase, 1.0)
+		var cell := int(floor(p * ATLAS_FRAMES)) % ATLAS_FRAMES
+		if cell in CLOSED_CELLS:
+			return 0.0
+		var best := 2.0
+		for closed in CLOSED_CELLS:
+			var d := fposmod(float(closed) / ATLAS_FRAMES - p, 1.0)
+			best = minf(best, d)
+		return best
+
 	func figure_count() -> int:
 		return roles.size()
 
@@ -186,6 +228,17 @@ class LegionColumn extends Node2D:
 		var x := fposmod(index * step + offsets[index] * step + travel, maxf(length, span + cell_width * 2.0)) - cell_width
 		var cycle := clock * pace + float(index) * 0.37
 		var frame := int(floor(fposmod(cycle, 1.0) * ATLAS_FRAMES)) % ATLAS_FRAMES
+		if stand_now:
+			frame = stand_cell()
+		elif settle >= 0.0:
+			# Run out to the next closed cell on the frozen march, then stand.
+			var remaining := closed_distance(cycle)
+			var run := settle * pace
+			if run < remaining:
+				frame = int(floor(fposmod(cycle + run, 1.0) * ATLAS_FRAMES)) % ATLAS_FRAMES
+			else:
+				var landed := int(floor(fposmod(cycle + remaining + 0.0001, 1.0) * ATLAS_FRAMES)) % ATLAS_FRAMES
+				frame = STAND_CELL if has_stand_cell() else landed
 		var scale := 1.0 + lift[index]
 		return {"x": x, "scale": scale, "frame": frame, "role": roles[index], "cell_width": cell_width}
 

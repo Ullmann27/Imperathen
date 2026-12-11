@@ -26,6 +26,12 @@ KICKS = ("front_kick", "side_kick", "high_kick")
 ALLOWED = {"youth_unarmed/" + name for name in KICKS}
 FATAL = re.compile(r"SCRIPT ERROR:|Parse Error:|^ERROR:|^USER ERROR:", re.M)
 EXPECTED_WINDOWS = {"front_kick":(4,25,31,64), "side_kick":(5,29,36,73), "high_kick":(5,29,42,79)}
+# Windows of the three kicks once rebaked on the owner's civil youth rig
+# (a62853248). A table that already holds the kicks must hold exactly these.
+CIVIL_WINDOWS = {"front_kick":(13,24,29,64), "side_kick":(6,21,35,73), "high_kick":(8,29,42,79)}
+CIVIL_YOUTH_RIG = "res://assets/characters/hero_meshy_italia_civil_0.glb"
+ADULT_SCALE_OPEN = ("youth_unarmed is measured unscaled on the civil youth rig; the runtime "
+                    "adult strike scale (combat_actions.gd ADULT_BODY_SCALE) has no rig measurement")
 
 
 def digest(data):
@@ -50,6 +56,34 @@ def finite(value):
     return isinstance(value, (str, bool)) or value is None
 
 
+def same_track(old, new):
+    """The strict bake gate's criteria: exact windows, base/tip within 2 mm."""
+    if any(old[field] != new[field] for field in ("frames", "peak", "start", "end")):
+        return False
+    for field in ("base", "tip"):
+        a,b = old[field],new[field]
+        if len(a) != len(b) or max((abs(x-y) for x,y in zip(a,b)),default=0.0) > .002:
+            return False
+    return True
+
+
+def check_adult_scale(kit):
+    """Refuse an unproven rescaled rig; name an unscaled one as an open finding."""
+    if "adult_scale_error_m" in kit:
+        if not kit["adult_scale_error_m"] <= .002:
+            raise ValueError("Adult rig scaling failed")
+        return None
+    scale = kit.get("adult_scale")
+    if type(scale) is not float or scale != 1.0 or kit.get("rig") != CIVIL_YOUTH_RIG:
+        raise ValueError("Adult rig scaling failed")
+    return ADULT_SCALE_OPEN
+
+
+def catalogue_fields(track, raider_radius):
+    return {"windup":track["start"]/60, "active":(track["end"]-track["start"]+1)/60,
+            "reach":track["reach"]+raider_radius}
+
+
 def compare_unaffected(old, new, key):
     for field in ("frames", "peak", "start", "end"):
         if old[field] != new[field]:
@@ -71,8 +105,11 @@ def reconcile(original, measured, catalog):
         raise ValueError("Nonfinite source measurement")
     if old.keys() != fresh.keys() or old_kits.keys() != fresh_kits.keys() or old_guards.keys() != fresh_guards.keys() or not ALLOWED <= old.keys():
         raise ValueError("Unexpected measured family, move or guard inventory")
-    if fresh_kits["youth_unarmed"]["adult_scale_error_m"] > .002:
-        raise ValueError("Adult rig scaling failed")
+    # Since 43f1ee6d2 the unarmed youth is measured on the owner's civil youth
+    # rig without rescaling (adult_scale 1.0, no error field). That is accepted
+    # only for exactly that rig and is reported as an open finding; any other
+    # scale must still prove its scaling error, exactly as before.
+    check_adult_scale(fresh_kits["youth_unarmed"])
     for key, new in fresh.items():
         if not 1 <= new["start"] <= new["peak"] <= new["end"] < new["frames"]:
             raise ValueError("Invalid measured active window: " + key)
@@ -80,10 +117,19 @@ def reconcile(original, measured, catalog):
             raise ValueError("Motion threshold failed: " + key)
         if key not in ALLOWED:
             compare_unaffected(old[key],new,key)
+    current = sorted(key for key in ALLOWED if same_track(old[key], fresh[key]))
+    if current and len(current) != len(ALLOWED):
+        raise ValueError("Only some kick tracks already match the committed table: " + ", ".join(current))
     for key in ALLOWED:
         new = fresh[key]
         name = key.split("/")[1]
-        if tuple(new[field] for field in ("start","peak","end","frames")) != EXPECTED_WINDOWS[name]:
+        windows = tuple(new[field] for field in ("start","peak","end","frames"))
+        # Either the committed table already holds this measurement and the
+        # pinned civil-rig windows (the correction was rebaked since), or the
+        # measurement must be the recorded failing run this tool was written to fix.
+        if current and windows != CIVIL_WINDOWS[name]:
+            raise ValueError("Committed kick differs from the pinned civil-rig windows: " + key)
+        if not current and windows != EXPECTED_WINDOWS[name]:
             raise ValueError("Measured kick differs from previously recorded failing run: " + key)
         if new["kit"] != "youth_unarmed" or new["family"] != "foot" or new["duration"] != old[key]["duration"] or not 0 < new["radius"] < .2 or not 0 < new["reach"] < 2:
             raise ValueError("Invalid kick metadata: " + key)
@@ -92,16 +138,20 @@ def reconcile(original, measured, catalog):
     # Preserve the original non-kick records and all body/shield data. Only
     # regenerate the three explicitly approved records from measured frames.
     _,match = constant(original,"MOVES")
-    for key in sorted(ALLOWED):
-        old[key] = fresh[key]
+    # Nothing to regenerate when the table already holds the measurement: keep
+    # its bytes and derive the catalogue from the committed tracks it ships.
+    source = old if current else fresh
+    if not current:
+        for key in sorted(ALLOWED):
+            old[key] = fresh[key]
     value = json.dumps(old,ensure_ascii=False,separators=(",",":"),allow_nan=False)
-    table = original[:match.start(1)] + value + original[match.end(1):]
+    table = original if current else original[:match.start(1)] + value + original[match.end(1):]
+    before = catalog
     result = {}
     for name in KICKS:
         key = "youth_unarmed/" + name
-        track = fresh[key]
-        fields = {"windup":track["start"]/60, "active":(track["end"]-track["start"]+1)/60,
-                  "reach":track["reach"]+old_kits["raider"]["radius"]}
+        track = source[key]
+        fields = catalogue_fields(track, old_kits["raider"]["radius"])
         # The catalogue is informational. Derive these three fields from
         # the exact measured values rather than the rounded CI log.
         pattern = rf'(?m)^\t"{name}":\{{[^\n]+'
@@ -116,6 +166,10 @@ def reconcile(original, measured, catalog):
                 raise ValueError("Missing catalogue field: " + field)
         catalog = catalog[:m.start()] + entry + catalog[m.end():]
         result[name] = {**fields,"start":track["start"],"peak":track["peak"],"end":track["end"],"support_slip_m":track["support_slip_m"],"bone_speed_m_s":track["driving_bone_top_speed"]}
+    # A current table never repairs the catalogue: a stale kick entry there
+    # must fail here, not be rewritten silently ahead of the later gates.
+    if current and catalog != before:
+        raise ValueError("Committed catalogue disagrees with the committed kick tracks")
     return table,catalog,result
 
 
@@ -151,10 +205,14 @@ def main():
         fresh=scratch/"measured.gd"
         run(args.godot,["--fixed-fps","60","--script","res://tests/melee_strike_bake.gd","--","--write","--output="+str(fresh)],
             env,report/"measure.log","MELEE_TRACKS_WRITTEN")
-        table,new_catalog,metrics=reconcile(original,fresh.read_text(encoding="utf-8"),catalog)
+        measured=fresh.read_text(encoding="utf-8")
+        table,new_catalog,metrics=reconcile(original,measured,catalog)
+        finding=check_adult_scale(constant(measured,"KITS")[0]["youth_unarmed"])
+        if finding:
+            print("MELEE_OPEN_FINDING "+finding,flush=True)
         (report/"melee_track_data.gd").write_text(table,encoding="utf-8")
         (report/"combat_actions.gd").write_text(new_catalog,encoding="utf-8")
-        (report/"receipt.json").write_text(json.dumps({"before_table":digest(original.encode()),"after_table":digest(table.encode()),"before_catalog":digest(catalog.encode()),"after_catalog":digest(new_catalog.encode()),"moves":metrics},indent=2)+"\n",encoding="utf-8")
+        (report/"receipt.json").write_text(json.dumps({"before_table":digest(original.encode()),"after_table":digest(table.encode()),"before_catalog":digest(catalog.encode()),"after_catalog":digest(new_catalog.encode()),"moves":metrics,"open_findings":[finding] if finding else []},indent=2)+"\n",encoding="utf-8")
         TABLE.write_text(table,encoding="utf-8")
         CATALOG.write_text(new_catalog,encoding="utf-8")
         verified=False

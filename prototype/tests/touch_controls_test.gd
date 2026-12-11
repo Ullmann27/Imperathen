@@ -170,9 +170,12 @@ func _pace() -> void:
 	await _tap(8,_button("pace").get_global_rect().get_center())
 	_check(_count("movement_pace") == 1 and _last("movement_pace").payload.running, "A second finger switches from walking to running")
 	_check(pad.touch_index == 7 and pad.axis.x > 0, "Changing pace preserves the held movement direction")
-	_check(_button("pace").text == "Laufen", "The pace caption displays the active movement mode")
+	_check(_button("pace").text == "Laufen" and _button("pace").tooltip_text.contains("Sprint"), "Running caption identifies sprint as the next pace")
 	await _tap(8,_button("pace").get_global_rect().get_center())
-	_check(not _last("movement_pace").payload.running and _button("pace").text == "Gehen", "The same reachable control returns to walking")
+	_check(_count("movement_pace") == 2 and _last("movement_pace").payload.running and _last("movement_pace").payload.sprinting and _button("pace").text == "Sprint", "The second tap selects sprint and keeps running enabled")
+	_check(pad.touch_index == 7 and pad.axis.x > 0, "Sprinting keeps the same movement contact")
+	await _tap(8,_button("pace").get_global_rect().get_center())
+	_check(_count("movement_pace") == 3 and not _last("movement_pace").payload.running and not _last("movement_pace").payload.sprinting and _button("pace").text == "Gehen", "The third tap returns to walking")
 	await _touch(7,false,point)
 
 
@@ -232,7 +235,12 @@ func _techniques() -> void:
 	var overlay: Control = ui.get("_technique_menu_layer")
 	_check(overlay != null and overlay.visible and not ui.get("_touch_pad").visible, "Technique list opens on demand and stops gameplay touch capture")
 	var choices := overlay.find_children("Technique_*", "Button", true, false)
-	_check(choices.size() == 10, "The menu exposes all ten named techniques without ten permanent action buttons")
+	var actual: Array[String] = []
+	for button: Button in choices:
+		actual.append(str(button.name).trim_prefix("Technique_"))
+	actual.sort()
+	var expected := ["elbow_left", "elbow_right", "front_kick", "headbutt", "high_kick", "hook_left", "hook_right", "jab_left", "jab_right", "side_kick", "uppercut_left", "uppercut_right"]
+	_check(actual == expected, "The civilian menu exposes every registered unarmed technique and no service equipment")
 	var high: Button = overlay.find_child("Technique_high_kick", true, false)
 	_check(high.disabled and high.text.contains("14 Übungstreffern"), "A locked high kick explains its actual learning requirement")
 	var scroll: ScrollContainer = overlay.find_child("ChoicesScroll", true, false)

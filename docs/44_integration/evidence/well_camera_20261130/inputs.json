@@ -1,0 +1,462 @@
+[
+  {
+    "path": "assets/landscape/brook_bed.png",
+    "bytes": 398285,
+    "sha256": "fc59a7d5817e67ccbd86c52a2b7a047fe3f6ab874034425ef3043760b06a837d"
+  },
+  {
+    "path": "assets/landscape/scree_color.png",
+    "bytes": 407271,
+    "sha256": "d372cc876771f844f3ba6122bc91d8035ce3d434e9667d65fcec0467870b1677"
+  },
+  {
+    "path": "assets/landscape/terrain_macro.png",
+    "bytes": 100234,
+    "sha256": "840e6659b89e52e377909007a08bfb6b172234328796e6c7d09b93fba827529b"
+  },
+  {
+    "path": "assets/soldiers/spear_far.glb",
+    "bytes": 25780,
+    "sha256": "5a2a66e368468ded454de586b60e2ad89123a7a6dffbacf87f893283b02f887d"
+  },
+  {
+    "path": "assets/village/look/lime_plaster_albedo.png",
+    "bytes": 297866,
+    "sha256": "171d1c3531a1ecfab3ac9c16ca46a43d97739f08910c0388f3599048ce3ea160"
+  },
+  {
+    "path": "assets/village/look/lime_plaster_mask.png",
+    "bytes": 1074303,
+    "sha256": "c59414455ebcc2168bd82857688c20de31167bb145b8ccf87ca8c86b0df3b840"
+  },
+  {
+    "path": "assets/village/look/lime_plaster_normal.png",
+    "bytes": 1126762,
+    "sha256": "fec3771b2f9b075fe86e9e28d3e86c29542916abb780363d2caada7a2f8deef0"
+  },
+  {
+    "path": "assets/village/look/wear_detail_albedo.png",
+    "bytes": 85289,
+    "sha256": "1c525a5f4ae733a9e8e3e9493fe141e1435e93bd583f2420b60640fc285bcd33"
+  },
+  {
+    "path": "assets/village/look/wear_detail_normal.png",
+    "bytes": 230309,
+    "sha256": "d7345eefc7adfef1a3c269b254f2837052f91e13e510c2809a9fce65343a9a5b"
+  },
+  {
+    "path": "assets/village/track_color.png",
+    "bytes": 395291,
+    "sha256": "1afdf9851d80128863e99556220bdb33882c1405b064ea0165b49f19692d08d3"
+  },
+  {
+    "path": "assets/village/track_relief.png",
+    "bytes": 373980,
+    "sha256": "5027f8271717822e2ec0fa31e44fd9290469ab1aa3b32ab5fdbf8b5a2167ce00"
+  },
+  {
+    "path": "assets/village/verge_color.png",
+    "bytes": 433457,
+    "sha256": "785a50ebdb1321306bdd3ff48103f0246f50dabc692aee4869278f45cf55c8b1"
+  },
+  {
+    "path": "assets/village/verge_relief.png",
+    "bytes": 390583,
+    "sha256": "d7fd64fc66de89d1c4ab99b5e4e890514a37f2067f32b41e6f9780eb23f8a602"
+  },
+  {
+    "path": "assets/village_characters/faces/adult_italia.webp",
+    "bytes": 7774,
+    "sha256": "ce7e90168476f95c009c8a21cf52e29a155d0d6b58b14927ba4a13e77b1f2289"
+  },
+  {
+    "path": "assets/village_characters/villager_0.glb",
+    "bytes": 3760060,
+    "sha256": "310c387fd21f6b6e98b69cd3473d444ea779ac497a56adbf37086587704cf020"
+  },
+  {
+    "path": "scripts/cinematic/i00_camp_scenery.gd",
+    "bytes": 12269,
+    "sha256": "126f0fa8f01f29fa7db25cb8196b19da3c72c980694963a1b1e0c1617f5b9701"
+  },
+  {
+    "path": "scripts/cinematic/i00_stage.gd",
+    "bytes": 6771,
+    "sha256": "4b8d1590e9bfbedc30011a9947defd7e256e0392f817dd8b8e72748db6dca3e1"
+  },
+  {
+    "path": "scripts/cinematic/i00_vexillum.gd",
+    "bytes": 5216,
+    "sha256": "0108010f1276c3ee1499cce11fc691bd28e2ce02a2f1e2e67cb8fd57b4fb6f3a"
+  },
+  {
+    "path": "scripts/cinematic/i00_vexillum.gdshader",
+    "bytes": 1979,
+    "sha256": "70b1ab3cebb01be4e159907704d5c1d8ec799ff0a3e17b5a6a7c8acbac746ea2"
+  },
+  {
+    "path": "scripts/cinematic/opening_director.gd",
+    "bytes": 43447,
+    "sha256": "e1d9b443c76970f31d3ee721d13ba595bd271afc443390473d96e76943c0f45e"
+  },
+  {
+    "path": "scripts/city_trade.gd",
+    "bytes": 32674,
+    "sha256": "fe78afd5aa813aed3b0754d748f558f47437ddcf86499d6d51ec6f34c1f299ac"
+  },
+  {
+    "path": "scripts/city_trade_catalog.gd",
+    "bytes": 5870,
+    "sha256": "ebb60334103a1b7745ca169660f3b16b69e5c89a79f375ca2293043f2c7a3c24"
+  },
+  {
+    "path": "scripts/domain/actor_relations.gd",
+    "bytes": 10055,
+    "sha256": "c37195f1ee4147b482b6f28eab2333d775562180dae79de94fdc255012523e3d"
+  },
+  {
+    "path": "scripts/domain/era_registry.gd",
+    "bytes": 12605,
+    "sha256": "44360595d6ca09669aec868a56bb35d62a0ca80aa108865468169814faf3d7a3"
+  },
+  {
+    "path": "scripts/domain/gear_market.gd",
+    "bytes": 32886,
+    "sha256": "87dcabe671b86ca2dada1da2a19f1b64deb46d40225095717fbd7ab50a9e8c72"
+  },
+  {
+    "path": "scripts/domain/raider_strike.gd",
+    "bytes": 3766,
+    "sha256": "43fccaa465381ed2669b3221519fef1a9e29da0173593ddf0841d750ee499a9c"
+  },
+  {
+    "path": "scripts/domain/regional_freight.gd",
+    "bytes": 3256,
+    "sha256": "742e86cb764b84f704d20b20bb594235329271a295746c9c144896c1ee0452df"
+  },
+  {
+    "path": "scripts/domain/tribal_world.gd",
+    "bytes": 201233,
+    "sha256": "0d20244187231ea39f732a90dd0a5da33f1545987d2d9d9eee3245fe1e286ee3"
+  },
+  {
+    "path": "scripts/domain/world_calendar.gd",
+    "bytes": 20126,
+    "sha256": "548d5d144a67a78423dae16c9f805430d11c9fb5ea57b8e506994b06c49b99e2"
+  },
+  {
+    "path": "scripts/rendering/cc0_material_library.gd",
+    "bytes": 3375,
+    "sha256": "baf120ba71fa6910268d5bc5341f3af4e414a2640fec9e0fbfc891c1c7847e5c"
+  },
+  {
+    "path": "scripts/rendering/village_surfaces.gd",
+    "bytes": 3078,
+    "sha256": "3e465f8e98eda7a5a3274b9fb5cf3fd79f196eb41e30d766d52db5c05f58541d"
+  },
+  {
+    "path": "scripts/story/i01_three_cups.gd",
+    "bytes": 29745,
+    "sha256": "dd1ee5d74f7e865f6a13f3a5247bb031b14661269d0bc3244b992029c7766d78"
+  },
+  {
+    "path": "scripts/story/mission_documents.gd",
+    "bytes": 5643,
+    "sha256": "bcd20c81fa741f074760f63f53896a00a18582bf48dfe9c9595e2b9e72f5a959"
+  },
+  {
+    "path": "scripts/story/mission_event_batch.gd",
+    "bytes": 2162,
+    "sha256": "bd0b89ad9b9da1424852f21cf5c7a877c0a280926d9fd8ef6ccae05d0f46659a"
+  },
+  {
+    "path": "scripts/vegetation/safe_bark.gdshader",
+    "bytes": 1179,
+    "sha256": "4bf72ea70c9e62c1b5d88981d02c43a71244225a2c799f43e52547f776d93607"
+  },
+  {
+    "path": "scripts/vegetation/safe_card.gdshader",
+    "bytes": 1327,
+    "sha256": "651fa6544edd5f7944f5e4a039c0975fc74ef68738adbdda8449f504124b1e91"
+  },
+  {
+    "path": "scripts/vegetation/safe_grass.gdshader",
+    "bytes": 1091,
+    "sha256": "c7170d4911d17e998f2e8d55bf81e758aeb49ea2f1ab0edef08765598b14fdf9"
+  },
+  {
+    "path": "scripts/vegetation/safe_impostor.gdshader",
+    "bytes": 748,
+    "sha256": "d2ed30cd1944b82dad5c5161fd5155d928ff2eacad8deffc914224105bbb47da"
+  },
+  {
+    "path": "scripts/vegetation/safe_leaf.gdshader",
+    "bytes": 1215,
+    "sha256": "bb8a2c2a3a63d0dbc0fa7b827f72b73fcf1ad3bceea2b909f8cb8e70b85b55b8"
+  },
+  {
+    "path": "scripts/vegetation/vegetation_safe.gd",
+    "bytes": 8312,
+    "sha256": "a31862e71fe1f59a16073f86917cbd91fc8743ba840cd816e19139a574d2703e"
+  },
+  {
+    "path": "scripts/visuals/authored_ground.gd",
+    "bytes": 2443,
+    "sha256": "d69e4f06062915dad429f4e7cfade05fdd28fc59d8f9390e6108b12bb98513f6"
+  },
+  {
+    "path": "scripts/visuals/cc0_gestures.gd",
+    "bytes": 1918,
+    "sha256": "eefda79be5ee3b5d8ea13966011dd566d537b5e92c51d365f8ac228edc285af8"
+  },
+  {
+    "path": "scripts/visuals/character_motion.gd",
+    "bytes": 39899,
+    "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799"
+  },
+  {
+    "path": "scripts/visuals/facial_motion.gd",
+    "bytes": 4314,
+    "sha256": "0a51ab6ac45d29b5d45a8a3a3a457dd7f1475a40feb6545cefc0fcea1b556f5f"
+  },
+  {
+    "path": "scripts/visuals/far_ranks.gd",
+    "bytes": 10717,
+    "sha256": "01990a8ef600607bc362be8ba6bf3a041376e1bf1632a028b0670b1818ae83a9"
+  },
+  {
+    "path": "scripts/visuals/gear_visuals.gd",
+    "bytes": 10314,
+    "sha256": "e2a849e0aa51d557bd6bc6617c82c23d8c746dc0e71efd0b67ec8d431f02a8a0"
+  },
+  {
+    "path": "scripts/visuals/hand_pose.gd",
+    "bytes": 4286,
+    "sha256": "566f0f7d99c955465a7b710e1cfead7b1480a6e0edc3d3951de8d722cf8a88d5"
+  },
+  {
+    "path": "scripts/visuals/head_gaze.gd",
+    "bytes": 10531,
+    "sha256": "89d55c0e7aa13479a8e57bac289212c37dd3ecf0ef0ac93b16162ead900b8581"
+  },
+  {
+    "path": "scripts/visuals/marcus_model.gd",
+    "bytes": 1375,
+    "sha256": "e64e83a098158d96931718ed57c7211711a1c94d030227ab8931372bb2de1250"
+  },
+  {
+    "path": "scripts/visuals/meshy_character_registry.gd",
+    "bytes": 1585,
+    "sha256": "b4476c17daed56f276ecb3c23ddc3a916e9941fa61c497e04ea83ce4bdd426f3"
+  },
+  {
+    "path": "scripts/visuals/meshy_equipment.gd",
+    "bytes": 3869,
+    "sha256": "d0cf93dbcadad4143ba96c38c646aef3dc1b32fc4bdf2002d86956c0ef1ddf21"
+  },
+  {
+    "path": "scripts/visuals/meshy_world_props.gd",
+    "bytes": 1103,
+    "sha256": "e850e1b8ef911baab459cd6c631a574b9037e93b2cfcb744b7529dc1243fea11"
+  },
+  {
+    "path": "scripts/visuals/party_gear.gd",
+    "bytes": 3613,
+    "sha256": "104dd9be57c915ddda4111562c2f85cafd14c7520580765c3fbf88a207e166df"
+  },
+  {
+    "path": "scripts/visuals/pose_dress.gd",
+    "bytes": 6331,
+    "sha256": "0990c645bf5e9288e88ce5d25fba1c2aeded69b21e215cbe7cf42058a114cbed"
+  },
+  {
+    "path": "scripts/visuals/practice_gear.gd",
+    "bytes": 2168,
+    "sha256": "e9f01e23ee7d702658d4b3855f4c5ab2095e8ed070651e1c47aca9e11263a2f5"
+  },
+  {
+    "path": "scripts/visuals/resident_activity.gd",
+    "bytes": 3123,
+    "sha256": "808fd6f0b2f20e82d132994cabaee978ef2ec8b75c709de797f9164035dc55b4"
+  },
+  {
+    "path": "scripts/visuals/resident_footwear.gd",
+    "bytes": 3831,
+    "sha256": "6bf0c0c3af428e0a5d56f3dcb67048508a3c06dea44c84dbf70bb7746e00b585"
+  },
+  {
+    "path": "scripts/visuals/resident_identity.gd",
+    "bytes": 32871,
+    "sha256": "24faf9c180acd4f84d37382f5825fb5c227ee063485b73bc70b356a4e2e1f781"
+  },
+  {
+    "path": "scripts/visuals/resident_look.gd",
+    "bytes": 11371,
+    "sha256": "dc76e27529d21aa996dff70f27a7d654a688d2773a4055314823b0d8ed494ffd"
+  },
+  {
+    "path": "scripts/visuals/roman_faces.gd",
+    "bytes": 6275,
+    "sha256": "dcad02e921663a5ff31b9507d557a5b75bf7385935adc0c5a2921ec32b44cda4"
+  },
+  {
+    "path": "scripts/visuals/service_gear.gd",
+    "bytes": 2490,
+    "sha256": "581f227c99fa6295c6ed22fa6778abf4fc486177776f74f46612e26ec0ea3575"
+  },
+  {
+    "path": "scripts/visuals/social_focus.gd",
+    "bytes": 4852,
+    "sha256": "a2d9d62629b1f41bd72b66ac46536195a1e817e349a677db9d335b7addf06c25"
+  },
+  {
+    "path": "scripts/visuals/soldier_visual.gd",
+    "bytes": 11782,
+    "sha256": "fa64b374adf7cd5c668aa0b6bc2b984ab43bc4ab388b2ee091bfef5ba4f8d3b0"
+  },
+  {
+    "path": "scripts/visuals/valley_tribal_soldier.gd",
+    "bytes": 895,
+    "sha256": "e23eca828ca5e36769005996cf73ab07e813221cdc7a3b5ecdc8b73c39d0089e"
+  },
+  {
+    "path": "scripts/visuals/village_person.gd",
+    "bytes": 60390,
+    "sha256": "d84db7a13fc9cccee33924870e854ae3529cdda253adfb1449a5a20c9e294566"
+  },
+  {
+    "path": "scripts/visuals/youth_sole_contact.gd",
+    "bytes": 8641,
+    "sha256": "43718b9bbb00503ce40fa3221003022f6e3ea3bf929188a444abbdeeda8f130c"
+  },
+  {
+    "path": "scripts/world/land/far_relief.gdshader",
+    "bytes": 882,
+    "sha256": "1df4f35baa01e780cff47feafd5bf85174f574ee52c9525f7a391e030ea040d6"
+  },
+  {
+    "path": "scripts/world/land/land_surface.gd",
+    "bytes": 6222,
+    "sha256": "4c86b3c849dc4036b4b295fa74fdd7d0ff8fa686a066adb28a2891178dfa65eb"
+  },
+  {
+    "path": "scripts/world/land/land_surface.gdshaderinc",
+    "bytes": 4700,
+    "sha256": "999382b49faee8aee526b6a7913cc71559e312ac014a02039c8ff88fa1761b96"
+  },
+  {
+    "path": "scripts/world/land/terrain.gdshader",
+    "bytes": 3064,
+    "sha256": "ebad022cd4cd65a03a97c65dd07f1e10bf898e2582b29f13dcdd9fb157bdb539"
+  },
+  {
+    "path": "scripts/world/regional_footpath.gd",
+    "bytes": 6517,
+    "sha256": "03555cf09dcec620396d8426ff5350f92a9838d82815a5b7404985e110acdfaa"
+  },
+  {
+    "path": "scripts/world/regional_quarry.gd",
+    "bytes": 3047,
+    "sha256": "387b8e2075620adea6622815e70252a702f3ccb464e8f82549d70d5b1ae6d78d"
+  },
+  {
+    "path": "scripts/world/regional_terrain.gd",
+    "bytes": 14113,
+    "sha256": "e53a67493e00030b4e58d9958991cd94ceb4033169a7463ffec5cf82150d438e"
+  },
+  {
+    "path": "scripts/world/regional_waystation.gd",
+    "bytes": 16211,
+    "sha256": "f7a149ab2bceac229a735372d08a55a00ec2262cb29175ad14129f4c4dc2f04b"
+  },
+  {
+    "path": "scripts/world/village/brook.gd",
+    "bytes": 7876,
+    "sha256": "fe7563d3fca3a5f571720e8a8d23539c8fada4209a7def9d2eef0a538d075316"
+  },
+  {
+    "path": "scripts/world/village/i01_props.gd",
+    "bytes": 20201,
+    "sha256": "b16734fa02e818bd83ed46bfb663662b4132c1bc11246d0663b4c4a7f6458ca9"
+  },
+  {
+    "path": "scripts/world/village/i01_water_motion.gd",
+    "bytes": 8121,
+    "sha256": "40a17dbc531fc37ee1396184280a10c795219270c4f06fa7f8dcf0d72a9daf52"
+  },
+  {
+    "path": "scripts/world/village/lime_plaster.gdshader",
+    "bytes": 3099,
+    "sha256": "b80a3a762f71a6c848e990b1fdf876419812da5c8b059e14923495f7b698ef08"
+  },
+  {
+    "path": "scripts/world/village/valdora_land.gd",
+    "bytes": 6163,
+    "sha256": "52b902c5f39c6c1838e09671f442792620ce3771b0720345c75b4a3bbace42e8"
+  },
+  {
+    "path": "scripts/world/village_art.gd",
+    "bytes": 10589,
+    "sha256": "519b02e8a7fffddec978dba083deac100cca20ed2987a7753424e4daa22fba3c"
+  },
+  {
+    "path": "scripts/world/world_stream_plan.gd",
+    "bytes": 11840,
+    "sha256": "ca6c0c54f9fe5ec4eac01ef3aa9af5947e5afc70bef8cf7ca972a694fa8b4a21"
+  },
+  {
+    "path": "scripts/world_expansion/asset_library.gd",
+    "bytes": 7543,
+    "sha256": "268f13947a94dfb0e232a5e3415f5221190dc70c589e4cd9cd0ad68ac21b1221"
+  },
+  {
+    "path": "scripts/world_expansion/environment_controller.gd",
+    "bytes": 6003,
+    "sha256": "cc397f99a1030bbd21ed13c1ae0fd050c92e3c51c47990db76121c903254f3e2"
+  },
+  {
+    "path": "scripts/world_expansion/settlement_view.gd",
+    "bytes": 8712,
+    "sha256": "131c5488f9f164829d4443e8835cdc9c611831eb41c614ada89dc902a2c3ff7c"
+  },
+  {
+    "path": "shaders/rank_stride.gdshader",
+    "bytes": 4730,
+    "sha256": "bd58a3c253783673fc319a818c08e30e23be48de768889d405a8bc5c93e5ffc4"
+  },
+  {
+    "path": "shaders/resident_eye.gdshader",
+    "bytes": 832,
+    "sha256": "2e6a78bc095ca70098e7398ed35a990d046634e2d8391fba80840bf1b443475b"
+  },
+  {
+    "path": "shaders/resident_hair.gdshader",
+    "bytes": 1452,
+    "sha256": "63b52f2562c6f144e24d753fc16ba974dc0b07c187302161843965b14d4e3a47"
+  },
+  {
+    "path": "shaders/resident_hair_cards.gdshader",
+    "bytes": 1641,
+    "sha256": "d7d5b0fb3c24dc85719a903b53a6c6ce76de25c1018a5d9fd64fdc6cdfd1f139"
+  },
+  {
+    "path": "shaders/resident_skin.gdshader",
+    "bytes": 2518,
+    "sha256": "6b88cec65e1bcd5fe5d4f8ec8312f11c5606885e2a38026ffdc91ec01cb6d42d"
+  },
+  {
+    "path": "shaders/world_expansion/vegetation_wind.gdshader",
+    "bytes": 2875,
+    "sha256": "07d25eca0c9ec40e9e5943d7fc591b19496619b1dccdc7c56f1bf15187f3fe71"
+  },
+  {
+    "path": "tests/opening_director_test.gd",
+    "bytes": 14853,
+    "sha256": "db2fd918fef0310f894b7153bddd979918e539c190609e9669281807c22cb101"
+  },
+  {
+    "path": "tests/opening_well_camera_test.gd",
+    "bytes": 6520,
+    "sha256": "f57895ec01cef69bcd2f6ea16091c224134ab6b293b300fabbed9ad95972c4f3"
+  }
+]

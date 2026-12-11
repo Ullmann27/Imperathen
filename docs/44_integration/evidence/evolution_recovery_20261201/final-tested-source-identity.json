@@ -1,0 +1,11 @@
+{
+  "local_tested_commit": "0bdfc1fd04dcec40a96cd0e0f12b425a44c64ac8",
+  "remote_same_tree_commit": "e0d983af42fd11feb3e231ce5e9f274b1fb688d7",
+  "identical_source_tree": "79790f8e2260f7fb9b82138ffa36b63c7ba85d31",
+  "previous_local_commit": "6818a4eb19aa1f2c7027e1d0d7bfaa988ea4b195",
+  "previous_remote_commit": "129d5edd90376f2dd670c49d681b38328a4c733f",
+  "publication": "GitHub authenticated connector; complete Git tree SHA equality verified before each commit/ref update",
+  "candidate_ref": "refs/heads/fix/evolution-completion-20261201",
+  "head_updates": "fast-forward only, expected previous SHA supplied",
+  "note": "Local and connector-created commits have different metadata. Native checks record the actual local commit. The matched Git tree proves the published code, tests and existing documents have identical bytes. Generated original assets are bound separately by the native source fingerprint. No APK has been exported."
+}

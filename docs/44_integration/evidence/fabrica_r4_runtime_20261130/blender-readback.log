@@ -1,0 +1,125 @@
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_foundation_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_working_floor_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_threshold_aprons_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_front_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_front_socle_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_front_frames_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_front_gable_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_door_front_left_leaf_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_door_front_right_leaf_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_back_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_back_socle_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_back_frames_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_rear_gable_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_door_rear_leaf_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_left_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_left_socle_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_left_frames_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_right_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_right_socle_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_right_frames_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_wall_plates_and_ties_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_tiled_roof_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_roof_edges_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_roof_rafters_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_raised_smoke_vent_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_vent_caps_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_roof_boarding_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_vent_boarding_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_hearth_and_hood_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_hearth_charcoal_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_0_base_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_0_top_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_0_leather_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_1_base_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_1_top_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_1_leather_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_stand_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_tuyeres_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_anvil_block_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_anvil_stump_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_quench_trough_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_quench_water_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_coal_fragments_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_ash_fragments_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workbench_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_tool_rack_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_stool_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_grindstone_crank_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_grindstone_frame_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_grindstone_wheel_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workshop_jug_0_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workshop_jug_1_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workshop_jug_2_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workshop_jug_3_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_folded_linen_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_nails_and_fittings_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workpiece_0_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workpiece_1_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_workpiece_2_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_store_shelves_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bar_stock_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_iron_blooms_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_firewood_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_charcoal_bin_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_stored_charcoal_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_spare_leather_apron_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_offcut_tray_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_metal_offcuts_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_cross_peen_hammer_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_wooden_mallet_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_long_tongs_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_long_tongs_left_arm_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_long_tongs_right_arm_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_cold_chisel_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_round_punch_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_iron_file_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_hearth_poker_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_work_knife_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_lamp_bracket_0_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_oil_lamp_0_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_lamp_bracket_1_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_oil_lamp_1_Mesh
+11:52:48 | INFO: glTF import finished in 0.18s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_cold_chisel_body_Mesh
+11:52:48 | INFO: glTF import finished in 0.00s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_cross_peen_hammer_body_Mesh
+11:52:48 | INFO: glTF import finished in 0.00s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_0_base_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_0_top_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_0_leather_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_1_base_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_1_top_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_1_leather_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_stand_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_bellows_tuyeres_Mesh
+11:52:48 | INFO: glTF import finished in 0.01s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_hearth_poker_body_Mesh
+11:52:48 | INFO: glTF import finished in 0.01s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_iron_file_body_Mesh
+11:52:48 | INFO: glTF import finished in 0.01s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_long_tongs_body_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_long_tongs_left_arm_Mesh
+11:52:48 | INFO: Blender create Mesh node fabrica01_long_tongs_right_arm_Mesh
+11:52:48 | INFO: glTF import finished in 0.00s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_round_punch_body_Mesh
+11:52:48 | INFO: glTF import finished in 0.00s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_wooden_mallet_body_Mesh
+11:52:48 | INFO: glTF import finished in 0.00s
+11:52:48 | INFO: Data are loaded, start creating Blender stuff
+11:52:48 | INFO: Blender create Mesh node fabrica01_work_knife_body_Mesh
+11:52:48 | INFO: glTF import finished in 0.01s
+FABRICA_R4_READBACK_PASS {"passed": true, "blender": "4.3.2", "source_blend_geometry_markers_actions_match": true, "all_used_images_packed": true, "main_glb_reimported_meshes": 82, "main_glb_triangles": 67267, "main_bounds_max_error_m": 4.76837158203125e-07, "individual_reimports": [{"file": "fabrica01_cold_chisel.glb", "socket_and_handle_imported": true}, {"file": "fabrica01_cross_peen_hammer.glb", "socket_and_handle_imported": true}, {"file": "fabrica01_double_bellows.glb", "measured_morph_displacement_m": {"fabrica01_bellows_0_leather": 0.25244269426043064, "fabrica01_bellows_1_leather": 0.25244269426043064}, "cycle_error_m": {"fabrica01_bellows_0_leather": 0.0, "fabrica01_bellows_1_leather": 0.0}}, {"file": "fabrica01_hearth_poker.glb", "socket_and_handle_imported": true}, {"file": "fabrica01_iron_file.glb", "socket_and_handle_imported": true}, {"file": "fabrica01_long_tongs.glb", "socket_and_handle_imported": true}, {"file": "fabrica01_round_punch.glb", "socket_and_handle_imported": true}, {"file": "fabrica01_wooden_mallet.glb", "socket_and_handle_imported": true}, {"file": "fabrica01_work_knife.glb", "socket_and_handle_imported": true}], "asset_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31", "blend_sha256": "b1156b1fe17147ba26350ecdffe5086971a3373ee16bf766ebd105aab8bb4590"}
+Blender 4.3.2
+Read blend: "/tmp/imperathen-fabrica-r4-inputs-20261130/fabrica_revision4/valdora_fabrica_01_r4.blend"
+
+Blender quit

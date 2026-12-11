@@ -1,0 +1,10 @@
+{
+  "file": "bake.log.gz",
+  "format": "gzip",
+  "compressed_bytes": 25545,
+  "compressed_sha256": "45f8591c71ccb5ffece8a01a2febd21812e6e17b8ec71d342ecd0cd5632ea3f6",
+  "original_file": "bake.log",
+  "original_bytes": 1251980,
+  "original_sha256": "6353719de965e64462aa4991b22b5d22173c59dd66857be39ab24812a8d4ce05",
+  "lossless_readback_verified": true
+}

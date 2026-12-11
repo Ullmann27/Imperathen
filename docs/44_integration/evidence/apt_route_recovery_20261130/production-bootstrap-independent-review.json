@@ -1,0 +1,37 @@
+{
+  "schema": "imperathen.apt-bootstrap-independent-review/v1",
+  "reviewed_at_utc": "2026-11-30T13:34:07.994065+00:00",
+  "base_product_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "review_kind": "Independent read-only source and diff review; no test re-execution",
+  "files": [
+    {
+      "path": "tools/ci/gitlab_bootstrap.sh",
+      "sha256": "71fce3cf513e6a78d74f492cb37280ee7036f090ddc94e16b57f56fb8eb075b8",
+      "bytes": 3722
+    },
+    {
+      "path": ".gitlab/ci/canonical-source.yml",
+      "sha256": "ac2d4b6b663181d8c8b8eb057ea96a5a0c4acee5335450146eddc2d91f1a42b5",
+      "bytes": 2993
+    }
+  ],
+  "concrete_blockers": [],
+  "findings": [
+    "The fixed URI substitution is limited to the existing official archive/security/Azure hosts and preserves all non-URI source bytes.",
+    "The two expected Noble suite groups, including noble-security, and existing Ubuntu signing-keyring paths are checked before the first index download.",
+    "Original source configuration and pre/post keyring identity are recorded.",
+    "Strict update and pipeline failure propagation remain; transport retries/timeouts do not disable signature, hash or TLS verification.",
+    "The original minimal/full package sets, JDK check, SDK branch and product commands are retained.",
+    "Both release artifact declarations retain the early bootstrap evidence.",
+    "The reduced diagnostic root configuration is absent from this production fix."
+  ],
+  "real_route_evidence": {
+    "job_id": 18489351087,
+    "controller_commit": "54e9cb9bccf54d1b7c6d8a4d9b5d059d5b3bc80d",
+    "receipt_sha256": "aff85e73ce1f9150935235a57c9daec430bfc0a6d46adf141d5052672bb10c8e"
+  },
+  "production_bootstrap_execution": "not_run_by_this_reviewer",
+  "source_files_modified": false,
+  "extra_tests_run": false,
+  "release_approved": false
+}

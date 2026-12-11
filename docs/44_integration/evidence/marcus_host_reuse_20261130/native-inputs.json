@@ -1,0 +1,90 @@
+{
+  "base_commit": "033c143c7049b450bca1e0bc9fd2b57e933f9353",
+  "source_root": "/tmp/imperathen-motion-horse-20261130",
+  "isolated_project": "/home/agent/imperathen-marcus-host-reuse-20261130",
+  "adapter_sha256": "76c1d2ec6c3555962ea0d2b9d5643f6b3c1416647162c105675b7425058d282d",
+  "files": [
+    {
+      "path": "tools/characters/build_marcus.py",
+      "bytes": 15994,
+      "sha256": "776a5a32e7da955d7e9dfb496f28c9c4971eaf9ad4a5698f0e3f9299ba494f30"
+    },
+    {
+      "path": "tools/characters/build_hero.py",
+      "bytes": 66792,
+      "sha256": "5126255423b95a18e80dc9133d260f617b5fc5f7d8707eb42114da298c31f4be"
+    },
+    {
+      "path": "tools/characters/pack_hero_delivery.py",
+      "bytes": 8678,
+      "sha256": "ae68164abd778ea6ac2c04c71f7e58f7944680658cbe155a8df32f304e55120c"
+    },
+    {
+      "path": "tools/characters/ground_death_clip.py",
+      "bytes": 26999,
+      "sha256": "f5182a08c68c4e069cc847a72c3dcaf688d8244bfe5dad03db5e3dd468d4f1e6"
+    },
+    {
+      "path": "tools/characters/validate_hero.py",
+      "bytes": 17943,
+      "sha256": "ead2a0d71800cf3079c90f81550770a6f0adfbea1b74fb83c4e6232198ec3b06"
+    },
+    {
+      "path": "tools/characters/install_marcus_blender.sh",
+      "bytes": 1162,
+      "sha256": "4401ee5d6eefb6e79b612ed3c8f00226b25a370a41c12e371502a8b2923a284a"
+    },
+    {
+      "path": "tools/art/validate_visual_assets.py",
+      "bytes": 38049,
+      "sha256": "4872ed2e564fa804d85399534f9451855a1f324cb3ee69c7940bcc2c82e850c3"
+    },
+    {
+      "path": "art/hero_quality/hero.blend",
+      "bytes": 12346050,
+      "sha256": "28076301cb241d4de450946c08e47c83329a88eae1f50235b9ed4971b9ec4db1",
+      "git_blob": "488d2b72ec717f7f896e9edcf4790785308aab88"
+    }
+  ],
+  "translation": {
+    "original_step_sha256": "67ce3979b98a9b40dbb1cda5c97a3d16b4894241bcaf12ebdc5d18ac0cd68e50",
+    "installer_sha256": "4401ee5d6eefb6e79b612ed3c8f00226b25a370a41c12e371502a8b2923a284a",
+    "toolchain_receipt_sha256": "0710b037f9bdb341eb0a7513eb1703ff39d455ddcf7eaa894e5644f8eea4f4c8",
+    "host_tools": {
+      "blender": {
+        "path": "/usr/bin/blender",
+        "sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+      }
+    },
+    "blender_version": "Blender 4.3.2",
+    "blender_probe": {
+      "gltf_exporter": "EXPORT_SCENE_OT_gltf",
+      "numpy_dot": 14,
+      "numpy_version": "2.2.4",
+      "version": [
+        4,
+        3,
+        2
+      ],
+      "version_string": "4.3.2"
+    },
+    "probe_command": [
+      "/usr/bin/blender",
+      "--background",
+      "--factory-startup",
+      "--disable-autoexec",
+      "--python-exit-code",
+      "1",
+      "--python-expr",
+      "import bpy,numpy,json,io_scene_gltf2; bpy.ops.preferences.addon_enable(module='io_scene_gltf2'); print('IMPERATHEN_MARCUS_BLENDER_PROBE '+json.dumps({'version':list(bpy.app.version),'version_string':bpy.app.version_string,'numpy_version':numpy.__version__,'numpy_dot':int(numpy.dot(numpy.arange(4,dtype=numpy.int32),numpy.arange(4,dtype=numpy.int32))),'gltf_exporter':bpy.ops.export_scene.gltf.get_rna_type().identifier},sort_keys=True))"
+    ],
+    "probe_output_sha256": "ebaa657520df836d5307b5dd667c5da5dbb5dd2ebc627bcfbec8d660f9c49534",
+    "executed_script_sha256": "52b8af887db75d689c1eea4749f03788a1e21e0e599487371135708ca15bfcdb",
+    "translation": "Reused byte-bound Blender 4.3.2 host installation; authored export and validation retained",
+    "official_archive_download_verified": false,
+    "product_gate_removed": false
+  },
+  "toolchain_file_count": 11808,
+  "toolchain_bytes": 1127004180,
+  "scope": "one actual native production step in isolated copied inputs; not a full build"
+}

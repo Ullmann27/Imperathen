@@ -1,0 +1,22 @@
+{
+  "scope": "HEAD only on the exact pinned Sextus archive using the existing unmodified host network configuration; no alternate route",
+  "observed_at_utc": "2026-11-30T10:30:12.789213+00:00",
+  "method": "HEAD",
+  "manifest": "docs/20_meshy_assets/SEXTUS_RUNTIME_CANDIDATE.json",
+  "manifest_sha256": "5d3c5cd3dbd3329457e2ac91e2276b3dd195b2646cf416ea4d9edf754a8681c3",
+  "request_host": "d2ol7oe51mr4n9.cloudfront.net",
+  "request_path": "/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/ae0d8775-458c-4af1-91f9-b86d4cf49dbe.zip",
+  "expected_bytes": 9113619,
+  "expected_sha256": "b34a1fb301fa494fbb0f315ec33787ed2d2b4ac6e56f3041c0665413aab914fe",
+  "downloaded_payload_bytes": 0,
+  "http_status": 200,
+  "reachable": true,
+  "response_headers": {
+    "content-type": "application/octet-stream",
+    "content-length": "9113619",
+    "x-cache": "Hit from cloudfront"
+  },
+  "final_host": "d2ol7oe51mr4n9.cloudfront.net",
+  "final_path": "/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/ae0d8775-458c-4af1-91f9-b86d4cf49dbe.zip",
+  "seconds": 2.948
+}

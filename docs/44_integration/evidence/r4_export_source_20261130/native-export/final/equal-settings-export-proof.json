@@ -1,0 +1,455 @@
+{
+  "schema": "imperathen.r4-actual-export-identity-control/v1",
+  "source_commit": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+  "scope": "Actual Android data-only export; not an APK or game acceptance",
+  "project_settings_identical": true,
+  "export_presets_identical": true,
+  "source_fingerprint_before_import_identical": true,
+  "source_originals_unchanged": true,
+  "old_imports": {
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb": {
+      "source_sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "source_bytes": 597600,
+      "metadata_sha256": "6e3be47503f3f2625af38c805b7e731b407e7a521aab5dacf003002c32ecd4cf",
+      "compiled_path": ".godot/imported/fabrica01_cold_chisel.glb-8618729cb1a4d452b73c6bac63d43d2d.scn",
+      "compiled_sha256": "99395493f703e59f0bd0cc31bfb4685714a655ab4b9c812c1428b5df65dbce11",
+      "compiled_bytes": 4638,
+      "stamp_sha256": "8f53ad5afaa856567478250f2554c35a21e6427fbb2d93557e88263dcb09d76c"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb": {
+      "source_sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8",
+      "source_bytes": 3604628,
+      "metadata_sha256": "8a142de3733bf876c1ff9169153d3fa03a2b473fdeb7c609797bb056ecf0abf3",
+      "compiled_path": ".godot/imported/fabrica01_cross_peen_hammer.glb-4e63a1455e17c25a2d52816a37258b7d.scn",
+      "compiled_sha256": "068b12dade6dd3e1349423f790940e8851a6f91237a48a3c3f9e429ec5260ce2",
+      "compiled_bytes": 6104,
+      "stamp_sha256": "b6c3e584287914c6cb1dc312e0d4278973c37d4df25ff0d829a61ca7b0522b5b"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb": {
+      "source_sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5",
+      "source_bytes": 4957848,
+      "metadata_sha256": "e2d65f8a4a84e5e83194bd76d0b166037de350371e877ade2d8fcf8aa297816c",
+      "compiled_path": ".godot/imported/fabrica01_double_bellows.glb-635b700b968a896e48e711a56a770379.scn",
+      "compiled_sha256": "47610fe1405d374e0188276ad8c431eb73d270609255608deddfb6cf4e07ecf7",
+      "compiled_bytes": 28434,
+      "stamp_sha256": "8852df4749580d1b0db8290b0adb05f6899ff66eddcd1fe3ef688d4cea313a7e"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb": {
+      "source_sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4",
+      "source_bytes": 3604608,
+      "metadata_sha256": "1c1abfbc91b24f828b2b4ae55e781eb91c7ff4728550ecb1ead1498e1dc2358b",
+      "compiled_path": ".godot/imported/fabrica01_hearth_poker.glb-d702f351a1beaaba34cfa33318f62069.scn",
+      "compiled_sha256": "ee76d0b5f4ac2b8a8a89c5aa6fe281f18ca63c6d68e3d949ccf17ba825786d6e",
+      "compiled_bytes": 6074,
+      "stamp_sha256": "125bc11b7228660100050484d93b47fd21cd52eb0dfd69201b6a51735b929680"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb": {
+      "source_sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea",
+      "source_bytes": 3682556,
+      "metadata_sha256": "db256d986c78fbebbdf13c380ea07e2ed9babb728df2360d6072cbcf120b7ac3",
+      "compiled_path": ".godot/imported/fabrica01_iron_file.glb-86a74f1f1b26508cf2b51f886a98be40.scn",
+      "compiled_sha256": "b02d44d372cacbd9d80630de3666747c7f0478f3d8a605b1b92b19f22521b0a2",
+      "compiled_bytes": 23860,
+      "stamp_sha256": "81b51fc92850ac28a290932d278b8799959e291b610a6c4098b8ee0755f9c9dc"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb": {
+      "source_sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "source_bytes": 624240,
+      "metadata_sha256": "ca2794a742956ed5e6e9cea82c3fe67a7cfbdf8ba7c015a68e9df7c07162668d",
+      "compiled_path": ".godot/imported/fabrica01_long_tongs.glb-49f11de5ff93f35be3a2f018d865ca00.scn",
+      "compiled_sha256": "11b332afa09b91f5fa5c6f34eb069ca3095447b5f93d90877c78b13e9e0b42dc",
+      "compiled_bytes": 12608,
+      "stamp_sha256": "c2b2622623eb4885d86308f4f111c42bf83040d4022f5efac93528b105c0f4d0"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb": {
+      "source_sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "source_bytes": 597600,
+      "metadata_sha256": "5a0936acd3da958fab826ca71840d3ee2491b84d9ed86e496d54adc78cba5df0",
+      "compiled_path": ".godot/imported/fabrica01_round_punch.glb-dc38d95170ba17f733b823a005eeaccc.scn",
+      "compiled_sha256": "3c6c473efc345855e69f861ebbc329b08e8eb3d4f3868a3644592cc7e9b57e51",
+      "compiled_bytes": 4644,
+      "stamp_sha256": "2b3cf69532677a36829019baff026f87908ec0bfd961ea74ab7aa7834cd1c2cc"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb": {
+      "source_sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08",
+      "source_bytes": 3013188,
+      "metadata_sha256": "39ae6d6a323191ad3adc90ca8edb4a70e78b05fcb702826ae275cf3f4cf80d60",
+      "compiled_path": ".godot/imported/fabrica01_wooden_mallet.glb-a09ac47f07868e8e0e2eca8bb97b7d27.scn",
+      "compiled_sha256": "fa0bc217e1f8f96309d6945f34ca14dfb77ed0512e9e780d106d415152b7ac86",
+      "compiled_bytes": 4826,
+      "stamp_sha256": "b4cd6e9cddf4a7adaf244a8036f40c25cc6979c58e7e4a55909ba13784c1badb"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb": {
+      "source_sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099",
+      "source_bytes": 3596064,
+      "metadata_sha256": "e5b7cfd770ecb0d32cb8666c855c0c32c3e14f61f3a8beecc4b9ea81be539184",
+      "compiled_path": ".godot/imported/fabrica01_work_knife.glb-5035a5081136e61bbd2435ac97f46a30.scn",
+      "compiled_sha256": "7e63b50c66ea13c72b15445f8e374bc5c7b87fa6efcf140ed2968c667f364fbf",
+      "compiled_bytes": 4210,
+      "stamp_sha256": "50a62624eb4f42fb50aee7e43622f90145e663f13401a0cc5e1a37dafebd370a"
+    },
+    "assets/architecture/workplaces/valdora_fabrica_01.glb": {
+      "source_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+      "source_bytes": 26173932,
+      "metadata_sha256": "e004c26bac682c12b70544fa52ceea3411e4ab6df354b726a775e457ed6431ae",
+      "compiled_path": ".godot/imported/valdora_fabrica_01.glb-b3ad34239b6de5d9b2bb2f675ee99217.scn",
+      "compiled_sha256": "84ba47281502d624b013e5744fc00028f2d5100295806eeee6349ffe9c4861c4",
+      "compiled_bytes": 2238659,
+      "stamp_sha256": "8b75fd978813e5732a9ce4348d62af481e54a68bcf7dc97dc11000631ab5f061"
+    },
+    "assets/architecture/workplaces/valdora_taberna_01.glb": {
+      "source_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "source_bytes": 27904796,
+      "metadata_sha256": "b51092540c33a69e605b0110c562b195a0e81c7b7a4972da0998c1f04addc1a4",
+      "compiled_path": ".godot/imported/valdora_taberna_01.glb-1b57d0ab5eaa285b169bc014f23f66d3.scn",
+      "compiled_sha256": "bd14317b0863061a0a044fea897141d667a800d4124f8c4948fb7627d5ce8e90",
+      "compiled_bytes": 1980725,
+      "stamp_sha256": "f724db4429a25fbd2bdd16beb7e0766a8af26acac2ace9fa981850b49b065e8c"
+    }
+  },
+  "fresh_imports": {
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb": {
+      "source_sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "source_bytes": 597600,
+      "metadata_sha256": "6e3be47503f3f2625af38c805b7e731b407e7a521aab5dacf003002c32ecd4cf",
+      "compiled_path": ".godot/imported/fabrica01_cold_chisel.glb-8618729cb1a4d452b73c6bac63d43d2d.scn",
+      "compiled_sha256": "706110059549f4eab9bafb58d60c7a0337f49c5ee6419a6976caeef03ed19a68",
+      "compiled_bytes": 4638,
+      "stamp_sha256": "3199cd6867c7a41bd5ddc18f4ea1ec9cd12c0113ea6a0a5853f65840a6f9327f"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb": {
+      "source_sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8",
+      "source_bytes": 3604628,
+      "metadata_sha256": "8a142de3733bf876c1ff9169153d3fa03a2b473fdeb7c609797bb056ecf0abf3",
+      "compiled_path": ".godot/imported/fabrica01_cross_peen_hammer.glb-4e63a1455e17c25a2d52816a37258b7d.scn",
+      "compiled_sha256": "2bf413cdd8134714070ca83d4b2eab73b4be29b8f6ae6dc5d2220218a9ea0b1a",
+      "compiled_bytes": 6105,
+      "stamp_sha256": "10a9f2e7c64ef5480880a61049c93bf7808006267087e017de7d3678995b0fc3"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb": {
+      "source_sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5",
+      "source_bytes": 4957848,
+      "metadata_sha256": "e2d65f8a4a84e5e83194bd76d0b166037de350371e877ade2d8fcf8aa297816c",
+      "compiled_path": ".godot/imported/fabrica01_double_bellows.glb-635b700b968a896e48e711a56a770379.scn",
+      "compiled_sha256": "0e6f545e443bf38fc1327cc0dde76cbbc7fcf0f1ff3fd301048abe04de8d0fe3",
+      "compiled_bytes": 28428,
+      "stamp_sha256": "9d04613ed802f09334e2de084ea74e56c2308f90693a931bb2c37d95b339c8cd"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb": {
+      "source_sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4",
+      "source_bytes": 3604608,
+      "metadata_sha256": "1c1abfbc91b24f828b2b4ae55e781eb91c7ff4728550ecb1ead1498e1dc2358b",
+      "compiled_path": ".godot/imported/fabrica01_hearth_poker.glb-d702f351a1beaaba34cfa33318f62069.scn",
+      "compiled_sha256": "54f9b7ed4b1d033dcd8216de240856aded2f917cc6fda8e244cdccaa17e7af8d",
+      "compiled_bytes": 6075,
+      "stamp_sha256": "d77148a76f96d5d66bf736b325733f89ceb26c1119655208c607807a15755f00"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb": {
+      "source_sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea",
+      "source_bytes": 3682556,
+      "metadata_sha256": "db256d986c78fbebbdf13c380ea07e2ed9babb728df2360d6072cbcf120b7ac3",
+      "compiled_path": ".godot/imported/fabrica01_iron_file.glb-86a74f1f1b26508cf2b51f886a98be40.scn",
+      "compiled_sha256": "9830e50a8b4dda29417822432de0d40c48fa4d2ace799210c800270d83e225b2",
+      "compiled_bytes": 23859,
+      "stamp_sha256": "a536428eab27c50cf3e8165f7344fa66155b360c1c37a3ee90cec1ca2319974f"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb": {
+      "source_sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "source_bytes": 624240,
+      "metadata_sha256": "ca2794a742956ed5e6e9cea82c3fe67a7cfbdf8ba7c015a68e9df7c07162668d",
+      "compiled_path": ".godot/imported/fabrica01_long_tongs.glb-49f11de5ff93f35be3a2f018d865ca00.scn",
+      "compiled_sha256": "aa251a93e02c808ff4cf77c172fe2a652be631dff8c43974116ceec35aff3ba2",
+      "compiled_bytes": 12609,
+      "stamp_sha256": "bd52d957bc250bcbe06bd423ec9df8667defe478d2afea1f4d513bfd5ba1ee2a"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb": {
+      "source_sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "source_bytes": 597600,
+      "metadata_sha256": "5a0936acd3da958fab826ca71840d3ee2491b84d9ed86e496d54adc78cba5df0",
+      "compiled_path": ".godot/imported/fabrica01_round_punch.glb-dc38d95170ba17f733b823a005eeaccc.scn",
+      "compiled_sha256": "41b346d94b9355533442220d7b77bbf13cd9e2174fa33368c4f28566fa2aa46c",
+      "compiled_bytes": 4644,
+      "stamp_sha256": "f0f222ea82fd6841299f15f7561927294fccff27553d4b4c466480c8f9280261"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb": {
+      "source_sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08",
+      "source_bytes": 3013188,
+      "metadata_sha256": "39ae6d6a323191ad3adc90ca8edb4a70e78b05fcb702826ae275cf3f4cf80d60",
+      "compiled_path": ".godot/imported/fabrica01_wooden_mallet.glb-a09ac47f07868e8e0e2eca8bb97b7d27.scn",
+      "compiled_sha256": "9203ca20f841fa297642d5b9acdd58b661674c5bdfb397f8930ee47331256107",
+      "compiled_bytes": 4831,
+      "stamp_sha256": "ffae29da26eb57744f9a6e1a8a36b2287e1132b1afb0f15530e4a3b91385050b"
+    },
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb": {
+      "source_sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099",
+      "source_bytes": 3596064,
+      "metadata_sha256": "e5b7cfd770ecb0d32cb8666c855c0c32c3e14f61f3a8beecc4b9ea81be539184",
+      "compiled_path": ".godot/imported/fabrica01_work_knife.glb-5035a5081136e61bbd2435ac97f46a30.scn",
+      "compiled_sha256": "9593f6bbd39d29f65a80e3c5f9b665b4b0398145e2a54309469e4c93064de480",
+      "compiled_bytes": 4208,
+      "stamp_sha256": "a081a5c6905c8ba8d62ccdb1f8724f0ce074552c6653ae526c45223e811e631c"
+    },
+    "assets/architecture/workplaces/valdora_fabrica_01.glb": {
+      "source_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+      "source_bytes": 26173932,
+      "metadata_sha256": "e004c26bac682c12b70544fa52ceea3411e4ab6df354b726a775e457ed6431ae",
+      "compiled_path": ".godot/imported/valdora_fabrica_01.glb-b3ad34239b6de5d9b2bb2f675ee99217.scn",
+      "compiled_sha256": "3997aa8e0fc318c4fcff81634003c690ca425603d245c7ddd7d92f70ae400c9e",
+      "compiled_bytes": 2238657,
+      "stamp_sha256": "9935408efe29e101fac76b39380d6796bcce1db49df859c8bea758596fb39b86"
+    },
+    "assets/architecture/workplaces/valdora_taberna_01.glb": {
+      "source_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "source_bytes": 27904796,
+      "metadata_sha256": "b51092540c33a69e605b0110c562b195a0e81c7b7a4972da0998c1f04addc1a4",
+      "compiled_path": ".godot/imported/valdora_taberna_01.glb-1b57d0ab5eaa285b169bc014f23f66d3.scn",
+      "compiled_sha256": "a17859ca37704d8d079d8bcd419005f03f43e395924b1b870843a0d86b10bd3f",
+      "compiled_bytes": 1980723,
+      "stamp_sha256": "f1e0cec45fe9cb0d76d670c94bc0203d9dfe8abb39e0ec28675040ea7e33048e"
+    }
+  },
+  "compiled_differences": [
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+    "assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+    "assets/architecture/workplaces/valdora_fabrica_01.glb",
+    "assets/architecture/workplaces/valdora_taberna_01.glb"
+  ],
+  "reports": {
+    "builder_original_source_argument": {
+      "checks": [
+        {
+          "id": "fabrica_r4_provenance",
+          "status": "fail",
+          "required": true,
+          "detail": "Fabrica R4 building and all nine reusable originals must match their source-bound inventory.",
+          "evidence": {
+            "resources": [
+              {
+                "source": "assets/architecture/workplaces/valdora_fabrica_01.glb",
+                "entry": "assets/.godot/imported/valdora_fabrica_01.glb-b3ad34239b6de5d9b2bb2f675ee99217.scn",
+                "remap": "assets/assets/architecture/workplaces/valdora_fabrica_01.glb.import",
+                "mode": "remapped",
+                "size_bytes": 2238657,
+                "sha256": "3997aa8e0fc318c4fcff81634003c690ca425603d245c7ddd7d92f70ae400c9e",
+                "remap_sha256": "e85d3d6b70aff62448d4eacb07381a88af7f38bd6870f06663110dc0fc6b6fdd"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+                "entry": "assets/.godot/imported/fabrica01_cold_chisel.glb-8618729cb1a4d452b73c6bac63d43d2d.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4638,
+                "sha256": "706110059549f4eab9bafb58d60c7a0337f49c5ee6419a6976caeef03ed19a68",
+                "remap_sha256": "77d0ddabebdd7a225c08585cb94b33c8ab8949face53b1bc354b5bc41a8a0b13"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+                "entry": "assets/.godot/imported/fabrica01_cross_peen_hammer.glb-4e63a1455e17c25a2d52816a37258b7d.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb.import",
+                "mode": "remapped",
+                "size_bytes": 6105,
+                "sha256": "2bf413cdd8134714070ca83d4b2eab73b4be29b8f6ae6dc5d2220218a9ea0b1a",
+                "remap_sha256": "35f282cb498f3f0eddddcc023284a52e49c5628c72128a66af369d777386b4a5"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+                "entry": "assets/.godot/imported/fabrica01_double_bellows.glb-635b700b968a896e48e711a56a770379.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb.import",
+                "mode": "remapped",
+                "size_bytes": 28428,
+                "sha256": "0e6f545e443bf38fc1327cc0dde76cbbc7fcf0f1ff3fd301048abe04de8d0fe3",
+                "remap_sha256": "4c59aae98d6dc6ad9991c9172bec5bca86141f07ea2973abfcd4cb4a39b99050"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+                "entry": "assets/.godot/imported/fabrica01_hearth_poker.glb-d702f351a1beaaba34cfa33318f62069.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb.import",
+                "mode": "remapped",
+                "size_bytes": 6075,
+                "sha256": "54f9b7ed4b1d033dcd8216de240856aded2f917cc6fda8e244cdccaa17e7af8d",
+                "remap_sha256": "18103086017c065635f4d8f0ffca130330cebb4ed616afbd2a58efd263452bcc"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+                "entry": "assets/.godot/imported/fabrica01_iron_file.glb-86a74f1f1b26508cf2b51f886a98be40.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb.import",
+                "mode": "remapped",
+                "size_bytes": 23859,
+                "sha256": "9830e50a8b4dda29417822432de0d40c48fa4d2ace799210c800270d83e225b2",
+                "remap_sha256": "444230adfe26cae37d594cd5c6a135a1eb88229298211f19103c67464fb1c7fb"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+                "entry": "assets/.godot/imported/fabrica01_long_tongs.glb-49f11de5ff93f35be3a2f018d865ca00.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb.import",
+                "mode": "remapped",
+                "size_bytes": 12609,
+                "sha256": "aa251a93e02c808ff4cf77c172fe2a652be631dff8c43974116ceec35aff3ba2",
+                "remap_sha256": "49a45450fb4f079ae737e9a51a9a77c154624e94837b5a9cda50c89837574c80"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+                "entry": "assets/.godot/imported/fabrica01_round_punch.glb-dc38d95170ba17f733b823a005eeaccc.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4644,
+                "sha256": "41b346d94b9355533442220d7b77bbf13cd9e2174fa33368c4f28566fa2aa46c",
+                "remap_sha256": "7ee4e413a05ebf7ac5cebed79a544eaf3336574f502243ffd012848d06d431b8"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+                "entry": "assets/.godot/imported/fabrica01_wooden_mallet.glb-a09ac47f07868e8e0e2eca8bb97b7d27.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4831,
+                "sha256": "9203ca20f841fa297642d5b9acdd58b661674c5bdfb397f8930ee47331256107",
+                "remap_sha256": "f651fa1ea18b9d406eeb2adc3d3844f37eb6303c0a3a475f9d93eb7abefd8877"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+                "entry": "assets/.godot/imported/fabrica01_work_knife.glb-5035a5081136e61bbd2435ac97f46a30.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4208,
+                "sha256": "9593f6bbd39d29f65a80e3c5f9b665b4b0398145e2a54309469e4c93064de480",
+                "remap_sha256": "c07b16cc2bfe9d190b65179385c6050a625b2e280a214e8d1d3059fcd8f6fdcc"
+              }
+            ],
+            "errors": [
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/valdora_fabrica_01.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+              "Exported Fabrica R4 compiled payload differs from the native source import: assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb"
+            ],
+            "incomplete": [],
+            "hash_scope": "Raw originals are bound to the R4 manifest; compiled exports must match the current native source import and its remap. Not a device or visual acceptance."
+          }
+        }
+      ]
+    },
+    "actual_exporting_copy": {
+      "checks": [
+        {
+          "id": "fabrica_r4_provenance",
+          "status": "pass",
+          "required": true,
+          "detail": "Fabrica R4 building and all nine reusable originals must match their source-bound inventory.",
+          "evidence": {
+            "resources": [
+              {
+                "source": "assets/architecture/workplaces/valdora_fabrica_01.glb",
+                "entry": "assets/.godot/imported/valdora_fabrica_01.glb-b3ad34239b6de5d9b2bb2f675ee99217.scn",
+                "remap": "assets/assets/architecture/workplaces/valdora_fabrica_01.glb.import",
+                "mode": "remapped",
+                "size_bytes": 2238657,
+                "sha256": "3997aa8e0fc318c4fcff81634003c690ca425603d245c7ddd7d92f70ae400c9e",
+                "remap_sha256": "e85d3d6b70aff62448d4eacb07381a88af7f38bd6870f06663110dc0fc6b6fdd"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+                "entry": "assets/.godot/imported/fabrica01_cold_chisel.glb-8618729cb1a4d452b73c6bac63d43d2d.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4638,
+                "sha256": "706110059549f4eab9bafb58d60c7a0337f49c5ee6419a6976caeef03ed19a68",
+                "remap_sha256": "77d0ddabebdd7a225c08585cb94b33c8ab8949face53b1bc354b5bc41a8a0b13"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+                "entry": "assets/.godot/imported/fabrica01_cross_peen_hammer.glb-4e63a1455e17c25a2d52816a37258b7d.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb.import",
+                "mode": "remapped",
+                "size_bytes": 6105,
+                "sha256": "2bf413cdd8134714070ca83d4b2eab73b4be29b8f6ae6dc5d2220218a9ea0b1a",
+                "remap_sha256": "35f282cb498f3f0eddddcc023284a52e49c5628c72128a66af369d777386b4a5"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+                "entry": "assets/.godot/imported/fabrica01_double_bellows.glb-635b700b968a896e48e711a56a770379.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb.import",
+                "mode": "remapped",
+                "size_bytes": 28428,
+                "sha256": "0e6f545e443bf38fc1327cc0dde76cbbc7fcf0f1ff3fd301048abe04de8d0fe3",
+                "remap_sha256": "4c59aae98d6dc6ad9991c9172bec5bca86141f07ea2973abfcd4cb4a39b99050"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+                "entry": "assets/.godot/imported/fabrica01_hearth_poker.glb-d702f351a1beaaba34cfa33318f62069.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb.import",
+                "mode": "remapped",
+                "size_bytes": 6075,
+                "sha256": "54f9b7ed4b1d033dcd8216de240856aded2f917cc6fda8e244cdccaa17e7af8d",
+                "remap_sha256": "18103086017c065635f4d8f0ffca130330cebb4ed616afbd2a58efd263452bcc"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+                "entry": "assets/.godot/imported/fabrica01_iron_file.glb-86a74f1f1b26508cf2b51f886a98be40.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb.import",
+                "mode": "remapped",
+                "size_bytes": 23859,
+                "sha256": "9830e50a8b4dda29417822432de0d40c48fa4d2ace799210c800270d83e225b2",
+                "remap_sha256": "444230adfe26cae37d594cd5c6a135a1eb88229298211f19103c67464fb1c7fb"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+                "entry": "assets/.godot/imported/fabrica01_long_tongs.glb-49f11de5ff93f35be3a2f018d865ca00.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb.import",
+                "mode": "remapped",
+                "size_bytes": 12609,
+                "sha256": "aa251a93e02c808ff4cf77c172fe2a652be631dff8c43974116ceec35aff3ba2",
+                "remap_sha256": "49a45450fb4f079ae737e9a51a9a77c154624e94837b5a9cda50c89837574c80"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+                "entry": "assets/.godot/imported/fabrica01_round_punch.glb-dc38d95170ba17f733b823a005eeaccc.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4644,
+                "sha256": "41b346d94b9355533442220d7b77bbf13cd9e2174fa33368c4f28566fa2aa46c",
+                "remap_sha256": "7ee4e413a05ebf7ac5cebed79a544eaf3336574f502243ffd012848d06d431b8"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+                "entry": "assets/.godot/imported/fabrica01_wooden_mallet.glb-a09ac47f07868e8e0e2eca8bb97b7d27.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4831,
+                "sha256": "9203ca20f841fa297642d5b9acdd58b661674c5bdfb397f8930ee47331256107",
+                "remap_sha256": "f651fa1ea18b9d406eeb2adc3d3844f37eb6303c0a3a475f9d93eb7abefd8877"
+              },
+              {
+                "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+                "entry": "assets/.godot/imported/fabrica01_work_knife.glb-5035a5081136e61bbd2435ac97f46a30.scn",
+                "remap": "assets/assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb.import",
+                "mode": "remapped",
+                "size_bytes": 4208,
+                "sha256": "9593f6bbd39d29f65a80e3c5f9b665b4b0398145e2a54309469e4c93064de480",
+                "remap_sha256": "c07b16cc2bfe9d190b65179385c6050a625b2e280a214e8d1d3059fcd8f6fdcc"
+              }
+            ],
+            "errors": [],
+            "incomplete": [],
+            "hash_scope": "Raw originals are bound to the R4 manifest; compiled exports must match the current native source import and its remap. Not a device or visual acceptance."
+          }
+        }
+      ]
+    }
+  },
+  "archive_sha256": "0c8433b19a3d1315030e01c4b99a3d4c6bc57d79321bdf965505d3c0d4e8077c",
+  "archive_bytes": 65305434,
+  "apk_built": false,
+  "release_approved": false
+}

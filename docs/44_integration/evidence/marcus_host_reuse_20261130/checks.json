@@ -1,0 +1,27 @@
+[
+  {
+    "name": "cloud-tests",
+    "command": [
+      "python",
+      "-B",
+      "-W",
+      "error::ResourceWarning",
+      "tests/cloud_workflow_test.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.793,
+    "log_sha256": "40a3ca5c8aee45f9db767b232c51d18d60c36cc27cecc2e4c7f212de55e16ec0"
+  },
+  {
+    "name": "architecture",
+    "command": [
+      "node",
+      "tools/architecture/build_index.mjs",
+      "--check"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.275,
+    "log_sha256": "b21507c2498c4bed356020b48bdd013c3b76264c3db1d4c2dceb3681e6da6f56"
+  }
+]

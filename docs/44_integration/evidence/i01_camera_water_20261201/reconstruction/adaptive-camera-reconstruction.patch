@@ -1,0 +1,35 @@
+--- camera-composition-before
++++ camera-composition-after
+@@ -1,11 +1,28 @@
+ 	if companion_focus:
+-		# Ordinary dialogue occupies the lower part of the view. Compose the
+-		# live eye line at 14% image height from the verified lens, including
+-		# when a wall shortened the boom; user orbit and zoom stay unchanged.
++		# Start with the live eye line at 16% image height. A shortened boom
++		# enlarges the actual head-to-torso angle; preserve the upper body
++		# above the dialogue instead of keeping that eye line at any cost.
+ 		var eye_ray := collision_anchor - _camera.global_position
+ 		var side := eye_ray.cross(Vector3.UP)
+ 		if side.length_squared() > 0.0001:
+ 			# The projection matrix includes keep_aspect and the current viewport.
+ 			var vertical_scale := absf(_camera.get_camera_projection().y.y)
+-			var tilt := atan(0.72 / maxf(vertical_scale, 0.0001))
++			var tilt := atan(0.68 / maxf(vertical_scale, 0.0001))
++			var speaker := _gaze_dialog_actor as VillagePerson
++			var rig: Skeleton3D = speaker._motion.skeleton
++			if is_instance_valid(rig):
++				var spine := rig.find_bone("Spine")
++				if spine >= 0:
++					# Read the cached production rig's live pose, including its
++					# grounded pelvis and anatomical proportions, without moving it.
++					var torso_ray := rig.to_global(rig.get_bone_global_pose(spine).origin) - _camera.global_position
++					var forward := eye_ray.normalized()
++					var down := forward.cross(side.normalized())
++					var depth := torso_ray.dot(forward)
++					if depth > _camera.near:
++						var torso_angle := atan2(torso_ray.dot(down), depth)
++						var fit := torso_angle + atan(0.20 / maxf(vertical_scale, 0.0001))
++						# Keep the torso near the upper 40%; limit the correction
++						# to a 12% eye line so the head retains top-frame clearance.
++						tilt = clampf(fit, tilt, atan(0.76 / maxf(vertical_scale, 0.0001)))
+ 			target = _camera.global_position + eye_ray.rotated(side.normalized(), -tilt)

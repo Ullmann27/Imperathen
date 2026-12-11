@@ -1,0 +1,102 @@
+{
+	"android_accepted": false,
+	"checks": 568,
+	"engine_version": "4.7.2-stable (official)",
+	"failures": [],
+	"full_world_accepted": false,
+	"metrics": {
+		"collision_triangles": 67267,
+		"maximum_collision_error_m": 1.9073486328125e-06,
+		"profiles": {
+			"balanced": {
+				"grip_y_maximum": [
+					1.1651753187179565,
+					1.1665762662887573
+				],
+				"grip_y_minimum": [
+					0.8738890290260315,
+					0.875355064868927
+				],
+				"maximum_attachment_error_m": 0.0,
+				"maximum_root_drift_m": 0.0,
+				"morph_maximum": [
+					0.9950810670852661,
+					1.0
+				],
+				"morph_minimum": [
+					0.0,
+					0.004918920807540417
+				],
+				"samples": 49
+			},
+			"high": {
+				"grip_y_maximum": [
+					1.1651753187179565,
+					1.1665762662887573
+				],
+				"grip_y_minimum": [
+					0.8738890290260315,
+					0.875355064868927
+				],
+				"maximum_attachment_error_m": 0.0,
+				"maximum_root_drift_m": 0.0,
+				"morph_maximum": [
+					0.9950810670852661,
+					1.0
+				],
+				"morph_minimum": [
+					0.0,
+					0.004918920807540417
+				],
+				"samples": 49
+			},
+			"low": {
+				"grip_y_maximum": [
+					1.1651753187179565,
+					1.1665762662887573
+				],
+				"grip_y_minimum": [
+					0.8738890290260315,
+					0.875355064868927
+				],
+				"maximum_attachment_error_m": 0.0,
+				"maximum_root_drift_m": 0.0,
+				"morph_maximum": [
+					0.9950810670852661,
+					1.0
+				],
+				"morph_minimum": [
+					0.0,
+					0.004918920807540417
+				],
+				"samples": 49
+			},
+			"very_high": {
+				"grip_y_maximum": [
+					1.1651753187179565,
+					1.1665762662887573
+				],
+				"grip_y_minimum": [
+					0.8738890290260315,
+					0.875355064868927
+				],
+				"maximum_attachment_error_m": 0.0,
+				"maximum_root_drift_m": 0.0,
+				"morph_maximum": [
+					0.9950810670852661,
+					1.0
+				],
+				"morph_minimum": [
+					0.0,
+					0.004918920807540417
+				],
+				"samples": 49
+			}
+		}
+	},
+	"passed": true,
+	"release_approved": false,
+	"render_accepted": false,
+	"schema_version": 1,
+	"scope": "fabrica_r4_placed_original_bellows"
+}

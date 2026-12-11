@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "tests/roman_city_layout_test.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "seconds": 4.931
+}

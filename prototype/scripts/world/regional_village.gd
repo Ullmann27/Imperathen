@@ -1,6 +1,8 @@
 extends Node3D
+const PedestrianStep := preload("res://scripts/world/pedestrian_step.gd")
 ## Static settlement dressing never owns the player's building, labour or resource ledger.
 const Art = preload("res://scripts/world/village_art.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const Origins = preload("res://scripts/strategy/origins.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const Dressing = preload("res://scripts/world/village/frontier_dressing.gd")
@@ -73,9 +75,9 @@ func show_origin(id: String) -> void:
 		_static_collision(atrium,"atrium")
 		var well := _add_scene("res://assets/architecture/village_well.glb",Vector3(-7,0,6))
 		water_well = well
-		for i in 10:
-			var a := TAU*i/10.0
-			Art.box_collider(well,Vector3(.55,.80,.22),Vector3(sin(a)*.82,.40,cos(a)*.82)).rotation.y = a
+		var well_motion := preload("res://scripts/world/village/i01_water_motion.gd")
+		well_motion.configure_operating_geometry(well)
+		well_motion.configure_ring_collision(well)
 		frontier_details = Dressing.new()
 		frontier_details.name = "FrontierDetails"
 		add_child(frontier_details)
@@ -97,6 +99,7 @@ func show_origin(id: String) -> void:
 		add_child(authored_workplaces)
 		authored_workplaces.build()
 		authored_workplaces.set_quality(quality)
+		authored_workplaces.set_active(active)
 	else:
 		# A communal timber-lined water point for the regional encounter.
 		var wood := Art.material(Color("#785538"))
@@ -127,12 +130,15 @@ func show_origin(id: String) -> void:
 	worker_figure.position.y = .9
 	worker.add_child(worker_figure)
 	worker_figure.configure("regional_worker", id, 32)
+	CastReport.note_unnamed(worker_figure, "regional_worker", id, id)
 	worker_figure.profile = quality
 	worker_figure.set_process(active)
 
 
 func set_active(enabled: bool) -> void:
 	active = enabled
+	if is_instance_valid(authored_workplaces):
+		authored_workplaces.set_active(enabled)
 	if is_instance_valid(worker_figure):
 		worker_figure.set_process(enabled)
 		if not enabled:
@@ -162,11 +168,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var before := worker.position
 	var step := offset.limit_length(1.05 * minf(delta, .1))
+	step = PedestrianStep.toward(worker, step, worker_figure.speed, delta, 3.0, offset.length())
 	var hit := worker.move_and_collide(step)
 	var travel := worker.position - before
 	worker_figure.drive(Vector2(travel.x, travel.z).length() / delta)
-	if travel.length_squared() > .000001:
-		worker.rotation.y = rotate_toward(worker.rotation.y, atan2(-travel.x, -travel.z), 3.0 * delta)
 	if hit != null:
 		# A player or obstacle blocks the body and the visible stride together.
 		# Retry after a pause instead of walking through it or moving only skin.

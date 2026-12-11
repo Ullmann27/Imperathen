@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-01T04:17:24.231738+00:00",
+  "cwd": "/tmp/imperathen-recovery-20261201",
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-recovery-20261201/prototype",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/youth_combat_entry_test.gd",
+    "--",
+    "--output=/tmp/imperathen-recovery-20261201/docs/44_integration/evidence/youth_combat_pending_20261201/entry-result-attempt1.json"
+  ],
+  "sources_before": [
+    {
+      "path": "prototype/scripts/world/game_world.gd",
+      "bytes": 92501,
+      "sha256": "48f7e84699d0282058a563074ae71e1ff23f18e5b068f570b03213cfb0970884"
+    },
+    {
+      "path": "prototype/scripts/world/city_exploration.gd",
+      "bytes": 59606,
+      "sha256": "556d3d692088189b60760a7aa22cca0cd247e41ea2a5df25153739cfa97cb80a"
+    },
+    {
+      "path": "prototype/scripts/visuals/village_person.gd",
+      "bytes": 66500,
+      "sha256": "547d364a7e826434fa5e3e6a5439c03e7a4d469718dc280c975f21aab41eb094"
+    },
+    {
+      "path": "prototype/scripts/visuals/melee_presenter.gd",
+      "bytes": 7227,
+      "sha256": "bc11056a3c0f102554a034d9b4ee4ccbf1e68e8d1ba096dafcd07cd888ad305c"
+    },
+    {
+      "path": "prototype/scripts/world/city_training.gd",
+      "bytes": 4224,
+      "sha256": "56bfd26b959a78d831e3097050dc4ccf9414b89b752e6e4af07edb3953892caa"
+    },
+    {
+      "path": "prototype/scripts/world/city_riding_trial.gd",
+      "bytes": 2624,
+      "sha256": "49892bcad92b726cf80aa19b8b8d88eb33dbc7259999d5803078d4672e7334a0"
+    },
+    {
+      "path": "prototype/scripts/world/mount_controller.gd",
+      "bytes": 11665,
+      "sha256": "7ca36393570ceb29862568fe1f3aefdebc94b3e57a8c9137f4afd6101cab779d"
+    },
+    {
+      "path": "prototype/scripts/world/mounted_rider_pose.gd",
+      "bytes": 3445,
+      "sha256": "9302d81f5cff889575eb382060fd0f38eee7166ccbd31b3b2d72fe55095ddf0f"
+    },
+    {
+      "path": "prototype/scripts/domain/combat_actions.gd",
+      "bytes": 24725,
+      "sha256": "6d2d426423ad59b8c315b9c28ed7099384a10e60fef8f96e9ba70cf20c64350f"
+    },
+    {
+      "path": "prototype/scripts/domain/world_model.gd",
+      "bytes": 106158,
+      "sha256": "126e743ffd94c4ced10729a0a5fc47534c15742ec3976972d3f51e25deca0de8"
+    },
+    {
+      "path": "prototype/scripts/domain/melee/melee_tracks.gd",
+      "bytes": 5251,
+      "sha256": "cf36ca3f388c794f8ec8e32f1b5afdce61f199e5d68de5fa91405cc7a606123f"
+    },
+    {
+      "path": "prototype/tests/youth_combat_entry_test.gd",
+      "bytes": 19243,
+      "sha256": "cc6179217c306b13ed28790022462a3fdf13481c3e37b51bcd182d4f553d43cb"
+    }
+  ],
+  "visual_quality_approved": false,
+  "android_device_test": false,
+  "returncode": 0,
+  "duration_seconds": 5.779340004000005,
+  "finished_utc": "2026-12-01T04:17:30.011636+00:00",
+  "sources_after": [
+    {
+      "path": "prototype/scripts/world/game_world.gd",
+      "bytes": 92501,
+      "sha256": "48f7e84699d0282058a563074ae71e1ff23f18e5b068f570b03213cfb0970884"
+    },
+    {
+      "path": "prototype/scripts/world/city_exploration.gd",
+      "bytes": 59606,
+      "sha256": "556d3d692088189b60760a7aa22cca0cd247e41ea2a5df25153739cfa97cb80a"
+    },
+    {
+      "path": "prototype/scripts/visuals/village_person.gd",
+      "bytes": 66500,
+      "sha256": "547d364a7e826434fa5e3e6a5439c03e7a4d469718dc280c975f21aab41eb094"
+    },
+    {
+      "path": "prototype/scripts/visuals/melee_presenter.gd",
+      "bytes": 7227,
+      "sha256": "bc11056a3c0f102554a034d9b4ee4ccbf1e68e8d1ba096dafcd07cd888ad305c"
+    },
+    {
+      "path": "prototype/scripts/world/city_training.gd",
+      "bytes": 4224,
+      "sha256": "56bfd26b959a78d831e3097050dc4ccf9414b89b752e6e4af07edb3953892caa"
+    },
+    {
+      "path": "prototype/scripts/world/city_riding_trial.gd",
+      "bytes": 2624,
+      "sha256": "49892bcad92b726cf80aa19b8b8d88eb33dbc7259999d5803078d4672e7334a0"
+    },
+    {
+      "path": "prototype/scripts/world/mount_controller.gd",
+      "bytes": 11665,
+      "sha256": "7ca36393570ceb29862568fe1f3aefdebc94b3e57a8c9137f4afd6101cab779d"
+    },
+    {
+      "path": "prototype/scripts/world/mounted_rider_pose.gd",
+      "bytes": 3445,
+      "sha256": "9302d81f5cff889575eb382060fd0f38eee7166ccbd31b3b2d72fe55095ddf0f"
+    },
+    {
+      "path": "prototype/scripts/domain/combat_actions.gd",
+      "bytes": 24725,
+      "sha256": "6d2d426423ad59b8c315b9c28ed7099384a10e60fef8f96e9ba70cf20c64350f"
+    },
+    {
+      "path": "prototype/scripts/domain/world_model.gd",
+      "bytes": 106158,
+      "sha256": "126e743ffd94c4ced10729a0a5fc47534c15742ec3976972d3f51e25deca0de8"
+    },
+    {
+      "path": "prototype/scripts/domain/melee/melee_tracks.gd",
+      "bytes": 5251,
+      "sha256": "cf36ca3f388c794f8ec8e32f1b5afdce61f199e5d68de5fa91405cc7a606123f"
+    },
+    {
+      "path": "prototype/tests/youth_combat_entry_test.gd",
+      "bytes": 19243,
+      "sha256": "cc6179217c306b13ed28790022462a3fdf13481c3e37b51bcd182d4f553d43cb"
+    }
+  ],
+  "sources_unchanged": true
+}

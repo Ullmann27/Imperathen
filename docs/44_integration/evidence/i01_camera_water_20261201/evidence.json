@@ -1,0 +1,83 @@
+{
+  "schema": "imperathen.camera-water-evidence/v1",
+  "scope": "focused native recovery integration on the frozen pre-impostor resource set",
+  "date": "2026-12-01",
+  "render_accepted": false,
+  "android_accepted": false,
+  "release_approved": false,
+  "input_count": 4503,
+  "input_bytes": 1499088474,
+  "fixed_input_manifest_sha256": "6e735e6c082e88368382b6449840d09829f4ce37e887e13d5a4fb201fb556d2e",
+  "input_storage": "Each .json.gz decompresses byte-for-byte to the JSON named and hashed in its unchanged native receipt. No imported cache or raw model copies are stored here.",
+  "sources": {
+    "scripts/main.gd": {
+      "bytes": 82893,
+      "sha256": "8ce91cd935070a51f002ef335e32480213ce9d82b69e9aeb031aac5290f92bfc"
+    },
+    "scripts/world/village/i01_props.gd": {
+      "bytes": 28066,
+      "sha256": "c63e391a49654319f7b8b7898813c6436df6a59e978a7fc403672d8a3bd11228"
+    },
+    "scripts/world/game_world.gd": {
+      "bytes": 92501,
+      "sha256": "48f7e84699d0282058a563074ae71e1ff23f18e5b068f570b03213cfb0970884"
+    },
+    "tests/companion_dialog_camera_test.gd": {
+      "bytes": 16719,
+      "sha256": "e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60"
+    },
+    "tests/i01_flow_test.gd": {
+      "bytes": 44512,
+      "sha256": "9db4e77ae9a46709068154ebd75333b420e403321742d28aa6f17e2663f3cb43"
+    },
+    "tests/i01_water_interaction_test.gd": {
+      "bytes": 11396,
+      "sha256": "739f146c8e2d1f6b0d27f5ce9c009a9974e0668b4430415601f47885ce615c15"
+    },
+    "tests/i01_playthrough_test.gd": {
+      "bytes": 21147,
+      "sha256": "ec9fdaf080452bd4bc9f38e32f5bf2712821e2d83bc86cbfb08404551491f9be"
+    }
+  },
+  "counterfactual_changed_inputs": [
+    "scripts/main.gd",
+    "scripts/world/village/i01_props.gd"
+  ],
+  "counterfactual_expected_checks": 144,
+  "counterfactual_expected_failures": 9,
+  "counterfactual_restore_verified": true,
+  "final_results": {
+    "i01_flow": {
+      "checks": 277,
+      "failures": 0
+    },
+    "i01_playthrough": {
+      "checks": 55,
+      "failures": 0
+    },
+    "companion_dialog_camera": {
+      "checks": 140,
+      "failures": 0
+    }
+  },
+  "preliminary_results": {
+    "water_physics": {
+      "checks": 41,
+      "failures": 0
+    },
+    "collision": {
+      "checks": 57,
+      "failures": 0
+    },
+    "shoulder": {
+      "checks": 52,
+      "failures": 0
+    }
+  },
+  "limitations": [
+    "Headless evidence measures real physics, source actors, UI geometry and mission flow, not a framebuffer or Android device.",
+    "Parent source candidates are optional; actual versioned civilian Julia/Silvanus bodies are recorded without renaming them.",
+    "The final 42-group production gate will run after the separate canonical vegetation-impostor bake, on its own complete resource fingerprint.",
+    "The unchanged dialogue test uses the real gaze anchor and body+UP*0.95 as a torso reference point, not the extent of all torso skin."
+  ]
+}

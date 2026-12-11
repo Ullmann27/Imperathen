@@ -65,7 +65,7 @@ func advance(city: Node3D, player: CharacterBody3D, data: Dictionary, delta: flo
 			body.collision_layer = 2
 			body.collision_mask = 3
 			body.velocity = Vector3.ZERO
-			walkers[body] = Follow.new()
+			walkers[body] = Follow.new(true)
 		var walker: Follow = walkers[body]
 		var target := player.global_position
 		var gap := Vector2(body.position.x - target.x, body.position.z - target.z).length()

@@ -52,22 +52,22 @@ func _test_choice_reactions() -> void:
 		var data: Dictionary = model.data
 		var before := JSON.stringify(data)
 		var film: Dictionary = I01Film.vid_a(data)
-		var choice_index: int = -1
+		# VID-A v4 (Becher-Einstieg): the film asks Julia's question and hands
+		# over by itself; the boy answers by walking, Julia replies in the room.
+		var has_choice: bool = false
 		var has_reaction: bool = false
-		for index: int in range(film.beats.size()):
-			var beat: Dictionary = film.beats[index]
-			if str(beat.get("id", "")) == "i01_a_choice":
-				choice_index = index
-			if str(beat.get("id", "")) == "i01_a_react":
-				has_reaction = true
-		_check(choice_index == 3, "VID-A pauses at the first choice")
-		_check(not has_reaction, "An unresolved choice does not imply a help reaction")
+		for beat: Dictionary in film.beats:
+			has_choice = has_choice or bool(beat.get("await_choice", false))
+			has_reaction = has_reaction or str(beat.get("line_id", "")).begins_with("I01_A_REACT")
+		_check(not film.beats.is_empty() and bool(film.get("auto_handoff", false)) and str(film.beats.back().get("line_id", "")) == "I01_A_BED", "VID-A ends on Julia's question and hands over by itself")
+		_check(not has_choice, "VID-A has no choice card; the morning choice is made by walking")
+		_check(not has_reaction, "An unresolved choice does not imply a reaction")
 		_check(JSON.stringify(data) == before, "Building VID-A does not mutate saved state")
 		var chosen: Dictionary = I01.apply(data, action)
 		_check(bool(chosen.get("ok", false)), "I-01 choice commits: " + action)
-		var rebuilt: Dictionary = I01Film.vid_a(data)
-		var reaction: Dictionary = rebuilt.beats.back()
-		_check(str(reaction.get("line_id", "")) == str(expected[action]), "VID-A reaction follows the stored choice: " + action)
+		var reply := str(I01.line(str(expected[action])).get("text", ""))
+		_check(not reply.is_empty() and str(chosen.get("message", "")) == reply, "Julia's room reply follows the stored choice: " + action)
+		_check(I01Film.vid_a(data).beats.is_empty(), "After the choice the morning continues in play, not as film: " + action)
 
 
 func _test_duplicate_event_is_atomic() -> void:

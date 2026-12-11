@@ -1,0 +1,67 @@
+{
+  "schema": "imperathen.apt-bootstrap-independent-review/v2",
+  "reviewed_at_utc": "2026-11-30T13:38:53.007503+00:00",
+  "base_product_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "review_kind": "Independent read-only source and diff review; no test re-execution",
+  "files": [
+    {
+      "path": "tools/ci/gitlab_bootstrap.sh",
+      "bytes": 3783,
+      "sha256": "64fe7ba1583281d539bfc936b6e918db0e67c0f98b78b7b8f85e55260de3920e"
+    },
+    {
+      "path": ".gitlab/ci/canonical-source.yml",
+      "bytes": 2993,
+      "sha256": "ac2d4b6b663181d8c8b8eb057ea96a5a0c4acee5335450146eddc2d91f1a42b5"
+    },
+    {
+      "path": "tests/gitlab_bootstrap_test.py",
+      "bytes": 13348,
+      "sha256": "d2ee2e3cc1915293d46bc26a1907739ae01ab49d07eb345cc2c61aa30d98e409"
+    },
+    {
+      "path": "tests/canonical_source_test.py",
+      "bytes": 42767,
+      "sha256": "f44c9f950530707886d450f7e9e7f528808faee1c39ddd80f3e7667deb7739da"
+    }
+  ],
+  "concrete_blockers": [],
+  "findings": [
+    "The fixed URI substitution is limited to the existing official archive/security/Azure hosts and preserves all non-URI source bytes.",
+    "The two expected Noble suite groups, including noble-security, and existing Ubuntu signing-keyring paths are checked before the first index download.",
+    "Original source configuration and pre/post keyring identity are recorded.",
+    "Strict update and pipeline failure propagation remain; transport retries/timeouts do not disable signature, hash or TLS verification.",
+    "The original minimal/full package sets, JDK check, SDK branch and product commands are retained.",
+    "Both release artifact declarations retain the early bootstrap evidence.",
+    "The reduced diagnostic root configuration is absent from this production fix."
+  ],
+  "real_route_evidence": {
+    "job_id": 18489351087,
+    "controller_commit": "54e9cb9bccf54d1b7c6d8a4d9b5d059d5b3bc80d",
+    "receipt_sha256": "aff85e73ce1f9150935235a57c9daec430bfc0a6d46adf141d5052672bb10c8e"
+  },
+  "production_bootstrap_execution": "not_run_by_this_reviewer",
+  "source_files_modified": false,
+  "extra_tests_run": false,
+  "release_approved": false,
+  "previous_review": {
+    "path": "production-bootstrap-independent-review.json",
+    "sha256": "2e3b4a94cb7a6fc19ac090c931f0c4e81e095422a91604c3a61fe585db18a94f",
+    "preserved": true
+  },
+  "final_binding_review": {
+    "bootstrap_comment_only": {
+      "previous_sha256": "71fce3cf513e6a78d74f492cb37280ee7036f090ddc94e16b57f56fb8eb075b8",
+      "final_sha256": "64fe7ba1583281d539bfc936b6e918db0e67c0f98b78b7b8f85e55260de3920e",
+      "verified": "Replacing precisely the revised two-line comment with its former one-line comment reconstructs the previously reviewed file SHA256. No executable byte changed."
+    },
+    "canonical_source_test": {
+      "base_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+      "meaningful_change": "The exact release artifact path expectation adds artifacts/gitlab/ before the preserved release evidence path.",
+      "other_change": "One empty line at the end of the test file was removed.",
+      "exact_diff_verified": true
+    },
+    "gitlab_bootstrap_test": "Final bytes bound; no additional test execution by this reviewer."
+  },
+  "jobs_started": false
+}

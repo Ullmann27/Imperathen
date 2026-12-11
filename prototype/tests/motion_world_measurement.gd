@@ -443,59 +443,7 @@ func _raid(world: Node3D, data: Dictionary) -> Dictionary:
 
 func _cinematic() -> Dictionary:
 	var family := _family()
-	var subject := "family:cinematic_people"
-	var stage := Stage.new()
-	_tree.root.add_child(stage)
-	stage.ensure_built()
-	stage.set_process(false)
-	_manual_people(stage)
-	var speakers: Array[Node3D] = [stage.speaker("caesar"),stage.speaker("labienus")]
-	var sample := _observer()
-	for frame in 180:
-		stage._process(DT)
-		for figure: Node3D in speakers:
-			figure._process(DT)
-			_observe_person(sample,figure.get_parent(),figure)
-	_add(family,subject,"cinematic_body_motion",sample)
-	_add(family,subject,"contact_and_weight",sample)
-	var dialogue := _observer()
-	for frame in 180:
-		for index in speakers.size():
-			var figure: Node3D = speakers[index]
-			if frame < 120 and index == 0:
-				figure.sample_pose("talk",fposmod(float(frame)*DT/1.7,1.0))
-			else:
-				if frame == 120: figure.reset_motion()
-				figure._process(DT)
-			_observe_person(dialogue,figure.get_parent(),figure)
-	_add(family,subject,"dialogue_transition",dialogue)
-	# The actual54-instance stage formation has fixed, non-overlapping roots.
-	# Its mesh/vertex motion is measured separately under distant_ranks.
-	var formation := _observer()
-	var roots: Array[Vector3] = []
-	var tracks: Dictionary = stage._legions.instance_tracks.spear
-	for transform: Transform3D in tracks.ends:
-		roots.append(transform.origin)
-	var mesh: Mesh = Soldier.far_mesh("spear")
-	var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	var old_points := {}
-	for frame in 60:
-		stage._process(DT)
-		for a in roots.size():
-			for vertex_index in vertices.size():
-				if vertices[vertex_index].y > .1: continue
-				var point: Vector3 = tracks.ends[a]*Ranks.deformed_vertex(vertices[vertex_index],tracks.gaits[a],stage._legions._last_fraction)
-				formation.finite = bool(formation.finite) and point.is_finite()
-				var key := Vector2i(a,vertex_index)
-				if old_points.has(key):
-					formation.metrics.max_support_slip_m = maxf(formation.metrics.max_support_slip_m,point.distance_to(old_points[key]))
-				else:
-					old_points[key] = point
-			for b in range(a+1,roots.size()):
-				formation.metrics.max_collision_overlap_m = maxf(formation.metrics.max_collision_overlap_m,maxf(0.0,.56-roots[a].distance_to(roots[b])))
-		formation.count += roots.size()
-	_add(family,subject,"formation",formation)
-	stage.free()
+	family.errors.append("No approved military cast in I-00. Camp, weather and voices are verified separately, not reported as body-motion evidence.")
 	return family
 
 

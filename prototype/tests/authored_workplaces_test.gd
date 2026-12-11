@@ -181,7 +181,7 @@ func _check_geometry(instance: Node3D, item: Dictionary) -> void:
 
 
 func _check_existing_authorities(world: World, model: Model) -> void:
-	_check(world.population.actors.size() == Layout.RESIDENTS.size() and Layout.RESIDENTS.size() == 26, "Existing 26 resident identities are reused without duplicates")
+	_check(world.population.actors.size() == Layout.RESIDENTS.size() and Layout.RESIDENTS.size() == 28, "All 28 ambient resident identities are used without duplicates")
 	_check(world.village_life_world.actors.size() == 15, "Existing story/economic residents remain present")
 	_check(world.regional.house_count == Layout.HOMES.size() and Layout.HOMES.size() == 20, "All existing homes remain in place")
 	for home: Dictionary in Layout.HOMES:

@@ -1,0 +1,36 @@
+{
+  "cwd": "/tmp/imperathen-recovery-20261201",
+  "commands": [
+    {
+      "label": "layout-test",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests/roman_city_layout_test.py",
+        "-v"
+      ]
+    },
+    {
+      "label": "blender",
+      "argv": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "2",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "tools/world/build_roman_test_city.py",
+        "--",
+        "--output",
+        "/home/agent/imperathen-city-original-20261201",
+        "--surface-style",
+        "viva",
+        "--texture-size",
+        "1024"
+      ]
+    }
+  ]
+}

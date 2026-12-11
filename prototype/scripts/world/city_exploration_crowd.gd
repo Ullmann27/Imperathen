@@ -1,16 +1,30 @@
 extends Node3D
 ## Stream authored city occupants from the optional private model pack.
 ## Market sellers represented by the active pedestrian system are not duplicated.
+const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
+const Characters := preload("res://scripts/visuals/meshy_character_registry.gd")
+const CharacterMotion := preload("res://scripts/visuals/character_motion.gd")
+const MeshyRigRepair := preload("res://scripts/visuals/meshy_rig_repair.gd")
 const LAYOUT := "res://assets/world/city_crowd_layout.json"
 const RenderProfile := preload("res://scripts/rendering/render_profile.gd")
 ## Streamed figures at crowd density 1.0 (Hoch). Higher profile densities ask
 ## for more; the authored entries of the layout remain the actual ceiling.
 const REFERENCE_CROWD := 12
 const RANGE := 100.0
+## Casting decision by Heinz, 11.12.2026 ("Erwachsene ohne eigenes Modell nicht
+## pauschal ausblenden"): an unnamed soldier of the authored layout is played by
+## the commissioned Meshy fighter of his role (COMBAT_CAST), as the market watch
+## is since 10.12.2026. The layout's own frontier files stay banned and are
+## never loaded. A civilian place has no admitted body; it stays empty and is
+## reported (adult_cast_report.gd).
+const MILITARY_ROLES := {"frontier_legionary": "legionary", "frontier_officer": "officer"}
 const MERCHANT_IDS := {"foodstall":"CityMerchant01","bakery":"CityMerchant02","clothier":"CityMerchant03","thermopolium":"CityMerchant04"}
 var profile := "balanced"
 var paused := false
 var entries: Array[Dictionary] = []
+## Authored places of the layout without an admitted figure: id -> layout role.
+var uncast: Dictionary = {}
 var active: Dictionary = {}
 var _pending_path := ""
 var _pending_id := -1
@@ -30,7 +44,18 @@ func _ready() -> void:
 		return
 	for item: Variant in data.get("entries",[]):
 		if item is Dictionary and item.get("position") is Array and item.position.size()==3 and item.has("path") and item.has("id"):
-			entries.append(item)
+			if AdultCast.accepts(str(item.id), str(item.path)):
+				entries.append(item)
+				continue
+			var combat := str(MILITARY_ROLES.get(str(item.get("role", "")), ""))
+			if not combat.is_empty() and AdultCast.combat_complete(combat):
+				var cast: Dictionary = (item as Dictionary).duplicate()
+				cast.path = Characters.family_prefix(AdultCast.combat_asset(combat)) + "%d.glb"
+				cast.combat = combat
+				entries.append(cast)
+				continue
+			uncast[str(item.id)] = str(item.get("role", ""))
+			CastReport.note_unnamed(null, "city_crowd", str(item.get("role", "")), str(item.id))
 
 func limit() -> int:
 	return roundi(REFERENCE_CROWD * RenderProfile.density(profile, "crowd"))
@@ -96,6 +121,10 @@ func _spawn(index: int,packed: PackedScene) -> void:
 	add_child(actor)
 	actor.add_child(model)
 	model.rotation.y = PI
+	var combat := str(entries[index].get("combat", ""))
+	if not combat.is_empty():
+		# Meshy's auto-rigger ties some skin to helper bones no clip moves.
+		MeshyRigRepair.repair(model)
 	var bounds := AABB()
 	var found := false
 	for mesh: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
@@ -117,12 +146,29 @@ func _spawn(index: int,packed: PackedScene) -> void:
 		for clip: StringName in animator.get_animation_list():
 			if str(clip)=="idle" or str(clip).ends_with("/idle"):
 				var animation := animator.get_animation(clip)
-				animation.loop_mode = Animation.LOOP_LINEAR
+				if combat.is_empty():
+					animation.loop_mode = Animation.LOOP_LINEAR
+				else:
+					animation = _private_loop(animator, clip)
 				animator.play(clip)
 				animator.seek(fmod(float(index)*0.37,maxf(animation.length,0.01)),true)
 				animator.speed_scale = 0.0 if paused else 1.0
 				break
 	active[index] = actor
+
+## A commissioned fighter's imported clips are shared with the I-00 legion and
+## the watch: loop a private playback copy, as watch_meshy_soldier.gd does.
+func _private_loop(animator: AnimationPlayer, clip: StringName) -> Animation:
+	var text := str(clip)
+	var library_name := StringName(text.get_slice("/", 0) if "/" in text else "")
+	var clip_name := StringName(text.get_slice("/", 1) if "/" in text else text)
+	var library := animator.get_animation_library(library_name).duplicate() as AnimationLibrary
+	var playback := CharacterMotion.playback_animation(library.get_animation(clip_name), Animation.LOOP_LINEAR)
+	library.remove_animation(clip_name)
+	library.add_animation(clip_name, playback)
+	animator.remove_animation_library(library_name)
+	animator.add_animation_library(library_name, library)
+	return animator.get_animation(clip)
 
 func set_paused(value: bool) -> void:
 	paused = value

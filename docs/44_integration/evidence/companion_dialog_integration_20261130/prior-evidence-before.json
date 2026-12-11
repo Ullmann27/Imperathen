@@ -1,0 +1,167 @@
+[
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/README.md",
+    "bytes": 12292,
+    "sha256": "041769a9b2db8084bd7799d7f7bbb17c421fa9f6ff130f24c7338014680f98a0"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/architecture-index.log",
+    "bytes": 755,
+    "sha256": "372a3804b4a87cf27260574668cc41135db632042a1fb56891946afcd40de318"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/baseline.log",
+    "bytes": 5510,
+    "sha256": "5fcbd81a08df944193d8deac88dd5d0f0650faa083030f7f774652740f700fbf"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/camera-collision.log",
+    "bytes": 140,
+    "sha256": "805c39ed3a37044ced34bc7081f9d8ce7c19d315b3b0c9ab6898e7146f5ec265"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/camera-shoulder.log",
+    "bytes": 154,
+    "sha256": "23f60026f3bbb8e3234b099c8f4af214f3d0c19f41ea751d33ae90ac57543460"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/final-inputs.json",
+    "bytes": 332832,
+    "sha256": "66a3eb2fd06f7d74c6c424f6aa021978dfbe2c9e6d89afbca8711fa02dc861a9"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fix.log",
+    "bytes": 1448,
+    "sha256": "9fe825ecf732c2d3f71e09f5006d13acf5256d25c209c56393cf92f133796f7c"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/framebuffer-capability.json",
+    "bytes": 2471,
+    "sha256": "5c1aa49af112143cb5ce6dd22fa552d814389ba16ad91922bb73ac447680b2fa"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/framebuffer-xvfb.log",
+    "bytes": 526,
+    "sha256": "6350772936a0ffc68079a642c1dd8b107938d9a063e423733f17edc48cada2a5"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-additional-snapshot.json",
+    "bytes": 3751,
+    "sha256": "a5d2eab0548cdb31f261cf012b48491ca4a74fcf92ee4d74019c5d7dcebabac5"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-baseline.log",
+    "bytes": 17082,
+    "sha256": "76c39279025c5877a808f75f0543f6ca104156f82dc736150aa5932cc4b44d2c"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-camera-collision.log",
+    "bytes": 140,
+    "sha256": "805c39ed3a37044ced34bc7081f9d8ce7c19d315b3b0c9ab6898e7146f5ec265"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-camera-shoulder.log",
+    "bytes": 154,
+    "sha256": "23f60026f3bbb8e3234b099c8f4af214f3d0c19f41ea751d33ae90ac57543460"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-fix.log",
+    "bytes": 4316,
+    "sha256": "3ecbfdb9b196ce2576c91054fd3f2bffbcf33e788f5d355b34e38a3d57cb9dc4"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-import-additional.log",
+    "bytes": 5466,
+    "sha256": "9c6ebc20be97d0c8fd8f189d6c5bd477f628e40aa8591cbc65017e972daef95d"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-import-attempt1.log",
+    "bytes": 29234,
+    "sha256": "4f9a0c8d728c63488bd7e7963ec9bbe34f7a2a4bb2e0e0dc1486192445d40b02"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-import-control.json",
+    "bytes": 415,
+    "sha256": "20be2b0b4d84e26e3d3fdc4d686428ff76fc9578f500ce7688ed9b56f26db177"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-import.log",
+    "bytes": 36822,
+    "sha256": "1009d2970225ec259c37e3b48a61ecab95a66a7fa95be72c64c33680db0f8d7e"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-native-runs.json",
+    "bytes": 41813,
+    "sha256": "eca0eff8e4cc8b0da2e0d87034bc078b190390ba1df477b45891bb78b5f45a56"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-raw-snapshot.json",
+    "bytes": 74926,
+    "sha256": "b96c4a921d76efcb171a4bb9a72c0f0354aacf9153eea03a54636a9ac942f68d"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-ui-density-probe.log",
+    "bytes": 7424,
+    "sha256": "079da118a3348f13c2b9a5372aa7fe3d817405b4094ec1ac7aff80b1ab5e5029"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-ui-framing-fix.log",
+    "bytes": 4077,
+    "sha256": "a2b0bb78d3bacb653e8357fa162a739bbe9e9ad0c0e53d7f933588366bc9c2dc"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-ui-probe.log",
+    "bytes": 8949,
+    "sha256": "f6f364625cea2337ef3ae4ebb5eacdfa85f962cb7c0dab3712490d6e629c5fa8"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-ui-wall-fix.log",
+    "bytes": 4316,
+    "sha256": "c3fb3fcd21b0f8a027d101b03afa69ac03feccb2301e7dbbce3d35af192d46d0"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/fresh-ui-wall-probe.log",
+    "bytes": 4641,
+    "sha256": "f7723ff78f92f0869c8462a762a818c4dee2666c7aa42edb151fe4eb3e22526f"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/inputs.json",
+    "bytes": 180838,
+    "sha256": "4ee141639fe4fd02b2c3b1b63071a7cd3f05b86ecfe2860203d0c802cafb9169"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/native-runs.json",
+    "bytes": 2711,
+    "sha256": "b06faaf7bb2165d3103462a2300548f9d52c3f35d1bf8e02cf44ba1976850736"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/pipeline-tests.log",
+    "bytes": 7577,
+    "sha256": "6979173b6959fc44a3676feb67a01d6c0032a51bde143d8db2b04b250de6eed7"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/pre-inset-review/fresh-baseline.log",
+    "bytes": 8419,
+    "sha256": "07bcfee456120134827c774941fd7f2eeca04d57699a5a23998ea2cb5a6885a0"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/pre-inset-review/fresh-camera-collision.log",
+    "bytes": 140,
+    "sha256": "805c39ed3a37044ced34bc7081f9d8ce7c19d315b3b0c9ab6898e7146f5ec265"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/pre-inset-review/fresh-camera-shoulder.log",
+    "bytes": 154,
+    "sha256": "23f60026f3bbb8e3234b099c8f4af214f3d0c19f41ea751d33ae90ac57543460"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/pre-inset-review/fresh-fix.log",
+    "bytes": 4316,
+    "sha256": "c3fb3fcd21b0f8a027d101b03afa69ac03feccb2301e7dbbce3d35af192d46d0"
+  },
+  {
+    "path": "/tmp/imperathen-support-20261130/docs/44_integration/evidence/companion_dialog_camera_20261130/pre-inset-review/fresh-native-runs.json",
+    "bytes": 41813,
+    "sha256": "bcf3f1874f8b80805411ce2d18de04d3b60017a20ae57dadddb4fa2e7bba3a3f"
+  }
+]

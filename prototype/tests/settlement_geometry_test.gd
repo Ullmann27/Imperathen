@@ -36,7 +36,7 @@ func _run() -> void:
 	await physics_frame
 	await physics_frame
 	_check(region.house_count == 20,"Twenty authored households exist as actual scene instances")
-	_check(population.actors.size() == 26,"Twenty-six ambient residents have unique bodies")
+	_check(population.actors.size() == 28,"Twenty-eight ambient residents have unique bodies")
 	_check(region.has_node("HouseholdsAndForge/VillageForge/Anvil"),"The smith's anvil is live geometry")
 	_check(region.has_node("baker_home/FamilyHome/DrinkingCup"),"The family home contains a drinking cup")
 	for home: Dictionary in Layout.HOMES:

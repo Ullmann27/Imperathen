@@ -1,0 +1,87 @@
+{
+  "schema": "imperathen.toolchain-provision-status/v1",
+  "observed_utc": "2026-11-30T20:21:19.361676+00:00",
+  "source_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "installer_sha256": "995ed1c29aca65ad055da63908e05c2461b98b07afa8eeab5ff121609123a22e",
+  "toolchain_receipt": "/tmp/imperathen-android-toolchain/toolchain.json",
+  "complete": false,
+  "verified_components": {
+    "templates": {
+      "verified": true,
+      "files": 3,
+      "bytes": 232064071,
+      "receipt_sha256": "49103887d376d70d2adb3bb30af9367e609d4e0d0767ec9c178fe50f0b551c0c"
+    },
+    "engine": {
+      "verified": true,
+      "files": 1,
+      "bytes": 146414384,
+      "receipt_sha256": "f9af15851f023d564d24bba7aa4d5630dc9fc9d156737cc36c8c87a1d963745f"
+    },
+    "jdk": {
+      "verified": true,
+      "files": 454,
+      "bytes": 334282535,
+      "receipt_sha256": "2a4bac6a4608656a60ea9abec6fc08af132e40f22e3c1f4b21462c7bc7fc6615"
+    }
+  },
+  "versions": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+    "javac": "javac 17.0.21.1",
+    "templates": "4.7.2.stable"
+  },
+  "blocked_component": "sdk",
+  "begun_action": "python3 -u -B tools/ci/bootstrap_local_android.py --provider local --tool-root /tmp/imperathen-android-toolchain --download-cache /tmp/imperathen-android-downloads --receipt /tmp/imperathen-android-toolchain/toolchain.json --components templates engine jdk sdk",
+  "last_process_output": "IMPERATHEN_TOOLCHAIN_INSTALL sdk",
+  "tool_error": "write_stdin failed: Unified exec process failed: network approval was cancelled before a decision was returned",
+  "rejection_reason_provided": false,
+  "cancelled_url_known": false,
+  "sdk_requested_sequence": [
+    {
+      "package": "platforms;android-35",
+      "revision": "2",
+      "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+      "bytes": 64273788,
+      "sha256": "0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0"
+    },
+    {
+      "package": "build-tools;35.0.1",
+      "revision": "35.0.1",
+      "url": "https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip",
+      "bytes": 61959297,
+      "sha256": "5993499f3229a021b89f87088c57242aeefaa62316bf3d69da7de40bfd5350f1"
+    },
+    {
+      "package": "platform-tools",
+      "revision": "37.0.3",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip",
+      "bytes": 9571024,
+      "sha256": "214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1"
+    },
+    {
+      "package": "cmdline-tools;23.0",
+      "revision": "23.0",
+      "url": "https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip",
+      "bytes": 181052239,
+      "sha256": "0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8"
+    }
+  ],
+  "sdk_archive_download_bytes_still_needed": 316856348,
+  "sdk_installed": false,
+  "download_cache_files": [],
+  "network_retried_after_cancel": false,
+  "apk_built": false,
+  "signing_key_created": false,
+  "free_bytes": {
+    "/tmp": 946409472,
+    "/home/agent": 4702502912,
+    "/workspace": 78745600
+  },
+  "ram": {
+    "MemTotal_bytes": 10451427328,
+    "MemAvailable_bytes": 4401180672,
+    "Shmem_bytes": 4807421952
+  },
+  "capacity_note": "/tmp and /home/agent are tmpfs and share physical RAM. Separate filesystem free capacity is not additive usable RAM."
+}

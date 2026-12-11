@@ -1,0 +1,509 @@
+{
+  "originals": {
+    "files": [
+      {
+        "path": "prototype/assets/architecture/workplaces/valdora_taberna_01.glb",
+        "bytes": 27904796,
+        "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01.glb",
+        "bytes": 26173932,
+        "sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+        "bytes": 597600,
+        "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+        "bytes": 3604628,
+        "sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+        "bytes": 4957848,
+        "sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+        "bytes": 3604608,
+        "sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+        "bytes": 3682556,
+        "sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+        "bytes": 624240,
+        "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+        "bytes": 597600,
+        "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+        "bytes": 3013188,
+        "sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08"
+      },
+      {
+        "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+        "bytes": 3596064,
+        "sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099"
+      }
+    ],
+    "release_approved": false
+  },
+  "bake_manifest_sha256": "d13c4cf49ddc86c62681a3476efd092c37df2caa276f86406891e48a8aa0ba16",
+  "sites": [
+    {
+      "collision_mode": "all_transformed_source_triangles",
+      "collision_sha256": "c850b95ed6dc305f1d5d53ab7b6162cca5e90bb44e57a2de380fedbff9840f10",
+      "collision_triangles": 75818,
+      "id": "valdora_taberna_01",
+      "layout_reference": "tools/art/valdora_taberna01/traversal_layout.json (complete table groups only)",
+      "layout_transforms": [
+        {
+          "baked_position": [
+            1.9700000286102295,
+            0.06849999725818634,
+            0.5600000023841858
+          ],
+          "node": "TAB_Table_02",
+          "source_position": [
+            2.7699999809265137,
+            0.06849999725818634,
+            0.5600000023841858
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            1.9700000286102295,
+            0.671500027179718,
+            0.5600000023841858
+          ],
+          "node": "TAB_Table_02_carving",
+          "source_position": [
+            2.7699999809265137,
+            0.671500027179718,
+            0.5600000023841858
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            1.996500015258789,
+            0.8525000214576721,
+            0.5559999942779541
+          ],
+          "node": "TAB_Table_02_dishes",
+          "source_position": [
+            2.7964999675750732,
+            0.8525000214576721,
+            0.5559999942779541
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            1.630000114440918,
+            0.8525000214576721,
+            0.7099999785423279
+          ],
+          "node": "TAB_Table_02_food",
+          "source_position": [
+            2.430000066757202,
+            0.8525000214576721,
+            0.7099999785423279
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            2.191911458969116,
+            0.8525000214576721,
+            0.3799999952316284
+          ],
+          "node": "TAB_Table_02_jug",
+          "source_position": [
+            2.9919114112854004,
+            0.8525000214576721,
+            0.3799999952316284
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            2.180000066757202,
+            1.0365699529647827,
+            0.3799999952316284
+          ],
+          "node": "TAB_Table_02_jug_painted_band",
+          "source_position": [
+            2.9800000190734863,
+            1.0365699529647827,
+            0.3799999952316284
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            1.6403656005859375,
+            0.8705000281333923,
+            0.47460120916366577
+          ],
+          "node": "TAB_Table_02_olives",
+          "source_position": [
+            2.4403655529022217,
+            0.8705000281333923,
+            0.47460120916366577
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            1.9700000286102295,
+            0.06849999725818634,
+            -0.25999999046325684
+          ],
+          "node": "TAB_Bench_02_1",
+          "source_position": [
+            2.7699999809265137,
+            0.06849999725818634,
+            -0.25999999046325684
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            1.9700000286102295,
+            0.06849999725818634,
+            1.3799999952316284
+          ],
+          "node": "TAB_Bench_02_-1",
+          "source_position": [
+            2.7699999809265137,
+            0.06849999725818634,
+            1.3799999952316284
+          ],
+          "translation": [
+            -0.800000011920929,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            3.4200000762939453,
+            0.06849999725818634,
+            1.850000023841858
+          ],
+          "node": "TAB_Table_01",
+          "source_position": [
+            2.7699999809265137,
+            0.06849999725818634,
+            2.700000047683716
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.4200000762939453,
+            0.671500027179718,
+            1.850000023841858
+          ],
+          "node": "TAB_Table_01_carving",
+          "source_position": [
+            2.7699999809265137,
+            0.671500027179718,
+            2.700000047683716
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.446499824523926,
+            0.8525000214576721,
+            1.846000075340271
+          ],
+          "node": "TAB_Table_01_dishes",
+          "source_position": [
+            2.7964999675750732,
+            0.8525000214576721,
+            2.696000099182129
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.0799999237060547,
+            0.8525000214576721,
+            1.9999998807907104
+          ],
+          "node": "TAB_Table_01_food",
+          "source_position": [
+            2.430000066757202,
+            0.8525000214576721,
+            2.8499999046325684
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.641911506652832,
+            0.8525000214576721,
+            1.6699999570846558
+          ],
+          "node": "TAB_Table_01_jug",
+          "source_position": [
+            2.9919114112854004,
+            0.8525000214576721,
+            2.5199999809265137
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.630000114440918,
+            1.0365699529647827,
+            1.6699999570846558
+          ],
+          "node": "TAB_Table_01_jug_painted_band",
+          "source_position": [
+            2.9800000190734863,
+            1.0365699529647827,
+            2.5199999809265137
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.090365409851074,
+            0.8705000281333923,
+            1.7646011114120483
+          ],
+          "node": "TAB_Table_01_olives",
+          "source_position": [
+            2.4403655529022217,
+            0.8705000281333923,
+            2.6146011352539062
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.4200000762939453,
+            0.06849999725818634,
+            1.029999852180481
+          ],
+          "node": "TAB_Bench_01_1",
+          "source_position": [
+            2.7699999809265137,
+            0.06849999725818634,
+            1.8799998760223389
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            3.4200000762939453,
+            0.06849999725818634,
+            2.6700000762939453
+          ],
+          "node": "TAB_Bench_01_-1",
+          "source_position": [
+            2.7699999809265137,
+            0.06849999725818634,
+            3.5199999809265137
+          ],
+          "translation": [
+            0.6499999761581421,
+            0.0,
+            -0.8500000238418579
+          ]
+        },
+        {
+          "baked_position": [
+            -2.200000047683716,
+            0.8525000214576721,
+            -2.2899999618530273
+          ],
+          "node": "TAB_Bread_dough",
+          "source_position": [
+            -2.299999952316284,
+            0.8525000214576721,
+            -2.2899999618530273
+          ],
+          "translation": [
+            0.10000000149011612,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            -2.3866724967956543,
+            0.8525000214576721,
+            -2.577169895172119
+          ],
+          "node": "TAB_Kitchen_pottery",
+          "source_position": [
+            -2.4866724014282227,
+            0.8525000214576721,
+            -2.577169895172119
+          ],
+          "translation": [
+            0.10000000149011612,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            -2.140000104904175,
+            1.0249199867248535,
+            -2.6500000953674316
+          ],
+          "node": "TAB_Kitchen_pottery_painted_band",
+          "source_position": [
+            -2.240000009536743,
+            1.0249199867248535,
+            -2.6500000953674316
+          ],
+          "translation": [
+            0.10000000149011612,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            -2.380000114440918,
+            0.06849999725818634,
+            -2.5199999809265137
+          ],
+          "node": "TAB_Preparation_table",
+          "source_position": [
+            -2.4800000190734863,
+            0.06849999725818634,
+            -2.5199999809265137
+          ],
+          "translation": [
+            0.10000000149011612,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "baked_position": [
+            -2.380000114440918,
+            0.671500027179718,
+            -2.5199999809265137
+          ],
+          "node": "TAB_Preparation_table_carving",
+          "source_position": [
+            -2.4800000190734863,
+            0.671500027179718,
+            -2.5199999809265137
+          ],
+          "translation": [
+            0.10000000149011612,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "meshes": 116,
+      "scene_sha256": "14a4d8ea19eff6f6fe328e9e7e633b2e4f9afcceca28cb458189f509720929f2",
+      "source": "res://assets/architecture/workplaces/valdora_taberna_01.glb",
+      "source_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "static_bodies": 1,
+      "triangles": 75818
+    },
+    {
+      "collision_mode": "all_transformed_source_triangles",
+      "collision_sha256": "4bd744cbd1c03a16119bfc740c1f1e9dd13e1660269da44731467f39287c55ae",
+      "collision_triangles": 67267,
+      "id": "valdora_fabrica_01",
+      "layout_reference": "unaltered source placement",
+      "layout_transforms": [],
+      "meshes": 82,
+      "scene_sha256": "535f91930bb5891a7678c03565f3aba55b95dc3da977b4db02dcaf1a8f58c0ec",
+      "source": "res://assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "source_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+      "static_bodies": 1,
+      "triangles": 67267
+    }
+  ],
+  "release_approved": false
+}

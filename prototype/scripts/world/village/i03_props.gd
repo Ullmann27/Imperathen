@@ -4,6 +4,8 @@ extends Node3D
 ## the water jug of the alternative service. Presentation only – everything
 ## is derived from the saved I-03 state and never changes it.
 
+signal transfer_contact(world_id: String)
+
 const I03 = preload("res://scripts/story/i03_shortcut.gd")
 const Art = preload("res://scripts/world/village_art.gd")
 ## Free front strip of the existing table (its own goods stand further back).
@@ -16,6 +18,7 @@ const TALLY := Vector3(-0.24, 0.011, 0.47)
 const JUG_GRIP := Vector3(0.168, 0.28, 0.0)
 const PALM_OFFSET := Vector3(0.0, 0.0, 0.035)
 
+var order := preload("res://scripts/world/village/i03_family_order.gd").new()
 var _built := false
 var _coins: Node3D
 var _pot: MeshInstance3D
@@ -27,6 +30,10 @@ var _skeleton: Skeleton3D
 var _left_bone := -1
 var _figure_body: Node3D
 var _carrying := false
+var _received := false
+var _delivered := false
+var _world_id := ""
+var handoff := preload("res://scripts/world/village/market_jug_handoff.gd").new()
 var _stall: Node3D
 # One visual representation per location: carried by the actual Marcus
 # before the market stance, then on Cassia's existing table.
@@ -37,6 +44,7 @@ var _lane_pot: MeshInstance3D
 
 func _init() -> void:
 	name = "I03MarketProps"
+	add_child(order)
 	process_priority = 10
 	# The carrier root also moves in the physics phase, before idle animation.
 	# Reconcile the world-space prop after the default-priority player motion.
@@ -56,6 +64,12 @@ func anchor(key: String) -> Vector3:
 		"i03_pot": return I03.STALL_TABLE + POT + Vector3(0.0, 0.12, 0.0)
 		"i03_lane": return Vector3(I03.POINTS.lane.x, 0.0, I03.POINTS.lane.y)
 	return Vector3.INF
+
+
+## Middle of a child's palm from the wrist joint: along the fingers, and off
+## the joint line to the skin of the palm (metres).
+const FINGER_PALM := Vector2(0.050, 0.014)
+var _lane_holder: Node3D
 
 
 func _box(parent: Node3D, label: String, size: Vector3, at: Vector3, material: Material, turn := Vector3.ZERO) -> MeshInstance3D:
@@ -157,12 +171,21 @@ func _make_jug() -> Node3D:
 
 
 ## Called from GameWorld.sync_state with the authoritative state.
-func sync_state(state: Dictionary, figure: Node3D) -> void:
+func sync_state(state: Dictionary, figure: Node3D, cassia: Node3D = null) -> void:
+	order.sync_state(state, figure)
+	var session := str(state.get("world_id", ""))
+	if session != _world_id:
+		handoff.clear()
+	_world_id = session
+	handoff.bind(figure, cassia)
 	var enabled: bool = state.get("village", {}).has("childhood")
 	visible = enabled
 	_carrier = figure
 	if not enabled:
 		_carrying = false
+		_received = false
+		_delivered = false
+		handoff.clear()
 		_lane_carrying = false
 		_hide_lane_props()
 		set_process(false)
@@ -184,15 +207,29 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	_salt.scale = Vector3.ONE * (0.92 if salt == "small" else 1.0)
 	_notch.visible = salt == "debt" and open
 	_carrying = state.village.childhood.get("carried", []).has("stall_water")
+	_delivered = s.get("i03_events", []).has("I-03.service.done") and not _carrying
+	_received = open and _delivered and handoff.receiver_available()
+	if _carrying and handoff.phase in ["received", "hold"]:
+		handoff.clear()
+	if _received:
+		handoff.received(_jug)
+	elif not _carrying:
+		handoff.clear()
 	_lane_carrying = I03.errand_open(state) and stance.is_empty()
 	# When the stance is committed, the same objects belong to the stall.
 	# Nothing is awarded to either player or NPC by this visual transition.
-	set_process(_carrying or _lane_carrying)
+	set_process(_carrying or _lane_carrying or _received)
 	set_physics_process(_carrying or _lane_carrying)
 	_sync_lane_props()
 	if _carrying:
 		_ensure_hand()
 		_place_in_hand()
+	elif _received:
+		if handoff.phase == "hold":
+			handoff.sample(0.0, _jug)
+		_jug.show()
+	elif _delivered:
+		_place_on_stall()
 	else:
 		_jug.hide()
 
@@ -213,8 +250,36 @@ func jug_in_hand() -> bool:
 	return _built and _carrying and is_instance_valid(_jug) and _jug.visible
 
 
-func _process(_delta: float) -> void:
+func begin_handoff() -> bool:
+	return _carrying and handoff.start()
+
+
+func cancel_handoff() -> void:
+	handoff.clear()
+	if _received and handoff.receiver_available():
+		handoff.received(_jug)
+	elif _delivered:
+		_place_on_stall()
+	elif _carrying:
+		_sync_held_jug()
+
+
+func _place_on_stall() -> void:
+	# Ownership persists when Cassia leaves or the family finishes its market errand.
+	_jug.transform = Transform3D(Basis.IDENTITY, I03.STALL_TABLE + Vector3(0.80, 0.0, 0.38))
+	_jug.show()
+
+
+func _process(delta: float) -> void:
 	_sync_held_jug()
+	if not handoff.phase.is_empty():
+		var outcome := handoff.sample(delta, _jug)
+		if outcome == "contact":
+			transfer_contact.emit(_world_id)
+			if handoff.phase == "contact":
+				cancel_handoff()
+		elif outcome == "cancel":
+			cancel_handoff()
 
 
 func _physics_process(_delta: float) -> void:
@@ -229,6 +294,9 @@ func _sync_held_jug() -> void:
 
 
 func _hide_lane_props() -> void:
+	if is_instance_valid(_lane_holder) and "presenting_hands" in _lane_holder:
+		_lane_holder.set("presenting_hands", 0.0)
+	_lane_holder = null
 	if is_instance_valid(_lane_coins):
 		_lane_coins.hide()
 	if is_instance_valid(_lane_pot):
@@ -262,6 +330,31 @@ func _sync_lane_props() -> void:
 	var left: int = rig.find_bone("Hand_L")
 	if right < 0 or left < 0:
 		_hide_lane_props()
+		return
+	# A friend with real fingers shows the coins on his open right hand and
+	# bears the pot on his left; both lie on the measured palm of the live pose.
+	var right_hand: Dictionary = marcus.call("finger_hand", "R") if marcus.has_method("finger_hand") else {}
+	var left_hand: Dictionary = marcus.call("finger_hand", "L") if marcus.has_method("finger_hand") else {}
+	if not right_hand.is_empty() and not left_hand.is_empty():
+		_lane_holder = marcus
+		if marcus.has_method("present_hands"):
+			marcus.call("present_hands", 1.0)
+		else:
+			marcus.set("presenting_hands", 1.0)
+		right_hand = marcus.call("finger_hand", "R")
+		left_hand = marcus.call("finger_hand", "L")
+		var to_world: Transform3D = rig.global_transform
+		var up_r: Vector3 = (to_world.basis * (right_hand.palm as Vector3)).normalized()
+		var along_r: Vector3 = (to_world.basis * (right_hand.fingers as Vector3)).normalized()
+		var across_r: Vector3 = up_r.cross(along_r).normalized()
+		var palm_r: Vector3 = to_world * (right_hand.wrist as Vector3) + along_r * FINGER_PALM.x + up_r * FINGER_PALM.y
+		_lane_coins.global_transform = Transform3D(Basis(across_r, up_r, along_r), palm_r)
+		var up_l: Vector3 = (to_world.basis * (left_hand.palm as Vector3)).normalized()
+		var along_l: Vector3 = (to_world.basis * (left_hand.fingers as Vector3)).normalized()
+		var palm_l: Vector3 = to_world * (left_hand.wrist as Vector3) + along_l * FINGER_PALM.x + up_l * FINGER_PALM.y
+		_lane_pot.global_transform = Transform3D(Basis.IDENTITY, palm_l)
+		_lane_coins.show()
+		_lane_pot.show()
 		return
 	# The existing authored bones point from wrist towards the fingers.
 	# Map the authored rest-space palm direction into the sampled hand pose;
@@ -297,7 +390,9 @@ func _sync_lane_props() -> void:
 
 func _place_in_hand() -> void:
 	# The actual jug remains owned by the market props, not a disposable LOD.
-	if not _carrying or not is_instance_valid(_skeleton) or _left_bone < 0:
+	if not _carrying or handoff.phase not in ["", "approach"]:
+		return
+	if not is_instance_valid(_skeleton) or _left_bone < 0:
 		_jug.hide()
 		return
 	# Carry the pitcher upright with the actual handle at the palm, rather

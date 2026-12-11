@@ -37,6 +37,11 @@ func _run() -> void:
 	world.set_quality("low")
 	var terrain: Node3D = world.regional_terrain
 	var body: CharacterBody3D = world.get_node("Player")
+	if "--kalkhof" in OS.get_cmdline_user_args():
+		await _kalkhof_return(world, model, body)
+		world.free()
+		quit(0 if failures.is_empty() else 1)
+		return
 	var first: Vector2 = Footpath.WAYPOINTS[0]
 	var goal: Vector2 = Footpath.WAYPOINTS[-1]
 	var stone_quarry := {}
@@ -167,6 +172,54 @@ func _test_landmark(world: Node3D, terrain: Node3D, arrival: Vector3) -> void:
 	_check(space.intersect_ray(rock).get("collider") == body, "The excavation wall physically stops the approach.")
 	print("REGIONAL_QUARRY ", JSON.stringify({"origin": [site.global_position.x, site.global_position.y, site.global_position.z],
 		"yaw_degrees": rad_to_deg(site.rotation.y), "visible_meshes": visible_meshes.size()}))
+
+## Production controller and collisions, not a bypass of the menu cast gate.
+func _kalkhof_return(world: World, model: Model, body: CharacterBody3D) -> void:
+	var gate := Footpath.WAYPOINTS[0]
+	body.position = Vector3(gate.x,1.1,gate.y)
+	world._camera_yaw = 0
+	for frame in 50:
+		await physics_frame
+		world.regional_terrain.follow(body.position,"low")
+		world._move_player(DELTA)
+	var travelled := 0.0
+	var lost := 0
+	var entered := false
+	for id: String in ["kalkhof","home_village"]:
+		var target := Footpath.destination(id) if id=="kalkhof" else gate
+		var path := Footpath.route_between(_flat(body.position),target)
+		_check(path.has(Footpath.KALKHOF[1]) and path.has(Footpath.KALKHOF[2]),"Both directions follow the real doorway")
+		for p: Vector2 in path:
+			# The nearest point is horizontal; the controller walks on the slope.
+			var budget := ceili((_flat(body.position).distance_to(p)*1.25+3)/(World.WALK_SPEED*DELTA))
+			while _flat(body.position).distance_to(p)>.10 and budget>0:
+				budget -= 1
+				await physics_frame
+				var before := _flat(body.position)
+				world.regional_terrain.follow(body.position,"low",body.velocity)
+				world.regional_settlements.follow(body.position,float(model.data.calendar.clock.second)/3600)
+				world.set_touch_move(before.direction_to(p))
+				world._move_player(DELTA)
+				travelled += before.distance_to(_flat(body.position))
+				lost += int(not body.is_on_floor())
+			if _flat(body.position).distance_to(p)>.10:
+				var walls := []
+				for i in body.get_slide_collision_count():
+					walls.append(body.get_slide_collision(i).get_collider().get_path())
+				_check(false,"Blocked at %s heading for %s; contacts %s" % [body.position,p,walls])
+				return
+		if id=="kalkhof":
+			var wait_seconds := world.kalkhof_wait_seconds()
+			entered = wait_seconds>0
+			_check(entered and world.select_route("kalkhof"),"Original bench inside the campaign inn")
+			if entered:
+				_check(model.wait_at_kalkhof(wait_seconds).ok,"Rast books campaign time")
+				world.regional_settlements.follow(body.position,float(model.data.calendar.clock.second)/3600)
+				var inn := world.regional_settlements.kalkhof
+				_check(model.data.calendar.clock.second==64800 and inn.get_node("Sackware").global_position.distance_to(inn.speicher.global_position)<2.5,"Saved evening and grain inside the real store")
+	_check(world.regional_settlements.kalkhof==null and world.kalkhof_wait_seconds()==0,"No remote rest or retained Kalkhof collision at the gate")
+	_check(lost==0 and entered and _flat(body.position).distance_to(gate)<=.10,"Grounded return to the east gate")
+	print("KALKHOF_PRODUCTION_PHYSICS ",JSON.stringify({"distance_m":travelled,"ungrounded_frames":lost,"gate_error_m":_flat(body.position).distance_to(gate),"failures":failures}))
 
 
 func _stop_scene_updates(node: Node) -> void:

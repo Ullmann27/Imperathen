@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-recovery-20261201/prototype",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/companion_dialog_camera_test.gd"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 5.235,
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "log_bytes": 4310,
+  "log_sha256": "d0c1f6089eb348c0bfd7abf6a5e77916009285f9b4dbe3ba77f9ff1c12ff1c41",
+  "inputs_file": "companion_dialog_camera-inputs.json",
+  "inputs_sha256": "6e735e6c082e88368382b6449840d09829f4ce37e887e13d5a4fb201fb556d2e",
+  "input_count": 4503,
+  "changed_during_run": [],
+  "engine_errors": [],
+  "isolated_settings": {
+    "IMPERATHEN_ISOLATED_TEST": "1",
+    "XDG_CONFIG_HOME": "/tmp/imperathen-water-transaction-20261201/final/companion_dialog_camera/config",
+    "XDG_DATA_HOME": "/tmp/imperathen-water-transaction-20261201/final/companion_dialog_camera/data",
+    "XDG_CACHE_HOME": "/tmp/imperathen-water-transaction-20261201/final/companion_dialog_camera/cache"
+  }
+}

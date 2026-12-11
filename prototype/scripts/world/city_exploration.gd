@@ -2,6 +2,7 @@ extends Node3D
 ## The menu tour owns its sandbox. Campaign visits borrow the running WorldModel.
 signal leave_requested
 signal story_requested
+signal landscape_requested
 const Person := preload("res://scripts/visuals/village_person.gd")
 const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
 const State := preload("res://scripts/world/city_exploration_state.gd")
@@ -32,7 +33,9 @@ const Calendar := preload("res://scripts/domain/world_calendar.gd")
 const EraRegistry := preload("res://scripts/domain/era_registry.gd")
 const RomanQuarter := preload("res://scripts/world/roman_quarter.gd")
 const RidingTrial := preload("res://scripts/world/city_riding_trial.gd")
+const ArenaRehearsal := preload("res://scripts/monuments/arena_rehearsal.gd")
 const FlavianAmphitheatre := preload("res://scripts/monuments/colosseum.gd")
+const Outskirts := preload("res://scripts/world/land/imperial_outskirts.gd")
 const CITY_PATH := "res://assets/world/roman_city_test.glb"
 const CITY_COLLISION := "res://assets/world/roman_city_collision.glb"
 const TEMPLE_PATH := "res://assets/world/roman_meshy_temple_%d.glb"
@@ -53,6 +56,7 @@ const RUN_ACCELERATION := 6.0
 const BRAKING_DECELERATION := 8.0
 var profile := "balanced"
 var persist := true
+var architecture_only := false
 var enable_riding_trial := false
 var campaign
 var campaign_path := ""
@@ -76,7 +80,10 @@ var _living_city_clock: Dictionary = {}
 var world_jdn := Calendar.campaign_start_jdn()
 # Only the independently dated free city uses the new monument until the full campaign assets are accepted.
 var use_flavian_kit := false
+var arena_rehearsal: ArenaRehearsal
 var start_at_colosseum := false
+var with_outskirts := false
+var outskirts: Outskirts
 # Review toggle: keep an exact legacy light/ground path for comparison.
 var viva_visuals := true
 var save_path := State.PATH
@@ -107,6 +114,7 @@ var _running := false
 var _camera_solver := CameraObstruction.new()
 var _camera_previous := Vector3.INF
 var _action_left := 0.0
+var _pending_training_attack := ""
 var _player_capsule: CollisionShape3D
 var _step_remaining: float = 0.0
 var _step_direction: Vector3 = Vector3.ZERO
@@ -125,7 +133,18 @@ var _trade_button: Button
 var _bag_button: Button
 var market := CityMarketBridge.new()
 var _actions: HBoxContainer
+var _techniques: OptionButton
 var _tablet_dialog := AcceptDialog.new()
+
+## Street extras, vendors and the watch must all have approved casting.
+## The exported city layout currently supplies anonymous shared bodies.
+static func has_admitted_public_cast() -> bool:
+	return false
+
+
+static func can_tour_architecture() -> bool:
+	return ResourceLoader.exists(CITY_PATH, "PackedScene") and ResourceLoader.exists(CITY_COLLISION, "PackedScene") and YouthOutfit.installed(YouthOutfit.ARMOURED)
+
 
 func _ready() -> void:
 	name = "CityExploration"
@@ -144,16 +163,20 @@ func _ready() -> void:
 		_route_fires.name = "CityRouteFires"
 		add_child(_route_fires)
 		_route_fires.configure(RouteFires.city_candidates(), profile)
+	training.avatar_origin = figure.home
+	training.avatar_age = figure.age
+	training.avatar_childhood = campaign != null and campaign.data.get("village", {}).has("childhood")
 	add_child(training)
-	if campaign == null:
-		_build_ambient_people()
-	crowd.profile = profile
-	if is_instance_valid(ambient_people):
-		for record: Dictionary in ambient_people.citizens:
-			crowd.exclude_market_shop(str(record.get("shop", "")))
-	add_child(crowd)
-	if campaign == null:
-		_read_catalog()
+	if not architecture_only:
+		if campaign == null:
+			_build_ambient_people()
+		crowd.profile = profile
+		if is_instance_valid(ambient_people):
+			for record: Dictionary in ambient_people.citizens:
+				crowd.exclude_market_shop(str(record.get("shop", "")))
+		add_child(crowd)
+		if campaign == null:
+			_read_catalog()
 	_build_ui()
 	_restore(State.read(save_path) if persist and campaign == null else State.defaults())
 	if start_at_colosseum:
@@ -189,7 +212,7 @@ func _ready() -> void:
 					_update_bakery()
 				else:
 					display.free()
-	else:
+	elif not architecture_only:
 		market.setup(city, player, persist, stable)
 	if enable_living_city_qa and not persist and market.available:
 		var session := CityLifeSession.new()
@@ -213,6 +236,24 @@ func _ready() -> void:
 	print("IMPERATHEN_CITY_READY "+JSON.stringify({"city":city_available,"meshy_youth":youth_available,"selected_player_model":figure.active_model_path,"original_youth_active":youth_available and figure.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"),"catalog_families":catalog.size(),"campaign_started":campaign != null,"combat_mode":"authoritative_unarmed_training","mocap_active":figure._uses_youth_mocap()}))
 
 func _build_ground() -> void:
+	if with_outskirts and campaign==null:
+		outskirts = Outskirts.new()
+		add_child(outskirts)
+		outskirts.follow(Vector2.ZERO)
+	else:
+		_build_flat_ground()
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-38,-24,0)
+	sun.light_color = Color(1.0,0.88,0.72)
+	sun.light_energy = 1.05
+	sun.shadow_enabled = profile!="low"
+	sun.directional_shadow_max_distance = 90.0
+	if viva_visuals:
+		VivaAtmosphere.configure_sun(sun, profile)
+	add_child(sun)
+	_market_sun = sun
+
+func _build_flat_ground() -> void:
 	var ground := MeshInstance3D.new()
 	ground.name = "ExplorationGround"
 	var mesh := PlaneMesh.new()
@@ -225,31 +266,36 @@ func _build_ground() -> void:
 	ground.position.y = -0.025
 	add_child(ground)
 	_box_collision(self,Vector3(1400,0.2,1400),Vector3(0,-0.125,0))
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-38,-24,0)
-	sun.light_color = Color(1.0,0.88,0.72)
-	sun.light_energy = 1.05
-	sun.shadow_enabled = profile!="low"
-	sun.directional_shadow_max_distance = 90.0
-	if viva_visuals:
-		VivaAtmosphere.configure_sun(sun, profile)
-	add_child(sun)
-	_market_sun = sun
 
-func _scene(path: String) -> Node3D:
+static func _scene(path: String) -> Node3D:
 	if not ResourceLoader.exists(path,"PackedScene"):
 		return null
 	var packed := load(path) as PackedScene
 	return packed.instantiate() as Node3D if packed!=null else null
 
-func _load_city() -> void:
+static func dated_city(jdn: int, flavian: bool, excluded: Dictionary) -> Node3D:
 	var city := _scene(CITY_PATH)
-	var excluded := {}
 	if city!=null:
 		city.name = "RomanCity"
-		prune_future_city_nodes(city, world_jdn, excluded)
-		if use_flavian_kit and FlavianAmphitheatre.available_at(world_jdn):
+		prune_future_city_nodes(city, jdn, excluded)
+		if flavian and FlavianAmphitheatre.available_at(jdn):
 			_remove_legacy_amphitheatre(city)
+	return city
+
+static func add_monument(parent: Node3D, quality: String, jdn: int) -> FlavianAmphitheatre:
+	var monument := FlavianAmphitheatre.new()
+	monument.name = "FlavianAmphitheatre"
+	# The city builder places the legacy kit at Blender (181, 42, 0); glTF converts Y to -Z.
+	monument.position = Vector3(181, 0, -42)
+	monument.profile = quality
+	monument.world_jdn = jdn
+	parent.add_child(monument)
+	return monument
+
+func _load_city() -> void:
+	var excluded := {}
+	var city := dated_city(world_jdn,use_flavian_kit,excluded)
+	if city!=null:
 		add_child(city)
 		city_available = true
 		var reach := 270.0 if profile in ["low","balanced"] else 450.0
@@ -266,13 +312,12 @@ func _load_city() -> void:
 		_add_static_colliders(collision,"CityCollision_")
 		collision.queue_free()
 	if city_available and use_flavian_kit and FlavianAmphitheatre.available_at(world_jdn):
-		var monument := FlavianAmphitheatre.new()
-		monument.name = "FlavianAmphitheatre"
-		# The city builder places the legacy kit at Blender (181, 42, 0); glTF converts Y to -Z.
-		monument.position = Vector3(181, 0, -42)
-		monument.profile = profile
-		monument.world_jdn = world_jdn
-		add_child(monument)
+		var monument := add_monument(self,profile,world_jdn)
+		if not architecture_only:
+			arena_rehearsal = ArenaRehearsal.new()
+			arena_rehearsal.name = "ArenaRehearsal"
+			arena_rehearsal.position.x = -0.4 * float(monument.layout.dimensions_m.arena_major)
+			monument.add_child(arena_rehearsal)
 	var temple_level := 2 if profile=="low" else (1 if profile=="balanced" else 0)
 	var temple := _scene(TEMPLE_PATH % temple_level)
 	if temple!=null:
@@ -376,6 +421,9 @@ static func surface_tile_extra_reach(mesh: MeshInstance3D) -> float:
 	return 0.5*Vector2(size.x,size.z).length()+2.0*VISIBILITY_MARGIN
 
 func _add_static_colliders(source: Node3D,prefix: String) -> void:
+	install_static_colliders(self,source,prefix)
+
+static func install_static_colliders(parent: Node3D,source: Node3D,prefix: String) -> void:
 	# Godot's -colonly importer may already have generated the physics body.
 	var imported_bodies: Array[Node] = source.find_children("*","StaticBody3D",true,false)
 	if source is StaticBody3D:
@@ -386,7 +434,7 @@ func _add_static_colliders(source: Node3D,prefix: String) -> void:
 			copy.name = prefix+str(original.name)
 			copy.collision_layer = 1
 			copy.collision_mask = 0
-			add_child(copy)
+			parent.add_child(copy)
 			copy.global_transform = original.global_transform
 		return
 	for mesh: MeshInstance3D in source.find_children("*","MeshInstance3D",true,false):
@@ -399,7 +447,7 @@ func _add_static_colliders(source: Node3D,prefix: String) -> void:
 		var shape := CollisionShape3D.new()
 		shape.shape = mesh.mesh.create_trimesh_shape()
 		body.add_child(shape)
-		add_child(body)
+		parent.add_child(body)
 		body.global_transform = mesh.global_transform
 
 func _build_ambient_people() -> void:
@@ -618,7 +666,8 @@ func _build_ui() -> void:
 	_toolbar.add_theme_constant_override("separation",8)
 	if campaign == null:
 		_toolbar.add_child(_button("Stadt",func(): teleport(State.SPAWN)))
-		_toolbar.add_child(_button("Modelle",func(): teleport(CATALOG_ORIGIN+Vector3(0,0.92,12))))
+		if not architecture_only:
+			_toolbar.add_child(_button("Modelle",func(): teleport(CATALOG_ORIGIN+Vector3(0,0.92,12))))
 		_toolbar.add_child(_button("Übung",func(): teleport(Vector3(0,0.92,-5.8))))
 		_day_button = _button("Zeit: 12 Uhr", _advance_free_light)
 
@@ -634,12 +683,14 @@ func _build_ui() -> void:
 	_bag_button = _button("Beutel",func(): _open_market(true))
 	_trade_button.disabled = true
 	_bag_button.disabled = true
+	_bag_button.visible = not architecture_only
 	_trade_bar.add_child(_trade_button)
 	_trade_bar.add_child(_bag_button)
 	add_child(street_chart)
-	_trade_bar.add_child(_button("Stadtplan",func():
-		if market.available:
-			street_chart.open_chart(player,market.sites,living_city.life.streets if living_city != null else null)))
+	if not architecture_only:
+		_trade_bar.add_child(_button("Stadtplan",func():
+			if market.available:
+				street_chart.open_chart(player,market.sites,living_city.life.streets if living_city != null else null)))
 	_safe.add_child(_trade_bar)
 	_pad = TouchPad.new()
 	_pad.axis_changed.connect(func(axis: Vector2): _touch_move=axis)
@@ -651,6 +702,14 @@ func _build_ui() -> void:
 	_actions.add_child(_button("Übungshieb",func(): perform_action("attack")))
 	_actions.add_child(_button("Deckung",func(): perform_action("block")))
 	_safe.add_child(_actions)
+	_techniques = OptionButton.new()
+	_techniques.name = "TrainingTechniques"
+	_techniques.custom_minimum_size = Vector2(328, 48)
+	_techniques.add_theme_font_size_override("font_size", 18)
+	_techniques.focus_mode = Control.FOCUS_NONE
+	_techniques.item_selected.connect(_select_training_technique)
+	_safe.add_child(_techniques)
+	_refresh_training_techniques()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.06,0.08,0.08,0.96)
 	style.set_content_margin_all(22)
@@ -668,6 +727,20 @@ func _build_ui() -> void:
 	column.add_child(_button("Weiter erkunden",func(): set_paused(false)))
 	if campaign == null:
 		column.add_child(_day_button)
+		var overview := _button("Land und Dörfer überblicken",func(): landscape_requested.emit())
+		overview.name = "LandscapeSurvey"
+		column.add_child(overview)
+		if outskirts!=null:
+			var destinations := OptionButton.new()
+			destinations.name = "OutskirtsDestinations"
+			for text: String in ["Ortswechsel mit Figur …","Westlicher Gutshof","Dorf an den Ostbrüchen","Stadtmitte (Startplatz)"]: destinations.add_item(text)
+			destinations.item_selected.connect(func(i: int):
+				destinations.select(0)
+				if i==3 and not _horse_mounted():
+					teleport(State.SPAWN)
+					set_paused(false)
+				elif i in [1,2] and go_to_outskirts(i==1): set_paused(false))
+			column.add_child(destinations)
 		if is_instance_valid(get_node_or_null("FlavianAmphitheatre")):
 			var monument_button := _button("Zum Kolosseum", func():
 				if go_to_colosseum():
@@ -676,7 +749,11 @@ func _build_ui() -> void:
 			column.add_child(monument_button)
 		column.add_child(_button("Neues Leben · Geschichte beginnen",_request_story))
 	column.add_child(_button("Zurück ins Dorf" if campaign != null else "Zum Hauptmenü",_request_leave))
-	_pause_panel.add_child(column)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pause_panel.add_child(scroll)
+	scroll.add_child(column)
 	_safe.add_child(_pause_panel)
 	_pause_panel.hide()
 	_tablet_dialog.title = "Wachstafel am Tresen"
@@ -694,6 +771,42 @@ func _button(caption: String,callback: Callable) -> Button:
 	button.pressed.connect(callback)
 	return button
 
+
+func _refresh_training_techniques() -> void:
+	if not is_instance_valid(_techniques):
+		return
+	_techniques.clear()
+	var state: Dictionary = training.state()
+	for entry: Dictionary in state.get("techniques", []):
+		var id: String = str(entry.id)
+		if CombatActions.is_armed(id):
+			continue
+		# The Meshy boy shows only techniques Meshy has a clip for.
+		if campaign != null and not YouthOutfit.shows_technique(campaign.data, id):
+			continue
+		var unlocked: bool = bool(entry.available)
+		var caption: String = str(entry.label)
+		if not unlocked:
+			caption += " · ab %d Treffern" % int(entry.practice)
+		var index: int = _techniques.item_count
+		_techniques.add_item(caption)
+		_techniques.set_item_metadata(index, id)
+		_techniques.set_item_disabled(index, not unlocked)
+		if id == training.selected_technique:
+			_techniques.select(index)
+	_techniques.disabled = not training.available
+
+
+func _select_training_technique(index: int) -> void:
+	if index < 0 or index >= _techniques.item_count:
+		return
+	var id: String = str(_techniques.get_item_metadata(index))
+	if training.select_technique(id):
+		_catalog_status = "%s · kontrolliert am Übungspfahl trainieren" % str(CombatActions.TECHNIQUES[id].label)
+		_update_status()
+	_refresh_training_techniques()
+
+
 func _layout_ui() -> void:
 	var safe := SafeArea.for_viewport(get_viewport())
 	_safe.position = safe.position+Vector2(12,12)
@@ -709,14 +822,20 @@ func _layout_ui() -> void:
 	_pad.size = Vector2(178,178)
 	_pad.position = Vector2(0,_safe.size.y-182)
 	_actions.position = Vector2(maxf(0,_safe.size.x-328),_safe.size.y-(250 if portrait else 82))
+	_techniques.position = _actions.position - Vector2(0, 56)
+	_techniques.size.x = minf(328.0, _safe.size.x)
 	_pause_panel.size = Vector2(minf(460,_safe.size.x),minf(430,_safe.size.y-16))
 	_pause_panel.position = (_safe.size-_pause_panel.size)*0.5
 
 func _physics_process(delta: float) -> void:
+	if outskirts!=null and not paused: outskirts.follow(Vector2(player.position.x,player.position.z))
+	if arena_rehearsal != null and is_instance_valid(arena_rehearsal.lead) and (paused or market.is_open() or not arena_rehearsal.reachable(player)):
+		arena_rehearsal.cancel()
 	if paused or market.is_open() or _tablet_dialog.visible:
+		_cancel_pending_training_attack()
 		return
 	_crowd_elapsed += delta
-	if campaign == null and _crowd_elapsed >= 0.2:
+	if not architecture_only and campaign == null and _crowd_elapsed >= 0.2:
 		_crowd_elapsed = 0.0
 		crowd.tick(player.position)
 	_action_left = maxf(0,_action_left-delta)
@@ -724,10 +843,12 @@ func _physics_process(delta: float) -> void:
 	var combat_state: Dictionary = training.state()
 	if bool(combat_event.get("practice",false)):
 		_catalog_status = "Kontrollierter Treffer am Übungspfahl: %d" % int(combat_state.get("practice_hits",0))
+		_refresh_training_techniques()
 		_update_status()
+	_techniques.disabled = not training.available or _action_left > 0.0 or not _pending_training_attack.is_empty()
 	if not str(combat_state.get("technique","")).is_empty():
 		figure.sample_combat(str(combat_state.technique),float(combat_state.progress))
-	elif figure.clip == "jab_right":
+	elif figure.clip in figure.CharacterMotion.TECHNIQUES:
 		figure.cancel_action()
 	var axis := _touch_move
 	axis.x += float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT))
@@ -736,26 +857,16 @@ func _physics_process(delta: float) -> void:
 	var direction := Vector3(axis.x,0,axis.y).rotated(Vector3.UP,_yaw)
 	var running := _running or Input.is_physical_key_pressed(KEY_SHIFT)
 	if riding_trial != null and riding_trial.advance(delta, axis, _yaw, running):
+		# The mounted owner has already sampled the seat pose. Drop any queued
+		# command without replacing that pose with an on-foot idle animation.
+		_pending_training_attack = ""
 		if is_instance_valid(street_watch):
 			street_watch.tick(delta)
 		_place_camera(delta)
 		return
-	var speed := RUN_SPEED if running else WALK_SPEED
 	var previous_yaw := figure.rotation.y
-	if direction.length_squared()>0.01 and _action_left<=0:
-		figure.rotation.y = rotate_toward(figure.rotation.y,atan2(-direction.x,-direction.z),delta*4.5)
-		var alignment := maxf(0,Vector3.FORWARD.rotated(Vector3.UP,figure.rotation.y).dot(direction))
-		speed *= lerpf(0.3,1,alignment)
-	var desired := direction*speed if _action_left<=0 else Vector3.ZERO
-	# Constant-magnitude horizontal acceleration avoids faster diagonal starts.
-	# Combat input decelerates through the same physics path instead of hard
-	# resetting both axes, which used to cause an abrupt foot-plant snap.
-	var planar := Vector3(player.velocity.x,0.0,player.velocity.z)
-	var accelerating := desired.length_squared() > 0.0001 and planar.dot(desired) >= 0.0
-	var acceleration := (RUN_ACCELERATION if running else WALK_ACCELERATION) if accelerating else BRAKING_DECELERATION
-	planar = planar.move_toward(desired,maxf(delta,0.0)*acceleration)
-	player.velocity.x = planar.x
-	player.velocity.z = planar.z
+	var holding_attack := _action_left > 0.0 or not _pending_training_attack.is_empty()
+	advance_planar_motion(player, figure, direction, running, holding_attack, delta)
 	player.velocity.y = -0.3 if player.is_on_floor() else player.velocity.y-19.6*delta
 	var previous_position := player.position
 	var horizontal_motion := Vector3(player.velocity.x,0,player.velocity.z)*delta
@@ -771,6 +882,7 @@ func _physics_process(delta: float) -> void:
 		street_watch.tick(delta)
 	var actual := (player.position-previous_position)/maxf(delta,0.000001)
 	figure.drive(Vector2(actual.x,actual.z).length(),angle_difference(previous_yaw,figure.rotation.y)/maxf(delta,0.000001))
+	_advance_pending_training_attack()
 	# The collider bottom is the nominal walking plane. Check the actual
 	# authored ground below the player, but never pull a falling actor down.
 	figure.youth_ground_floor_y=INF
@@ -783,6 +895,24 @@ func _physics_process(delta: float) -> void:
 		else:
 			figure.youth_ground_floor_y=nominal
 	_place_camera(delta)
+
+## Shared input-to-motion law for the city and the independent arena floor.
+static func advance_planar_motion(body: CharacterBody3D, visual: Node3D, direction: Vector3, running: bool, holding_action: bool, delta: float) -> void:
+	var speed := RUN_SPEED if running else WALK_SPEED
+	if direction.length_squared()>0.01 and not holding_action:
+		visual.rotation.y = rotate_toward(visual.rotation.y,atan2(-direction.x,-direction.z),delta*4.5)
+		var alignment := maxf(0.0, Vector3.FORWARD.rotated(Vector3.UP, visual.rotation.y).dot(direction.normalized()))
+		speed *= alignment * alignment
+	var desired := direction*speed if not holding_action else Vector3.ZERO
+	# Constant-magnitude horizontal acceleration avoids faster diagonal starts.
+	# Combat input decelerates through the same physics path instead of hard
+	# resetting both axes, which used to cause an abrupt foot-plant snap.
+	var planar := Vector3(body.velocity.x,0.0,body.velocity.z)
+	var accelerating := desired.length_squared() > 0.0001 and planar.dot(desired) >= 0.0
+	var acceleration := (RUN_ACCELERATION if running else WALK_ACCELERATION) if accelerating else BRAKING_DECELERATION
+	planar = planar.move_toward(desired,maxf(delta,0.0)*acceleration)
+	body.velocity.x = planar.x
+	body.velocity.z = planar.z
 
 ## Adapt the independently tested CharacterCore swept-capsule entry to the
 ## existing city controller. The city still owns its original body, visuals,
@@ -886,7 +1016,7 @@ func _process(delta: float) -> void:
 			var seconds := floori(_visit_elapsed)
 			if seconds > 0:
 				_visit_elapsed -= seconds
-				var moved: Dictionary = campaign.advance_city_visit(seconds)
+				var moved: Dictionary = campaign.advance_city_visit(seconds,true)
 				if not moved.ok:
 					_market_message(str(moved.message))
 					set_paused(true)
@@ -899,7 +1029,7 @@ func _process(delta: float) -> void:
 	_catalog_elapsed += delta
 	if _catalog_elapsed>=0.15:
 		_catalog_elapsed = 0
-		if campaign == null:
+		if not architecture_only and campaign == null:
 			_stream_catalog()
 		_refresh_market_buttons()
 		_update_street_caption()
@@ -1023,12 +1153,22 @@ func _update_street_caption() -> void:
 func _refresh_market_buttons() -> void:
 	if not is_instance_valid(_trade_button):
 		return
+	if architecture_only:
+		_trade_button.visible = _tablet_is_near()
+		_trade_button.disabled = not _trade_button.visible
+		_trade_button.text = "Tafel lesen"
+		return
 	var riding_action := riding_trial.controller.interaction_label() if riding_trial != null else ""
 	_bag_button.disabled = not market.available or _horse_mounted()
 	if not riding_action.is_empty():
 		_trade_button.disabled = false
 		_trade_button.text = riding_action
 		_trade_button.tooltip_text = "Reitprüfung"
+		return
+	if arena_rehearsal != null and not _horse_mounted() and arena_rehearsal.reachable(player):
+		_trade_button.disabled = false
+		_trade_button.text = "Arenaprobe starten" if arena_rehearsal.phase == &"idle" else "Arenaprobe beenden"
+		_trade_button.tooltip_text = "Vorführung im Amphitheater"
 		return
 	if _tablet_is_near():
 		_trade_button.disabled = false
@@ -1047,6 +1187,11 @@ func _interact() -> void:
 	if paused or market.is_open() or _tablet_dialog.visible:
 		return
 	if riding_trial != null and _action_left <= 0.0 and riding_trial.controller.request_interact():
+		if not _horse_mounted():
+			_cancel_pending_training_attack()
+		return
+	if arena_rehearsal != null and not _horse_mounted() and arena_rehearsal.interact(player):
+		_refresh_market_buttons()
 		return
 	if _tablet_is_near():
 		if is_instance_valid(street_watch):
@@ -1062,6 +1207,8 @@ func _interact() -> void:
 		_open_market(false)
 
 func _open_market(inventory: bool) -> void:
+	if architecture_only:
+		return
 	party_visit.pause()
 	if paused or _action_left > 0 or market.is_open() or _horse_mounted():
 		return
@@ -1125,10 +1272,43 @@ func _start_riding_trial() -> void:
 	_market_message("Reitprüfung · Aufsteigen mit E oder der Aktionstaste")
 
 func perform_action(action: String) -> void:
-	if paused or market.is_open() or _horse_mounted() or _action_left>0 or action not in ["attack","block"]:
+	if paused or market.is_open() or _horse_mounted() or _action_left>0 or not _pending_training_attack.is_empty() or action not in ["attack","block"]:
 		return
+	if action == "attack" and figure.needs_combat_preparation(training.selected_technique):
+		_pending_training_attack = training.selected_technique
+		_advance_pending_training_attack()
+		return
+	_execute_training_action(action)
+
+
+func _cancel_pending_training_attack() -> void:
+	_pending_training_attack = ""
+	if is_instance_valid(figure):
+		figure.cancel_combat_preparation()
+
+
+func _advance_pending_training_attack() -> void:
+	if _pending_training_attack.is_empty():
+		return
+	if paused or market.is_open() or _tablet_dialog.visible or _horse_mounted() or not training.available or CombatActions.busy(training.model.data):
+		_cancel_pending_training_attack()
+		return
+	if Vector2(player.velocity.x, player.velocity.z).length() > 0.01 or not player.is_on_floor():
+		return
+	if not figure.prepare_combat(_pending_training_attack):
+		_cancel_pending_training_attack()
+		return
+	if not figure.combat_preparation_ready(_pending_training_attack):
+		return
+	training.selected_technique = _pending_training_attack
+	_pending_training_attack = ""
+	_execute_training_action("attack")
+
+
+func _execute_training_action(action: String) -> void:
 	var response: Dictionary = training.execute_attack(player.position,figure.rotation.y) if action == "attack" else training.execute_block()
 	if not bool(response.get("ok",false)):
+		figure.cancel_combat_preparation()
 		_catalog_status = str(response.get("message","Kampfübung nicht verfügbar."))
 		_update_status()
 		return
@@ -1136,8 +1316,8 @@ func perform_action(action: String) -> void:
 	# CityTraining, not from a cosmetic button or frame-rate-based timer.
 	# Preserve measured velocity: the physics solver brakes over time.
 	if action == "attack":
-		figure.sample_combat("jab_right",0.0)
-		_action_left = float(CombatActions.TECHNIQUES["jab_right"].duration)
+		figure.sample_combat(training.selected_technique,0.0)
+		_action_left = CombatActions.duration(training.selected_technique, training.model.data)
 	else:
 		figure.cue("block")
 		_action_left = float(training.state().get("guard_remaining",0.85))
@@ -1145,6 +1325,10 @@ func perform_action(action: String) -> void:
 	_update_status()
 
 func set_paused(value: bool) -> void:
+	if value and arena_rehearsal != null:
+		arena_rehearsal.cancel()
+	if value:
+		_cancel_pending_training_attack()
 	if value and is_instance_valid(street_watch):
 		street_watch.suspend()
 	if value:
@@ -1176,6 +1360,7 @@ func set_paused(value: bool) -> void:
 	_pad.visible = not paused
 	_look.visible = not paused
 	_actions.visible = not paused
+	_techniques.visible = not paused
 	_toolbar.visible = not paused
 	_trade_bar.visible = not paused
 	if paused:
@@ -1199,12 +1384,36 @@ func go_to_colosseum() -> bool:
 	_place_camera(0.0)
 	return true
 
+func go_to_survey_place(id: String) -> bool:
+	if outskirts==null or campaign!=null or not youth_available or _horse_mounted(): return false
+	match id:
+		"rome_farm","rome_quarry": return go_to_outskirts(id=="rome_farm")
+		"rome_arena": return go_to_colosseum()
+		"rome_forum":
+			# Inside Forum_Piazza, looking north at the original civic basilica.
+			teleport(Vector3(-41,SOLE_OFFSET+.15,-54))
+			_yaw = 0
+			figure.rotation.y = 0
+			return true
+	return false
+
+func go_to_outskirts(west: bool) -> bool:
+	if outskirts==null or campaign!=null or _horse_mounted(): return false
+	var p: Vector2 = Outskirts.WEST[-1] if west else Outskirts.EAST[-1]
+	outskirts.follow(p)
+	teleport(Vector3(p.x,Outskirts.floor_height(p)+SOLE_OFFSET+.03,p.y))
+	var ahead := p.direction_to(Outskirts.FARM if west else Outskirts.QUARRY)
+	_yaw = atan2(-ahead.x,-ahead.y)
+	figure.rotation.y = _yaw
+	return true
+
 func teleport(point: Vector3) -> void:
 	if not point.is_finite():
 		return
 	if _horse_mounted():
 		_market_message("Steig vor dem Ortswechsel ab.")
 		return
+	_cancel_pending_training_attack()
 	_step_remaining = 0.0
 	_step_direction = Vector3.ZERO
 	player.position = point
@@ -1256,7 +1465,9 @@ func _request_story() -> void:
 
 func _update_status() -> void:
 	var description := "Stadt · Modellpark · Gehen · Rennen · unbewaffnetes Übungstraining"
-	if campaign != null:
+	if architecture_only:
+		description = "Architekturrundgang · Stadtviertel · Kolosseum · Übungspfahl"
+	elif campaign != null:
 		description = "Marktviertel · Gehe an einen Stand, um zu handeln."
 	if not _street_caption.is_empty():
 		description = _street_caption
@@ -1277,6 +1488,8 @@ func _update_status() -> void:
 	_status.text = description
 
 func _exit_tree() -> void:
+	if architecture_only and is_instance_valid(crowd) and crowd.get_parent() == null:
+		crowd.free()
 	var renderer := get_node_or_null("/root/RuntimeDisplay")
 	if is_instance_valid(renderer):
 		renderer.set_sustained_scene(false)

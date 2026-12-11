@@ -1,0 +1,64 @@
+{
+  "scope": "counterfactual current combined candidate with only pre-fix Main/Props water implementations",
+  "fixed_sources": {
+    "scripts/main.gd": "8ce91cd935070a51f002ef335e32480213ce9d82b69e9aeb031aac5290f92bfc",
+    "scripts/world/village/i01_props.gd": "c63e391a49654319f7b8b7898813c6436df6a59e978a7fc403672d8a3bd11228"
+  },
+  "baseline_sources": {
+    "scripts/main.gd": "51c7bb9daea1e0ee3373b5c1bf9df2b57365958793ebc68473d4f8a5bc2f80f6",
+    "scripts/world/village/i01_props.gd": "9cc82601cbf372d6f025f33f5a6e33bf1e4950338746e535076cc05706bca9c9"
+  },
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-recovery-20261201/prototype",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/i01_flow_test.gd"
+  ],
+  "exit_code": 1,
+  "timed_out": false,
+  "seconds": 13.577,
+  "log_bytes": 3375,
+  "log_sha256": "3b80b2cb0ec99ee0a420c0d81570557a8b3dcf036022066555016b0857f3f8b2",
+  "inputs_sha256": "f4a1482d07ae3b83eeacdbdd6fefc4cf28a6e6d6a007528a0179da50df67d835",
+  "input_count": 4503,
+  "changed_during_run": [],
+  "engine_errors": [],
+  "reproduced_early_water_success": true,
+  "primary_observation": {
+    "action_clock": 0.0,
+    "animating": true,
+    "approach_failure": "",
+    "events": [
+      "I-01.choice.help",
+      "I-01.cups.taken",
+      "I-01.cup.julia",
+      "I-01.cup.silvanus",
+      "I-01.cup.player",
+      "I-01.cups.table",
+      "I-01.jug.taken",
+      "I-01.water.well"
+    ],
+    "label": "well_started_pending",
+    "screen": "playing",
+    "sequence_id": "",
+    "stage": "i01_pour",
+    "water": "jug"
+  },
+  "isolated_settings": {
+    "IMPERATHEN_ISOLATED_TEST": "1",
+    "XDG_CONFIG_HOME": "/tmp/imperathen-water-transaction-20261201/counterfactual/config",
+    "XDG_DATA_HOME": "/tmp/imperathen-water-transaction-20261201/counterfactual/data",
+    "XDG_CACHE_HOME": "/tmp/imperathen-water-transaction-20261201/counterfactual/cache"
+  },
+  "restored_sources": {
+    "scripts/main.gd": "8ce91cd935070a51f002ef335e32480213ce9d82b69e9aeb031aac5290f92bfc",
+    "scripts/world/village/i01_props.gd": "c63e391a49654319f7b8b7898813c6436df6a59e978a7fc403672d8a3bd11228"
+  },
+  "source_restored": true,
+  "final_input_set_restored": true
+}

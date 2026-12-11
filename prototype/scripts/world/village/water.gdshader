@@ -7,6 +7,7 @@ uniform sampler2D ripple : repeat_enable, filter_linear_mipmap;
 uniform float fixed_time = -1.0;
 uniform float wetness = 0.0;
 uniform float detail = 1.0;
+uniform bool broad_surface = false;
 uniform vec3 deep_color : source_color = vec3(0.035, 0.085, 0.075);
 uniform vec3 shallow_color : source_color = vec3(0.17, 0.22, 0.15);
 uniform vec3 sky_horizon : source_color = vec3(0.57, 0.72, 0.78);
@@ -28,6 +29,8 @@ void fragment() {
 	vec2 fine = texture(ripple, vec2(p.x * .53 + .37, p.y * .34 - run * .52) + broad * .015).rg * 2.0 - 1.0;
 	// Slack water at the banks, livelier over the deep middle.
 	vec2 slope = (broad * .55 + fine * .5 * detail) * mix(.3, 1.0, smoothstep(0.0, .6, depth)) * (1.0 + .4 * wetness);
+	float distance_fade = broad_surface ? smoothstep(8.0, 100.0, length(VERTEX)) : 0.0;
+	slope *= 1.0 - .88 * distance_fade;
 	NORMAL_MAP = vec3(slope * .5 + .5, 1.0);
 	NORMAL_MAP_DEPTH = .6;
 	float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
@@ -41,6 +44,6 @@ void fragment() {
 	ALBEDO += vec3(.07) * lap;
 	float cover = max(mix(.34, .93, smoothstep(0.0, .8, depth)), mirror);
 	ALPHA = cover * smoothstep(0.0, .03, edge);
-	ROUGHNESS = .07 + wetness * .07;
+	ROUGHNESS = .07 + wetness * .07 + .42 * distance_fade;
 	SPECULAR = .7;
 }

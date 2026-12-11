@@ -1,0 +1,7 @@
+{
+  "kind": "verbatim_utf8_artifact",
+  "original_name": "r4-runtime.log",
+  "original_bytes": 107,
+  "original_sha256": "35f793dba7b38bd4ea184a3d35d5a5c2c0402b523d8922018f8bf715c6deb3bc",
+  "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nFABRICA_R4_RUNTIME PASS checks=31\n"
+}

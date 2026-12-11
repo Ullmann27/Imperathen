@@ -4,6 +4,9 @@ extends CanvasLayer
 const SafeArea = preload("res://scripts/ui/safe_area.gd")
 const SustainedQuality = preload("res://scripts/rendering/fold7_quality_policy.gd")
 const RenderProfile = preload("res://scripts/rendering/render_profile.gd")
+const MeshyMotions = preload("res://scripts/visuals/meshy_motion_library.gd")
+## A frame longer than this is counted as a visible hitch on the panel.
+const HITCH_MS := 50.0
 const BACKGROUND_FPS := 15
 const GOVERNOR_WINDOW_MS := 2000.0
 const GOVERNOR_MAX_WINDOW_MS := 5000.0
@@ -34,6 +37,10 @@ var _sustained_paused := false
 var _governor: Dictionary = SustainedQuality.initial("balanced")
 var _render_applied: Dictionary = {}
 var _environment_watcher: EnvironmentWatcher
+# Hitches since the panel was switched on; not cleared by a resize or pause.
+var _hitches := 0
+var _hitch_worst_ms := 0.0
+var _hitch_since_msec := 0
 
 
 ## Applies profile post-processing (ambient occlusion) to whichever Environment
@@ -166,6 +173,9 @@ func set_diagnostics(enabled: bool) -> void:
 	_update_diagnostics_processing()
 	_reset_measurements()
 	if enabled:
+		_hitches = 0
+		_hitch_worst_ms = 0.0
+		_hitch_since_msec = Time.get_ticks_msec()
 		_adapter_line = "%s · %s" % [RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name()]
 		_place_overlay()
 
@@ -294,6 +304,9 @@ func _process(_delta: float) -> void:
 				gpu_ms = RenderingServer.viewport_get_measured_render_time_gpu(rid)
 			_recent_times.append(frame_ms)
 			_sample_frames += 1
+			if frame_ms > HITCH_MS:
+				_hitches += 1
+				_hitch_worst_ms = maxf(_hitch_worst_ms, frame_ms)
 			if is_finite(cpu_ms) and cpu_ms > 0.0:
 				_cpu_times.append(cpu_ms)
 			if is_finite(gpu_ms) and gpu_ms > 0.0:
@@ -338,6 +351,8 @@ func _process(_delta: float) -> void:
 		_label.text += "\n%s\n3D %d × %d · Ausgabe %d × %d" % [_adapter_line, internal.x, internal.y, output.x, output.y]
 		if _units.x >= 0:
 			_label.text += "\nSoldaten nah / mittel / fern: %d / %d / %d" % [_units.x, _units.y, _units.z]
+		_label.text += "\nHänger über %d ms: %d in %d s · längster %.0f ms" % [roundi(HITCH_MS), _hitches, (Time.get_ticks_msec() - _hitch_since_msec) / 1000, _hitch_worst_ms]
+		_label.text += "\nFiguren sichtbar: %d · Meshy-Clips in Arbeit: %d" % [_visible_people(), MeshyMotions.pending()]
 	if publish:
 		print("IMPERATHEN_DISPLAY_SAMPLE " + JSON.stringify({
 			"device_monotonic_ms": Time.get_ticks_msec(),
@@ -359,8 +374,17 @@ func _process(_delta: float) -> void:
 			"gpu_observations":gpu.count,"cpu_observations":cpu.count,
 			"rss_kib": ram if ram > 0 else null, "visible_primitives": primitives,
 			"draw_calls": draws, "near_mid_far": [_units.x, _units.y, _units.z],
+			"hitches_over_50ms": _hitches, "worst_frame_ms": _hitch_worst_ms,
 			"output": [output.x,output.y], "scale_3d": viewport.scaling_3d_scale}))
 	_restart_sample()
+
+
+func _visible_people() -> int:
+	var count := 0
+	for person: Node in get_tree().get_nodes_in_group("village_people"):
+		if person is Node3D and (person as Node3D).is_visible_in_tree():
+			count += 1
+	return count
 
 
 func _timing(milliseconds: float) -> String:

@@ -1,5 +1,149 @@
 # IMPERATHEN – aktueller Session-Handoff
 
+## Aktueller Integrationsstand – 1. Dezember 2026
+
+**Die gemeinsame native Snapshotprüfung besteht mit 42/42 Pflichtgruppen,
+Exit 0 und unveränderten Quell-/Ressourcenbytes. Eine neue APK ist noch nicht
+erzeugt.** Die nachstehenden früheren Abschnitte bleiben historische Belege.
+
+Die gemeinsame Quelle aus `92cf09078d54e28a2310851b0d3dbf7a48272c1d` und
+`6caff0efb36acf741a4f2dcc336eb98e4b466f51` ist mit beiden Merge-Eltern
+erhalten. Arbeitszweig: `fix/evolution-completion-20261201`.
+[Entwurfs-PR #235](https://github.com/Ullmann27/Imperathen/pull/235) richtet sich
+gegen den bisherigen Entwicklungszweig von PR #234.
+
+Der zuletzt nativ geprüfte Code-/Test-/Controllercheckpoint heißt lokal
+`0bdfc1fd04dcec40a96cd0e0f12b425a44c64ac8`, auf GitHub
+`e0d983af42fd11feb3e231ce5e9f274b1fb688d7`. Beide haben den identischen Tree
+`79790f8e2260f7fb9b82138ffa36b63c7ba85d31`. Die abweichenden Metadaten des
+Veröffentlichungswegs werden nicht als identische Commit-ID ausgegeben.
+Die abschließenden Belegänderungen betreffen ausschließlich Dokumentation.
+Der geprüfte tatsächliche Runtimefingerprint lautet
+`bb47f1a611801faba88b454b099df78d84cd530bff2fdda0aa4bf7cbc63c5770`.
+
+### Abgeschlossene nächste Punkte
+
+- Wasser wird erst nach der wirklichen Brunnenhandlung gebucht. Der vorherige
+  Erfolg bei Animationszeit null ist mit roter Negativkontrolle reproduziert;
+  Abbruch, Pause, doppelte Meldung und Save/Continue sind abgesichert.
+- Originale zivile/gerüstete Jugendprofile und ihre Kontaktkurven sind verbunden.
+  Der bestehende Bewegungsowner bremst vor der begrenzten Posevorbereitung;
+  Domainzeit, Ausdauer und Kontakte beginnen erst nach tatsächlicher Zulassung.
+  Weltwechsel, Teleport und Reiten verwerfen wartende Angriffe.
+- Adaptive Marcus-Dialogkamera: unveränderter Test 140/0. Echter I-01-Weg bis
+  Marcus: 55/0, 101,0 Meter und genau ein Brunnenereignis. I-01-Funktionstest: 277/0.
+- Kampfprofil 424/0, Eintritt 720/0, Presenter 984/0; 45 Technik-/Rigkombinationen
+  und 18 Abwehrprofile bestanden. Der verstärkte tatsächliche UI-/Kampffluss
+  besteht mit 538/0 einschließlich 14 Lernkontakten, zwölf Techniken, Wänden und Save.
+- Prologzeit/Wetter auf 54 vorhandenen Originalrigs: Bühne 439/0, Wetter 63/0,
+  Director 455/0. Die echte Render-/Sichtprüfung bleibt offen.
+- Originalressourcen, Workplacebakes und Vegetationsatlanten sind wiederhergestellt
+  und regulär importiert. Die zunächst veralteten Stadtinputs wurden mit dem
+  kanonischen Generator erneuert: 648 Objekte / 647 Collider ohne Matchfehler;
+  nativer unveränderter Routentest 309/0, Werkstattlauf 2477/0.
+- 42 Pflichtgruppen, an die Quellen gebundene Capturestufe sowie vollständige manifestgebundene
+  MP4-/JPEG-Übernahme sind implementiert. 79 relevante Pipeline-/Capture-Pythontests,
+  41 Controller-Transferprüfungen, zehn City-Layouttests und 14 Architekturregressionen
+  bestehen. Grafische Ausführung wird aus diesen Tests nicht abgeleitet.
+
+Der erste 42er-Lauf mit 40/42 und beide ursprünglichen Befunde bleiben vollständig
+erhalten. Die abschließende komplette Wiederholung nach den Korrekturen bestand
+42/42 in 367,04 Sekunden Prüfgruppenzeit. Bericht und Originalbelege:
+[EVOLUTION_NEXT_STEPS_20261201.md](EVOLUTION_NEXT_STEPS_20261201.md).
+
+### Konkrete verbleibende Grenze und nächste Ausführung
+
+Die tatsächliche lesende Export-Belegprüfung lehnt den Stand wegen des noch
+fehlenden `capture-manifest.json` ab. Neue Renderaufnahmen, vollständige
+Motion-Qualitätsfreigabe, APK-/PCK-/ARM64-/Signatur-/Downloadbelege und Fold7-Abnahme
+sind noch nicht vorhanden. Der GitLab-Zugang meldete HTTP 403 mit
+`Your account has been blocked`; der lokale Xvfb-Versuch scheiterte vor dem
+Enginestart, die gepinnte lokale Android-Toolchain ist unvollständig.
+
+Nach wieder verfügbarem autorisiertem Buildzugang die konkrete Controller-
+Produkt-Bytegleichheit regulär herstellen und den aktuellen gemeinsamen Stand
+einmal durch den vorgesehenen kanonischen Snapshotweg führen. Dieser muss
+seine eigenen tatsächlich materialisierten Inputs, Gates und grafischen
+Aufnahmen vor dem Export prüfen. Anschließend die echte QA-APK unabhängig
+vollständig zurücklesen und prüfen. Der [28-Punkte-Abgleich](EVOLUTION_REQUIREMENTS_COVERAGE_SUPPORT_20261130.md)
+führt die darüber hinaus offenen Masteranforderungen weiter; kein Nullstand
+oder vollständiger Abschlussrelease wird behauptet.
+
+## AETERNA EVOLUTION – laufender Integrationsstand, 30.11.2026
+
+**Dieser Abschnitt ist ein gesicherter Arbeitsstand, keine Abnahme und kein Nullstand.**
+Ausgangspunkt ist die tatsächlich ausgelieferte QA-Version `0.8.0-cloud-20261130.4`
+mit Produktcommit `bd4b711560ca798d6163f2f30682d41ebef2606a`. Der neue Arbeitszweig
+heißt `feature/aeterna-evolution-p0-20261130`; Main bleibt unverändert. Eine neue
+APK ist zu diesem Zeitpunkt noch nicht erzeugt oder als installiert geprüft.
+
+Die Untersuchung aller 305 erreichbaren GitHub-Refs ist in
+[der Branchmatrix](evolution/ALL_BRANCH_REVIEW_20261130.md) festgehalten. Der echte
+Nachfolger `3a8dabceaf6a14831fb5303f9ffc25237be5e493` wurde nach Dateivergleich
+übernommen: lebende Figuren-/Augenanker für die Brunnenkamera, Sicht- und
+Schulterabstandsprüfung sowie zugehörige Gates. Historische Testprotokolle dieses
+Branches sind ausdrücklich keine neuen Prüfungen des gemeinsamen Standes.
+
+### Implementiert und gezielt gemessen
+
+- Gemeinsame, beinlängenabhängige Fortbewegung aus vorhandenen aufgezeichneten
+  Gängen; bewegtes statt eingefrorenes Übergangsziel; engere Kurven mit passender
+  Schrittlänge; korrigierte Blickpriorität und Physik des noch unbekannten Marcus.
+  Die abgeschlossene Kurvenmatrix enthält 72 Fälle bei 30/60/120 Hz und maximal
+  1,888 mm gemessene Standfußdrift bei unveränderter 15-mm-Grenze. Die Kapsel-/Sohlen-
+  Korrektur des unbekannten Marcus ergab 0,56 mm Abstand der Hautsohle zum Boden.
+- Originalbrunnen, Bedienplätze und Handziele sind auf die tatsächliche kindliche
+  Anatomie abgestimmt. Das bestehende Missionssystem und die einzige
+  `move_and_slide()`-Autorität bleiben erhalten. Die gezielten finalen Wasserchecks
+  bestanden mit 36/36 Interaktions-, 54/54 Asset-/Vertex- und 29/29 Effektprüfungen.
+  Maximaler voller Wrist-Kontaktfehler: 2,652 mm; echter Eimerfreigang: 37,367 mm.
+  Details und erhaltene fehlgeschlagene Zwischenprüfungen:
+  [Wasserbericht](../19_motion_combat/AETERNA_EVOLUTION_WATER.md).
+- Eigenständige linke/rechte Ellenbogenposen und echte Technikenauswahl in der
+  bestehenden Arena-/Kampfautorität sind implementiert. Die frühe generische
+  Kontakt-/Arena-Prüfung bestand, anschließend wurde jedoch ein grundlegender
+  Fehler gefunden: Originalzivil-/Rüstungsmodelle nutzten bisher Kontaktkurven
+  des Ersatzrigs. Eigene Profile und ihre gemeinsame Ressourcenauswahl sind
+  implementiert; die endgültige Messung läuft noch.
+- Die Original-ACCAD-Schläge wurden bisher an der schrägen Hüftstellung statt
+  ihrer Schlagrichtung ausgerichtet. Der Retargeter nutzt nun das aufgezeichnete
+  Schlagziel und erhält die Fußausrichtung. Neue zivile und gerüstete Derivate
+  wurden aus den unveränderten gepinnten Quellen erzeugt. Laufzeit-, Haut- und
+  Kontaktprüfungen auf diesen neuen Derivaten sind noch abzuschließen.
+- APK-Prüfung und alle Exportfilter verlangen das tatsächlich verwendete neue
+  Gangprofil. Zwölf synthetische Paketregressionen bestanden, einschließlich
+  fehlender und veralteter Profilbytes. Das ist noch kein Beleg einer neuen APK.
+- Reproduzierte Registry-Paginierungs- und Artefaktgrößenfehler sind korrigiert.
+  Eine eng begrenzte verschlüsselte QA-Key-Sicherung ist vor Tempcleanup ergänzt.
+  121 Produktionsregressionen bestanden vor den noch laufenden Ergänzungen der
+  neuen Gameplay-Gates. [Einmaliger Buildweg](evolution/SINGLE_BUILD_RUNBOOK_20261130.md).
+
+### Offene Arbeiten dieser Runde
+
+1. Eintritt aus tatsächlicher Fortbewegung gegen gebackene Original-Kontaktkurven
+   messen. Ein visueller Becken-/Fußsolve darf die autoritative Treffergeometrie
+   nicht unbemerkt verschieben. Danach alle 45 Technik-/Rig-Kurven neu messen.
+2. Originalrig-LOD-/Skin-, Kamera- und zusammenhängende I-01-bis-Marcus-Prüfung
+   ausführen; Prolog mit tatsächlich vorhandenen Legionärrigs weiterentwickeln.
+3. Den lokalen Importabschluss eindeutig prüfen: mehrere Läufe endeten mit
+   SIGKILL, der letzte nach gemeldeten abgeschlossenen Reimport-Schritten. Eine
+   abschließende Ursache ist nicht bewiesen; kein erfolgreicher Importexit wird
+   daraus abgeleitet. Lokale grafische Aufnahme ist hier nicht verfügbar.
+4. Neue Gameplay-Gates und echte gerenderte Aufnahmen in den vorhandenen einen
+   Snapshot-Produktionsweg integrieren; Architekturindex und gemeinsamen Diff
+   erneut prüfen, dann getesteten Integrationsref für einen GitLab-Bau festhalten.
+5. Tatsächliche APK und Recovery-Belege zurückladen, Hash/Größe/Signatur/ARM64 und
+   Ressourcen prüfen und die Originaldatei unabhängig sichern. Kein reales
+   Fold7-Gerät ist in dieser Sitzung nachgewiesen.
+
+Clinch/Grappling ist nach aktueller Quellen- und Clipprüfung noch nicht als
+integriertes System vorhanden. Ein statischer Trainingspfahl ersetzt keinen
+synchronisierten humanoiden Partner. Weitere große Welt-, Tier-, Material- und
+Langzeitsysteme bleiben offen; eine kompilierbare APK würde sie nicht abschließen.
+Die neueren Produktionsschritte ändern diese ehrliche Abgrenzung nur mit eigenen
+Belegen. Alle nachfolgenden historischen Abschnitte bleiben erhalten.
+
+
 ## Neuer Asset-Abschnitt 30.11.2026: Blender-Bridge und Fabrica R4
 
 Die ursprüngliche Continuum-Bridge wurde in isoliertem lokalem Blender 4.3.2 tatsächlich installiert und mit ihrer Originalinbox geprüft. Ein eigener IMPERATHEN-Kanal und ein neuer GitHub-Testauftrag funktionieren ebenfalls. Fabrica 01 R4 verfeinert 35 Holzbaugruppen der gesicherten R3-Quelle; 82 Meshes, 67.267 Dreiecke, Marker, Vertexmasken und Animation bleiben erhalten. Fünf neue Cycles-Ansichten, tatsächlicher Readback aller zehn GLBs, 558 Godot-Import-/Physik- und 251 Renderprüfungen bestanden. Quellenbranch `feature/imperathen-blender-production-20261130`, Basis dieser isolierten Aufgabe `e5e1ae6b356655cd76c1e8cfd09aa74cb9b923eb`.
@@ -121,3 +265,92 @@ Aktualisierung nach ausdrücklicher Nutzerfreigabe: Der vollständige geprüfte 
 Die neuen gemeinsamen Quellen enthalten jetzt zusätzlich den getrennten Marktnachschub-Fix (`0e84f727`), den Jugend-Bodenkontakt-Fix (`40d2aa95`) und die Taberna-Begehungs-/Kollisionswerkzeuge aus PR #220 (`13cd375`). Die vollständige historische Übergabe dieses letzteren Zweigs bleibt unter [TABERNA_SUPPORT_HANDOFF_20261129.md](TABERNA_SUPPORT_HANDOFF_20261129.md) erhalten. Historische Einzeltests sind keine neue gemeinsame Laufzeit- oder Gerätefreigabe.
 
 Die lokale erste Prüfung wurde wegen vollem Arbeitsdatenträger unterbrochen; anschließend wurde die Ausführungsumgebung nicht verfügbar. Die Quellen werden über die vorhandene GitHub-Verbindung auf einem eigenen Integrationszweig gesichert. Neue CI-Nachweise sind gesondert zu prüfen. Kein Main-Merge und keine behauptete Nullstand-/APK-Gesamtfreigabe.
+# Fortsetzung 30.11.2026: Fabrica R4
+
+Die verbindliche R4-Anbindung und ihre noch offene native Schlussprüfung stehen
+in [FABRICA_R4_RUNTIME_BINDING_20261130.md](FABRICA_R4_RUNTIME_BINDING_20261130.md).
+Die zehn Original-GLBs sind über 29 vollständig zurückgelesene GitHub-Teile
+reproduzierbar. Katalog, beide Materialisierungswege, nativer Workplace-Baker und
+APK-Herkunftsprüfung sind angebunden. Der neue fokussierte Test ist Teil des
+vorhandenen vollständigen Prototyp-Prüfers. Lokale SIGKILL-Importabbrüche bleiben
+offene Infrastrukturbelege; sie sind keine native R4-/APK-/Nullstandfreigabe.
+
+## Ergänzende AETERNA-EVOLUTION-Unterstützung – 30.11.2026
+
+Supportzweig: `fix/evolution-well-interaction-support-20261130`,
+[Draft-PR #233](https://github.com/Ullmann27/Imperathen/pull/233).
+Gemeinsame Ausgangsbasis: `bd4b711560ca798d6163f2f30682d41ebef2606a`.
+Der Hauptarbeitsstand `92cf09078d54e28a2310851b0d3dbf7a48272c1d`
+enthält die ersten beiden Supportcommits bis `3a8dabce` als echten Git-Elternpfad.
+Er ist ausdrücklich WIP; seine weiteren Produktänderungen sind kein durch den
+Support behaupteter Gesamtprüferfolg.
+
+Der Support korrigiert die Schulterkomposition bei seitlichem Kollisionsausweichen,
+die Brunnen-Einstellung am tatsächlichen sichtbaren Marcus und zusätzlich den
+gewöhnlichen I-01-Dialog. Dieser verwendet jetzt den bestehenden Gesprächs-/
+Blickfokus und dieselbe Kollisionskamera. Eine aus der tatsächlichen Projektion
+abgeleitete Augenlinie bei 14 Prozent Bildhöhe lässt in den geprüften Fold-
+Dichtefällen auch mit 125 Prozent UI-Skalierung und verkürztem Kameraabstand
+Augen- und Rumpfanker frei. Die echte „Weitergehen“-Aktion gibt den vorherigen
+freien Kamerastand zurück. Save-, Bewegungs-, Kampf- und Figurenautoritäten
+bleiben in den vorhandenen Komponenten.
+
+Erste Kamerakorrekturen: 604 gezielte native Kontrollen. Endgültige Dialogrunde
+mit regulärem Neuimport desselben stabilen Rohsatzes: Baseline 140/37 Fehler,
+Korrektur 140/0; bestehende Kamera-/Schulterprüfungen erneut 57/0 und 52/0.
+Die finalen positiven Logs sind fehlerfrei. Die unabhängige Gegenprüfung hat
+zusätzlich eine mögliche Fehlgrün-Lücke im UI-Test geschlossen: Bildfrustum und
+vier Prozent Randabstand werden jetzt neben der tatsächlichen Dialogbox geprüft.
+Die historischen ersten Importversuche und alten Prüfungen bleiben getrennt.
+
+Die anschließende Vorprüfung mit vollständigen Produktionsskripten aus genau
+WIP `92cf0907` zeigte bei der zunächst verwendeten 16-Prozent-Augenlinie einen
+weiteren Randfall: 140 Kontrollen, ein verdeckter Rumpf-Referenzpunkt.
+Die identische Anpassung auf 14 Prozent besteht mit unverändertem Test sowohl
+auf WIP plus Kamerahunks als auch auf Support `001d6715` plus Anpassung:
+jeweils 140/0. Gemeint ist der festgelegte Kompositionspunkt auf Rumpfhöhe,
+kein vermessener Brustknochen oder Hautvertex. Im zuvor roten WIP-Fall liegt er
+jetzt 31,488 Pixel oberhalb der echten Dialogfläche. Neue Originalbelege:
+[Integrationsvorprüfung](evidence/companion_dialog_integration_20261130/README.md).
+Der separate Vollwelt-/Gravitytest ist im kleinen Prüfprojekt mangels konkreter
+Gebäude-/Brunnen-/Becherressourcen nicht ausgeführt; er bleibt im gemeinsamen
+vollständigen Projekt Pflicht. Keine vollständige Missionsabnahme daraus ableiten.
+
+Fünf Kameragruppen sind im Supportzweig verbindlich im Runner, Snapshot-Smoke
+und strengen Evidenzvertrag registriert; insgesamt 27 Smoke-Gruppen.
+35 Workflow- und 7 Evidenztests bestehen. Bei Übernahme unbedingt die eigenen
+Workflowänderungen des Hauptchats erhalten und den Hash der zusammengeführten
+YAML-Datei neu berechnen. Der isolierte Support-Pin ist kein gültiger Ersatz für
+den abweichenden gemeinsamen Workflow. Die vier neuen Bewegungs-/Wasser-/Boden-
+Regressionen des Hauptchats müssen ebenfalls vollständig in den Pflichtlauf.
+
+Konkreter Integrationsbefund separat übergeben: Der neue allgemeine GitLab-
+Ausschluss `artifacts/**/*.apk` entfernt auch die Ausgabe des vollständigen
+Releasebaus, dessen APK derzeit nur lokal gesichert wird. Den Ausschluss auf
+den tatsächlich in die Generic Registry publizierten QA-Kandidatenpfad begrenzen,
+solange der Releasezweig keine eigene nachgewiesene dauerhafte Ausgabe besitzt.
+Die QA-Registry-Publikation ist von diesem separaten Befund nicht betroffen.
+
+GitHub-CI auf Support `001d6715`: Die drei näher geprüften Jobs für Index,
+Foundation und QA-APK starteten laut Original-Annotations wegen einer
+Abrechnungssperre des Kontos nicht. Jeweils keine Schritte und kein Runner;
+keine Produktprüfung daraus ableiten. Die übrigen elf gemeldeten roten Läufe
+sind nicht einzeln diagnostiziert. Kein Neustart und keine Konten-/Kostenänderung.
+Beleg: [CI-Triage](evidence/github_ci_001d6715_20261130/summary.json).
+Der vorgesehene GitLab-Bauweg ist gesondert auszuführen und zu beurteilen.
+
+Keine neue gemeinsame APK ist durch diesen Beitrag gebaut oder zurückgelesen.
+Die lokale Toolchain ist bei Godot/JDK/Templates geprüft, beim SDK unvollständig.
+Der abgebrochene lokale Netzwerkfreigabevorgang und der erfolglose Xvfb-Socketstart
+belegen keine Sperre des getrennten vorgegebenen GitLab-Bauwegs. Grafische
+Bewegungsaufnahmen, vollständige Mission-/Animationsprüfung, aktuelle APK-/
+Signatur-/Downloadnachweise und physische Fold7-Abnahme bleiben offen.
+
+Vollständige Einzelbelege, exakte Quellhashes und Abgrenzung:
+[Supportbericht](EVOLUTION_SUPPORT_20261130.md) und
+[28-Abschnitte-Arbeitsregister](EVOLUTION_REQUIREMENTS_COVERAGE_SUPPORT_20261130.md).
+Der unveränderte vollständige Masterprompt fehlt dem Support weiterhin; die
+inhaltliche Verlaufsextraktion wird nicht als wortgetreue Kopie ausgegeben.
+Nächster Schritt ist die Übernahme des neuesten PR-233-Stands samt erneuter
+Prüfung auf der gemeinsamen unveränderlichen Revision vor dem einen GitLab-Bau.
+Kein Main-Merge, kein Store-Release und keine Nullstand-/Gesamtfreigabe.

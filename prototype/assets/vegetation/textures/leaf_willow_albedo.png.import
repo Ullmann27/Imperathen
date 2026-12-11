@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/leaf_willow_albedo.png-102e58c05989de2c3493be
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -43,6 +43,7 @@ func _run() -> void:
 	await _medallion()
 	await _director()
 	await _dialogue_stage()
+	await _dialogue_line_reveal()
 	if has_method("_integration"):
 		await call("_integration")
 	print("ROMAN_HUD_RESULT checks=%d failures=%d" % [checks, failures.size()])
@@ -158,6 +159,54 @@ func _dialogue_stage() -> void:
 	await process_frame
 
 
+func _dialogue_line_reveal() -> void:
+	# Pacing plan: beats after commas and sentence ends, bounded total length.
+	var plan: PackedFloat32Array = Stage.LineReveal.plan("Ja, gern. Komm")
+	_check(plan.size() == 14, "The reveal plan covers every character of the spoken line")
+	var step := plan[1] - plan[0]
+	_check(plan[3] - plan[2] > step * 3.0, "A comma is followed by a short spoken beat")
+	_check(plan[9] - plan[8] > plan[3] - plan[2], "A sentence end pauses longer than a comma")
+	var long_plan: PackedFloat32Array = Stage.LineReveal.plan("Wort ".repeat(200))
+	_check(long_plan[long_plan.size() - 1] <= Stage.LineReveal.MAX_DURATION + 0.001, "Long speeches never take longer than the reveal limit")
+	var screen := Control.new()
+	screen.size = Vector2(1280, 720)
+	root.add_child(screen)
+	var text := "Marcus wartet am Brunnen. Komm, bevor die Sonne steigt!"
+	var built: Dictionary = Stage.build(screen, {"name": "FrontierConversation", "speaker": "Julia", "text": text,
+		"choices": [{"caption": "Ich gehe", "name": "FrontierChoice_go"}], "area": Vector2(1280, 720), "reduce_motion": false})
+	var line: Label = built.line
+	var reveal = built.reveal
+	_check(reveal != null and line.text == text, "Without reduced motion the full line is set and revealed at speaking pace")
+	_check(line.visible_characters == 0, "The spoken line starts unrevealed")
+	for _i in range(20):
+		await process_frame
+	var partial := line.visible_characters
+	_check(partial > 0 and partial < text.length(), "After a third of a second the line is partly spoken (%d/%d)" % [partial, text.length()])
+	var accept := InputEventAction.new()
+	accept.action = "ui_accept"
+	accept.pressed = true
+	Input.parse_input_event(accept)
+	await process_frame
+	await process_frame
+	_check(line.visible_characters == -1 and reveal.done, "Accept shows the rest of the line at once (skip)")
+	var spoken := Label.new()
+	spoken.text = text
+	var voiced = Stage.LineReveal.new(spoken)
+	voiced.retime(6.5)
+	_check(is_equal_approx(voiced.duration(), 6.5), "An exact recording sets when the subtitle completes")
+	voiced.label.free()
+	voiced.free()
+	screen.queue_free()
+	await process_frame
+	var calm := Control.new()
+	calm.size = Vector2(1280, 720)
+	root.add_child(calm)
+	var still: Dictionary = Stage.build(calm, {"speaker": "Julia", "text": text, "area": Vector2(1280, 720), "reduce_motion": true})
+	_check(still.reveal == null and (still.line as Label).visible_characters == -1, "Reduced motion shows the spoken line complete immediately")
+	calm.queue_free()
+	await process_frame
+
+
 func _check(condition: bool, message: String) -> void:
 	checks += 1
 	if not condition:
@@ -189,9 +238,33 @@ func _integration() -> void:
 		var screen: Control = ui.get("_screen")
 		for action in ["attack", "guard", "dodge", "techniques"]:
 			_check(not _visible_action(ui, action), "%s: the twelve-year-old's first mission shows no %s control" % [extent, action])
-		_check(not ui.get("_hud_labels").objective_text.is_visible_in_tree(), "%s: the objective detail rests in calm exploration" % extent)
+		_check(ui.get("_hud_labels").objective_text.is_visible_in_tree(), "%s: only the first mission pins a compact objective; its coverage limit still applies" % extent)
 		_check(not ui.get("_hud_labels").wood.is_visible_in_tree(), "%s: the village stock stays off the calm child HUD" % extent)
 		_check_targets(ui, Rect2(Vector2.ZERO, Vector2(extent)), "%s calm" % extent)
+	# The first pickup notice of I-01 never covers the objective card and keeps
+	# its real one-line height: the 20:9 phone frame and a 2400 x 1080 landscape
+	# phone at 2.625 px per dp (both about 914 x 411 dp).
+	for case: Array in [[Vector2i(960, 432), 0.0, "960x432"], [Vector2i(2400, 1080), 2.625, "2400x1080 landscape"]]:
+		Style.dp_override = case[1]
+		root.size = case[0]
+		await _settle()
+		ui.show_game(_state(model, true))
+		await _settle()
+		ui.notify("Du nimmst die drei Becher vom oberen Brett.")
+		await _settle()
+		var toast: Control = ui.get("_toast_panel")
+		var card: Control = ui.get("_screen").get_node("ObjectiveCard")
+		var dp: float = ui.get("_screen_scale")
+		var toast_rect := toast.get_global_rect()
+		var card_rect := card.get_global_rect()
+		print("ROMAN_HUD_TOAST %s dp=%.3f card=%s toast=%s" % [case[2], dp, card_rect, toast_rect])
+		_check(toast.visible and not toast_rect.intersects(card_rect), "%s: the notice stays clear of the objective card" % case[2])
+		_check(toast_rect.size.y / dp <= 80.0, "%s: a one-line notice keeps its real height (%.0f dp)" % [case[2], toast_rect.size.y / dp])
+		_check(Rect2(Vector2.ZERO, Vector2(case[0])).grow(1.0).encloses(toast_rect), "%s: the notice stays on the display" % case[2])
+		ui.clear_notification()
+	Style.dp_override = 0.0
+	root.size = Vector2i(1280, 720)
+	await _settle()
 	# Setting "Anzeigen dauerhaft einblenden": nothing rests, the child rules stay.
 	ui.set("_hud_always", true)
 	ui.show_game(_state(model, true))
@@ -204,6 +277,27 @@ func _integration() -> void:
 	for action in ["attack", "guard", "dodge", "techniques"]:
 		_check(not _visible_action(ui, action), "Always-visible adds no %s control for the twelve-year-old" % action)
 	_check_targets(ui, Rect2(Vector2.ZERO, Vector2(root.size)), "always visible")
+	# Android screenshot regression: the recorded jug pickup used to cover the
+	# objective while it and the visible inventory guidance were active.
+	var pickup := _state(model, true)
+	pickup.childhood_view.objective = "Bring den Krug zu deinem Vater."
+	pickup.childhood_view.carried = ["Reservewasser am Frühstückstisch", "Gefüllter Familienkrug"]
+	var pickup_line := "Du nimmst den Krug mit dem Wasser vom Frühstückstisch. Die drei Becher bleiben dort stehen, wo ihr gegessen habt."
+	for extent: Vector2i in [Vector2i(1384, 1536), Vector2i(960, 540)]:
+		root.size = extent
+		await _settle()
+		ui.show_game(pickup)
+		ui._show_notice(pickup_line, 7.0)
+		await _settle()
+		var objective_card: Control = ui.get("_mission_card")
+		var notice: Control = ui.get("_toast_panel")
+		_check(notice.is_visible_in_tree() and ui.get("_toast_label").text == pickup_line, "%s: the recorded pickup line remains intact" % extent)
+		_check(objective_card.is_visible_in_tree() and notice.get_global_rect().position.y >= objective_card.get_global_rect().end.y + 1.0, "%s: pickup notice leaves the entire objective card unobstructed" % extent)
+		var pad: Control = ui.get("_touch_pad")
+		_check(not pad.is_visible_in_tree() or not notice.get_global_rect().intersects(pad.get_global_rect()), "%s: pickup notice leaves movement available" % extent)
+		notice.hide()
+	root.size = Vector2i(1384, 1536)
+	await _settle()
 	ui.set("_hud_always", false)
 	ui.show_game(_state(model, true))
 	await _settle()

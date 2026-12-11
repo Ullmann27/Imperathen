@@ -1,0 +1,20 @@
+{"release_approved": false, "required_integration_sources": {"prototype/scripts/world/village/authored_workplace_catalog.gd": "7c421ea2d11e27286bdbbd3bb74e173dab8664f913f9938b47c934b24ac00100", "prototype/scripts/world/village/authored_workplaces.gd": "0ac3226767df7900f43a7bb33e2eb141b693c9aa18fb91f56387d6159c41fea2", "prototype/tests/authored_workplaces_test.gd": "931cb7fd3cbfc6b2c1b19fa45e960eae5f4196664a4369efd305acfba3824f2f", "tools/world/bake_valdora_route_grid.gd": "315f25992f774f6d5f40e40fa41ec94720868f55723ca2bc61432a7ada05ae49", "tools/world/build_authored_workplaces.gd": "5a5c562eebca56b95da7677f78cc3146153e30a5009943bf9c5fbc360ca94535"}}
+test_artifact_metadata_and_actual_zip_both_require_the_pin (tests.android_nullstand_build_inputs_test.BuildInputTests.test_artifact_metadata_and_actual_zip_both_require_the_pin) ... ok
+test_changed_voice_bytes_proof_or_unrelated_fragment_are_rejected (tests.android_nullstand_build_inputs_test.BuildInputTests.test_changed_voice_bytes_proof_or_unrelated_fragment_are_rejected) ... ok
+test_conflicting_existing_asset_blocks_all_new_writes (tests.android_nullstand_build_inputs_test.BuildInputTests.test_conflicting_existing_asset_blocks_all_new_writes) ... ok
+test_corrected_final_visemes_use_runtime_receipt_and_preserve_nonapprovals (tests.android_nullstand_build_inputs_test.BuildInputTests.test_corrected_final_visemes_use_runtime_receipt_and_preserve_nonapprovals) ... ok
+test_duplicate_original_asset_and_symlink_are_rejected (tests.android_nullstand_build_inputs_test.BuildInputTests.test_duplicate_original_asset_and_symlink_are_rejected) ... ok
+test_failed_or_changed_bake_cannot_reuse_an_old_receipt (tests.android_nullstand_build_inputs_test.BuildInputTests.test_failed_or_changed_bake_cannot_reuse_an_old_receipt) ... ok
+test_missing_runtime_builder_is_an_explicit_blocker_and_is_never_created (tests.android_nullstand_build_inputs_test.BuildInputTests.test_missing_runtime_builder_is_an_explicit_blocker_and_is_never_created) ... ok
+test_original_asset_staging_is_exact_and_idempotent (tests.android_nullstand_build_inputs_test.BuildInputTests.test_original_asset_staging_is_exact_and_idempotent) ... ok
+test_preflight_requires_committed_inventory_and_full_suite_export_connections (tests.android_nullstand_build_inputs_test.BuildInputTests.test_preflight_requires_committed_inventory_and_full_suite_export_connections) ... ok
+test_receipt_merge_keeps_every_line_and_rejects_double_identity (tests.android_nullstand_build_inputs_test.BuildInputTests.test_receipt_merge_keeps_every_line_and_rejects_double_identity) ... ok
+test_run_identity_must_remain_successful_and_exactly_pinned (tests.android_nullstand_build_inputs_test.BuildInputTests.test_run_identity_must_remain_successful_and_exactly_pinned) ... ok
+test_source_script_change_requires_a_fresh_review (tests.android_nullstand_build_inputs_test.BuildInputTests.test_source_script_change_requires_a_fresh_review) ... ok
+test_zip_member_paths_duplicates_and_links_are_rejected_before_extraction (tests.android_nullstand_build_inputs_test.BuildInputTests.test_zip_member_paths_duplicates_and_links_are_rejected_before_extraction) ... ok
+test_build_and_visual_share_original_workplace_bake_and_runtime_gate (tests.android_nullstand_build_inputs_test.WorkflowConnectionTests.test_build_and_visual_share_original_workplace_bake_and_runtime_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.025s
+
+OK

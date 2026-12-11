@@ -29,6 +29,9 @@ static func build(parent: Node3D, workplace: String) -> Array[Node3D]:
 		model.name = "StockPile%d" % index
 		model.position = Vector3(-1.45 + float(index)*1.45,0,-0.80)
 		model.scale = Vector3.ONE * (0.68 if workplace == "quarry" else 0.60 if workplace == "woodcamp" else 0.55)
+		# Stand every model on the apron by its own lowest vertex. grain_load.glb
+		# (a waystation cart load) has its base 0.753 m above its origin.
+		model.position.y = -local_bottom(model) * model.scale.y
 		for body: CollisionObject3D in model.find_children("*","CollisionObject3D",true,false):
 			body.collision_layer = 0
 			body.collision_mask = 0
@@ -47,3 +50,19 @@ static func sync(piles: Array, workplace: String, stocks: Dictionary) -> void:
 	for index: int in piles.size():
 		if is_instance_valid(piles[index]):
 			(piles[index] as Node3D).visible = index < count
+
+
+## Lowest point of every mesh of `model` in the model's own, unscaled space.
+## Works before the model enters the tree (no global transforms needed).
+static func local_bottom(model: Node3D) -> float:
+	var bottom := INF
+	for mesh: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh == null:
+			continue
+		var to_model := Transform3D.IDENTITY
+		var node: Node = mesh
+		while node != model and node is Node3D:
+			to_model = (node as Node3D).transform * to_model
+			node = node.get_parent()
+		bottom = minf(bottom, (to_model * mesh.get_aabb()).position.y)
+	return bottom if is_finite(bottom) else 0.0

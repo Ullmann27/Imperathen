@@ -1,0 +1,16 @@
+{
+  "scope": "all tracked source bytes and modes only; external build inputs and product approval remain untested",
+  "source_root": "/tmp/imperathen-local-retry-ae9321e",
+  "network_fetch_disabled": true,
+  "started_at_utc": "2026-11-30T10:24:09.054871+00:00",
+  "commit": "ae9321e4779555e9b10c69d1fd42231945e1c98e",
+  "tree": "a01056f99b51a9ecd5efed2a769fa5337a303b6a",
+  "tree_entries_sha256": "f0cccb7d24b6c80ff38ce9d21eef2687aa07465d50293bb3234b49f07f8af033",
+  "entry_count": 6026,
+  "materialized": {
+    "lfs": [],
+    "submodules": []
+  },
+  "passed": true,
+  "seconds": 24.798
+}

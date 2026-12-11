@@ -1,0 +1,34 @@
+{
+  "schema": "imperathen.continuation-checkpoint/v1",
+  "date": "2026-11-30",
+  "source_branch": "integration/aeterna-resume-r4-20261130",
+  "status": "recovery_in_progress",
+  "executable_release_approved": false,
+  "zero_stand_approved": false,
+  "frozen_previous_product_source": "033c143c7049b450bca1e0bc9fd2b57e933f9353",
+  "frozen_gitlab_pipeline": 3131982563,
+  "previous_candidate_job": 18484134768,
+  "previous_visual_job": 18484134770,
+  "preserved_sources": {
+    "fabrica_original_parts_commit": "bed753e3b6ae52bc378d5979030c9075210d9f2b",
+    "fabrica_original_files": 10,
+    "fabrica_parts": 29,
+    "fabrica_original_bytes": 50452264,
+    "fabrica_full_remote_readback": true,
+    "marcus_verified_fix_commit": "554e030a3943301fcb9fc2cbe29c460c99c74463",
+    "marcus_verified_fix_tree": "15711d62e760a4ac696f37846e93868faa8534d8",
+    "marcus_pr": 230,
+    "marcus_real_lod_exports_validated": 4,
+    "marcus_adapter_tests_passed": 33,
+    "architecture_tests_passed": 14
+  },
+  "local_executor_status": "unavailable",
+  "pending": [
+    "Recover exact staged R4 runtime materialization and APK identity checks",
+    "Complete and execute live bellows regression",
+    "Execute fresh native R4 validation on existing GitLab runner",
+    "Complete candidate export, payload/signature verification and actual download",
+    "Preserve strict release, physical device and exact Git commit parity requirements"
+  ],
+  "scope": "Verified original bytes and independently published tool fix preserved; no completed R4 runtime or new APK claim"
+}

@@ -9,6 +9,15 @@ const FPS := 60
 ## Kits whose moves are the player's existing CombatActions techniques.
 const PLAYER_UNARMED := "youth_unarmed"
 const PLAYER_ARMED := "legionary"
+## The Meshy boy's and the grown player's own Meshy strike clips, measured as
+## shown at the clips' own speed (village_person.gd PLAYER_YOUTH_TECHNIQUES).
+const PLAYER_YOUTH_MESHY := "youth_meshy"
+const PLAYER_HERO_MESHY := "hero_meshy"
+
+
+## Kits a VillagePerson plays himself (sample_combat), not the pose module.
+static func is_youth_kit(kit_id: String) -> bool:
+	return kit_id in [PLAYER_UNARMED, "youth_civil", "youth_armoured", PLAYER_YOUTH_MESHY, PLAYER_HERO_MESHY]
 
 
 static func key(kit: String, move: String) -> String:

@@ -8,6 +8,10 @@ on:
       - 'prototype/**'
       - 'tools/world/**'
       - 'tools/characters/stage_original_youth.py'
+      - 'tools/characters/stage_combat_cast.py'
+      - 'tools/characters/verify_youth_release.py'
+      - 'tools/characters/story_player_youth_release.json'
+      - 'tests/android_youth_release_test.py'
       - 'tools/characters/retarget_accad_youth.py'
       - 'tools/characters/stage_youth_civil.py'
       - 'tools/characters/build_youth_civil_outfit.py'
@@ -86,6 +90,22 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/city/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the commissioned combat cast from the approved public figure archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_combat_cast.py --report artifacts/city/combat-cast-stage.json --with-youth --with-motions
+      # Owner decision of 11.12.2026: this APK takes the Meshy boy from pin
+      # b79405f4 only if model, rig and all four detail levels match the
+      # released boy (tools/characters/story_player_youth_release.json). No
+      # other boy stands in and no credential is used (the pin is in this
+      # public repository). Anything missing or different stops the job here.
+      - name: Stop unless the staged Meshy boy is the released boy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/verify_youth_release.py --report artifacts/city/youth-release.json
+          echo "IMPERATHEN_REQUIRE_MESHY_YOUTH=1" >> "$GITHUB_ENV"
       - name: Stage all 19 original-source model families from pinned derivatives
         shell: bash
         run: |
@@ -420,7 +440,16 @@ jobs:
             python3 tools/check_meshy_core_runtime.py --godot "$GODOT_BIN" --report artifacts/city/character-core
           }
           export -f native_core
-          for name in city_routes quarter_graph quarter_buildings voice_coverage voice_lipsync real_assets real_walk youth_mocap i02_props city_crowd city_surface portico_walk native_core engine_full motion_quality; do
+          # The childhood must show the released Meshy boy on the imported
+          # project, at every detail level, and no stand-in youth.
+          meshy_youth() {
+            IMPERATHEN_REQUIRE_MESHY_YOUTH=1 "$GODOT_BIN" --headless --path prototype --fixed-fps 60 \
+              --script res://tests/meshy_youth_release_test.gd \
+              2>&1 | tee artifacts/city/meshy-youth-release.log
+            grep -q MESHY_YOUTH_RELEASE_PASS artifacts/city/meshy-youth-release.log
+          }
+          export -f meshy_youth
+          for name in meshy_youth city_routes quarter_graph quarter_buildings voice_coverage voice_lipsync real_assets real_walk youth_mocap i02_props city_crowd city_surface portico_walk native_core engine_full motion_quality; do
             gate "$name"
           done
           # A successful export still requires every original gate, including
@@ -595,6 +624,22 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/visual/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the commissioned combat cast from the approved public figure archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_combat_cast.py --report artifacts/visual/combat-cast-stage.json --with-youth --with-motions
+      # The melee bake measures the Meshy boy's and the grown player's own
+      # strike clips (kits youth_meshy and hero_meshy, 11.12.2026), so this job
+      # needs the released boy from pin b79405f4 and the motion packs too. No
+      # other boy stands in and no credential is used. Anything missing or
+      # different stops the job here.
+      - name: Stop unless the staged Meshy boy is the released boy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/verify_youth_release.py --report artifacts/visual/youth-release.json
+          echo "IMPERATHEN_REQUIRE_MESHY_YOUTH=1" >> "$GITHUB_ENV"
       - name: Stage all 19 original-source model families from pinned derivatives
         shell: bash
         run: |

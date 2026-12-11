@@ -241,6 +241,32 @@ class BuildInputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "current checkout"):
             stage.validate_voice_outputs(self.root, successful_run(), proof, candidates)
 
+    def test_changed_checkout_requires_new_runtime_proof_before_candidate_promotion(self):
+        proof, candidates = self.voice_fixture()
+        self.write("prototype/" + stage.VOICE_SCRIPTS[0], b"extends SceneTree\n# changed runtime\n")
+        api = mock.Mock()
+        artifacts = [{"name": f"nullstand-reviewed-voice-{kind}-{stage.VOICE_RUN}",
+                      "id": index, "digest": "sha256:" + "a" * 64, "size_in_bytes": 1}
+                     for index, kind in enumerate(("proof", "candidates"), 1)]
+        api.json.side_effect = lambda path: {"artifacts": artifacts} if "/artifacts?" in path else successful_run()
+        output = self.root / "candidate"
+        evidence = self.root / "current-proof"
+        with mock.patch.object(stage, "fetch_voice_artifact", side_effect=lambda *args: (
+                proof if "-proof-" in args[-1] else candidates)):
+            with self.assertRaisesRegex(ValueError, "fresh native Godot proof"):
+                stage.stage_voices(self.root, api, stage.VOICE_RUN, output)
+            self.assertFalse(output.exists())
+            self.write("tools/integration/reprove_nullstand_voices.py",
+                       b"def verify(*args): raise ValueError('native test failed')\n")
+            with self.assertRaisesRegex(ValueError, "native test failed"):
+                stage.stage_voices(self.root, api, stage.VOICE_RUN, output, godot="godot", evidence=evidence)
+            self.assertFalse(output.exists())
+            self.write("tools/integration/reprove_nullstand_voices.py", b"def verify(*args):\n"
+                       b"    return {'technical_runtime_verified': True, 'production_script_hashes': {}}\n")
+            with self.assertRaisesRegex(ValueError, "current script closure"):
+                stage.stage_voices(self.root, api, stage.VOICE_RUN, output, godot="godot", evidence=evidence)
+            self.assertFalse(output.exists())
+
     def test_receipt_merge_keeps_every_line_and_rejects_double_identity(self):
         base = self.write("base.json", encoded({"staged": 1, "rows": [{"line_id": "existing"}],
             "remaining_unrecorded": 1, "technical_only": True, "skipped": []}))

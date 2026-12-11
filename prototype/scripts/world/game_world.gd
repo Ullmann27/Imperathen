@@ -4,11 +4,18 @@ extends Node3D
 signal action_requested(action: String, payload: Dictionary)
 
 const Art = preload("res://scripts/world/village_art.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const MeshyWorldProps := preload("res://scripts/visuals/meshy_world_props.gd")
 const Grove = preload("res://scripts/visuals/grove.gd")
 const Origins = preload("res://scripts/strategy/origins.gd")
 const VillageLifeWorld = preload("res://scripts/world/village_life_world.gd")
 const VillageLife = preload("res://scripts/story/village_life.gd")
+const VillageTalks = preload("res://scripts/world/village/village_talks.gd")
+const VillageBarks = preload("res://scripts/world/village/village_barks.gd")
+const Farm := preload("res://scripts/domain/valdora_farm.gd")
+const FarmScene := preload("res://scripts/world/village/valdora_farm_scene.gd")
+var farm_scene: FarmScene
+const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
 const WorldCalendar = preload("res://scripts/domain/world_calendar.gd")
 const LocalWeather := preload("res://scripts/domain/local_weather.gd")
 var _weather_view: Dictionary = {}
@@ -18,9 +25,12 @@ const Childhood = preload("res://scripts/story/village_childhood.gd")
 const YouthOutfit = preload("res://scripts/visuals/youth_outfit.gd")
 const CompanionWorld = preload("res://scripts/world/companion_world.gd")
 const RegionalTerrain = preload("res://scripts/world/regional_terrain.gd")
+const RegionalSettlements := preload("res://scripts/world/land/regional_settlements.gd")
 const FarRelief = preload("res://scripts/world/land/far_relief.gd")
 const ValdoraLand = preload("res://scripts/world/village/valdora_land.gd")
 const CombatActions = preload("res://scripts/domain/combat_actions.gd")
+const MoveUnlocks = preload("res://scripts/domain/move_unlocks.gd")
+const RolePerformer = preload("res://scripts/visuals/role_performer.gd")
 const ImpactCamera := preload("res://scripts/rendering/confirmed_impact_camera.gd")
 var _impact_remaining := 0.0
 var _impact_target := Vector2.ZERO
@@ -30,18 +40,26 @@ const CameraObstruction = preload("res://scripts/world/camera_obstruction.gd")
 const Vegetation = preload("res://scripts/vegetation/vegetation_field.gd")
 const VegetationGround = preload("res://scripts/vegetation/vegetation_ground.gd")
 var village_life_world: Node3D
+const WesternDoe := preload("res://scripts/world/western_doe.gd")
+var western_doe: WesternDoe
 var regional_terrain: Node3D
+var regional_settlements := RegionalSettlements.new()
 var far_relief: Node3D
 var _political_survey_pending := false
 var _political_survey_at := Vector2.ZERO
 var _political_survey_range := 1.6
 var _village_focus := ""
+var _seat := preload("res://scripts/world/village/seat_action.gd").new()
 var _gaze_dialog_actor: Node3D
 var _dodge_remaining := 0.0
 var _dodge_direction := Vector3.ZERO
 const PatrolPeople = preload("res://scripts/domain/person_registry.gd")
 const VillageLayout = preload("res://scripts/world/village/village_layout.gd")
 var population = preload("res://scripts/world/village/village_population.gd").new()
+var _withhold_unseen := false
+## Conversations of residents among themselves and the one the player may join.
+var village_talks: Node3D
+var _talk_offer: Dictionary = {}
 var regional = preload("res://scripts/world/regional_village.gd").new()
 var grove = Grove.new()
 var scenery = preload("res://scripts/world/village/village_scenery.gd").new()
@@ -50,10 +68,19 @@ var opening_props = preload("res://scripts/world/village/opening_props.gd").new(
 ## I-01 cups and jug follow the saved morning state (presentation only).
 ## Created with the scene so worlds that never build it own no orphan node.
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
+const RoomSound = preload("res://scripts/audio/room_sound.gd")
 const I02Props = preload("res://scripts/world/village/i02_props.gd")
 const I03Props = preload("res://scripts/world/village/i03_props.gd")
 const I04Props = preload("res://scripts/world/village/i04_props.gd")
 var i01_props: Node3D
+## VID-A: the boy on his pallet (presentation only; the save keeps him at HOME).
+const I01Wake = preload("res://scripts/world/village/i01_wake.gd")
+var _film_wake_home := {}
+## VID-A E5: Silvanus turns to the room and back (presentation only).
+const I01DoorTurn = preload("res://scripts/world/village/i01_door_turn.gd")
+var _film_turn_home := {}
+## Eaves, hearth, hammer and the well of the I-01 morning (scripts/audio/room_sound.gd).
+var room_sound: Node3D
 var i02_props: Node3D
 var i03_props: Node3D
 var i04_props: Node3D
@@ -77,16 +104,32 @@ const PERSON_CAMERA_MIN_CLEARANCE := 1.05
 const PERSON_ZOOM_MAX := 12.0
 const INTERACTION_RADIUS := 3.0
 const TRAINING_LOCATION := Vector3(0, 0, -7)
+## The training yard: where the trainer stands, where the butts and the rack are.
+## The place the archer stands at is MoveUnlocks.PLACES.archery_butt.
+const TRAINER_SPOT := Vector3(3.2, 0, -8.4)
+const ARCHERY_BUTT := Vector3(13.0, 0, -4.5)
+const WEAPON_RACK := Vector3(1.6, 0, -10.2)
 const COMPANION_LOCATION := Vector3(-3, 0, 4)
 const PLOT_MIN := Vector2(5, -4)
 const PLOT_MAX := Vector2(24, 13)
 
 var _state: Dictionary = {}
+var _trainer_figure: Node3D
+var _trainer_role: Node
+var _trainer_next := ""
+var _trainer_wait := 0.0
+var _archery_label: Label3D
 var _materials: Dictionary = {}
 var _active := false
 ## The Roman HUD names the context action itself (touch medallion caption or
 ## desktop key prompt); the label above the boy then stays hidden.
 var hud_prompts := false
+const Survival := preload("res://scripts/domain/player_survival.gd")
+const CampfireView := preload("res://scripts/world/village/campfire_view.gd")
+var _campfire: Node3D
+var _survival_travel := Vector4.ZERO
+var _measured_sprint := 0.0
+var _sprinting := false
 var _running := false
 var _built := false
 var _mode := "person"
@@ -100,6 +143,7 @@ var _city_zoom := 43.0
 var _city_focus := Vector3(7, 0, 1)
 var _attack_cooldown := 0.0
 var _attack_animation := 0.0
+var _pending_attack := ""
 var _enemy_attack_cooldown := 1.3
 var _animation_time := 0.0
 var _resolve_requested := false
@@ -115,6 +159,7 @@ var _quality_profile := "balanced"
 var _sun: DirectionalLight3D
 var _village_environment := Environment.new()
 var _player: CharacterBody3D
+var _player_overview_marker: MeshInstance3D
 const VillagePerson := preload("res://scripts/visuals/village_person.gd")
 var _shown_health := -1
 var _shown_work := -1.0
@@ -157,14 +202,24 @@ func _ready() -> void:
 
 
 func setup(state: Dictionary) -> void:
+	_survival_travel = Vector4.ZERO
+	_measured_sprint = 0.0
+	_sprinting = false
+	_seat.cancel()
+	_cancel_pending_attack()
 	if state.get("world_id","") != _state.get("world_id",""):
 		_route_destination = "mission"
+		_route_label = ""
 	clear_frontier_focus()
 	_weather_stamp = ""
 	_route_light_tick = 0.0
 	_shown_health = -1
 	_shown_work = -1.0
 	_build_scene()
+	if is_instance_valid(i01_props):
+		i01_props.cancel_water_presentation()
+	if is_instance_valid(i03_props):
+		i03_props.cancel_handoff()
 	for actor in get_tree().get_nodes_in_group("village_people"):
 		if is_ancestor_of(actor): actor.reset_motion()
 	set_build_mode(false)
@@ -177,6 +232,9 @@ func setup(state: Dictionary) -> void:
 	var coordinates: Array = person_data.get("position", [0, 1, 8])
 	if coordinates.size() == 3:
 		_player.position = Vector3(float(coordinates[0]), float(coordinates[1]), float(coordinates[2]))
+		var at := Vector2(_player.position.x,_player.position.z)
+		if at.length() > 125:
+			_player.position.y = maxf(_player.position.y,RegionalTerrain.surface_height(at)+.9)
 	else:
 		_player.position = Vector3(0, 1, 8)
 	_player.velocity = Vector3.ZERO
@@ -209,6 +267,11 @@ func setup(state: Dictionary) -> void:
 func sync_state(state: Dictionary) -> void:
 	_build_scene()
 	_state = state
+	regional_settlements.sync_tribes(state.get("tribes",{}),true)
+	if not state.get("village",{}).get("enabled",false):
+		regional_settlements.unload()
+	farm_scene.sync(state)
+	crops.get_node("GrainHeads").visible = not farm_scene.visible
 	# Keep nearby interaction text compact; large 3D labels can cover the map.
 	_hint.font_size = 28
 	_hint.pixel_size = 0.0019
@@ -219,10 +282,16 @@ func sync_state(state: Dictionary) -> void:
 		for body in inner.find_children("*","StaticBody3D",true,false):
 			body.collision_layer=1 if inner.visible else 0
 	opening_props.sync_state(state)
+	village_life_world.withhold_unseen = _withhold_unseen
 	village_life_world.sync_state(state, _quality_profile)
 	var mentor := get_node_or_null("TrainingGround/Mentor")
 	if mentor != null:
 		mentor.visible = not bool(state.get("village", {}).get("enabled", false))
+	var yard := get_node_or_null("TrainingGround/Yard")
+	if yard != null:
+		yard.visible = bool(state.get("village", {}).get("enabled", false))
+		for body in yard.find_children("*", "StaticBody3D", true, false):
+			body.collision_layer = 1 if yard.visible else 0
 	var legacy_boundary := get_node_or_null("Landscape/LegacyBoundary")
 	if legacy_boundary != null:
 		for body: StaticBody3D in legacy_boundary.get_children():
@@ -237,6 +306,7 @@ func sync_state(state: Dictionary) -> void:
 	if interiors:
 		interiors.set_forge_work(str(state.get("village",{}).get("childhood",{}).get("active_work","")))
 	_sync_world_light(state)
+	_sync_campfire(state)
 	_sync_resources()
 	_sync_buildings()
 	_sync_companion()
@@ -252,12 +322,17 @@ func sync_state(state: Dictionary) -> void:
 	_figure.set_service_gear(CombatActions.service_gear(state))
 	_figure.set_market_gear(GearMarket.equipped_models(state))
 	if is_instance_valid(i01_props):
-		i01_props.sync_state(state, _figure)
+		var father: Node3D = village_life_world.actors.get("silvanus")
+		i01_props.sync_state(state, _figure, father.get_node_or_null("Figure") if is_instance_valid(father) else null)
+	if is_instance_valid(room_sound):
+		room_sound.sync_state(state)
 	if is_instance_valid(i02_props):
 		i02_props.sync_state(state, _figure)
 	if is_instance_valid(i03_props):
-		i03_props.sync_state(state, _figure)
-	_figure.set_jug_carry((is_instance_valid(i01_props) and i01_props.jug_in_hand()) or (is_instance_valid(i03_props) and i03_props.jug_in_hand()))
+		var cassia: Node3D = village_life_world.actors.get("cassia")
+		i03_props.sync_state(state, _figure, cassia.get_node_or_null("Figure") if is_instance_valid(cassia) else null)
+	_figure.set_handle_carry((is_instance_valid(i01_props) and i01_props.jug_in_hand()) or (is_instance_valid(i03_props) and i03_props.jug_in_hand()),
+		is_instance_valid(i02_props) and i02_props.basket_in_hand())
 	if is_instance_valid(i04_props):
 		var visit: Dictionary = Childhood.i04_ctx(state) if Childhood.enabled(state) else {"index":-1, "trial_index":-1}
 		i04_props.sync_state(state, _figure, int(visit.index), int(visit.trial_index))
@@ -293,9 +368,15 @@ func set_mode(mode: String) -> void:
 	if mode not in ["person", "city", "map"]:
 		return
 	_mode = mode
+	if is_instance_valid(_player_overview_marker):
+		_player_overview_marker.visible = mode != "person"
 	if is_instance_valid(_figure):
 		_figure.set_ambient_gaze(_active and mode == "person")
 	if mode != "person":
+		_seat.cancel()
+		if is_instance_valid(i01_props):
+			i01_props.cancel_father_handoff()
+		_cancel_pending_attack()
 		action_requested.emit("combat_interrupt", {})
 		_actions.reset()
 		_dodge_remaining = 0.0
@@ -330,14 +411,53 @@ func is_menu_flight() -> bool:
 	return _menu_flight
 
 
+## Hungry at the family table (Survival.at_hearth): the interact button eats.
+func _needs_food_here() -> bool:
+	return Survival.available(_state) and float(_state.get("world_state",{}).get("survival",{}).get("food",100)) < Survival.HUNGRY_BELOW and Survival.at_hearth(_state)
+
+
+func _needs_water_here() -> bool:
+	return Survival.available(_state) and float(_state.get("world_state",{}).get("survival",{}).get("water",100)) < 50.0 and not Survival.source(_state).is_empty()
+
+
+func take_survival_sprint() -> float:
+	var distance := _measured_sprint
+	_measured_sprint = 0.0
+	return distance
+
+
+func take_survival_travel() -> Vector4:
+	var travel := _survival_travel
+	_survival_travel = Vector4.ZERO
+	return travel
+
+
+func return_home_after_collapse() -> void:
+	_player.velocity = Vector3.ZERO
+	_player.position = Survival.HOME
+	_sprinting = false
+	_measured_sprint = 0.0
+	_running = false
+	_dodge_remaining = 0.0
+	_survival_travel = Vector4.ZERO
+
+
 func set_active(active: bool) -> void:
 	if not active:
+		_seat.cancel()
+		if is_instance_valid(i03_props):
+			i03_props.cancel_handoff()
+		_cancel_pending_attack()
 		_impact_remaining = 0.0
 		if is_instance_valid(_figure):
 			# Scripted film poses and suspended worlds own their presentation.
 			_figure.youth_ground_floor_y = INF
 	regional.set_active(active)
 	_active = active
+	if is_instance_valid(i01_props):
+		i01_props.set_world_active(active)
+	if is_instance_valid(room_sound):
+		room_sound.set_world_active(active)
 	if active:
 		set_menu_flight(false)
 	population.set_active(active)
@@ -372,7 +492,44 @@ func get_player_position() -> Vector3:
 	return _player.global_position if _player != null else Vector3(0, 1, 8)
 
 
+## Level ground about a pace in front of the child, for player_survival's
+## campfire. Empty when walls, water or steep ground leave no spot.
+func campfire_spot() -> Array:
+	if _player == null or not is_instance_valid(_figure) or not is_inside_tree():
+		return []
+	var yaw := _figure.rotation.y
+	var ahead := _player.global_position + Vector3(-sin(yaw), 0.0, -cos(yaw)) * 1.3
+	var query := PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 1.2, ahead + Vector3.DOWN * 2.5, 1)
+	query.exclude = [_player.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() or Vector3(hit.normal).y < 0.85:
+		return []
+	var ground: Vector3 = hit.position
+	var walk := PhysicsRayQueryParameters3D.create(_player.global_position, ground + Vector3.UP * 0.6, 1)
+	walk.exclude = [_player.get_rid()]
+	if not get_world_3d().direct_space_state.intersect_ray(walk).is_empty():
+		return []
+	return [ground.x, ground.y, ground.z]
+
+
+func _sync_campfire(state: Dictionary) -> void:
+	var fire: Dictionary = state.get("world_state",{}).get("survival",{})
+	var at: Array = fire.get("fire_at",[])
+	if at.size() != 3 or float(fire.get("fire_hours",0.0)) <= 0.0:
+		if is_instance_valid(_campfire):
+			_campfire.hide_fire()
+		return
+	if not is_instance_valid(_campfire):
+		_campfire = CampfireView.new()
+		_campfire.name = "PlayerCampfire"
+		add_child(_campfire)
+	_campfire.show_fire(Vector3(float(at[0]),float(at[1]),float(at[2])),float(fire.fire_hours))
+
+
 func prepare_cinematic_camera() -> void:
+	if _story_return != null:
+		_story_return.restore_target()
+		_story_return = null
 	# Settle the ordinary camera first so the closing shot has an exact target.
 	set_menu_flight(false)
 	_camera_initialized = false
@@ -414,6 +571,73 @@ func get_cinematic_figure(actor_id: String) -> Node3D:
 		if is_instance_valid(actor) and actor.visible:
 			return actor.get_node_or_null("Figure") as Node3D
 	return null
+
+
+## VID-A v4 E1-E3 (I01Wake): the boy sleeps on the family pallet, wakes and
+## gets up on the film clock. A beat without a wake body, a skip or the end of
+## the film puts him back where the film found him, standing.
+func sample_film_wake(beat_id: String, seconds: float) -> void:
+	var pose := I01Wake.body(beat_id, seconds)
+	var place: Node3D = I01Wake.nearest_place(get_tree(), Survival.HOME, 4.5) if not pose.is_empty() else null
+	if place == null or not is_instance_valid(_figure) or not _figure.can_play(str(pose.clip)):
+		settle_film_wake()
+		return
+	if _film_wake_home.is_empty():
+		_film_wake_home = {"position": _player.global_position, "yaw": _figure.rotation.y}
+	var clip := str(pose.clip)
+	_figure.rotation.y = I01Wake.yaw(place.global_transform)
+	_figure.sample_pose(clip, I01Wake.normalized(pose, _figure.library_clip_length(clip)))
+	var hips := _figure.root_offset(clip, float(pose.get("from", 0.0)))
+	_player.global_position = I01Wake.origin(place.global_transform, hips, 0.9) + I01Wake.room_shift(place.global_transform)
+	_player.velocity = Vector3.ZERO
+
+
+func settle_film_wake() -> void:
+	if _film_wake_home.is_empty():
+		return
+	_player.global_position = _film_wake_home.position
+	_player.velocity = Vector3.ZERO
+	_figure.rotation.y = float(_film_wake_home.yaw)
+	_film_wake_home = {}
+	_figure.reset_motion()
+
+
+## VID-A v4 E5 (I01DoorTurn): Silvanus turns from the hinge post to the room
+## and back on the film clock. The second clip starts on the heading the first
+## one reached (both measured from the clips' own root rotation), so the change
+## of clip does not jump. Any other beat, a skip or the end of the film stands
+## him at the post again; the cut to the cups hides that.
+func sample_film_turn(beat_id: String, seconds: float) -> void:
+	var pose := I01DoorTurn.body(beat_id, seconds)
+	var father := get_cinematic_figure("silvanus")
+	if pose.is_empty() or not is_instance_valid(father) or not father.has_method("root_turn") or not father.can_play(str(pose.clip)):
+		settle_film_turn()
+		return
+	if _film_turn_home.is_empty():
+		_film_turn_home = {"figure": father, "yaw": father.rotation.y}
+	var clip := str(pose.clip)
+	var yaw := float(_film_turn_home.yaw)
+	var blend := I01DoorTurn.BLEND
+	if int(pose.turn) == 1:
+		var first := str(I01DoorTurn.TURNS[0][0])
+		yaw += father.root_turn(first, father.library_clip_length(first)) - father.root_turn(clip, 0.0)
+		blend = 0.0
+	father.rotation.y = yaw
+	father.sample_pose(clip, I01DoorTurn.normalized(pose, father.library_clip_length(clip)), blend)
+
+
+func settle_film_turn() -> void:
+	if _film_turn_home.is_empty():
+		return
+	var father: Node3D = _film_turn_home.figure
+	if is_instance_valid(father):
+		father.rotation.y = float(_film_turn_home.yaw)
+		father.reset_motion()
+	_film_turn_home = {}
+
+
+func film_wake_active() -> bool:
+	return not _film_wake_home.is_empty()
 
 
 func set_frontier_time(seconds: float) -> void:
@@ -541,14 +765,22 @@ func cue_unarmed(technique: String) -> void:
 
 var _mission_route := preload("res://scripts/world/village/mission_route.gd").new()
 var _route_destination := "mission"
+var _route_label := ""
 const TravelPath = preload("res://scripts/world/regional_footpath.gd")
 const Freight = preload("res://scripts/domain/regional_freight.gd")
 const TravelEconomy = preload("res://scripts/domain/village_economy.gd")
 const Waystation = preload("res://scripts/world/regional_waystation.gd")
 
-func select_route(id: String) -> void:
-	if TravelPath.DESTINATIONS.has(id):
-		_route_destination = id
+func select_route(id: String, label := "") -> bool:
+	if not TravelPath.DESTINATIONS.has(id):
+		return false
+	if id in ["wheat_farm","wheat_mill"] and not Farm.available(_state):
+		return false
+	if id == "family_home" and not Childhood.enabled(_state):
+		return false
+	_route_destination = id
+	_route_label = label if id == "travel_counter" else ""
+	return true
 
 func _near_freight(point: Vector2) -> bool:
 	var here := get_player_position()
@@ -557,11 +789,20 @@ func _near_freight(point: Vector2) -> bool:
 func at_waystation() -> bool:
 	return Waystation.at_counter(get_player_position())
 
+func kalkhof_wait_seconds() -> int:
+	var inn := regional_settlements.kalkhof
+	if inn == null or not inn.an_bank(get_player_position()-Vector3.UP*.9):
+		return 0
+	return inn.rastdauer(int(_state.calendar.clock.second))
+
 func navigation_view() -> Dictionary:
 	var result:={"player":Vector2(snappedf(_player.position.x,.1),snappedf(_player.position.z,.1)),"heading":snappedf(_figure.rotation.y,.02),"has_target":false,
 		"camera_yaw":snappedf(_camera_yaw,.01),"context":_hint.text if _hint != null and _active and _mode == "person" else ""}
 	if not _state.get("village",{}).get("enabled",false):
 		return result
+	result["map_farm"] = Farm.available(_state)
+	result["tribal_places"] = regional_settlements.pins
+	result["map_home"] = Childhood.enabled(_state)
 	var target: Variant = null
 	if Childhood.enabled(_state):
 		var chapter := Childhood.view(_state)
@@ -571,9 +812,20 @@ func navigation_view() -> Dictionary:
 			target = VillageLife.actor_position(_state,npc)
 	if _route_destination != "mission":
 		target = TravelPath.destination(_route_destination)
-		result["destination_name"] = TravelPath.DESTINATIONS[_route_destination]
+		result["destination_name"] = _route_label if not _route_label.is_empty() else TravelPath.DESTINATIONS[_route_destination]
 	if typeof(target)==TYPE_VECTOR2:
-		result["route"] = _mission_route.route(result.player,target)
+		var exact := _route_destination in TravelPath.NEW_EXACT_GOALS
+		var approaches := TravelPath.approaches(_route_destination) if exact else PackedVector2Array()
+		var via: Vector2 = target if approaches.is_empty() else approaches[0]
+		var route := _mission_route.route(result.player,via)
+		if exact and not route.is_empty():
+			route = route.duplicate()
+			for point: Vector2 in approaches:
+				if route[-1].distance_to(point) > .01:
+					route.append(point)
+			if route[-1].distance_to(target) > .001:
+				route.append(target)
+		result["route"] = route
 		result["target"]=target
 		result.has_target=true
 	return result
@@ -587,18 +839,23 @@ func perform_interaction() -> void:
 func perform_attack(technique := "") -> void:
 	if _active:
 		if not technique.is_empty():
-			if CombatActions.enabled(_actions.state) and not CombatActions.available(_actions.state,technique):
+			if CombatActions.enabled(_actions.state) and (not CombatActions.available(_actions.state,technique) or not YouthOutfit.shows_technique(_state,technique)):
 				return
 			set_selected_technique(technique)
 		_attack()
 
 
-func set_running(value: bool) -> void:
+func set_running(value: bool, sprint := false) -> void:
 	_running = value
+	_sprinting = value and sprint and Survival.available(_state)
+
+
+func is_sprinting() -> bool:
+	return _sprinting
 
 
 func set_selected_technique(technique: String) -> void:
-	if CombatActions.available(_actions.state,technique):
+	if CombatActions.available(_actions.state,technique) and YouthOutfit.shows_technique(_state,technique):
 		_actions.selected = technique
 
 
@@ -709,7 +966,17 @@ func _set_dialog_gaze(target: Node3D) -> void:
 
 func focus_companion_gaze() -> void:
 	if is_instance_valid(_companion) and _companion.is_visible_in_tree():
-		_set_dialog_gaze(_companion.get_node_or_null("Figure") as Node3D)
+		var figure := _companion.get_node_or_null("Figure") as VillagePerson
+		if not is_instance_valid(figure) or not figure.is_visible_in_tree():
+			return
+		figure.set_conversation_focus(true)
+		_set_dialog_gaze(figure)
+		var direction := get_player_position() - _companion.global_position
+		direction.y = 0.0
+		# Stay beside the conversation axis so the listener does not cover
+		# the speaker. The user's orbit/zoom remain untouched for resume.
+		_frontier_camera_direction = (direction.normalized() if direction.length() > .1 else Vector3.BACK).rotated(Vector3.UP, PI * .25)
+		_camera_initialized = false
 
 
 func _reset_touch_input() -> void:
@@ -747,6 +1014,8 @@ func _build_scene() -> void:
 	add_child(opening_props)
 	i01_props = I01Props.new()
 	add_child(i01_props)
+	room_sound = RoomSound.new()
+	add_child(room_sound)
 	i02_props = I02Props.new()
 	add_child(i02_props)
 	i03_props = I03Props.new()
@@ -788,6 +1057,12 @@ func _build_scene() -> void:
 	regional_terrain = RegionalTerrain.new()
 	regional_terrain.name = "RegionalTerrain"
 	add_child(regional_terrain)
+	regional_settlements.name = "RegionalSettlements"
+	add_child(regional_settlements)
+	regional_settlements.ground_changed.connect(regional_terrain.set_earthworks)
+	western_doe = WesternDoe.new()
+	western_doe.name = "WestWildlife"
+	add_child(western_doe)
 	far_relief = FarRelief.new()
 	far_relief.name = "FarRelief"
 	add_child(far_relief)
@@ -824,7 +1099,7 @@ func _set_vegetation_origin(id: String) -> void:
 		if season_index >= 0:
 			vegetation.apply_season(season_index)
 		if not _weather_view.is_empty():
-			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness))
+			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness),float(_weather_view.get("snow_cover",0.0)))
 
 
 func _create_terrain() -> void:
@@ -902,6 +1177,10 @@ func _create_village() -> void:
 	_create_outer_palisade(village)
 	village.add_child(crops)
 	scenery.sow_field(crops)
+	farm_scene = FarmScene.new()
+	farm_scene.name = "ValdoraFarm"
+	village.add_child(farm_scene)
+	farm_scene.build((crops.get_node("GrainHeads") as MultiMeshInstance3D).multimesh.mesh, scenery._plant_mesh("meadow", .5))
 	for x: float in [-3, 3]:
 		Art.box(village, Vector3(0.22, 4.6, 0.22), Vector3(x, 2.3, 18), _materials["timber"], true)
 		Art.box(village, Vector3(1.2, 1.8, 0.04), Vector3(x + 0.56, 3.6, 18), _materials["red"])
@@ -993,8 +1272,12 @@ func _create_player() -> void:
 	_player.add_child(shape)
 	add_child(_player)
 	_figure = Art.person(_player,"player","italia",12)
-	var player_ring := Art.cylinder(_player, 0.46, 0.018, Vector3(0, -0.87, 0), Art.transparent_material(Color(0.91, 0.76, 0.41, 0.48)))
-	player_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The marker locates the player from above. Never draw the flat disk
+	# under their feet while walking or in a personal-camera cinematic.
+	_player_overview_marker = Art.cylinder(_player, 0.46, 0.018, Vector3(0, -0.87, 0), Art.transparent_material(Color(0.91, 0.76, 0.41, 0.48)))
+	_player_overview_marker.name = "PlayerOverviewMarker"
+	_player_overview_marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_player_overview_marker.visible = _mode != "person"
 
 
 func _create_companion_and_training() -> void:
@@ -1012,7 +1295,8 @@ func _create_companion_and_training() -> void:
 	shape.position.y = 0.9
 	_companion.add_child(shape)
 	add_child(_companion)
-	Art.person(_companion,"companion","italia",12).position.y = 0.9
+	# Seated at its capsule from the first frame (not only after a LOD reload).
+	Art.person(_companion,"companion","italia",12,0.9)
 	_companion_label = Art.label(_companion, "Marcus · E\nGefährten kennenlernen", Vector3(0, 2.05, 0), Color(0.85, 0.92, 0.74), 36)
 	_companion_label.font_size = 24
 	_companion_label.pixel_size = 0.0024
@@ -1041,6 +1325,113 @@ func _create_companion_and_training() -> void:
 	training.add_child(mentor)
 	Art.person(mentor,"mentor")
 	Art.label(mentor, "Ausbilder", Vector3(0, 1.05, 0), Color(0.90, 0.83, 0.66), 29)
+	_build_training_yard(training)
+
+
+## The village's training yard: Titus the trainer, the butts and the rack. The
+## trainer is a named adult with his own figure; without it nobody stands there.
+func _build_training_yard(training: Node3D) -> void:
+	var yard := Node3D.new()
+	yard.name = "Yard"
+	training.add_child(yard)
+	for entry: Array in [["world_archery_butt", ARCHERY_BUTT, -90.0], ["world_weapon_rack", WEAPON_RACK, 0.0]]:
+		var prop := MeshyWorldProps.instantiate(str(entry[0]), 0)
+		if prop == null:
+			continue
+		prop.name = str(entry[0])
+		prop.position = (entry[1] as Vector3) - TRAINING_LOCATION
+		prop.rotation_degrees.y = float(entry[2])
+		yard.add_child(prop)
+		Art.box_collider(prop, Vector3(0.9, 1.6, 0.9), Vector3(0, 0.8, 0))
+	var stand := archery_stand()
+	_archery_label = Art.label(yard, "Bogenstand · E", stand - TRAINING_LOCATION + Vector3(0, 2.3, 0), Color(0.97, 0.84, 0.58), 39)
+	_archery_label.font_size = 26
+	_archery_label.pixel_size = 0.0024
+	_archery_label.visibility_range_end = 8.0
+	var trainer := Node3D.new()
+	trainer.name = "Trainer"
+	trainer.position = TRAINER_SPOT - TRAINING_LOCATION + Vector3(0, 0.9, 0)
+	yard.add_child(trainer)
+	_trainer_figure = Art.person(trainer, "resident", "italia", 45)
+	if not _trainer_figure.configure_named_adult("magister_titus", 45):
+		CastReport.note_named(_trainer_figure, "training_yard", "magister_titus", "Magister Titus")
+		_trainer_figure.queue_free()
+		_trainer_figure = null
+		return
+	_trainer_role = RolePerformer.attach(_trainer_figure, "trainer")
+	Art.label(trainer, "Titus · Ausbilder", Vector3(0, 1.15, 0), Color(0.90, 0.83, 0.66), 29).visibility_range_end = 9.0
+	var body := StaticBody3D.new()
+	body.name = "TrainerBody"
+	var shape := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.3
+	capsule.height = 1.8
+	shape.shape = capsule
+	body.add_child(shape)
+	trainer.add_child(body)
+
+
+## Where the pupil stands to shoot.
+static func archery_stand() -> Vector3:
+	var place: Array = MoveUnlocks.PLACES.archery_butt
+	return Vector3(float(place[0]), 0, float(place[1]))
+
+
+func _at_archery_stand() -> bool:
+	return bool(_state.get("village", {}).get("enabled", false)) and _horizontal_distance(_player.position, archery_stand()) <= MoveUnlocks.PLACE_RADIUS
+
+
+## What a lesson command led to, shown on the figures: the trainer shows the
+## move, the pupil tries it. Display only; the result was decided by the model.
+func show_lesson(result: Dictionary) -> void:
+	if not result.get("ok", false):
+		return
+	if result.get("begun", false):
+		_trainer_show(str(result.get("move", "")), 0.0)
+		return
+	if not result.has("points"):
+		return
+	var move := str(result.get("move", ""))
+	var target := ARCHERY_BUTT if str(MoveUnlocks.sets().get(str(result.get("set_id", "")), {}).get("place", "")) == "archery_butt" else TRAINING_LOCATION
+	var direction := target - _player.position
+	if Vector2(direction.x, direction.z).length() > 0.2:
+		_figure.rotation.y = atan2(-direction.x, -direction.z)
+	if _figure.can_play(move):
+		_figure.cue(move)
+	if result.get("finished", false):
+		_trainer_show("agree_gesture" if not str(result.get("grade", "")).is_empty() else "finger_wag_no", 1.4)
+	else:
+		_trainer_show(str(result.get("next_move", "")), 1.6)
+
+
+func _trainer_show(move: String, wait: float) -> void:
+	_trainer_next = move
+	_trainer_wait = wait
+	if wait <= 0.0:
+		_update_training_yard(0.0)
+
+
+func _update_training_yard(delta: float) -> void:
+	if not is_instance_valid(_trainer_figure) or _trainer_role == null or not _trainer_figure.is_visible_in_tree():
+		return
+	_trainer_figure.refresh_lod(_camera)
+	var teaching := not MoveUnlocks.active(_state).is_empty()
+	_trainer_role.held = teaching or not _trainer_next.is_empty()
+	var trainer: Node3D = _trainer_figure.get_parent()
+	var toward := _player.position - TRAINER_SPOT
+	if teaching or Vector2(toward.x, toward.z).length() < 6.0:
+		# He turns to his pupil while he teaches or is approached.
+		trainer.rotation.y = lerp_angle(trainer.rotation.y, atan2(-toward.x, -toward.z), minf(1.0, delta * 4.0) if delta > 0.0 else 1.0)
+	if _trainer_next.is_empty():
+		return
+	_trainer_wait -= delta
+	if _trainer_wait <= 0.0:
+		_trainer_role.show(_trainer_next)
+		_trainer_next = ""
+
+
+func trainer_figure() -> Node3D:
+	return _trainer_figure
 
 
 func _create_map_markers() -> void:
@@ -1324,15 +1715,20 @@ func _physics_process(delta: float) -> void:
 	_update_camera(delta)
 	far_relief.follow(get_player_position(), _quality_profile)
 	if _state.get("village", {}).get("enabled", false):
+		_update_training_yard(delta)
 		# The last completed physics step provides real movement, not an input
 		# vector or a simulated riding speed. Inactive scenes do not prefetch.
 		var stream_velocity := _player.get_real_velocity() if _active and _mode == "person" and is_instance_valid(_player) else Vector3.ZERO
 		regional_terrain.follow(get_player_position(), _quality_profile, stream_velocity)
+		regional_settlements.sync_tribes(_state.get("tribes",{}))
+		regional_settlements.follow(get_player_position(),VillageBarks.hour_of(_state))
 		regional_terrain.waystation.update_nearby(get_player_position(),_state.village.economy.get("freight",{}),delta)
 		regional_terrain.waystation._update_workshop_grove(get_player_position(),_quality_profile,
 			_vegetation_wind_time if _vegetation_wind_time >= 0.0 else _animation_time,
 			float(_weather_view.get("wind",1.0)),delta)
+	western_doe.follow(_state,get_player_position(),_player.get_real_velocity(),_active and _mode == "person",delta,scenery.brook_source_z)
 	population.update_nearby(get_player_position(),_active and _mode == "person")
+	_update_village_talks()
 	if is_instance_valid(vegetation):
 		vegetation.set_player_position(get_player_position())
 	if not _active:
@@ -1348,10 +1744,13 @@ func _physics_process(delta: float) -> void:
 	_enemy_attack_cooldown = maxf(0.0, _enemy_attack_cooldown - delta)
 	var player_data: Dictionary = _state.get("player", {})
 	if int(player_data.get("health", 100)) <= 0:
+		_seat.cancel()
+		_cancel_pending_attack()
 		_player.velocity = Vector3.ZERO
 		return
 	if _mode == "person":
 		_move_player(delta)
+		_advance_pending_attack()
 	elif _mode == "city" and not _build_mode:
 		_pan_city_camera(delta)
 	_animate_figure()
@@ -1379,7 +1778,7 @@ func _movement_axis() -> Vector2:
 
 
 func _can_show_player_work() -> bool:
-	return _active and _mode == "person" and _figure.speed < 0.10 and _movement_axis().length_squared() <= 0.0001 and not CombatActions.busy(_actions.state)
+	return _active and _mode == "person" and _seat.state.is_empty() and _pending_attack.is_empty() and _figure.speed < 0.10 and _movement_axis().length_squared() <= 0.0001 and not CombatActions.busy(_actions.state)
 
 
 func _at_active_work_station() -> bool:
@@ -1402,25 +1801,77 @@ func _at_active_work_station() -> bool:
 
 func _move_player(delta: float) -> void:
 	var axis := _movement_axis()
-	if is_instance_valid(i01_props) and i01_props.water_interaction_active():
+	var seat_approach := {}
+	if not _seat.state.is_empty():
+		if not _can_sit():
+			_seat.cancel()
+		else:
+			if axis.length_squared() > 0.0001:
+				_seat.stand()
+			if _seat.state == "approach":
+				seat_approach = _seat.approach(delta)
+			if seat_approach.is_empty() and not _seat.state.is_empty():
+				_player.velocity = Vector3.DOWN * 0.3
+				_player.move_and_slide()
+				_seat.advance_seat(delta)
+				return
+	var water_active: bool = is_instance_valid(i01_props) and i01_props.water_interaction_active()
+	var water_motion: Dictionary = {}
+	if water_active:
 		axis = Vector2.ZERO
+		water_motion = i01_props.water_approach_motion(_player.global_position, delta)
+		_dodge_remaining = 0.0
+	elif is_instance_valid(i01_props) and i01_props.handoff.active():
+		axis = Vector2.ZERO
+		water_motion = i01_props.handoff.approach()
+		water_active = true
+		_dodge_remaining = 0.0
+	elif is_instance_valid(i03_props) and i03_props.handoff.active():
+		axis = Vector2.ZERO
+		water_motion = i03_props.handoff.approach()
+		water_active = true
+		_dodge_remaining = 0.0
+	if not seat_approach.is_empty():
+		water_motion = seat_approach
+		water_active = true
 	var direction := Vector3(axis.x, 0, axis.y).rotated(Vector3.UP, _camera_yaw)
+	if not water_motion.is_empty():
+		direction = water_motion.direction
 	var focus: Control = get_viewport().gui_get_focus_owner()
 	var editing_text := focus is LineEdit or focus is TextEdit
 	var running := _running or (not editing_text and Input.is_physical_key_pressed(KEY_SHIFT))
 	var full_family_jug: bool = is_instance_valid(i01_props) and i01_props.full_jug_carried()
-	if full_family_jug:
+	if full_family_jug or water_active or not Survival.can_run(_state):
 		running = false
+	if not Survival.can_run(_state):
+		_running = false
+		_sprinting = false
+	var sprinting := running and Survival.available(_state) and (_sprinting or (not editing_text and Input.is_physical_key_pressed(KEY_SHIFT) and Input.is_physical_key_pressed(KEY_CTRL)))
 	var top_speed := (CHILD_RUN_SPEED if int(_state.get("player", {}).get("age", 12)) < 18 else PLAYER_SPEED) if running else WALK_SPEED
+	if sprinting:
+		top_speed *= 1.25
+	var supplies: Dictionary = _state.get("world_state",{}).get("survival",{})
+	if not supplies.is_empty() and minf(supplies.food,supplies.water) < 10.0:
+		top_speed = minf(top_speed,WALK_SPEED*0.8)
+	# Numb with cold: stiff, short steps until a house or a fire warms the child.
+	if not supplies.is_empty() and float(supplies.get("warmth",100.0)) < Survival.COLD_STIFF_BELOW:
+		top_speed = minf(top_speed,WALK_SPEED*0.8)
 	if full_family_jug:
 		top_speed *= 0.76
-	var in_action := CombatActions.busy(_actions.state)
+	if not water_motion.is_empty():
+		top_speed = minf(top_speed, float(water_motion.speed))
+	var in_action := CombatActions.busy(_actions.state) or not _pending_attack.is_empty()
 	var previous_yaw := _figure.rotation.y
-	if direction.length_squared() > 0.01 and not in_action:
-		var desired_yaw := atan2(-direction.x, -direction.z)
+	var facing: Vector3 = water_motion.get("facing", direction)
+	if facing.length_squared() > 0.01 and not in_action:
+		var desired_yaw := atan2(-facing.x, -facing.z)
 		_figure.rotation.y = rotate_toward(_figure.rotation.y, desired_yaw, delta * (5.5 if running else 4.2))
 		var alignment := maxf(0.0, Vector3.FORWARD.rotated(Vector3.UP, _figure.rotation.y).dot(direction.normalized()))
-		top_speed *= lerpf(0.3, 1.0, alignment)
+		# Jug approach can intentionally face the prop while sidestepping.
+		if not water_motion.is_empty():
+			top_speed *= lerpf(0.3, 1.0, alignment)
+		else:
+			top_speed *= alignment * alignment
 	_turn_rate = angle_difference(previous_yaw, _figure.rotation.y) / maxf(delta, 0.000001)
 	var desired := direction * top_speed if not in_action else Vector3.ZERO
 	# Match the CityExploration speed response. A single planar movement vector
@@ -1439,9 +1890,17 @@ func _move_player(delta: float) -> void:
 		_player.velocity.y -= delta * 19.6
 	else:
 		_player.velocity.y = -0.3
+	var previous_position := _player.position
+	var measured_motion := not in_action and not water_active and _dodge_remaining <= 0.0 and direction.length_squared() > .0001
 	_player.move_and_slide()
-	_player.position.x = clampf(_player.position.x, -15999.0, 15999.0)
-	_player.position.z = clampf(_player.position.z, -15999.0, 15999.0)
+	var limit: float = RegionalTerrain.Plan.WORLD_HALF_M - 1.0
+	_player.position.x = clampf(_player.position.x, -limit, limit)
+	_player.position.z = clampf(_player.position.z, -limit, limit)
+	if measured_motion and Survival.available(_state):
+		var measured := Survival.measured(previous_position,_player.position,delta,running,_player.is_on_floor(),maxf(PLAYER_SPEED,CHILD_RUN_SPEED)*1.25)
+		_survival_travel += measured
+		if sprinting:
+			_measured_sprint += measured.y
 	# The original rig uses the existing calibrated visual-only sole solver.
 	# Supply the real support after this completed physics move, as the city
 	# already does; never drag a falling body or alter collision/quest state.
@@ -1515,13 +1974,40 @@ func show_confirmed_impact(event: Dictionary, age: int, enabled: bool) -> void:
 	_impact_remaining = ImpactCamera.DURATION
 
 
+const CharacterCameraReturn := preload("res://scripts/cinematic/character_camera_return.gd")
+var _story_return: CharacterCameraReturn
+
+func begin_story_camera_return(pose: Transform3D, angle: float) -> void:
+	if _story_return != null:
+		_story_return.restore_target()
+	_story_return = CharacterCameraReturn.new()
+	_story_return.start(_camera,_player,pose,angle)
+
 func _update_camera(delta: float) -> void:
+	if _story_return != null and not _camera.current:
+		return
+	if _story_return != null:
+		_story_return.restore_target()
+	_update_camera_rig(delta)
+	if _story_return != null and _story_return.sample(delta):
+		_story_return = null
+
+func _update_camera_rig(delta: float) -> void:
 	_impact_remaining = maxf(0.0,_impact_remaining-maxf(delta,0.0))
 	var target: Vector3
 	var desired: Vector3
 	var collision_anchor := Vector3.INF
 	var normal_shoulder := false
-	if not _village_focus.is_empty() and village_life_world != null and village_life_world.actors.has(_village_focus):
+	var companion_focus := not _active and _mode == "person" and is_instance_valid(_companion) \
+		and _companion.is_visible_in_tree() and is_instance_valid(_gaze_dialog_actor) \
+		and _gaze_dialog_actor.is_visible_in_tree() and _gaze_dialog_actor == _companion.get_node_or_null("Figure")
+	if companion_focus:
+		# Main's ordinary greeting uses the same transient gaze ownership as
+		# other dialogues; clear_frontier_focus() releases it on resume.
+		collision_anchor = (_gaze_dialog_actor as VillagePerson).gaze_anchor()
+		target = collision_anchor
+		desired = _companion.global_position + Vector3.UP * 1.65 + _frontier_camera_direction * 3.0
+	elif not _village_focus.is_empty() and village_life_world != null and village_life_world.actors.has(_village_focus):
 		var actor: Vector3 = village_life_world.actor_position(_village_focus)
 		var right := Vector3.UP.cross(_frontier_camera_direction)
 		collision_anchor = actor + Vector3.UP * 1.48
@@ -1586,6 +2072,8 @@ func _update_camera(delta: float) -> void:
 			return
 		_camera.global_position = placement
 		_camera_initialized = true
+		if normal_shoulder:
+			target = CameraObstruction.shoulder_target(collision_anchor,desired,placement,target)
 	elif not _camera_initialized:
 		_camera.global_position = desired
 		_camera_initialized = true
@@ -1594,11 +2082,41 @@ func _update_camera(delta: float) -> void:
 	if _camera_obstructed_mask >= 0:
 		_camera.cull_mask = _camera_obstructed_mask
 		_camera_obstructed_mask = -1
+	if companion_focus:
+		# Start with the live eye line at 16% image height. A shortened boom
+		# enlarges the actual head-to-torso angle; preserve the upper body
+		# above the dialogue instead of keeping that eye line at any cost.
+		var eye_ray := collision_anchor - _camera.global_position
+		var side := eye_ray.cross(Vector3.UP)
+		if side.length_squared() > 0.0001:
+			# The projection matrix includes keep_aspect and the current viewport.
+			var vertical_scale := absf(_camera.get_camera_projection().y.y)
+			var tilt := atan(0.68 / maxf(vertical_scale, 0.0001))
+			var speaker := _gaze_dialog_actor as VillagePerson
+			var rig: Skeleton3D = speaker._motion.skeleton
+			if is_instance_valid(rig):
+				var spine := rig.find_bone("Spine")
+				if spine >= 0:
+					# Read the cached production rig's live pose, including its
+					# grounded pelvis and anatomical proportions, without moving it.
+					var torso_ray := rig.to_global(rig.get_bone_global_pose(spine).origin) - _camera.global_position
+					var forward := eye_ray.normalized()
+					var down := forward.cross(side.normalized())
+					var depth := torso_ray.dot(forward)
+					if depth > _camera.near:
+						var torso_angle := atan2(torso_ray.dot(down), depth)
+						var fit := torso_angle + atan(0.20 / maxf(vertical_scale, 0.0001))
+						# Keep the torso near the upper 40%; limit the correction
+						# to a 12% eye line so the head retains top-frame clearance.
+						tilt = clampf(fit, tilt, atan(0.76 / maxf(vertical_scale, 0.0001)))
+			target = _camera.global_position + eye_ray.rotated(side.normalized(), -tilt)
 	if _camera.global_position.distance_squared_to(target) > 0.01:
 		_camera.look_at(target, Vector3.UP)
 
 
 func _animate_figure() -> void:
+	if _seat.state in ["turn", "sit", "seated", "rise"]:
+		return
 	var actual := _player.get_real_velocity()
 	var speed := Vector2(actual.x, actual.z).length()
 	_figure.drive(speed if _mode == "person" else 0.0, _turn_rate)
@@ -1832,8 +2350,70 @@ func _at_council_records() -> bool:
 	return village_life_world != null and village_life_world.at_council_records(_player.position)
 
 
+func _can_sit() -> bool:
+	return _mode == "person" and _active and _seat.supports(_figure) and not bool(_state.get("encounter", {}).get("active", false)) \
+		and not bool(_state.get("village", {}).get("raid", {}).get("active", false)) and not CombatActions.busy(_actions.state) \
+		and _pending_attack.is_empty() and not _figure._carrying_jug and _dodge_remaining <= 0.0 \
+		and (not is_instance_valid(i01_props) or (not i01_props.jug_in_hand() and not i01_props.water_interaction_active() and not i01_props.handoff.active())) \
+		and (not is_instance_valid(i03_props) or (not i03_props.jug_in_hand() and not i03_props.handoff.active()))
+
+
+## Everyone who stands in the village as a figure, by id.
+## The played village shows only people who have a figure of their own. The
+## others are absent rather than unseen: they block no way, carry no name plate
+## and offer no conversation. Development and test worlds keep everyone.
+func set_withhold_unseen(value: bool) -> void:
+	_withhold_unseen = value
+	population.set_withhold_unseen(value)
+	if not is_instance_valid(village_life_world) or village_life_world.withhold_unseen == value:
+		return
+	village_life_world.withhold_unseen = value
+	if not _state.is_empty():
+		village_life_world.sync_state(_state, _quality_profile)
+
+
+func village_figures() -> Dictionary:
+	var result := {}
+	for source: Variant in [population.get("actors"), village_life_world.get("actors") if is_instance_valid(village_life_world) else null]:
+		if source is Dictionary:
+			for id: String in source:
+				var actor: Variant = source[id]
+				if actor is Node3D and is_instance_valid(actor) and (actor as Node3D).is_visible_in_tree():
+					result[id] = actor
+	return result
+
+
+func talk_offer() -> Dictionary:
+	return _talk_offer.duplicate()
+
+
+func _update_village_talks() -> void:
+	var enabled := _active and _mode == "person" and NpcBehavior.enabled(_state)
+	if not enabled and not is_instance_valid(village_talks):
+		_talk_offer = {}
+		return
+	if not is_instance_valid(village_talks):
+		village_talks = VillageTalks.new()
+		village_talks.name = "VillageTalks"
+		add_child(village_talks)
+	var actors := village_figures() if enabled else {}
+	var here := get_player_position()
+	var intents := {}
+	for id: String in actors:
+		var at: Vector3 = (actors[id] as Node3D).global_position
+		if Vector2(at.x - here.x, at.z - here.z).length() <= VillageTalks.HEAR_RANGE + VillageTalks.PAIR_RANGE:
+			intents[id] = NpcBehavior.view(_state, id)
+	_talk_offer = village_talks.update(actors, intents, here, _animation_time, VillageBarks.hour_of(_state), enabled)
+
+
 func _interact() -> void:
 	if _mode != "person":
+		return
+	if not _seat.state.is_empty():
+		_seat.stand()
+		return
+	if not MoveUnlocks.active(_state).is_empty():
+		action_requested.emit("training_attempt", {})
 		return
 	if _near_freight(Freight.DESK):
 		action_requested.emit("village_dispatch_grain",{})
@@ -1844,6 +2424,9 @@ func _interact() -> void:
 	if at_waystation() and bool(_state.get("village", {}).get("enabled", false)):
 		action_requested.emit("waystation_market",{})
 		return
+	if kalkhof_wait_seconds() > 0:
+		action_requested.emit("kalkhof_wait",{})
+		return
 	if Childhood.enabled(_state):
 		var at:=Vector2(_player.position.x,_player.position.z)
 		for item: Dictionary in Childhood.interactables(_state):
@@ -1851,6 +2434,24 @@ func _interact() -> void:
 				_figure.cue("gather")
 				action_requested.emit(item.command,item.payload)
 				return
+	if _needs_water_here():
+		action_requested.emit("drink_at_water",{})
+		return
+	if _needs_food_here():
+		action_requested.emit("eat_porridge",{})
+		return
+	var farm_station := Farm.nearest(_state,_player.position)
+	if not farm_station.is_empty():
+		var work := Farm.offer(_state,farm_station)
+		if not str(work.verb).is_empty():
+			action_requested.emit("farm_work",{"station":farm_station,"verb":work.verb})
+		else:
+			action_requested.emit("farm_hint",{"station":farm_station})
+		return
+	if _can_sit() and _figure.speed < 0.12:
+		var seat := _seat.nearest(_player)
+		if seat != null and _seat.begin(_player, _figure, seat):
+			return
 	if _state.get("village", {}).get("enabled", false):
 		var raid: Dictionary = _state.village.raid
 		var point := Vector2(_player.position.x, _player.position.z)
@@ -1872,6 +2473,10 @@ func _interact() -> void:
 				action_requested.emit("politics_records", {})
 				return
 			villager = village_life_world.nearest(_player.position)
+			# Two residents in conversation: stepping up to them joins it.
+			if not _talk_offer.is_empty() and (villager == str(_talk_offer.a) or villager == str(_talk_offer.b) or villager.is_empty()):
+				action_requested.emit("village_talk_join", {"a":str(_talk_offer.a), "b":str(_talk_offer.b), "topic":str(_talk_offer.topic)})
+				return
 		if not villager.is_empty():
 			action_requested.emit("village_npc", {"npc_id":villager})
 			return
@@ -1897,6 +2502,8 @@ func _interact() -> void:
 	if not closest_id.is_empty():
 		_figure.cue("gather")
 		action_requested.emit("gather", {"node_id": closest_id})
+	elif _at_archery_stand():
+		action_requested.emit("training_palette", {})
 	elif _horizontal_distance(_player.position, TRAINING_LOCATION) <= INTERACTION_RADIUS:
 		action_requested.emit("combat_palette" if Childhood.enabled(_state) else "train", {})
 	elif _horizontal_distance(_player.position, _companion.position) <= INTERACTION_RADIUS:
@@ -1917,10 +2524,51 @@ func _nearest_visible_npc() -> String:
 	return npc if get_world_3d().direct_space_state.intersect_ray(query).is_empty() else ""
 
 
+func _cancel_pending_attack() -> void:
+	_pending_attack = ""
+	if is_instance_valid(_figure):
+		_figure.cancel_combat_preparation()
+
+
+func _advance_pending_attack() -> void:
+	if _pending_attack.is_empty():
+		return
+	var water_active: bool = is_instance_valid(i01_props) and i01_props.water_interaction_active()
+	if not _active or _mode != "person" or water_active or (is_instance_valid(i03_props) and i03_props.handoff.active()) or CombatActions.busy(_actions.state) or not CombatActions.available(_actions.state, _pending_attack) or int(_actions.state.get("player", {}).get("health", 0)) <= 0:
+		_cancel_pending_attack()
+		return
+	# Braking remains in the single CharacterBody3D movement owner. Until
+	# it is grounded and stationary no attack time or resource is booked.
+	if Vector2(_player.velocity.x, _player.velocity.z).length() > 0.01 or not _player.is_on_floor():
+		return
+	if not _figure.prepare_combat(_pending_attack):
+		_cancel_pending_attack()
+		return
+	if not _figure.combat_preparation_ready(_pending_attack):
+		return
+	var technique := _pending_attack
+	_pending_attack = ""
+	_actions.selected = technique
+	_actions.attack()
+	# The existing model can still reject the command (for example stamina
+	# spent by another action). Release the preview instead of leaving a pose.
+	if str(_actions.state.get("village", {}).get("unarmed", {}).get("technique", "")) != technique:
+		_figure.cancel_combat_preparation()
+
+
 func _attack() -> void:
+	if not _seat.state.is_empty():
+		_seat.stand()
+		return
 	if _mode != "person" or _attack_cooldown > 0.0:
 		return
 	if CombatActions.enabled(_actions.state):
+		if not _pending_attack.is_empty() or CombatActions.busy(_actions.state):
+			return
+		if _figure.needs_combat_preparation(_actions.selected):
+			_pending_attack = _actions.selected
+			_advance_pending_attack()
+			return
 		_actions.attack()
 		return
 	_attack_cooldown = 0.65
@@ -2020,6 +2668,15 @@ func _update_context_hint() -> void:
 	_hint.text = ""
 	if not showing:
 		return
+	if not _seat.state.is_empty():
+		_hint.text = "E · Aufstehen"
+		return
+	if not MoveUnlocks.active(_state).is_empty():
+		_hint.text = "E · Loslassen, wenn die Marke in der Mitte steht"
+		return
+	if _at_archery_stand():
+		_hint.text = "E · Lehrstunde am Bogenstand"
+		return
 	if _near_freight(Freight.DESK):
 		var receipt: Dictionary = _state.village.economy.get("freight",{})
 		_hint.text = "16 Getreide nach Valdora liefern · %d Denare" % TravelEconomy.emergency_food_price(_state) if receipt.get("leg",Freight.READY) == Freight.READY else Freight.status(_state.village.economy)
@@ -2030,6 +2687,9 @@ func _update_context_hint() -> void:
 	if at_waystation() and bool(_state.get("village", {}).get("enabled", false)):
 		_hint.text = "Weidenhof · zum Stadtmarkt weiterreisen"
 		return
+	if kalkhof_wait_seconds() > 0:
+		_hint.text = "E · In der Herberge bis zum Abend rasten" if regional_settlements.kalkhof._marktzeit(_state.calendar.clock.second) else "E · In der Herberge bis zum Morgen rasten"
+		return
 	if Childhood.enabled(_state):
 		var at:=Vector2(_player.position.x,_player.position.z)
 		for item: Dictionary in Childhood.interactables(_state):
@@ -2039,6 +2699,16 @@ func _update_context_hint() -> void:
 		if at.distance_to(CombatActions.PRACTICE_POINT)<2.4:
 			_hint.text="Am Pfahl üben\nTechniken wählen"
 			return
+	if _needs_water_here():
+		_hint.text = "E · An der Wasserstelle trinken"
+		return
+	var farm_station := Farm.nearest(_state,_player.position)
+	if not farm_station.is_empty():
+		_hint.text = str(Farm.offer(_state,farm_station).hint)
+		return
+	if _can_sit() and _figure.speed < 0.12 and _seat.nearest(_player) != null:
+		_hint.text = "E · Hinsetzen"
+		return
 	var objective_villager := _objective_villager()
 	if not objective_villager.is_empty():
 		_hint.text = "Mit %s sprechen" % str(village_life_world.actors[objective_villager].get_meta("display_name", objective_villager))
@@ -2119,7 +2789,7 @@ func _sync_world_light(state: Dictionary) -> void:
 		look.set_conditions(solar_hours,_weather_view)
 		scenery.set_weather_state(_weather_view)
 		if is_instance_valid(vegetation):
-			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness))
+			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness),float(_weather_view.get("snow_cover",0.0)))
 
 
 func _apply_season(index: int) -> void:

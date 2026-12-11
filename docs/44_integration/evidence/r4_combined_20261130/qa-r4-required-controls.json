@@ -1,0 +1,16 @@
+{
+  "scope": "synthetic acceptance-control regression; not a native game pass",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "tests.android_test_snapshot_test",
+    "-v"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_exact_checks_and_original_youth_required (tests.android_test_snapshot_test.TestSnapshotEvidence.test_exact_checks_and_original_youth_required) ... ok\ntest_native_r4_error_cannot_be_masked_by_pass_marker (tests.android_test_snapshot_test.TestSnapshotEvidence.test_native_r4_error_cannot_be_masked_by_pass_marker) ... ok\ntest_original_twenty_groups_cannot_omit_r4_runtime_checks (tests.android_test_snapshot_test.TestSnapshotEvidence.test_original_twenty_groups_cannot_omit_r4_runtime_checks) ... ok\ntest_snapshot_cannot_target_production_package_or_pinned_signer (tests.android_test_snapshot_test.TestSnapshotEvidence.test_snapshot_cannot_target_production_package_or_pinned_signer) ... ok\ntest_stale_evidence_rejected (tests.android_test_snapshot_test.TestSnapshotEvidence.test_stale_evidence_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nOK\n",
+  "workflow_sha256": "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c",
+  "release_approved": false
+}

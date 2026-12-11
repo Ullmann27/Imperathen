@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 
 from motion_quality_gate import require_export, digest as gate_digest
 from android_test_snapshot_evidence import require_test_snapshot
+from imperathen_delivery_quality import APPROVALS as WORLD_APPROVALS, FILENAME as WORLD_QUALITY_FILENAME
+from imperathen_delivery_quality import QualityError, verify as verify_world_quality
 from android_signing_identity import (SigningIdentityError, expected_certificate,
                                       verify_signing_identity)
 
@@ -51,23 +53,35 @@ def redact(text: str, environment: dict[str, str]) -> str:
 
 
 def run(command: list[str], environment: dict[str, str], label: str,
-        timeout: int = 180, echo: bool = True) -> str:
+        timeout: int = 180, echo: bool = True, log: Path | None = None) -> str:
     print(f"ANDROID_BUILD_STEP {label}", flush=True)
+
+    def record(value: str | bytes | None, failed: bool) -> str:
+        if isinstance(value, bytes):
+            value = value.decode("utf-8", errors="replace")
+        output = redact(value or "", environment)
+        if log is not None:
+            log.write_text(output, encoding="utf-8")
+            print(f"ANDROID_BUILD_LOG {log}", flush=True)
+        if output.strip() and (echo or failed):
+            # The full redacted validator output remains in the artifact log.
+            # A large payload inventory must not exhaust the CI console limit.
+            print((output[-2000:] if log is not None else output).rstrip(), flush=True)
+        return output
+
     try:
         result = subprocess.run(command, env=environment, cwd=REPOSITORY,
                                 text=True, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, timeout=timeout,
                                 check=False)
     except subprocess.TimeoutExpired as error:
+        record(error.stdout, True)
         raise BuildError(f"{label}: Zeitlimit von {timeout} Sekunden überschritten.") from error
     except OSError as error:
+        record(str(error), True)
         raise BuildError(f"{label}: Werkzeug nicht ausführbar: {error}") from error
-    output = redact(result.stdout or "", environment)
-    if echo and output.strip():
-        print(output.rstrip(), flush=True)
+    output = record(result.stdout, result.returncode != 0)
     if result.returncode:
-        if not echo and output.strip():
-            print(output.rstrip(), flush=True)
         raise BuildError(f"{label}: Exitcode {result.returncode}; kein APK-Erfolg behauptet.")
     return output
 
@@ -359,6 +373,12 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
     proof = proof_reader(REPOSITORY, evidence)
     proof_hash = gate_digest(proof_file)
     verify_build_source(toolchain, proof, environment, args.renderer)
+    quality_proof = REPOSITORY / "artifacts" / "quality" / WORLD_QUALITY_FILENAME
+    try:
+        quality_hash = verify_world_quality(quality_proof, proof["source_commit"],
+                                            proof["source_fingerprint"], REPOSITORY / WORLD_APPROVALS)
+    except QualityError as err:
+        raise BuildError(str(err)) from err
     package_id = QA_PACKAGE if getattr(args, "qa_package", False) else PACKAGE
     output_name = f"IMPERATHEN-{args.abi}-qa-debug.apk" if getattr(args, "qa_package", False) else f"IMPERATHEN-{args.abi}-debug.apk"
     output = (args.output or REPOSITORY / "builds/android" / output_name).expanduser().resolve()
@@ -397,22 +417,54 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
             # Preserve the unchanged production method signature for legacy
             # motion-quality and signer-promotion regression fixtures.
             configure_copy(project, toolchain, args.renderer)
+        export_source_sha256 = source_fingerprint(project)
         write_isolated_settings(temporary, toolchain, environment)
         apk = temporary / "IMPERATHEN.apk"
         run([toolchain["godot"], "--headless", "--path", str(project), "--editor", "--import"],
             environment, "Projekt und Assets importieren", timeout=args.timeout)
         run([toolchain["godot"], "--headless", "--path", str(project), "--export-debug", PRESET, str(apk)],
             environment, f"Android-{args.abi}-APK exportieren", timeout=args.timeout)
+        if source_fingerprint(project) != export_source_sha256:
+            raise BuildError("The configured export source changed during Godot import or export.")
         if not apk.is_file() or apk.stat().st_size == 0:
             raise BuildError("Godot hat keine nichtleere APK erzeugt.")
         verification = temporary / "validation.json"
         build_tools = Path(toolchain["sdk_root"]) / "build-tools" / BUILD_TOOLS
-        run([sys.executable, toolchain["validator"], "--apk", str(apk),
-             "--sdk-root", toolchain["sdk_root"], "--source-root", toolchain["project"], "--expected-package", package_id,
-             "--expected-abi", args.abi, "--report", str(verification),
-             "--aapt", str(build_tools / "aapt"), "--apksigner", str(build_tools / "apksigner"),
-             "--zipalign", str(build_tools / "zipalign"), *dialogue_arguments],
-            environment, "APK, Signatur, Manifest und ABI prüfen", timeout=args.timeout)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        # Each attempt has its own diagnostic files. Failed attempts cannot
+        # overwrite the previous successful APK or its validation sidecar.
+        with tempfile.NamedTemporaryFile(prefix=output.stem + ".validation-", suffix=".log",
+                                         dir=output.parent, delete=False) as diagnostic:
+            validation_log = Path(diagnostic.name)
+        try:
+            # Fresh Godot imports can serialize different compiled bytes from
+            # identical originals. Bind the APK to the exact exporting cache.
+            run([sys.executable, toolchain["validator"], "--apk", str(apk),
+                 "--sdk-root", toolchain["sdk_root"], "--source-root", str(project), "--expected-package", package_id,
+                 "--expected-abi", args.abi, "--report", str(verification),
+                 "--aapt", str(build_tools / "aapt"), "--apksigner", str(build_tools / "apksigner"),
+                 "--zipalign", str(build_tools / "zipalign"), *dialogue_arguments],
+                environment, "APK, Signatur, Manifest und ABI prüfen", timeout=args.timeout,
+                echo=False, log=validation_log)
+        finally:
+            summary = {"log": str(validation_log), "report": None, "overall_status": "incomplete"}
+            if verification.is_file():
+                retained = validation_log.with_suffix(".json")
+                atomic_copy(verification, retained)
+                summary["report"] = str(retained)
+                try:
+                    diagnostic_report = json.loads(retained.read_text(encoding="utf-8"))
+                    if isinstance(diagnostic_report, dict):
+                        summary["overall_status"] = diagnostic_report.get("overall_status", "incomplete")
+                        checks = diagnostic_report.get("checks", [])
+                        if isinstance(checks, list):
+                            blocked = [{"id": str(row.get("id", ""))[:120], "status": row.get("status")}
+                                       for row in checks if isinstance(row, dict)
+                                       and row.get("required", True) and row.get("status") != "pass"]
+                            summary.update(required_nonpass_count=len(blocked), required_nonpass=blocked[:20])
+                except (OSError, ValueError):
+                    summary["report_parse_error"] = True
+            print("ANDROID_VALIDATION_RESULT " + json.dumps(summary, ensure_ascii=False), flush=True)
         if not verification.is_file():
             raise BuildError("Der APK-Prüfläufer hat keinen Prüfbericht erzeugt.")
         report = json.loads(verification.read_text(encoding="utf-8"))
@@ -443,7 +495,17 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
                                           or file_sha256(authored_input) != authored_sha256):
             raise BuildError("The exact runtime dialogue export changed during APK export.")
         verify_build_source(toolchain, proof, environment, args.renderer)
+        if source_fingerprint(project) != export_source_sha256:
+            raise BuildError("The configured export source changed before APK promotion.")
+        if verify_world_quality(quality_proof, proof["source_commit"],
+                                proof["source_fingerprint"], REPOSITORY / WORLD_APPROVALS) != quality_hash:
+            raise BuildError("Exact world quality evidence changed during export.")
+        staged_quality = temporary / WORLD_QUALITY_FILENAME
+        staged_quality.write_bytes(quality_proof.read_bytes())
+        if file_sha256(staged_quality) != quality_hash:
+            raise BuildError("Exact world quality evidence changed before copying.")
         atomic_copy(apk, output)
+        atomic_copy(staged_quality, output.with_suffix(".world-quality.json"))
         atomic_copy(verification, output.with_suffix(".validation.json"))
         sha_file = temporary / "artifact.sha256"
         sha_file.write_text(f"{checksum}  {output.name}\n", encoding="utf-8")
@@ -451,11 +513,13 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         build_report = {key: value for key, value in toolchain.items()
                         if key not in {"preset_section", "validator"}}
         build_report["authored_dialogue_sha256"] = authored_sha256
+        build_report["world_quality_sha256"] = quality_hash
         build_report["package"] = package_id
         build_report["update_compatible_with_installed_imperathen"] = (
             False if getattr(args, "qa_package", False) else "requires_actual_signer_match_and_device_install")
         build_report.update({"motion_gate_sha256": None if test_snapshot else proof_hash,
                              "test_snapshot_evidence_sha256": proof_hash if test_snapshot else None,
+                             "evolution_capture_manifest_sha256": proof["evolution_capture"]["manifest_sha256"] if test_snapshot else None,
                              "release_approved": False if test_snapshot else "motion_gate_passed_device_qa_pending",
                              "motion_source_fingerprint": proof["source_fingerprint"],
                              "source_commit": proof["source_commit"],

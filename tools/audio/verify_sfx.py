@@ -96,10 +96,13 @@ def main():
     entries = []
     for s in manifest["sounds"]:
         group = f"{s['event']}/{s['name']}"
-        r = check(SFX / s["file"])
+        params = s.get("params", {})
+        loop = bool(params.get("loop", False))
+        r = check(SFX / s["file"], loop=loop)
+        generator = params.get("generator", "tools/audio/synth_sfx.py")
         r.update({"file": f"prototype/assets/audio/sfx/{s['file']}", "group": group, "event": event_for(group),
-                  "provenance": "eigene prozedurale Synthese, tools/audio/synth_sfx.py, seed %d" % s["seed"],
-                  "licence": "Projektlizenz (keine Drittrechte)", "sha256": s["sha256"], "loop": False})
+                  "provenance": "eigene prozedurale Synthese, %s, seed %d" % (generator, s["seed"]),
+                  "licence": "Projektlizenz (keine Drittrechte)", "sha256": s["sha256"], "loop": loop})
         entries.append(r)
     amb = ROOT / "prototype/assets/frontier_ambience.wav"
     if amb.exists():

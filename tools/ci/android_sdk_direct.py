@@ -53,8 +53,9 @@ def install(root: Path, cache: Path, report: Path, lock: Path) -> None:
     packages = data.get("packages", [])
     expected = {"platforms;android-35": ("platforms/android-35", "android-35"),
                 "build-tools;35.0.1": ("build-tools/35.0.1", "android-15"),
-                "platform-tools": ("platform-tools", "platform-tools")}
-    if len(packages) != 3 or {row.get("package") for row in packages} != set(expected):
+                "platform-tools": ("platform-tools", "platform-tools"),
+                "cmdline-tools;23.0": ("cmdline-tools/23.0", "cmdline-tools")}
+    if len(packages) != len(expected) or {row.get("package") for row in packages} != set(expected):
         raise ValueError("Expected exactly the reviewed Android SDK packages")
     root.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="imperathen-sdk-direct-", dir=root.parent) as folder:
@@ -76,7 +77,9 @@ def install(root: Path, cache: Path, report: Path, lock: Path) -> None:
             archive.unlink()
         for relative in ("build-tools/35.0.1/apksigner", "build-tools/35.0.1/lib/apksigner.jar",
                          "build-tools/35.0.1/aapt", "build-tools/35.0.1/zipalign",
-                         "platform-tools/adb", "platforms/android-35/android.jar"):
+                         "platform-tools/adb", "platforms/android-35/android.jar",
+                         "cmdline-tools/23.0/bin/apkanalyzer",
+                         "cmdline-tools/23.0/lib/apkanalyzer-classpath.jar"):
             if not (stage / relative).is_file():
                 raise ValueError("Required actual Android SDK file is missing: " + relative)
         os.replace(stage, root)

@@ -14,6 +14,7 @@ import importlib.util
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -44,24 +45,32 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 RECIPES = {
     "release": {
         "path": ".github/workflows/fold7-city-apk.yml",
-        "sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29",
+        "sha256": "4656de3c1b65faad3a70bf0ba20cb69d142a24f4f050d5269d37869049c0ef0e",
         "jobs": {"build": "real-city-arm64-qa-apk", "visual": "actual-city-visual-review"},
         "execution_blocker": None,
     },
     "playable-snapshot": {
         "path": ".github/workflows/fold7-playable-snapshot.yml",
-        "sha256": "646cb5b83d9da89614778fa6c123ef079ceb104094cb3909ecd3dbfede4828c6",
+        "sha256": "7dad53f43770f049e9e70d87d1d22e641dc0963a54c3052e9e8519f4eca9f000",
         "jobs": {"build": "real-city-arm64-qa-apk"},
         "execution_blocker": None,
     },
 }
 SAFE_ENV = {
     "PATH", "HOME", "LANG", "LC_ALL", "TZ", "TMPDIR", "SSL_CERT_FILE", "SSL_CERT_DIR",
+    # Keep the host's existing network route without selecting or logging proxies.
+    "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+    "http_proxy", "https_proxy", "all_proxy", "no_proxy",
     "JAVA_HOME", "JAVA_HOME_17_X64", "ANDROID_HOME", "ANDROID_SDK_ROOT",
     "CI", "GITLAB_CI", "CI_PROJECT_ID", "CI_PROJECT_DIR", "CI_PROJECT_URL", "CI_API_V4_URL",
     "CI_COMMIT_SHA", "CI_COMMIT_REF_NAME", "CI_PIPELINE_ID", "CI_PIPELINE_URL", "CI_JOB_ID", "CI_JOB_URL",
     "RENDER", "RENDER_GIT_COMMIT", "RENDER_GIT_BRANCH", "RENDER_GIT_REPO_SLUG", "RENDER_SERVICE_ID",
 }
+MARCUS_STEP_HASHES = {
+    "67ce3979b98a9b40dbb1cda5c97a3d16b4894241bcaf12ebdc5d18ac0cd68e50",
+    "0c019c2157e114a6a79b51cdeae58f62678fbd703f9317646b8e503532ec7368",
+}
+MARCUS_INSTALLER_SHA256 = "4401ee5d6eefb6e79b612ed3c8f00226b25a370a41c12e371502a8b2923a284a"
 
 
 def require(condition: bool, message: str) -> None:
@@ -298,10 +307,80 @@ def prerequisites(toolchain: dict, names: tuple[str, ...], environment: dict) ->
     return observed
 
 
+def marcus_blender_step(step: dict, root: Path, environment: dict, toolchain: dict,
+                       *, allow_installer_fallback: bool = False) -> tuple[str, dict] | None:
+    """Reuse a verified host installation, retaining the exact authored export and validation."""
+    script = step.get("run", "")
+    original_hash = hashlib.sha256(script.encode()).hexdigest()
+    require(original_hash in MARCUS_STEP_HASHES, "Marcus workflow step bytes changed; review the translation")
+    installer = LEGACY.regular(root, "tools/characters/install_marcus_blender.sh")
+    require(sha256(installer) == MARCUS_INSTALLER_SHA256,
+            "Marcus Blender installer bytes changed; review the required version")
+    receipt_path = Path(toolchain.get("receipt_path", ""))
+    receipt_hash = toolchain.get("receipt_sha256", "")
+    require(receipt_path.is_absolute() and receipt_path.is_file() and not receipt_path.is_symlink(),
+            "Marcus host toolchain receipt is missing")
+    require(bool(SHA256.fullmatch(receipt_hash)) and sha256(receipt_path) == receipt_hash,
+            "Marcus host toolchain receipt changed")
+    observed = prerequisites(toolchain, ("blender",), environment)
+    executable = observed["blender"]["path"]
+    version = probe([executable, "--version"], environment)
+    banner = version.splitlines()[0:1]
+    if (allow_installer_fallback and banner != ["Blender 4.3.2"] and len(banner) == 1
+            and re.fullmatch(r"Blender [0-9]+\.[0-9]+\.[0-9]+", banner[0])):
+        # A verified distribution Blender can serve other recipe steps. Marcus
+        # still runs the unchanged official 4.3.2 installer on this host.
+        return None
+    require(banner == ["Blender 4.3.2"], "Marcus requires exactly Blender 4.3.2")
+    expression = (
+        "import bpy,numpy,json,io_scene_gltf2; "
+        "bpy.ops.preferences.addon_enable(module='io_scene_gltf2'); "
+        "print('IMPERATHEN_MARCUS_BLENDER_PROBE '+json.dumps({"
+        "'version':list(bpy.app.version),'version_string':bpy.app.version_string,"
+        "'numpy_version':numpy.__version__,"
+        "'numpy_dot':int(numpy.dot(numpy.arange(4,dtype=numpy.int32),numpy.arange(4,dtype=numpy.int32))),"
+        "'gltf_exporter':bpy.ops.export_scene.gltf.get_rna_type().identifier},sort_keys=True))"
+    )
+    probe_command = [executable, "--background", "--factory-startup", "--disable-autoexec",
+                     "--python-exit-code", "1", "--python-expr", expression]
+    output = probe(probe_command, environment)
+    prefix = "IMPERATHEN_MARCUS_BLENDER_PROBE "
+    lines = [line[len(prefix):] for line in output.splitlines() if line.startswith(prefix)]
+    require(len(lines) == 1, "Marcus Blender capability probe is missing or ambiguous")
+    capabilities = LEGACY.read_json(lines[0].encode())
+    require(isinstance(capabilities, dict)
+            and capabilities.get("version") == [4, 3, 2] and capabilities.get("version_string") == "4.3.2"
+            and isinstance(capabilities.get("numpy_version"), str) and bool(capabilities["numpy_version"])
+            and type(capabilities.get("numpy_dot")) is int and capabilities["numpy_dot"] == 14
+            and capabilities.get("gltf_exporter") == "EXPORT_SCENE_OT_gltf",
+            "Marcus Blender capability probe did not confirm the required native exporter and modules")
+    runner = Path(environment.get("RUNNER_TEMP", ""))
+    require(runner.is_absolute() and runner.is_dir() and not runner.is_symlink()
+            and not runner.resolve().is_relative_to(root.resolve()), "Invalid Marcus temporary tool directory")
+    original_prefix = 'set -euo pipefail\nbash tools/characters/install_marcus_blender.sh "$RUNNER_TEMP/marcus-blender"\n'
+    require(script.startswith(original_prefix), "Marcus installer prefix changed")
+    # Fresh mkdir/ln fail rather than overwrite a pre-existing directory or tool.
+    # The complete exporter, validators, output paths and environment update stay verbatim.
+    replacement = ('set -euo pipefail\nmkdir -- "$RUNNER_TEMP/marcus-blender"\n'
+                   + 'ln -s -- ' + shlex.quote(executable) + ' "$RUNNER_TEMP/marcus-blender/blender"\n')
+    translated = replacement + script[len(original_prefix):]
+    return translated, {
+        "original_step_sha256": original_hash, "installer_sha256": MARCUS_INSTALLER_SHA256,
+        "toolchain_receipt_sha256": receipt_hash, "host_tools": observed, "blender_version": version,
+        "blender_probe": capabilities, "probe_command": probe_command,
+        "probe_output_sha256": hashlib.sha256(output.encode()).hexdigest(),
+        "executed_script_sha256": hashlib.sha256(translated.encode()).hexdigest(),
+        "translation": "Reused byte-bound Blender 4.3.2 host installation; authored export and validation retained",
+        "official_archive_download_verified": False, "product_gate_removed": False,
+    }
+
+
 def infrastructure_step(step: dict, root: Path, environment: dict, toolchain: dict) -> tuple[str, dict] | None:
     """Translate reviewed infrastructure only; retain every product command."""
     title = step.get("name")
     script = step.get("run", "")
+    if title == "Build the distinct authored Marcus family":
+        return marcus_blender_step(step, root, environment, toolchain, allow_installer_fallback=True)
     evidence = {"original_step_sha256": hashlib.sha256(script.encode()).hexdigest(),
                 "toolchain_receipt_sha256": toolchain["receipt_sha256"], "product_gate_removed": False}
     if title == "Install official checksum-verified Godot engine and Android templates":
@@ -338,6 +417,13 @@ def infrastructure_step(step: dict, root: Path, environment: dict, toolchain: di
     return None
 
 
+def candidate_world_quality(root: Path, apk: Path, source: str, build: dict) -> str:
+    world_quality = _module("imperathen_world_quality", root / "tools/imperathen_delivery_quality.py")
+    world_receipt = LEGACY.regular(root, apk.with_suffix(".world-quality.json").relative_to(root).as_posix())
+    return world_quality.verify(world_receipt, source, build.get("motion_source_fingerprint"),
+                                root / world_quality.APPROVALS)
+
+
 def verify_candidate(root: Path, receipt: dict, name: str) -> dict:
     """Read the existing builder's verified output; do not certify a dummy APK."""
     if name == "release":
@@ -366,7 +452,20 @@ def verify_candidate(root: Path, receipt: dict, name: str) -> dict:
                 and build.get("update_compatible_with_installed_imperathen") is False
                 and bool(SHA256.fullmatch(build.get("test_snapshot_evidence_sha256", ""))),
                 "Snapshot identity/approval boundary changed")
+        recovery = _module("snapshot_qa_recovery", root / "tools/ci/qa_signing_backup.py").validate(
+            root, receipt["product_source_commit"])
+        require(signing["signer_certificates_sha256"] == [recovery["qa_signer_sha256"]],
+                "Snapshot APK signer differs from the preserved encrypted QA key")
         delivery = LEGACY.read_json(LEGACY.regular(root, "artifacts/mobile/DELIVERY_STATUS.json").read_bytes())
+        capture_path = LEGACY.regular(root, "artifacts/test-snapshot/evolution-capture/capture-manifest.json")
+        capture = LEGACY.read_json(capture_path.read_bytes())
+        require(build.get("evolution_capture_manifest_sha256") == sha256(capture_path)
+                and delivery.get("evolution_capture_manifest_sha256") == sha256(capture_path)
+                and capture.get("status") == "captured_unreviewed" and capture.get("capture_completed") is True
+                and capture.get("errors") == [] and capture.get("source_before") == capture.get("source_after")
+                and capture.get("source_after", {}).get("source_commit") == receipt["product_source_commit"]
+                and capture.get("source_after", {}).get("source_fingerprint") == build.get("motion_source_fingerprint"),
+                "Snapshot APK and delivery must bind the exact current capture manifest")
         gate_path = LEGACY.regular(root, "artifacts/snapshot-motion/motion-gate.json")
         gate = LEGACY.read_json(gate_path.read_bytes())
         require(delivery.get("source_commit") == receipt["product_source_commit"]
@@ -379,8 +478,11 @@ def verify_candidate(root: Path, receipt: dict, name: str) -> dict:
                 and gate.get("source_commit") == receipt["product_source_commit"]
                 and gate.get("source_fingerprint") == delivery["source_fingerprint"],
                 "Snapshot must disclose the exact current motion and coverage failures")
+    measured_quality = candidate_world_quality(root, apk, receipt["product_source_commit"], build)
+    require(build.get("world_quality_sha256") == measured_quality,
+            "World quality evidence must bind to the exact APK builder receipt")
     return {"path": apk.relative_to(root).as_posix(), "bytes": apk.stat().st_size, "sha256": checksum,
-            "build_receipt_sha256": sha256(build_path), "signer_certificates_sha256": signing["signer_certificates_sha256"],
+            "build_receipt_sha256": sha256(build_path), "world_quality_sha256": measured_quality, "signer_certificates_sha256": signing["signer_certificates_sha256"],
             "package": build["package"], "recipe": name, "release_approved": False,
             "physical_device_test": "not_run", "same_commit_dual_platform_acceptance": False}
 
@@ -436,7 +538,9 @@ def run_job(root: Path, name: str, kind: str, receipt: dict, output: Path,
                     elif title == LEGACY.REVIEWED_VOICE_STEP:
                         if api is None:
                             api = LEGACY.SnapshotAPI(LEGACY.regular(root, LEGACY.LOCK), temporary / "inputs")
-                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices")
+                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices",
+                                                     godot=environment.get("GODOT_BIN"),
+                                                     evidence=root / "artifacts/voice/recovered-current")
                         voices["metadata_provenance"] = api.receipt()
                         LEGACY.write_json(root / "artifacts/voice/recovered-runtime-proof.json", voices)
                         code = 0

@@ -9,20 +9,28 @@ const ALIASES := {"walk": "march", "fall": "death", "shield_wall": "wall", "bow"
 const STRIDES := {"march":1.30, "run":1.75, "retreat":1.48}
 const SWAP_AFTER := ["attack", "hit", "shoot"]
 const TINTS := [Color.WHITE, Color(0.96, 0.88, 0.77), Color(0.83, 0.91, 0.97)]
-const FRONTIER_ROLES := {"heavy": "legionary", "spear": "spearman", "archer": "archer", "officer": "officer"}
+# Neither the four frontier families nor their older near/mid/far models
+# have an approved adult cast. Nothing falls back to one of those bodies.
+const ADMITTED_FORMATION_CAST := false
+const CAST_UNAVAILABLE := "Gefecht derzeit nicht verfügbar. Für die beteiligten Figuren fehlt eine freigegebene Darstellung."
+# Measured from all four original mid-rig families in Godot. Keep the
+# simulation's precise former timings without loading a rejected body.
+const SOURCE_CLIP_LENGTHS := {"idle":2.0, "march":1.0, "run":0.720000028610229,
+	"attack":0.800000011920929, "shoot":1.27999997138977, "block":1.20000004768372,
+	"wall":1.20000004768372, "testudo":1.27999997138977, "hit":0.479999989271164,
+	"retreat":0.879999995231628, "death":1.20000004768372}
 const FacialMotion := preload("res://scripts/visuals/facial_motion.gd")
+const MotionRoles := preload("res://scripts/visuals/combat_motion_roles.gd")
 const CharacterMotion := preload("res://scripts/visuals/character_motion.gd")
 
-static var _scenes: Dictionary = {}
-static var _far_meshes: Dictionary = {}
 static var _materials: Dictionary = {}
-static var _clip_lengths: Dictionary = {}
 var role := "heavy"
 var variant := 0
 var face_seed := -1
 var _appearance_seed := 0
 var detail := 0
 var state := "idle"
+var _motion_profile := ""
 var player: AnimationPlayer
 var _animation_sources: Dictionary = {}
 var _body: Node3D
@@ -44,6 +52,10 @@ func configure(new_role: String, new_variant: int = 0) -> void:
 	role = resolved
 	variant = tint
 	_replace_body()
+
+func set_motion_profile(profile: String) -> void:
+	_motion_profile = profile
+
 
 func set_detail(level: int) -> void:
 	level = clampi(level, 0, LODS.size() - 1)
@@ -78,7 +90,8 @@ func present(pose: String, phase: float, delta: float) -> void:
 	var looping := clip in LOOPING
 	var animation := _playback_animation(clip, looping)
 	if not _manual_live or state != clip or player.assigned_animation != clip:
-		var blend := .12 if _manual_live else 0.0
+		var profile := _motion_profile if not _motion_profile.is_empty() else role
+		var blend := MotionRoles.settling_blend(profile, state, clip, _manual_live)
 		_manual_live = true
 		state = clip
 		player.play(clip,blend)
@@ -133,40 +146,20 @@ func prepare_reuse(new_variant: int, new_seed: int) -> void:
 	_face.bind(_body, "soldier_%s_%d_%d" % [role, variant, face_seed])
 
 
-static func clip_length(role_name: String, clip: String) -> float:
-	if not _clip_lengths.has(role_name):
-		var template := _scene(role_name,1).instantiate() as Node3D
-		var animator := template.find_child("AnimationPlayer",true,false) as AnimationPlayer
-		var lengths := {}
-		if animator:
-			for name: StringName in animator.get_animation_list():
-				lengths[str(name)] = animator.get_animation(name).length
-		_clip_lengths[role_name] = lengths
-		template.free()
-	return maxf(.01,float(_clip_lengths[role_name].get(clip,1.0)))
+static func has_admitted_formation_cast() -> bool:
+	return ADMITTED_FORMATION_CAST
 
 
-static func _scene(role_name: String, level: int) -> PackedScene:
-	var path := "res://assets/soldiers/%s_%s.glb" % [role_name, LODS[level]]
-	if level < 2:
-		var candidate := "res://assets/characters/frontier_%s_%d.glb" % [FRONTIER_ROLES[role_name], level]
-		if ResourceLoader.exists(candidate, "PackedScene"):
-			path = candidate
-	if not _scenes.has(path):
-		_scenes[path] = load(path) as PackedScene
-	return _scenes[path]
+static func clip_length(_role_name: String, clip: String) -> float:
+	return float(SOURCE_CLIP_LENGTHS.get(clip, 1.0))
 
-static func far_mesh(role_name: String) -> Mesh:
-	if role_name not in ROLES:
-		role_name = "heavy"
-	if not _far_meshes.has(role_name):
-		var template := _scene(role_name, 2).instantiate() as Node3D
-		var mesh_instance := template as MeshInstance3D
-		if mesh_instance == null:
-			mesh_instance = template.find_children("*", "MeshInstance3D", true, false)[0]
-		_far_meshes[role_name] = _ground_far_mesh(mesh_instance.mesh)
-		template.free()
-	return _far_meshes[role_name]
+
+static func _scene(_role_name: String, _level: int) -> PackedScene:
+	return null
+
+
+static func far_mesh(_role_name: String) -> Mesh:
+	return null
 
 # The original unskinned company silhouettes have an authored positive
 # rest-sole height. Match their actual mesh floor to the root, just as
@@ -218,16 +211,25 @@ func _replace_body() -> void:
 	if _body:
 		remove_child(_body)
 		_body.free()
+	_body = null
 	player = null
 	_animation_sources.clear()
+	if not has_admitted_formation_cast():
+		return
 	if detail == 2:
+		var mesh := far_mesh(role)
+		if mesh == null:
+			return
 		var instance := MeshInstance3D.new()
-		instance.mesh = far_mesh(role)
+		instance.mesh = mesh
 		_body = instance
 		_apply_tint(instance)
 	else:
 		var scene := _body_scene()
+		if scene == null:
+			return
 		_body = scene.instantiate() as Node3D
+		preload("res://scripts/visuals/meshy_rig_repair.gd").repair(_body)
 		# Frontier replacements stand on soles above their origin; lower the
 		# whole model by the authored lift (bones and clips are unchanged).
 		if scene.resource_path.begins_with("res://assets/characters/frontier_"):

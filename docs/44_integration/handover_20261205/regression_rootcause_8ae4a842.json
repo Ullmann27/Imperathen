@@ -1,0 +1,822 @@
+{
+ "results": [
+  {
+   "area": "Hands move too fast while characters talk (film scenes and live conversations). Worktree /home/user/Imperathen-wt at 8ae4a842, read-only. All measurements come from my own headless Godot 4.7.2 probes and one xvfb render of the real Main I-01 flow. Scripts, logs and frames are in /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/. Afterwards I confirmed that no repository file and no .godot cache entry is newer than my first probe. The 969 dirty .import files in the worktree are older (04.12.) and were not made by me. The Meshy-only motion rule and the rule to check rendered images were applied as the task states them; both are also stored in the owner's memory feedback notes (feedback_nur_meshy_animation.md, feedback_bild_vor_test.md).\n\nEvery path that makes a figure move while talking, and its playback rate:\n(1) opening_director.gd:668-674, gesture shots (i01_close_speaker, i01_react_boy, i01_bed, duo_close/react/ots, mission_dialogue/reaction; not beat i01_b_table). These call sample_dialogue_performance for the speaker and for the player as listener. Span = max(beat.duration, voice length), set at main.gd:1829. Example: I01_A_REACT_HELP span 9.118 s (voice 6.818 s).\n(2) opening_director.gd:676-677, every other speaking shot (i01_two_shot, i01_table_wide, i01_shelf_cups, i01_table_detail, I-00 shots and so on). Body only: sample_pose(\"talk\", t/1.7), with no layer.\n(3) main.gd:1987-1994, live dialogue. Span = opening_voice._duration. The 45 recorded lines run 1.86-19.67 s (median 6.74 s); the player is always the listener.\n(4) village_talks.gd:17/148-153/183. LINE_SECONDS = 3.8. The line clock restarts every line and speaker and listener swap roles.\n(5) port_visit.gd:229/348-350. Span = clamp(len/13, 2.8, 18); the time stops growing once it reaches span.\n(6) Normal clip playback at 1.0x, not a cause: cue(\"talk\"), keep_talking, set_conversation_focus and greet (village_person.gd:1061-1184 and 1495; callers village_population.gd:411-413/700, game_world.gd:883/2385/2410, village_life_world.gd:436/884, city_*, port_visit.gd:223). The AnimationPlayer runs in MANUAL mode (village_person.gd:600) and is advanced by real delta (2163-2170). The CLIP_VARIANTS and PLAYER_YOUTH_CLIPS talk variants take turns with a 0.35 s blend (2171-2181).\n(7) story_reactions.gd and story_actor.gd moves, not a cause: cue(move) plays at 1.0x and stops at the beat's seconds, and no game script instantiates StoryActor (only tests/story_reactions_test.gd uses it).\n\nFigure clip lengths, measured on the GLBs with a headless probe:\n- story_julia/aurelia/marcus/severus: talk 3.958, talk2 10.250, talk3 5.167, idle 9.958, idle2 13.958\n- story_silvanus/decimus: talk 3.708\n- story_cassia: talk 5.167\n- story_felix/gaius/octavia/titus/town_*: talk 3.958, idle 13.958\n- story_player_youth: no talk clip of his own (uses library talk_with_hands_open 3.917, right_hand_open 3.667, left_hand_raised 4.583 on his rig), idle 7.833\n- Old unit_* figures: talk 1.36 (reached only through path 2, at 0.8x)",
+   "findings": [
+    {
+     "title": "The figure's own Meshy talk clip (body) is squeezed into a fixed 1.7 s cycle (speaker) and the idle into 3.6 s (listener), no matter how long the clip is: 2.2x to 6x too fast",
+     "severity": "blocker",
+     "evidence": "Code: village_person.gd:1331 sample_pose(\"talk\" if is_speaker else \"idle\", fposmod(seconds / (1.7 if is_speaker else 3.6), 1.0)). Same at opening_director.gd:677 for all non-gesture speaking shots.\n\nEffective rate (clip seconds / 1.7) is independent of line length:\n- Speaker: talk 3.958 -> 2.33x; Silvanus/Decimus talk 3.708 -> 2.18x; Cassia talk 5.167 -> 3.04x; talk2 10.25 -> 6.03x; talk3 5.167 -> 3.04x; boy library talks 3.667/3.917/4.583 -> 2.16x/2.30x/2.70x.\n- Listener (clip / 3.6): idle 9.958 -> 2.77x; idle2 or the town idle 13.958 -> 3.88x; boy idle 7.833 -> 2.18x.\n\nProduction proof: xvfb capture of the real Main, I-01 line I01_A_REACT_HELP (span 9.118 s), 1/15 s steps. Julia plays clip=talk and her phase rises 0.0392 per frame: 0.155 s of clip per 0.0667 s of film = 2.33x. Her phase wraps every 1.7 s (t=1.667 phase 0.980, t=1.867 phase 0.098), so her 3.958 s gesture restarts about 5.4 times in the line. The boy as listener plays clip=idle with phase rising 0.0185 per frame = 2.17x.\n\nHand speed: world-space Hand_L/Hand_R positions sampled at 60 Hz over the first 8 s of a 16.58 s line. Each row compares what sample_dialogue_performance delivers with the same body clip sampled at its real length:\n- Julia talk: mean 0.594 vs 0.280 m/s, p95 1.811 vs 0.799.\n- Julia talk2: mean 1.526 vs 0.346, p95 4.934 vs 1.119, max 9.53 m/s, largest single-frame hand jump 15.9 cm (0.028 at 1x).\n- Julia talk3: p95 2.012 vs 0.877.\n- Silvanus talk: p95 1.846 vs 0.955; talk2: p95 5.053 vs 1.135.\n- Boy talk_with_hands_open: p95 1.649 vs 0.750.\n- Listener Julia (idle body plus agree layer): mean 0.311 vs 0.062 m/s for idle at 1x.\n\nOn-screen, Julia's hands move a median 10.2 px and p90 34.2 px per 1/15 s (max 118) at 960x540 in i01_close_speaker.\n\nRendered frames, which I looked at myself:\n- frames/i01_react_012..014 (t=0.87-1.00 s): within 2/15 s Julia's right forearm goes from held forward, palm up at waist height (frame 12) to hanging at her side (frame 14).\n- frames/i01_react_080..082 (t=5.40-5.53 s, layer already faded out, body at 2.33x only): her torso pitches toward the lens (shoulders about x 300-620 px) and back upright (about x 370-560 px) within 0.133 s. Her size in the close-up jumps by about 30%, which reads as hectic bobbing.\n- Hands are mostly behind the subtitle panel (top at y≈362), so what reads as flailing is the arm and shoulder swing.",
+     "root_cause": "sample_dialogue_performance and the director fallback map the whole clip onto a fixed cycle (1.7 s or 3.6 s) instead of onto its own length. The constants predate the Meshy figures. Their talk clips are 3.7-10.25 s and their idles 7.8-14 s, so every Meshy clip is compressed.",
+     "proposed_fix": "prototype/scripts/visuals/village_person.gd. Add next to sample_dialogue_performance (tabs):\n\n+## The dialogue body at Meshy's own speed (1.0x): the figure's first talk clip\n+## or its plain stance, looped when the line is longer than the clip (own talk\n+## and idle loops close within 5 mm, measured 05.12.2026), never compressed.\n+func dialogue_phase(action: String, seconds: float) -> float:\n+\tvar name_in_file := _clip_variant(action)\n+\t_take_library_clip(name_in_file)\n+\tif not animator or not animator.has_animation(name_in_file):\n+\t\treturn 0.0\n+\tvar length := animator.get_animation(name_in_file).length\n+\treturn fposmod(maxf(seconds, 0.0) / length, 1.0) if length > 0.05 else 0.0\n+\n+func sample_dialogue_body(is_speaker: bool, seconds: float) -> void:\n+\tvar action := \"talk\" if is_speaker else \"idle\"\n+\t_variant_turn = 0\n+\tsample_pose(action, dialogue_phase(action, seconds))\n\nIn sample_dialogue_performance (line 1331):\n-\tsample_pose(\"talk\" if is_speaker else \"idle\",fposmod(seconds / (1.7 if is_speaker else 3.6),1.0))\n+\tsample_dialogue_body(is_speaker, seconds)\n\nprototype/scripts/cinematic/opening_director.gd:677:\n-\t\t\t\t_speaker.sample_pose(\"talk\", fposmod(_acting_seconds / 1.7, 1.0))\n+\t\t\t\tif _speaker.has_method(\"sample_dialogue_body\"):\n+\t\t\t\t\t_speaker.sample_dialogue_body(true, _acting_seconds)\n+\t\t\t\telse:\n+\t\t\t\t\t_speaker.sample_pose(\"talk\", fposmod(_acting_seconds / 1.7, 1.0))\n\nThe else branch is reached only by the test stub SpeakingFigure; every production figure is a VillagePerson.\n\nTests that pin the old timing (no threshold changes):\n- tests/i01_flow_test.gd:672 and :675: replace fposmod(float(game.opening_elapsed) / 1.7, 1.0) with father.dialogue_phase(\"talk\", float(game.opening_elapsed)), and fposmod(before_cut / 1.7, 1.0) with father.dialogue_phase(\"talk\", before_cut). The invariant stays the same: the phase follows absolute beat seconds across the cut.\n- tests/conversation_performance_test.gd:31: build the reference base with actor._variant_turn = 0; actor.sample_pose(action, actor.dialogue_phase(action, t)), so the LOWER-joint equality check compares like with like.\n- tests/opening_director_test.gd:168 and :174: unchanged, because the stub keeps the fallback.\n- Add a gate in conversation_performance_test: after sampling, check is_equal_approx(fposmod(actor.dialogue_phase(\"talk\", 1.5) - actor.dialogue_phase(\"talk\", 1.0), 1.0) * actor.animator.get_animation(actor._file_clip).length, 0.5), i.e. the clip plays at 1.0x.\n- Add the shipped Meshy boy (configure_meshy_youth(true, \"meshy\")) to that test's actors. Today it only tests the old \"civil\" youth.",
+     "rule_check": "No new motion. The same Meshy clips (the figures' own talk and idle, the boy's library talks) are played at their recorded speed; only the timing changes from compressed to 1.0x. No threshold is touched: the test edits replace the hard-coded 1.7 in expected values with the same function production uses, and the added checks are new gates.",
+     "confidence": "high",
+     "verified": "Ran headless probes (hand_speed_probe.gd, hand_speed_probe_boy.gd, clip_probe.gd) on the real VillagePerson with configure_named_adult(julia/silvanus) and the Meshy boy. Rendered the shipped I-01 reaction line under xvfb (i01_gesture_capture*.gd, 137 logged frames, 9 PNGs) and looked at the PNGs. NOT run: the proposed diff itself (repo is read-only). I did not render the fixed version and did not run the modified tests."
+    },
+    {
+     "title": "Conversation layer squeezes the whole Meshy gesture clip into a short window: listeners 3.3x to 7.4x too fast, speakers on short lines 1.4x to 1.7x",
+     "severity": "major",
+     "evidence": "Code: conversation_performance.gd:34-35 sets available = minf(4.0 if speaking else 2.8, span - delay), and :55 sets sample_at = clampf(elapsed / available, 0, 1) * take.length.\n\nRate = clip length / window, using the clip lengths on the rig (right_hand_open 3.667, hands_open 3.917, left_hand_raised 4.583, listening 9.333, agree 13.0):\n- Speaker: port minimum span 2.8 (window 2.66): 1.38x/1.47x/1.72x. Village 3.8 (window 3.66): 1.00x/1.07x/1.25x. I-01 or live lines of 6.8 s and longer (window 4.0): 0.92x/0.98x/1.15x.\n- Listener listening_gesture/agree_gesture: port 2.8 (window 1.76): 5.29x/7.37x. Village 3.8 (window 2.39): 3.90x/5.43x. I-01 react 6.82 (window 2.73): 3.42x/4.77x. Spans of 9.4 s and longer (window 2.8): 3.33x/4.64x.\n- In the real I-01 capture the boy's layer is agree_gesture, which uses the 2.8 s window at that line's 9.12 s span = 4.64x.\n\nHand speed, layer only: fixed idle body, layer as shipped vs. a replica of the same math with sample_at = elapsed (overlay_probe.gd), m/s:\n- Boy listener agree, I-01 react: mean 0.608 vs 0.185, p95 1.766 vs 0.588.\n- Boy listener agree, village 3.8: mean 0.662 vs 0.152.\n- Julia listener listening, village: mean 0.317 vs 0.137.\n- Speaker port_report (2.8 s line): mean 0.444 vs 0.237.\n\nSeen in i01_react_boy frames 100-102: arms are behind the subtitle panel; head and shoulders shift about 20 px between frames 100 and 102.",
+     "root_cause": "The window is a fixed screen-time slot (4.0 s or 2.8 s, cut further by span), and the full clip length (up to 13 s) is mapped into it instead of playing the part of the clip that fits.",
+     "proposed_fix": "prototype/scripts/visuals/conversation_performance.gd, function sample():\n\n \tvar delay := .14 if speaking else maxf(.5, span * (.60 if cue.begins_with(\"i01_\") else .37))\n-\tvar available := minf(4.0 if speaking else 2.8, span - delay)\n-\tif available < .45 or seconds < delay or seconds >= delay + available:\n+\tif seconds < delay or span - delay < .45:\n \t\treturn\n \t(clip loading unchanged)\n \tvar entry: Dictionary = _clips[key]\n \tvar take: Animation = entry.animation\n+\t# Meshy's clip at its own speed (1.0x): the layer ends with the clip, the\n+\t# line or the shot cap, whichever comes first; a longer clip is cut by the\n+\t# existing fade, never compressed into the window.\n+\tvar available := minf(minf(4.0 if speaking else 2.8, take.length), span - delay)\n+\tif available < .45 or seconds >= delay + available:\n+\t\treturn\n \tvar elapsed := seconds - delay\n \tvar weight := smoothstep(0.0, .40, elapsed) * (1.0 - smoothstep(available - .55, available, elapsed))\n-\tvar sample_at := clampf(elapsed / available, 0, 1) * take.length\n+\tvar sample_at := clampf(elapsed, 0.0, take.length)\n\nThe blend in and out (0.40 s and 0.55 s smoothsteps) is unchanged.\n\nCalmer listeners: at 1x, agree_gesture is busy over its whole length (per-0.5 s hand activity 0.6-1.9 on Julia's rig). listening_gesture is calm except 0-0.5 s and 3.0-4.0 s (0.1-0.4 elsewhere; listen_segments.gd). Moving every listener to listening_gesture is an owner decision.\n\nTests, by reasoning with the new math, not run:\n- port_cast_district_test.gd:160-171: speaker weight at t=1.0 = 1.0 with window 3.86; listener source is listening_gesture.\n- character_film_handoff_test.gd:114: agree weight 1.0 inside the unchanged 2.8 s window.\n- village_talks_test.gd:168-172: source is non-empty.\n- rutilus_smile_test: smile does not depend on the layer.\n- conversation_performance_test listener check (2.0 < peak <= 16.1): measured at 1x, peak 16.00 deg for Julia, the civil youth and the Meshy boy (test_compat_probe.gd).\n- Release check at seconds = span: weight 0 for both roles.",
+     "rule_check": "Only the timing of the same Meshy clips changes (1.0x instead of compressed) and the existing blend is kept. No clip is added, no pose is authored, and no test threshold changes.",
+     "confidence": "high",
+     "verified": "overlay_probe.gd: shipped math compared with a replica at 1x, on Julia's and the Meshy boy's rigs. listen_segments.gd: per-segment activity of listener clips. test_compat_probe.gd: the conversation_performance_test arm window at 1x. Real capture log shows agree_gesture as the boy's layer at weight 1.0 in i01_react_boy. NOT run: the patched code or the real tests."
+    },
+    {
+     "title": "The same Meshy gesture plays twice at once at different speeds; after the 1x fix the speaker layer would do nothing",
+     "severity": "major",
+     "evidence": "same_clip_probe.gd compares arm rotations at the same normalized time. The figures' own clips are Meshy library talk clips baked into the GLB:\n- Julia talk = talk_with_hands_open (largest arm difference 2.91 deg)\n- talk2 = talk_passionately (2.82 deg)\n- talk3 = talk_with_left_hand_on_hip (2.43 deg)\n- Silvanus talk = talk_with_right_hand_open (3.90 deg)\n\nShipped I-01 react line: Julia's body plays talk_with_hands_open at 2.33x while the layer plays talk_with_hands_open at 0.98x, pulling her arms up to 28 deg (slerp up to 0.78) toward another moment of the same gesture. I01_B_SEXTUS: Silvanus's body plays right_hand_open at 2.18x under a right_hand_open layer at 0.92x. Two copies of one gesture fight each other, which doubles the arm motion.\n\nWith both at 1x (test_compat_probe.gd, t=1.3, span 9.1), the layer adds only 0.99 deg on Julia and 0.67 deg on the Meshy boy. The existing check conversation_performance_test.gd:47 (2.0 < peak <= 28.1) would then FAIL. With a different Meshy talk clip in the layer (right_hand_open over a hands_open body), peak = 28.00 deg on Julia, the civil youth and the boy, inside the unchanged window.",
+     "root_cause": "conversation_performance picks speaker keys (talk_with_hands_open, right_hand_open, left_hand_raised) without knowing which Meshy talk clip the body already plays, and the Meshy figures' talk clips are those same clips.",
+     "proposed_fix": "prototype/scripts/visuals/conversation_performance.gd:\n\n+const SPEAKER_SWAP := {\"talk_with_hands_open\": \"talk_with_right_hand_open\", \"talk_with_right_hand_open\": \"talk_with_left_hand_raised\", \"talk_with_left_hand_raised\": \"talk_with_hands_open\"}\n-func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float) -> void:\n+func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := \"\", body_seconds := 0.0) -> void:\n \t...\n \t\telif \"report\" in cue or \"warning\" in cue:\n \t\t\tkey = \"talk_with_left_hand_raised\"\n+\t\t# The body already plays a Meshy talk clip at 1.0x; the same clip on\n+\t\t# top would only double it (own talk ~ talk_with_hands_open, measured).\n+\t\tvar clip_seconds := float((Motions.catalog().get(key, {}) as Dictionary).get(\"seconds\", 0.0))\n+\t\tif key == body_clip or absf(clip_seconds - body_seconds) < .08:\n+\t\t\tkey = SPEAKER_SWAP[key]\n\nvillage_person.gd sample_dialogue_performance:\n-\t_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span)\n+\t_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span,_file_clip,animator.current_animation_length)\n\nCatalog seconds are far enough apart for the 0.08 s match: 3.967 / 3.733 / 4.633 against body clips 3.958 / 3.708 / 5.167 / 10.25.\n\nTest expectations that change (clip name only, no threshold):\n- conversation_performance_test.gd:37, for julia speaking: \"talk_with_right_hand_open\".\n- character_film_handoff_test.gd:113: speaker_take expects \"talk_with_right_hand_open\" (the weight > .8 check is unchanged).\n- port_cast_district_test (port_report -> left_hand_raised, 4.633 vs town talk 3.958): unchanged.\n\nAlternative B: drop the speaker layer for Meshy-talk bodies. Not recommended, because it removes asserted behaviour in three tests and needs the owner's OK.",
+     "rule_check": "Only chooses which existing Meshy clip the layer blends (allowed: clip choice and blending). Nothing is authored. Test thresholds (2.0/28.1 deg, weight > .8) stay; only the expected clip name follows the new choice.",
+     "confidence": "medium",
+     "verified": "same_clip_probe.gd: clip identity. test_compat_probe.gd and test_compat_probe_alt.gd: peak 0.99/0.67 deg with the same clip, 28.0 deg with a different clip. NOT verified: how the 28-deg blend of two different Meshy talk clips looks on a rendered frame. This must be checked on the image before shipping (owner rule)."
+    },
+    {
+     "title": "Which talk clip the speaker's body uses is random (leftover idle-break counter); talk2 (talk_passionately, 10.25 s) then runs at 6x",
+     "severity": "minor",
+     "evidence": "_clip_variant (village_person.gd:1406-1418) uses _variant_turn. Live idle breaks advance it (2171-2188), and it resets only when entering idle from another clip (1361-1363). sample_pose sets _posed, so the counter never advances during a line and the variant is whatever was left over: talk, talk2 or talk3.\n\nProbe with _variant_turn forced to 1: Julia plays talk2 at 6.03x, hand p95 4.934 m/s, max 9.53 m/s, single-frame hand jump 15.9 cm. At 1x the same clip gives p95 1.119 m/s.\n\nThe real I-01 capture happened to use talk (turn 0) for Julia. I did not observe talk2 in a production run.\n\nPose gaps between variants at 1x (Julia): talk->talk2 11.8 cm, talk2->talk3 17.6 cm, talk3->talk 26.3 cm. Each clip looping on itself closes within 5 mm.",
+     "root_cause": "The dialogue body shares the variant counter with live idle breaks.",
+     "proposed_fix": "Already part of the first finding's sample_dialogue_body: set _variant_turn = 0 for both roles, so the dialogue body is always the figure's first Meshy talk or plain stance and loops seamlessly at 1x (gap 5 mm or less). Whether to use talk2/talk3 per line (e.g. _variant_turn = cue_id.hash() % 3) is an owner decision. At 1x it is acceptable, but switching variants inside one line would need a crossfade (see the minor finding on line restarts).",
+     "rule_check": "Choice of which Meshy clip plays; no new motion.",
+     "confidence": "medium",
+     "verified": "hand_speed_probe.gd with forced turns 0/1/2; BOUNDARY gaps from overlay_probe.gd. Real capture shows clip=talk for Julia. NOT verified: how often talk2 is hit in real play."
+    },
+    {
+     "title": "Latent script error: a library clip loaded by the conversation layer breaks the boy's later use of the same clip as his talk variant",
+     "severity": "minor",
+     "evidence": "Reproduced on the Meshy boy (hand_speed_probe_boy.gd, REPRO). Call sample_dialogue_performance(true, \"i01_x\", 1.0, 8.0): the layer loads talk_with_right_hand_open through Motions.ensure, so it is in the animator but not in _animation_sources. Then sample_pose(\"talk\", .3) with _variant_turn=1 raises SCRIPT ERROR \"Invalid access to property or key 'talk_with_right_hand_open'\" at village_person.gd:1505 (_playback_animation), followed by a Nil .length error at :1392. The animator stays on talk_with_hands_open while _file_clip claims right_hand_open, i.e. a stale pose.\n\nNot reached in shipped flows: the player is never the film speaker (main.gd:2109 maps \"player\" to \"\"), and as listener his layer clips (agree, listening) are not in PLAYER_YOUTH_CLIPS.talk.",
+     "root_cause": "_take_library_clip (village_person.gd:1456-1464) returns early when the animator already has the clip, so it never registers that clip in _animation_sources.",
+     "proposed_fix": "village_person.gd _take_library_clip:\n\n \tvar asset := _library_asset()\n-\tif not animator or animator.has_animation(action) or asset.is_empty() or not is_instance_valid(_motion.skeleton):\n+\tif not animator or asset.is_empty() or not is_instance_valid(_motion.skeleton):\n+\t\treturn\n+\tif animator.has_animation(action):\n+\t\t# Carried over earlier by the conversation layer: the body may use it too.\n+\t\tif not _animation_sources.has(action):\n+\t\t\t_animation_sources[action] = animator.get_animation(action)\n \t\treturn",
+     "rule_check": "Integration fix only; no motion change.",
+     "confidence": "high",
+     "verified": "Reproduced in a headless probe (log hand_speed_boy.log). NOT verified: the patched behaviour."
+    },
+    {
+     "title": "The line clock restarts each line and speaker and listener swap with a hard cut (village); port time is capped, so the body freezes mid-gesture",
+     "severity": "minor",
+     "evidence": "village_talks.gd:152 line_time = fposmod(now - since, 3.8), and the roles swap every line (148-151). sample_pose always calls _play(...,0): a hard cut from talk to idle at every line change, plus a phase reset. With the shipped math the speaker jumps from phase 0.235 to 0. At 1x the listener's idle would jump from 3.8/9.958 = 0.38 to 0.\n\nport_visit.gd:348 conversation_time = minf(time + delta, span): after span the body pose freezes at fposmod(span/L) while the dialogue stays open.\n\nA blend argument on sample_pose alone would not help. _play calls _motion.capture_transition every frame (village_person.gd:1366), and capture_transition first sets _transition_remaining = 0 (character_motion.gd:149-151), which kills any running blend on the next frame.",
+     "root_cause": "The per-line clock is used both for the layer window and for the body phase. Sampled poses never crossfade.",
+     "proposed_fix": "(a) Add an optional body clock: sample_dialogue_performance(is_speaker, cue_id, seconds, span, body_seconds := -1.0), using body_seconds if >= 0 for sample_dialogue_body. village_talks._act passes now - float(talk.since) (pass now and since through from update at :153-154). port_visit passes an uncapped clock for the body and the capped one for the layer.\n(b) For the talk/idle role swap, crossfade with the existing 0.35 s variant blend. This needs _play to call capture_transition only when action or variant actually changes (wrap line 1366 in if action != clip or name_in_file != _file_clip). That touches every caller and needs its own gate run, so treat it as a separate step.",
+     "rule_check": "Timing and blending of existing Meshy clips only.",
+     "confidence": "medium",
+     "verified": "Code reading and the arithmetic above. NOT run or rendered."
+    }
+   ],
+   "artifacts": [
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_012_i01_close_speaker.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_013_i01_close_speaker.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_014_i01_close_speaker.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_080_i01_close_speaker.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_081_i01_close_speaker.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_082_i01_close_speaker.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_100_i01_react_boy.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_101_i01_react_boy.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/frames/i01_react_102_i01_react_boy.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/capture.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/capture_boy.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/hand_speed.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/hand_speed_boy.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/overlay.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/i01_gesture_capture.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/hand_speed_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/overlay_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/same_clip_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/test_compat_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/test_compat_probe_alt.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/listen_segments.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/talk_gestures/clip_probe.gd"
+   ],
+   "not_verified": [
+    "None of the proposed diffs was applied or run (read-only rule). Effects of the fixes are measured only with replicas of the proposed math in scratch probes: the 1x layer, the different speaker clip, and the test arm windows (16.00 deg listener, 28.00 deg speaker).",
+    "No render after the fix exists. In particular, how a 28-deg blend of two different Meshy talk clips looks (third finding) must be judged on rendered frames before it ships.",
+    "No on-device check on the Fold7: frame rate, 'hakt' and stutter, and subtitle-panel occlusion at the phone's aspect ratio.",
+    "Wide shots (i01_two_shot, i01_table_wide, i01_shelf_cups), where the fallback body-only fast talk shows full arms, were not rendered; only the close-ups i01_close_speaker and i01_react_boy were.",
+    "The close-up framing jumps by about 30% between frames 80 and 82. I attribute this to the torso pitching at 2.33x, but did not separate camera target tracking from body motion.",
+    "I did not measure how often talk2 or talk3 is the speaker variant in real play; the I-01 capture used talk.",
+    "When the boy loops talk_with_left_hand_raised at 1x, the hand snaps 18 cm at the wrap (single-frame jump 0.180 m). The boy never speaks in shipped flows, so this is not addressed.",
+    "Mouth movement ('keine Mundbewegungen') and the boy's washed-out shirt texture in frames 100-102 are outside this area and were not analysed.",
+    "The real tests (i01_flow_test, conversation_performance_test, character_film_handoff_test, port_cast_district_test, village_talks_test, rutilus_smile_test, opening_director_test) were not run, neither before nor after; compatibility is reasoned from code plus the replica probes."
+   ],
+   "owner_decisions": [
+    "Listener clip: keep agree_gesture (busy across all 13 s even at 1x) for help/joke/react cues, or use the calmer listening_gesture for every listener. Switching changes the expected clip name in character_film_handoff_test.gd:114 and conversation_performance_test.gd:37; no threshold changes.",
+    "Speaker layer: blend a different Meshy talk clip over the body (recommended, keeps all gates; two expected clip names change), or drop the speaker layer for Meshy-talk bodies (removes asserted behaviour in three tests; needs explicit OK).",
+    "Body talk variant per line: always the figure's first talk (deterministic, recommended), or rotate talk/talk2 (talk_passionately, very animated)/talk3 per line at 1x."
+   ]
+  },
+  {
+   "area": "Mouth movement in dialogue (\"keine Mundbewegungen\"): which figures have face shapes, whether voice and viseme files ship, whether JawOpen moves at runtime, and how visible it is",
+   "findings": [
+    {
+     "title": "Voiced speakers' JawOpen is driven but too small to see: the Meshy jaw morph is 6 degrees while FaceDriver maps it 1:1 as if it were the 12/13-degree hero jaw",
+     "severity": "major",
+     "evidence": "(a) Shapes, read from the imported scenes with a headless Godot script (list_shapes.gd). story_julia_0, story_silvanus_0, story_cassia_0, story_aurelia_0, story_marcus_0, story_severus_0, story_decimus_0, story_felix_0, story_gaius_0, story_octavia_0 and story_titus_0 each have Body_001 with [Blink_L, Blink_R, JawOpen, Smile, BrowDown]. None has a Jaw bone. LOD1-3 of all of them have 0 shapes. I extracted the scenes that shipped in IMPERATHEN-Valdora-QA-8ae4a842.apk (story_julia_0, story_silvanus_0, story_cassia_0, story_aurelia_0, story_player_youth_0) and loaded them: the shape lists are the same.\n(b) Size, from blend-shape vertex deltas (shape_magnitude.gd). A full JawOpen moves at most 10.0 mm (Julia), 12.5 mm (Silvanus) and 10.5-11.7 mm (Cassia, Aurelia, Marcus, Severus). tools/characters/add_face_shapes.py:57 builds it as JAW_TURN_DEG = 6.0 ('there is no mouth behind the lips to show'). The hero morph is JAW_MORPH_DEGREES = 12.0 (tools/characters/extend_adult_rig.py:52), and FaceDriver's own bone path uses jaw_max_angle = 13 degrees for a full 'aa' (prototype/scripts/audio/face_driver.gd:48). The morph path ignores this: face_driver.gd:233-236 returns params.jaw_open * 1.0 for 'JawOpen'.\n(c) Runtime, playing the real I-01 VID-A film headless at 60 fps and reading the actual mesh value each frame (probe_i01_jaw.gd, log probe_i01.log). Speakers stay at LOD0 (story_*_0.glb, detail 0). The FaceDriver binds (mouth_output_bound=true) and the real JawOpen moves on the speaker only: i01_a_joke (Silvanus) max 1.000, mean 0.191, 362/597 frames >0.02; i01_a_bed (Julia) max 1.000, mean 0.193, 400/643; i01_a_react (Julia) max 1.000, mean 0.199, 336/545. The jaw does NOT stay shut while the audio clock owns it.\n(d) Weight spread over all 28 voiced Julia/Silvanus/Cassia/Aurelia lines, sampled with FaceDriver.sample at 60 Hz (jaw_stats.gd): p50 0.220, p75 0.352, p90 0.556. Only 12.5% of frames reach 0.5. That is a median of about 1.3 degrees, or about 2.2 mm lip drop, far below the 5-15 degree speech range documented in face_driver.gd.\n(e) Render, real Main under xvfb with gl_compatibility at 960x540 and low quality (render_close.gd). In I01_A_REACT_HELP, shot i01_close_speaker, the camera is about 1.93 m away at FOV 46 degrees, and Julia's face is only about 50 px tall in a 540 px frame. I captured the same paused frame with JawOpen forced to 0, at its natural 0.61, and forced to 1.0. Going from 0 to 1.0 changes 86 pixels (luminance difference >15/255) inside a 19x16 px box. At 0.61 there is only a 1-2 px dark line between the lips. What I see in julia_mouth_jaw0_nat061_jaw1.png (5x crops): at 0 the painted lips are closed with a smile; at 0.61 the lip line is barely darker; at 1.0 the lower lip drops about 3 source px and a dark gap appears. At normal size and at the typical weight of about 0.2 the mouth looks still. On the phone (balanced profile, at most 1920x1080 3D pixels, about 2x my render) the typical opening is about 1-1.5 px.",
+     "root_cause": "FaceDriver was calibrated for the hero face, where a full JawOpen equals 12 degrees. The Meshy story faces from add_face_shapes.py only turn 6 degrees at weight 1.0, and _shape_weight (face_driver.gd:233-236) passes params.jaw_open through unscaled. Every Meshy speaker therefore shows about half the jaw articulation the audio-aligned track asks for, at a framing (about 9% face height) where even the full 6 degrees is only a few pixels.",
+     "proposed_fix": "Calibrate only the morph output for Meshy faces so they reach the same articulation as the bone path. No other change.\n\nprototype/scripts/audio/face_driver.gd (exports near line 51, _shape_weight at lines 233-236):\n```\n @export var blink_enabled := true\n+## A full \"JawOpen\" morph equals this share of jaw_max_angle. Hero morphs: 1.0\n+## (12 deg, extend_adult_rig.py). Meshy story faces turn 6 deg (add_face_shapes.py\n+## JAW_TURN_DEG), so the caller sets 13/6 to reach the same speech range.\n+@export var jaw_morph_gain := 1.0\n...\n \t\t\"jaw_open\", \"jawOpen\", \"JawOpen\":\n-\t\t\treturn float(params.jaw_open) * (0.0 if _jaw != -1 and name != \"jaw_open\" else 1.0)\n+\t\t\tif _jaw != -1 and name != \"jaw_open\":\n+\t\t\t\treturn 0.0\n+\t\t\treturn float(params.jaw_open) * (jaw_morph_gain if name == \"JawOpen\" else 1.0)\n```\n_apply_mesh already clamps to 0..1 (face_driver.gd:224).\n\nprototype/scripts/main.gd: add a constant near line 8, `const MESHY_JAW_MORPH_GAIN := 13.0 / 6.0`. In _update_opening_voice, after `var face := FaceDriver.new()` (line 1862):\n```\n+\t\tface.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(speaker_figure.get(\"active_model_path\")).begins_with(\"res://assets/meshy/characters/\") else 1.0\n```\nIn _bind_live_voice_face, after `var face := FaceDriver.new()` (line 1957):\n```\n+\tface.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(_live_dialogue_figure.get(\"active_model_path\")).begins_with(\"res://assets/meshy/characters/\") else 1.0\n```\nExpected effect, computed on the same 28 tracks: median weight 0.22 -> 0.48; frames at or above 0.5: 12.5% -> 46.7%; frames at the full 6-degree opening: 16.9%. The full-opening look is the right panel of julia_mouth_jaw0_nat061_jaw1.png (the natural 0.61 at that instant becomes 1.0).\n\nAlso add a new gate (no threshold lowered): in live_npc_voice_test.gd, after line 86, check that at the strongest viseme the real Meshy JawOpen weight is >= 0.9. Today's checks cannot catch invisibility: live_npc_voice_test.gd:87 accepts >0.1 (about 0.6 degrees), and character_film_handoff_test.gd:96-99,121 checks only face.params, not the mesh.",
+     "rule_check": "No pose, clip, skeleton or body motion is created or changed. The mouth keeps following the existing audio-aligned viseme track and the existing, already approved JawOpen morph (task #22). Only the strength of that mapping is calibrated to the angle the morph was built with, which is integration and measurement. The default jaw_morph_gain of 1.0 leaves hero faces and the procedural test head unchanged. dialogue_lipsync_test.gd:326 compares the generic 'jaw_open' shape, which the gain does not touch. character_film_handoff_test.gd:121 reads params, which are unchanged. live_npc_voice_test.gd:87 only gets larger values. No test threshold is lowered. Caveat: Meshy delivers no facial animation, so face motion is never a Meshy clip. The owner should confirm that calibrating the audio-driven jaw is acceptable under his rule.",
+     "confidence": "high for the cause and the measurements; medium that the gain alone satisfies the owner, because even the full 6 degrees is only about 3 px at 540p (about 6 px on the device) in the current i01_close_speaker framing",
+     "verified": "Ran headless Godot 4.7.2 scripts: list_shapes.gd, shape_magnitude.gd, jaw_stats.gd, probe_i01_jaw.gd (real Main, full I-01 VID-A, 2,033 frames). Loaded the APK-shipped .scn files (list_apk.gd). Rendered the real I-01 close-up under xvfb (render_close.gd) and looked at the crops myself. Did NOT apply or test the fix (the repository is read-only)."
+    },
+    {
+     "title": "No defect: voice audio and viseme tracks exist and ship in the APK for all I-01 parent lines",
+     "severity": "minor",
+     "evidence": "assets/audio/voice/manifest.json has 45 story lines: julia 16, narrator 14, silvanus 9, caesar 2, cassia 2, labienus 1, aurelia 1. marcus has 0 lines and there is no player speaker. Every line has lines/<id>.ogg and visemes/<id>.json, and all 28 Julia/Silvanus/Cassia/Aurelia tracks pass VoiceLines.viseme_track validation (jaw_stats.gd found no empty track). export_presets.cfg:12-13 (Android) uses export_filter=all_resources and includes assets/audio/voice/*.json and assets/audio/voice/visemes/*.json. The exclude_filter (line 14) does not touch audio. unzip -l of the delivered APK (IMPERATHEN-Valdora-QA-8ae4a842.apk) shows assets/audio/voice/manifest.json (70,804 B), 45 viseme JSONs, the .ogg.import stubs and 47 .oggvorbisstr streams (for example I01_A_BED.ogg-...oggvorbisstr, 81,206 B).",
+     "root_cause": "None. Missing audio or visemes is not why the mouth looks still.",
+     "proposed_fix": "None needed.",
+     "rule_check": "Not applicable (no change).",
+     "confidence": "high",
+     "verified": "Python read of the manifest, grep of export_presets.cfg, unzip -l of the APK, viseme validation through VoiceLines in Godot. I did not play the audio on a device."
+    },
+    {
+     "title": "Village conversations are silent text: no recording matches, so no lip sync; only a tiny procedural 3.7 Hz jaw flap that runs the whole time the panel is open",
+     "severity": "major",
+     "evidence": "probe_village.gd: real Main, new life, i01_yard path, then for each visible village actor the real _npc_dialog text was passed to _play_live_dialogue. For all 9 visible NPCs (vibius, aurelia, cassia, julia, silvanus, severus, sextus, decimus, plus the hidden ones skipped), voiced=false: the panel texts are dynamic ('Im Haus ist immer etwas zu tun...', 'Die Hände sind gerade frei...') and do not exactly match any recording. main.gd:1878-1902 deliberately plays only exact recordings and returns at line 1901 when nothing matches, so no FaceDriver is bound. The NPC sits in the 'talk' clip (village_person.gd:1171, kept by line 2151), and facial_motion.gd:121-124 drives JawOpen = 0.06 + 0.25*sin^2(3.7 Hz). Measured over 180 frames at detail 0: JawOpen max 0.310 (Aurelia), 0.243 (Cassia), 0.200 (Julia), 0.199 (Silvanus), 0.262 (Severus), 0.304 (Decimus). That is at most about 1.9 degrees or 3 mm on Meshy faces, with the camera 2.3-3.1 m away (farther than the 1.93 m film shot), so it cannot be seen. It also is not tied to who is talking: it runs while the player reads.",
+     "root_cause": "By design (main.gd:1878-1880), only exact recorded phrases get voice and lip sync, and the Kapitel I village panel texts have no recordings. The silent expressive jaw in facial_motion.gd is bounded at 0.4 peak by face_shapes_test.gd:105 and is not lip sync.",
+     "proposed_fix": "Owner decision, no code proposed. Option A: record the fixed village paragraphs of Kapitel I with the existing local pipeline named in the manifest (tools/audio/generate_voices.py + tools/audio/align_visemes.py; this is not Meshy). The existing _play_live_dialogue and FaceDriver path, with the jaw_morph_gain fix above, then animates them. Option B: accept a closed mouth for silent text. I do not propose enlarging the procedural flap: that would be self-made facial motion and would collide with the face_shapes_test.gd:105 gate (0.15 < peak < 0.4).",
+     "rule_check": "Nothing is proposed that creates motion. Recording voice lines is an audio and content decision, not a figure or clip change.",
+     "confidence": "high",
+     "verified": "Ran probe_village.gd headless (log probe_village.log) against the real Main and real dialog texts. I did not walk the player to each NPC through touch input; I opened the dialog the way live_npc_voice_test.gd does."
+    },
+    {
+     "title": "Figures without any face shapes, which need an owner decision: the Meshy player boy story_player_youth (all LODs), Vibius and Sextus (legacy unit models), and LOD1-3 of every story figure",
+     "severity": "major",
+     "evidence": "list_shapes.gd: story_player_youth_0..3 has Body_001 with 0 blend shapes and no Jaw bone (70 bones; head bones are only Head, head_end, headfront). The APK-shipped story_player_youth_0.scn also has Body_001[] (list_apk.gd). The boy shown before 41fee4d1 had a face rig: hero_quality_0 HeroBody has [Mature, Companion, Blink_L, Blink_R, JawOpen, Smile, BrowDown], and hero_meshy_italia_civil_0 has a Jaw bone (list_old.gd). In the I-01 run, player = story_player_youth_0.glb at detail 0 with shapes=0 in every beat, including the i01_react_boy close-ups. The boy has no voice lines (no player speaker in the manifest, marcus has 0 lines), so lip sync is not affected, but his close-ups have no blink or expression at all. In the village probe, vibius = unit_legacy_tunic_villager_0.glb and sextus = unit_legacy_blacksmith_0.glb, both with 0 shapes. For all 12 story figures, LOD1-3 have no shapes. This is harmless for speakers, because the film pins the cast to LOD0 (opening_director.gd:979-991) and live speech forces near detail (main.gd:1924-1926); both were measured at detail 0.",
+     "root_cause": "Shapes were added only to the eleven story figures' LOD0 (task #22). The new Meshy boy, made the childhood player in 41fee4d1, has none, and the legacy unit models were never given any.",
+     "proposed_fix": "Owner decision. Adding face shapes changes the figure. The existing tool tools/characters/add_face_shapes.py, with face_shapes_test as the gate, could add Blink/JawOpen/Smile/BrowDown to story_player_youth_0 (and to the Vibius/Sextus models, or replace those with Meshy story figures) once the owner approves. Task #13, about the civil boy's face shapes, is a different figure and is still pending approval.",
+     "rule_check": "Nothing is proposed without owner approval. Adding shapes counts as changing a Meshy figure, as the task states.",
+     "confidence": "high",
+     "verified": "Headless shape and bone listing of the imported scenes (local and APK-shipped). Did not render the boy's close-up."
+    },
+    {
+     "title": "Speaker shots are medium shots (face about 9% of frame height), which caps how visible any mouth motion can be and works against the 'Kinogefühl'",
+     "severity": "minor",
+     "evidence": "render_close.gd, I01_A_REACT_HELP, shot i01_close_speaker: camera about 1.93 m away at FOV 46.0 degrees, and Julia's face (hairline to chin) is about 50 px in a 540 px frame (julia_close_natural_open_full.png shows her from head to below the belt). Even a full JawOpen changes only a 19x16 px region. Village dialog cameras are 2.3-3.1 m away (probe_village.log).",
+     "root_cause": "The framing chooses visible hands over a face close-up. character_film_handoff_test.gd:117 requires at least 14 frames where a hand is in frame above the subtitle panel during the close_speaker phrase.",
+     "proposed_fix": "Owner or camera decision, not a mouth bug. For example, add a second, tighter cut in the beats' 'cuts' lists in prototype/scripts/story/i01_film.gd (I-01 joke and react) that goes in close on the face for part of the line, while keeping the existing close_speaker portion long enough to pass the hand gate at character_film_handoff_test.gd:117. This only changes camera choice and timing, not character motion. Not prototyped.",
+     "rule_check": "Only the camera framing and cut timing change. No character motion and no threshold change. The hand-visibility gate must stay intact.",
+     "confidence": "medium",
+     "verified": "One rendered frame of the Julia close-up and the camera values printed at runtime. No alternative framing was rendered."
+    }
+   ],
+   "artifacts": [
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/julia_mouth_jaw0_nat061_jaw1.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/julia_close_natural_open_full.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/julia_close_forced0_full.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/julia_close_forced1_full.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/probe_i01.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/probe_village.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/render_close.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/probe_i01_jaw.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/probe_village.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/render_close.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/jaw_stats.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/shape_magnitude.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/list_shapes.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/list_apk.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/mouth/list_old.gd"
+   ],
+   "not_verified": [
+    "Nothing was run on the Android device. On the device the audio clock follows the stream playback position, not the Dummy-driver frame time used here; that path was not observed.",
+    "The proposed jaw_morph_gain fix was not applied and the test suite was not run with it, because the repository is read-only. Its effect is computed from the shipped viseme tracks and shown as a forced JawOpen render, not as a rebuilt game.",
+    "Only I-01 VID-A (room, table, joke, bed, choice, i01_help reaction) was traced at runtime. VID-B, the I01_C beats and the voiced mission lines (I-01.mother_morning, I-01.father_morning, I-02, I-03) use the same _update_opening_voice / _bind_live_voice_face path but were not traced.",
+    "Only Julia's close-up was rendered. Silvanus, Cassia and Aurelia were not rendered, and the boy's i01_react_boy close-up was not rendered.",
+    "Renders used software gl_compatibility under xvfb at 960x540 with the 'low' profile. The device's default is 'balanced' (at most 1920x1080 3D pixels); the device pixel numbers are scaled estimates, not measurements.",
+    "Marcus (companion, story_marcus, has shapes, 0 recorded lines) was not probed in a conversation.",
+    "The worktree already has 969 modified and many untracked files from earlier (none in my area, and none changed during my runs, checked by mtime). The APK-shipped scenes were checked directly and show the same blend-shape lists."
+   ],
+   "owner_decisions": [
+    "Approve calibrating the audio-driven jaw for Meshy faces (FaceDriver jaw_morph_gain = 13/6). This is not a Meshy clip; Meshy provides no facial animation, so it needs an explicit yes under the Meshy-only rule.",
+    "Village conversations: record the fixed Kapitel I village paragraphs with the existing local voice pipeline so they get real lip sync, or accept a closed mouth for silent text.",
+    "Face shapes for the new Meshy player boy story_player_youth, which has none on any LOD (no blink, no jaw, unlike the hero_quality boy before 41fee4d1). This changes the figure.",
+    "Face shapes or replacement for Vibius (unit_legacy_tunic_villager) and Sextus (unit_legacy_blacksmith), which have 0 shapes.",
+    "Optionally a deeper JawOpen morph for the story figures (currently 6 degrees, 10-12.5 mm; face_shapes_test allows up to 20 mm). This changes the figures, and the meshes have no mouth interior behind the lips (add_face_shapes.py:57).",
+    "Tighter face close-up cuts in the I-01 speaker shots for the 'Kinogefühl', which must be balanced against the existing hand-visibility gate (character_film_handoff_test.gd:117)."
+   ]
+  },
+  {
+   "area": "Player walking/running regression after the switch to the Meshy boy (story_player_youth, commits a1b5d872/41fee4d1/e188da73) vs the old wool-tunic youth (hero_meshy_italia_civil, ACCAD mocap)",
+   "findings": [
+    {
+     "title": "The world foot lock uses the wrong contact timing for the Meshy boy. It holds swinging feet to the ground, drags the legs and pushes the pelvis down 16 cm (main cause of 'Gehen extrem schlecht')",
+     "severity": "blocker",
+     "evidence": "CLIPS IN USE: in childhood the player is configured with YouthOutfit.MESHY (youth_outfit.gd for_state, game_world.gd:309), so meshy_asset_id is story_player_youth and _uses_owner_civilian() is true. The game's idle/march/run are the boy's own clips in story_player_youth_0.glb: idle 7.83 s, march 1.000 s, run 0.667 s; also look, wave, catch_breath and kneel. Idle breaks come from YOUTH_IDLE_BREAKS. There is no turn or start/stop clip: starting and stopping are crossfades. Playback rate is speed*length/stride (village_person.gd:2163-2164), with stride from MeshyCharacters.owner_stride: march 1.145 m, run 2.326 m (meshy_character_registry.gd:78). At 1.45 m/s the rate is 1.266x; at 3.8 m/s it is 1.089x.\n\nCLIP MEASUREMENT (scratchpad clip_gait.gd, 240 samples per cycle, contact = ankle within 2.5 cm of its lowest, the same rule as build_story_parent.ground_stride). Meshy boy march: right sole down from phase 0.742 to 0.271, left from 0.246 to 0.750. Run: right 0.554 to 0.704, left 0.000 to 0.171 (stance share only 15-17%). The game assumes the right heel strikes at 0 and the left at 0.5 (character_motion.gd:568). It holds a foot while u <= stance, and stance is 0.56 for march and 0.40 for run for any meshy/ path (village_person.gd:1229-1230). So it holds the right foot from 0.27 to 0.56 after it has lifted, and in the run it holds the airborne foot. If the foot were held for the whole window, it would sit up to 0.68 m (R) and 0.74 m (L) from the Meshy march foot and up to 1.58 m and 1.61 m from the run foot. The old youth's ACCAD clip lines up with that convention (R 0.042-0.512, L 0.362-0.887; error 0.11-0.13 m) and also takes the bounded path (correction capped at 7.5 cm).\n\nPIPELINE MEASUREMENT (scratchpad walk_harness.gd: real VillagePerson player on a flat floor, 1.8 m capsule, drive(real speed), 60 fps; reference = the same GLB sampled at the figure's clip time). Walk at 1.45 m/s over 240 frames, current Meshy boy: planted-foot travel per contact median 16.6 cm, max 24.0 cm. Ankle is up to 69.5 cm from the Meshy clip pose (p95 60.7 cm). Pelvis pushed down 16.0 cm, the clamp limit. 221 of 480 leg-frames at full stretch. 62 ankle jumps. Run at 3.8 m/s: 42.3/50.9 cm slide, 96.7 cm deviation, pelvis 16 cm, 203 of 360 leg-frames stretched. Curve at 1.2 rad/s: 15.6/22.7 cm slide. Old civil youth on the same harness: walk deviation 3.8 cm, pelvis 0.1 cm, right-foot slides 2-5 cm. Run: 1.7/2.4 cm slide, 3.0 cm deviation, pelvis 0.6 cm, no stretched legs.\n\nRENDERS, looked at by me: sheet_meshy_walk.png shows a deep lunge in frames 0 and 3. The rear leg is stretched about 1 m behind and the head is about 35 px (about 16 cm) lower than in the other frames, so the body bobs. sheet_meshy_run.png shows the body tipped almost horizontal, both legs pulled straight back and no foot under the body: it looks like swimming or flying. sheet_civil_walk.png (old boy) looks normal.",
+     "root_cause": "41fee4d1/e188da73 moved the player onto the _uses_owner_civilian() path. _apply_motion (village_person.gd:1935-1942) then leaves the Meshy clip untouched. But _plant_contacts (village_person.gd:2530-2549) still calls _motion.plant_world_feet(clip, phase, ..., stance, preserve_roll=false). That function assumes the project's gait convention (right heel strike at phase 0, left at 0.5), and on the non-preserve path (character_motion.gd:579-596) it holds the captured contact with no limit for the whole stance window. Nobody measured the Meshy clips' contact phases. They start a quarter cycle later in the march and are short and asymmetric in the run. The IK then clamps at full leg reach and lowers the pelvis by up to 0.16 m (character_motion.gd lower_pelvis block). The old youth was on the _uses_youth_mocap() path (preserve_authored_roll=true, _rolling_foot_target holds only central stance, correction capped at 7.5 cm), and its clip matched the convention.",
+     "proposed_fix": "Store each Meshy figure's contact timing, measured on its own clips, and use it wherever the game assumes 'right heel strike = phase 0'.\n\n(1) meshy_character_registry.gd, after OWNER_STRIDES (line 79):\n+## Second of the right heel strike in the figure's own march/run and the share\n+## of one cycle a sole bears weight (ankle within 2.5 cm of its lowest).\n+const OWNER_CONTACTS := {\"story_player_youth\": {\"march\": [0.742, 0.50], \"run\": [0.351, 0.16]}}\n+static func owner_contact(asset_id: String, action: String) -> Array:\n+\treturn (OWNER_CONTACTS.get(asset_id, {}) as Dictionary).get(action, []) as Array\n\n(2) village_person.gd, new helper:\n+func _contact_offset(action: String) -> float:\n+\tvar c := MeshyCharacters.owner_contact(meshy_asset_id, action) if _uses_owner_civilian() else []\n+\treturn float(c[0]) / animator.get_animation(action).length if c.size() == 2 and animator and animator.has_animation(action) else 0.0\n\n(3) _contact_stance, after line 1230:\n+\tvar oc := MeshyCharacters.owner_contact(meshy_asset_id, action) if _uses_owner_civilian() else []\n+\tif oc.size() == 2:\n+\t\tstance = float(oc[1])\n\n(4) _plant_contacts, line 2549:\n-\t_motion.plant_world_feet(clip, phase, delta, stance, preserve_roll, surface_target)\n+\t_motion.plant_world_feet(clip, fposmod(phase - _contact_offset(clip), 1.0), delta, stance, preserve_roll, surface_target)\n\n(5) Transitions are listed as a separate finding.\n\nRun 0.351 s is the midpoint between the measured right strike (0.369 s) and the left strike mirrored by 0.5. plant_world_feet hard-codes the left foot at +0.5, and the boy's run is 0.554/0.446. An exact alternative: give plant_world_feet an optional left_offset parameter (default 0.5).\n\nExpected, simulated with these exact values in a scratchpad subclass: walk slide 16.6/24.0 cm becomes 0.2/0.7 cm. Ankle deviation 69.5 cm becomes 5.1 cm, pelvis drop 16 cm becomes 0.0 cm, stretched leg-frames 221 become 9. Run: 42.3/50.9 cm becomes 0.4/0.5 cm, deviation 96.7 cm becomes 4.4 cm, pelvis 0.8 cm. Curve: 0.0/2.7 cm. Render sheet_fix_walk.png shows normal alternating steps with a steady head height. sheet_fix_run.png shows a normal run with a flight phase.",
+     "confidence": "high",
+     "verified": "Ran: clip_gait.gd (contact windows, strides, lock error) on story_player_youth_0, hero_meshy_italia_civil_0 and story_marcus_0. Ran walk_harness.gd with variants meshy, civil, meshy_fix, meshy_fix_seam, meshy_fix_seam_tr and meshy_nolock (each in its own Godot process, headless, fixed 60 fps). Rendered with render_walk.gd under xvfb (gl_compatibility, 960x540), 6 frames per cycle for walk and run, current vs fix vs old boy, and looked at all contact sheets myself. The fix was not applied to the repo; it was simulated with fixed_person.gd, which overrides _plant_contacts and _contact_stance.",
+     "rule_check": "No pose, gesture, skeleton or clip is made. The Meshy march and run play unchanged. Only the timing of the existing foot-lock integration layer is aligned with values measured from Meshy's own keys (integration and measurement, which the rule allows). The 'no lock' variant also shows that the clip itself only slides 1.6-2.3 cm. No test threshold is touched. Memory note feedback_nur_meshy_animation (Meshy-only, own work limited to integration and timing) agrees with this."
+    },
+    {
+     "title": "Loop seam in the boy's own march and run: the last key is not the first, so each cycle jumps one key interval in 0 s (a visible hitch about 1.3 times per second walking and 1.6 times running)",
+     "severity": "major",
+     "evidence": "seam.gd and clip_gait.gd on story_player_youth_0. March: 31 keys with last key at 1.000 s = length. Foot_L at the wrap jumps 8.1 cm (key 30 to key 0) instantly, while the neighbouring steps are 6.8 cm and 9.3 cm per 1/30 s. So it is a full missing interval, not a pose mismatch. Foot_R jumps 3.3 cm and Hand_L 5.1 cm. Run: Foot_L 11.7 cm, Foot_R 11.4 cm, Hand_R 10.7 cm (median key steps 8.5, 9.2 and 5.1 cm). The old civil youth's clips: 0.0 cm, seamless. In the pipeline after fixing the lock (finding 1), ankle frame-step jumps (more than 2.5x median and more than 3 cm) remain: walk 5 jumps in 240 frames, max 13.8 cm per frame against a median of 2.4 cm. Run 10 jumps in 180 frames, max 17.3 cm against 4.7 cm. With the loop closed (meshy_fix_seam): 0 jumps, max 6.0 cm (walk) and 8.2 cm (run). Old civil youth: 0 jumps.",
+     "root_cause": "Godot plays the clip LOOP_LINEAR with the last key sitting exactly at animation.length. The step from the last key back to the first therefore takes 0 s. Meshy's walk/run export ends one frame before its first frame (measured continuity), so a whole frame of motion is skipped on every wrap. build_story_parent.py and MeshyMotions.ground_own lift the clips but never close the loop.",
+     "proposed_fix": "Give the wrap its frame back, as a playback-timing change only, for own looping clips whose wrap step matches the neighbouring key steps. In village_person.gd after MeshyMotions.ground_own(...) (line 578), or as a new MeshyMotions.close_own_loops guarded by meta:\n+\tfor key: String in [\"march\", \"run\"]:\n+\t\tif meshy_asset_id == MeshyCharacters.PLAYER_YOUTH and animator.has_animation(key):\n+\t\t\tvar a := animator.get_animation(key)\n+\t\t\tif not a.has_meta(\"meshy_loop_closed\"):\n+\t\t\t\ta.set_meta(\"meshy_loop_closed\", true)\n+\t\t\t\ta.loop_mode = Animation.LOOP_LINEAR\n+\t\t\t\ta.length += 1.0 / 30.0\n\nKeep the metres per cycle consistent: OWNER_STRIDES story_player_youth march 1.145 becomes 1.183 and run 2.326 becomes 2.442 (scaled by new length / old length, as simulated). Better: re-measure with the build tool including the wrap interval. Expected: 0 ankle jumps (from 5 and 10), max frame step 6.0/8.2 cm (from 13.8/17.3 cm). Planted slide stays 0.7/0.4 cm.",
+     "confidence": "medium",
+     "verified": "Measured the key values at the wrap (seam.gd). Simulated it in walk_harness.gd as meshy_fix_seam and meshy_fix_seam_tr: +1/30 s length, loop LINEAR, stride scaled. I did NOT confirm whether the true missing interval is 1/30 s (Godot's resample rate, which matches the measured continuity) or 1/24 s (Meshy's export rate). I did not watch it as video and did not test it on the phone. Adult Meshy marches show a wrap about twice the median step and were not analysed further.",
+     "rule_check": "Only the loop length (playback timing) changes. Godot interpolates between two existing Meshy keys, and no pose is authored. The stride value is re-derived from the same measurement, and no threshold is touched."
+    },
+    {
+     "title": "Start, march-to-run and run-to-march transitions still use the old phase convention, so the first steps lunge and the pelvis drops",
+     "severity": "major",
+     "evidence": "_step_off_phase returns 0.265 (march) and 0.16 (run) for the Meshy boy (village_person.gd:1251). The march-to-run carry passes the raw phase across (village_person.gd:2154), and _brake_carry_phase maps the run onto the march under the old convention (village_person.gd:2156, 1212-1221). Measured over the first 60 frames from standing to 1.45 m/s: current boy ankle deviation 67.6 cm, pelvis 16 cm, 42 stretched leg-frames. With only finding 1 fixed: still 30.1 cm and 16 cm. With transitions mapped too (meshy_fix_seam_tr): max 16.4 cm, p95 6.2 cm, pelvis 4.1 cm, 0 jumps. Start of a run (includes march to run): current 96.8 cm and 16 cm; with finding 1 and the seam fixed 64 cm and 16 cm; with transitions mapped max 46.1 cm, p95 15.6 cm, pelvis 3.9 cm. Run to walk: current 96.9 cm deviation and 20.5 cm pelvis; mapped max 48.5 cm, p95 8.5 cm, pelvis 1.2 cm. Still open in every variant, old youth included: stopping from a walk slides 13-19 cm median (old civil youth 12.9/29.8 cm). That is the idle crossfade, not a regression.",
+     "root_cause": "These three places encode 'right heel strike = 0' as clip phase. For the Meshy boy, contact phase and clip phase differ by 0.742 (march) and 0.527 (run).",
+     "proposed_fix": "Using _contact_offset() from finding 1, in village_person.gd:\n-\treturn 0.16 if action == \"run\" else 0.265\n+\treturn fposmod((0.16 if action == \"run\" else 0.265) + _contact_offset(action), 1.0)\nand at line 2154-2156:\n-\t\t\t\tvar carry_phase := phase if clip in [\"march\", \"run\"] and next in [\"march\", \"run\"] else 0.0\n+\t\t\t\tvar carry_phase := fposmod(phase - _contact_offset(clip) + _contact_offset(next), 1.0) if clip in [\"march\", \"run\"] and next in [\"march\", \"run\"] else 0.0\n \t\t\t\tif clip == \"run\" and next == \"march\":\n-\t\t\t\t\tcarry_phase = _brake_carry_phase(phase)\n+\t\t\t\t\tcarry_phase = fposmod(_brake_carry_phase(fposmod(phase - _contact_offset(\"run\"), 1.0)) + _contact_offset(\"march\"), 1.0)\n(drive() at line 829 is covered by the _step_off_phase change.) Expected values as measured above.",
+     "confidence": "high",
+     "verified": "Simulated in fixed_person.gd (overrides of _step_off_phase, _brake_carry_phase and _play for march to run) and measured with walk_harness.gd as meshy_fix_seam_tr. I did not render the transitions and did not test turning in place: my metric counted the legitimate turn steps, so no conclusion there.",
+     "rule_check": "Only chooses where in the existing Meshy clip playback starts or continues (timing). No new motion is made, and no threshold is lowered."
+    },
+    {
+     "title": "The green locomotion test does not see the broken walk",
+     "severity": "minor",
+     "evidence": "tools/dev/run_godot_test.sh locomotion_regression_test: rc=0, 34 s, LOCOMOTION_RESULT checks=24 failures=0, with the Meshy boy as player (childhood state uses YouthOutfit.MESHY). It only checks speed (1.45 and 3.8), the clip name, and that Foot_R moves more than 3.5 cm in 13 frames (locomotion_regression_test.gd:75-80). natural_motion_test: rc=1, fixture fail 'historical generic youth has no admitted animator' (known open task #45), so nothing is measured on the Meshy boy.",
+     "root_cause": "No gate measures planted-foot travel or the IK deviation from the Meshy clip for the Meshy player.",
+     "proposed_fix": "Add new checks without changing existing ones. For example, a new prototype/tests/meshy_boy_gait_test.gd built from the scratchpad walk_harness.gd: after 240 frames at 1.45 m/s and 180 frames at 3.8 m/s, planted travel per authored contact window <= 0.035 m (the project's 3.5 cm standard), ankle deviation from the Meshy clip <= 0.08 m, pelvis drop <= 0.03 m, 0 ankle frame-step jumps. Today it would fail: 24 cm, 69.5 cm, 16 cm, 62 jumps. After the fixes: 0.7 cm, 5.5 cm, 0.9 cm, 0 jumps.",
+     "confidence": "high",
+     "verified": "Ran both tests with run_godot_test.sh. Logs are in the scratchpad tt/imperathen-tests/logs. The new test was not written into the repo (read-only).",
+     "rule_check": "Adds a gate and lowers none. It measures the Meshy clip only."
+    },
+    {
+     "title": "The Meshy march plays 27% faster than recorded (152 steps/min against 127 before), and the boy's own run is uneven left/right",
+     "severity": "minor",
+     "evidence": "At the fixed 1.45 m/s: Meshy march stride 1.145 m per 1.0 s cycle gives rate 1.266x and cadence 152 steps/min. Old youth: 1.368 m, 1.06x, 127 steps/min. The arms swing as fast as the legs: hand swing 0.45-0.47 m against 0.38-0.44 m before. The boy's own run (and the library run_2, nearly identical) puts the left foot down 0.446 of a cycle after the right and the right 0.554 after the left. Ground stride L/R 2.25/2.43 m, so the beat is slightly uneven. The library clip run_3, carried onto his rig with MeshyMotions.ensure, measures symmetric: stride 2.348/2.346 m, contacts R 0.03-0.19 and L 0.57-0.75, length 0.75 s.",
+     "root_cause": "The boy's Meshy walk has a short stride for the game's fixed walking speed. The speed is fixed by the test at 1.45 +/- 0.04, so it must not change. The run clip delivered for him is asymmetric.",
+     "proposed_fix": "Closing the loop (finding 2) gives 1.226x and 147 steps/min. Optional, for the owner to decide after a render check: play run_3 from the Meshy library as the boy's run. That means PLAYER_YOUTH_CLIPS gets \"run\": [\"run_3\"] only if _variant_list is extended to own clips, or the game's run is mapped to run_3. Its stride, contact timing and ground lift must first be measured on his rig. Expected: equal left/right step timing within 8%, against 10% now. I rendered nothing for run_3.",
+     "confidence": "medium",
+     "verified": "Clip measurements with clip_gait.gd and clip_gait_lib.gd: own clips, plus run_2, run_3 and run_fast carried over with MeshyMotions.ensure. No render or pipeline test of run_3.",
+     "rule_check": "Only picks which Meshy clip plays and measures it. Speed and thresholds stay unchanged."
+    },
+    {
+     "title": "The same contact mismatch is in every Meshy walker that uses the owner path (friend Marcus, Meshy residents), and the Meshy boy has no per-foot terrain contact",
+     "severity": "minor",
+     "evidence": "Clip level (clip_gait.gd and clip_gait_npc.gd): story_marcus march R 0.713-0.217, L 0.237-0.675, lock error 0.70/0.76 m; run R 0.80-0.96, L 0.24-0.46, lock error 1.1 m. Julia, Silvanus, Cassia, town_farmer and combat_hero all have march R strike about 0.75 and L about 0.25 (lock error 0.76-0.95 m), and run R about 0.81-0.82 and L about 0.28-0.29. Terrain: _terrain_contacts_enabled (village_person.gd:2449) and _ground_youth (2401-2408) only run under _uses_youth_mocap(). So the Meshy boy no longer gets the per-foot ground probe and sole clearance on slopes and stairs that the old youth had.",
+     "root_cause": "The same _plant_contacts and plant_world_feet convention applies to all owner-civilian Meshy figures. The terrain contact (Paket 14) is tied to the old youth's rig.",
+     "proposed_fix": "Extend OWNER_CONTACTS (finding 1) with values measured per figure, for example story_marcus march [0.713 s, 0.48] and run [0.500 s, 0.18], and the adults about [0.75 s, 0.50]. Run walk_harness-style measurements for the companion and residents. For slopes, run village_foot_lock_test --mode=measure with a Meshy outfit option before deciding.",
+     "confidence": "low",
+     "verified": "Clip-level measurement only. I did NOT run Marcus or residents through the pipeline (the resident path also has _resident_walk_style and the far-LOD lock reset), and did NOT measure slopes or stairs for the boy.",
+     "rule_check": "Measurement and timing values only. No poses."
+    }
+   ],
+   "not_verified": [
+    "No on-device (Android) measurement. Part of 'es hakt' may be frame rate or performance, which I did not measure. My numbers are from a headless and xvfb desktop run at a fixed 60 fps.",
+    "The fixes were not applied to the repository. They were simulated through a scratchpad subclass (/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/fixed_person.gd) that overrides _plant_contacts, _contact_stance, _step_off_phase, _brake_carry_phase, _play and locomotion_stride. The diffs in the findings are the equivalent code, not a tested patch, and the repo test suite was not run on them.",
+    "Seam interval: simulated as +1/30 s. Whether the missing interval is 1/30 s or 1/24 s (Meshy export rate) per clip is not confirmed.",
+    "Turning in place: my contact metric counted the legitimate turn steps (Meshy 28.6 cm, old youth 15.2 cm net over a 172-degree turn). No conclusion either way.",
+    "The old youth's left-foot slide numbers (46-52 cm) are a detection artefact: his left foot skims within 2.5 cm of the floor in late swing. Only his right-foot values (2-5 cm) are reported as comparison.",
+    "Stopping from a walk slides 13-19 cm median in every variant, old youth included (idle crossfade). This is not solved by the proposed fixes and was not investigated further.",
+    "hand_pose.gd, upper-body layer and gaze were read in code only. Meshy fingers close only while engaged (hand_pose.gd:161-164), and the owner path returns before set_grip while walking (village_person.gd:1935-1942). The upper_body flag (village_person.gd:2349) applies only to idle/talk and the youth mocap. I found no walking regression there but did not render or measure it. Noticed but not checked: _apply_jug_carry() is never reached for owner-civilian figures (village_person.gd:1935-1942 returns first).",
+    "Slopes, stairs and uneven terrain for the Meshy boy were not measured.",
+    "I could not take a git status before my first Godot run, and the worktree already had about 969 modified or untracked entries (mostly .import files and other assets) from before. I cannot rule out that Godot's import step touched .import files. I made no edits, commits or checkouts."
+   ],
+   "owner_decisions": [
+    "Whether the boy's run should stay his own Meshy run (asymmetric, steps 0.554/0.446) or switch to the library clip run_3 (measured symmetric). This needs a render check by the owner first.",
+    "Whether 147-152 steps/min for the Meshy march at the fixed 1.45 m/s is acceptable. The alternative is another Meshy walk clip with a longer stride. Walking speed itself is test-gated and should not change.",
+    "Whether the contact-timing calibration should be rolled out to Marcus and all Meshy residents in the same change, or only to the player first."
+   ],
+   "artifacts": [
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/sheet_meshy_walk.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/sheet_meshy_run.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/sheet_fix_walk.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/sheet_fix_run.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/sheet_civil_walk.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/clip_gait.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/clip_gait.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/clip_gait_lib.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/clip_gait_npc.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/walk_harness.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/fixed_person.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/render_walk.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/seam.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/walk_meshy.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/walk_civil.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/walk_meshy_fix.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/walk_meshy_fix_seam.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/walk_meshy_fix_seam_tr.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/walk_meshy_nolock.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/tt/imperathen-tests/logs/locomotion_regression_test.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/walk/tt/imperathen-tests/logs/natural_motion_test.log"
+   ]
+  },
+  {
+   "area": "Stutter / not smooth on Android (\"es hakt und läuft nicht flüssig\"). Analysed content = HEAD 8ae4a842 (= e188da73). All timings are desktop proxies: Intel Xeon 2.3 GHz, 4 cores, Godot 4.7.2, headless or xvfb/llvmpipe. None of them is an Android measurement. Short answer: the regression is the main-thread runtime carry-over of Meshy library clips. 41fee4d1 (boy) and e188da73 (work/wave clips for every Meshy NPC) multiplied it, with single frames of 195–262 ms on desktop. Three older problems sit on top of it: LOD tiers are thrown out and reloaded synchronously from disk (260–330 ms per LOD0 swap), the Meshy textures are uncompressed (762 MiB texture memory in the family house), and every frame renders 3–6x the balanced draw budget (1.84 M primitives).",
+   "findings": [
+    {
+     "title": "Meshy library clips are carried over to each figure on the main thread the first time a clip plays: 17-68 ms per figure and clip, and 6-8 figures in the same frame (262 ms) since e188da73",
+     "severity": "blocker",
+     "evidence": "(a) ensure() cost, measured with a headless script (ensure_timing.gd) on the first call per figure and clip. story_player_youth: 17.8-68.1 ms per clip, 661 ms for 17 clips. story_cassia: 16.6-60.1 ms, 573 ms total. story_julia: 16.5-59.3 ms, 566 ms total. A second instance of the same figure takes 0.28-0.30 ms for all 17 (cache _made is keyed by asset+clip, so every one of the ~20 figures pays again). Cost grows with clip length, about 4.3 ms per clip-second: talk_with_right_hand_open 3.7 s = 17-20 ms; agree_gesture 13 s = 56 ms; idle_4 13.9 s = 60 ms. Each result has 67 tracks and 7.4k-28k keys. (b) In-game count: I ran the real I-01 playthrough (tests/i01_playthrough_test.gd, unchanged) inside a probe subclass (frame_probe.gd) that records the wall time of every main-loop iteration and watches MeshyMotions._made. 63 carry-overs in total; 23 of them during 'playing'. Worst gameplay frames: frame 686 = 261.6 ms (8 NPCs carry collect_object / male_bend_over_pick_up together: greying_man, cloth_merchant, gaius, octavia, servant, felix, freedman, townsman); frame 1046 = 194.6 ms (6 NPCs carry male_bend_over_pick_up); cassia collect_object 125 ms; boy male_bend_over_pick_up 102 ms; decimus idle_6 135 ms; cloth_merchant confused_scratch 127 ms. Hand-over from film to village: 1400 ms (5 carries plus a GLB load). Gameplay frames overall: p50 7.9, p95 29.8, p99 44.0, max 323.8 ms; 143 frames over 33 ms, 42 over 50 ms, 12 over 100 ms. A second run gave p50 9.5, p95 33.4, p99 51.0 ms.",
+     "root_cause": "meshy_motion_library.gd:322-344 ensure() calls _carry_over() (347-451) synchronously. That function resamples the whole library clip at 30 Hz (SAMPLES_PER_SECOND, line 37; loop at 423-450). For every step it computes a full donor pose (_pose), all 67 joint turns and two-leg IK, all in GDScript. The calls come from inside the frame: village_person._play -> _take_library_clip (HEAD 1456-1464) and conversation_performance.sample (38-39). Regression: 41fee4d1 gave the player story_player_youth, who now takes the library talk variants (PLAYER_YOUTH_CLIPS, line 38) and IDLE_BREAKS (24, via _takes_idle_breaks 2205). The old civil youth used only clips from his own file (_can_stand_in 1433), so he never carried any. e188da73 added CLIP_VARIANTS.work = collect_object / male_bend_over_pick_up (line 19) and wave_one_hand (1450) for every Meshy NPC. The village schedule switches many residents to 'work' on the same frame, so they all carry on that frame.",
+     "proposed_fix": "Ranked by impact.\n(1) Move the carry-over off the frame and warm it up while the opening film plays.\n\nmeshy_motion_library.gd: split _carry_over at line 380 into two parts.\n- _carry_inputs(animator, skeleton, asset_id, key) -> Dictionary runs on the main thread. It holds lines 348-380: _frame(skeleton), own, turns via _calibration, _stand_place, _pack, prefix, size, ground, entry. It also fills the static caches.\n- _carry_from(inputs) -> Animation holds lines 381-451. It reads only the inputs and _donor; no node access and no writes to static state. Then add:\n+static var _jobs := {}\n+static var _results := {}\n+static var _lock := Mutex.new()\n+## Non-blocking ensure for gameplay: true once the clip is on the animator.\n+static func request(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, key: String) -> bool:\n+\tif animator == null or skeleton == null: return false\n+\tif animator.has_animation(key): return true\n+\tvar cache := asset_id + \"/\" + key\n+\tif _made.has(cache): return ensure(animator, skeleton, asset_id, key)\n+\t_lock.lock(); var done: Variant = _results.get(cache); _lock.unlock()\n+\tif done != null:\n+\t\tWorkerThreadPool.wait_for_task_completion(int(_jobs[cache])); _jobs.erase(cache)\n+\t\t_made[cache] = done\n+\t\treturn ensure(animator, skeleton, asset_id, key)\n+\tif _jobs.has(cache) or (asset_id in IDLE_4_FIGURES and key not in PORT_GESTURES) or not has_clip(key) or not can_carry(animator, asset_id): return false\n+\tvar inputs := _carry_inputs(animator, skeleton, asset_id, key)\n+\tif inputs.is_empty(): return false\n+\t_jobs[cache] = WorkerThreadPool.add_task(func() -> void:\n+\t\tvar made := _carry_from(inputs)\n+\t\t_lock.lock(); _results[cache] = made; _lock.unlock())\n+\treturn false\n\nvillage_person.gd _can_stand_in (HEAD 1433-1438):\n-\treturn can_play(name)\n+\treturn animator.has_animation(name) or (can_play(name) and MeshyMotions.request(animator, _motion.skeleton, _library_asset(), name))\nA library variant then joins the rotation only once it is ready. Until then the figure keeps its own Meshy idle/work.\n\nWarm-up at the end of _reload, after _play(clip, ...):\n+\tif not _library_asset().is_empty():\n+\t\tfor name: String in _variant_list(\"idle\") + _variant_list(\"work\") + _variant_list(\"talk\") + _variant_list(\"wave\"):\n+\t\t\tMeshyMotions.request(animator, _motion.skeleton, _library_asset(), name)\nFor the player, also request PLAYER_YOUTH_CLIPS and the conversation keys (talk_with_*, listening_gesture, agree_gesture). In conversation_performance.gd:39, use request() in place of ensure().\n\n(2) Optional follow-up: bake carried clips offline with a tool that runs the same _carry_over, and have ensure() load the baked resource first. Measured: 114-407 KB per clip as .res with FLAG_COMPRESS, loading in 0.9-2.0 ms. Animation.compress() gets 44-111 KB and 0.5 ms, but it is lossy, so it must pass meshy_sole_contact before use.\n\n(3) Stopgap only (it still hitches on a phone): an ensure(..., one_per_frame := true) that returns false when Engine.get_process_frames() equals the frame of the last carry. _play already falls back to the figure's own idle (HEAD 1382). That turns the 262 ms frame into 8 frames of 20-40 ms on desktop.",
+     "confidence": "high",
+     "verified": "Ran ensure_timing.gd headless for 3 figures x 17 clips. Ran frame_probe.gd and frame_probe2.gd (I01_PLAYTHROUGH_PASS 45/0 both times). Read the code and the e188da73/41fee4d1 diffs. The fix is not implemented and not tested.",
+     "rule_check": "Nothing new moves. The clips stay the same Meshy library clips, carried over by the same math; only where the work runs (worker thread or offline bake) and when a variant enters the rotation change. No pose, procedural gesture or clip of our own. No test threshold changes. Tests that sample a library clip on their first frame must await request() or call the existing synchronous ensure(), which stays."
+    },
+    {
+     "title": "Every LOD change of a Meshy figure reloads that tier from disk on the main thread: 260-330 ms for LOD0",
+     "severity": "major",
+     "evidence": "frame_probe2.gd recorded each person's detail level every frame. 17 of 119 gameplay spikes over 40 ms coincide with a LOD change: marcus 1>0 329.9 ms; julia 1>0 321.7 ms; silvanus 1>0 261.6 ms; julia 0>1 125.9 ms; silvanus 0>1 100.7 ms; aurelia 2>1 106.5 ms; cloth_merchant 2>1 88.7 ms. lod_reload.gd times a load after the previous instance has been freed. LOD0 takes 265-317 ms both cold and again after the free: julia 282, marcus 317, boy 271. LOD1 65-88 ms, LOD2 23-31 ms, LOD3 11-17 ms. ResourceLoader.has_cached is false afterwards. tex_load.gd shows that one Meshy 2048x2048 lossless texture takes 74-130 ms to load (Image RGB8 with mipmaps, 16,777,215 bytes), so the 3 textures of an LOD0 tier are most of that time. At balanced, residents switch LOD at 5.2 / 12.9 / 25.8 m (CROWD_LOD_DISTANCES [6,15,30] x 0.86, HEAD 132 and 2074), so walking through the village crosses these boundaries all the time.",
+     "root_cause": "village_person._reload (HEAD 695-699) removes every other tier of the same Meshy family from the static 'scenes' cache. Its body is freed (body.free()), so the tier's meshes and textures are released. The next _instantiate (729-737) calls load(path) on the main thread, which reads the file and decodes the lossless textures again. This is old code (commit 1ac1afee, 24.11.), not part of the regression commits. Higher frame load from Finding 1 makes it more noticeable.",
+     "proposed_fix": "Load the next tier on a thread and keep showing the current tier until it is ready. The project already does this in city_exploration.gd:601 and city_exploration_crowd.gd:79. village_person.gd refresh_lod (HEAD 2086):\n-\tif level != detail: _reload(level)\n+\tif level != detail:\n+\t\tvar wanted := _path(level)\n+\t\tif not wanted.is_empty() and not scenes.has(wanted) and not ResourceLoader.has_cached(wanted):\n+\t\t\tmatch ResourceLoader.load_threaded_get_status(wanted):\n+\t\t\t\tResourceLoader.THREAD_LOAD_INVALID_RESOURCE:\n+\t\t\t\t\tResourceLoader.load_threaded_request(wanted, \"PackedScene\", true)\n+\t\t\t\t\treturn\n+\t\t\t\tResourceLoader.THREAD_LOAD_IN_PROGRESS:\n+\t\t\t\t\treturn\n+\t\t\t\tResourceLoader.THREAD_LOAD_LOADED:\n+\t\t\t\t\tscenes[wanted] = ResourceLoader.load_threaded_get(wanted)\n+\t\t_reload(level)\nThe check repeats every 0.32 s (_check_lod, HEAD 2113). A failed threaded load falls through to the existing synchronous path and its failure handling. Keep the eviction at 695-699 as a memory guard. With Finding 3 in place, it could keep the neighbouring tier.",
+     "confidence": "high",
+     "verified": "Ran frame_probe2.gd (LOD attribution per spike) and lod_reload.gd (cold and after-free load times for julia, marcus and the boy, all 4 tiers each). Ran tex_load.gd. Read _reload, _instantiate and refresh_lod. The diff is not tested. Cinematic pins (_cinematic_detail) still go through synchronous _reload(0).",
+     "rule_check": "Only changes when a model file is loaded. Same Meshy figures, same LOD distances and dead band. No change to motion or visuals."
+    },
+    {
+     "title": "All Meshy textures are imported lossless (compress/mode=0): uncompressed on the GPU and decoded on the CPU at every load; 762 MiB texture memory in the family house against a balanced limit of 256 MiB",
+     "severity": "major",
+     "evidence": "All 594 Meshy texture imports are compress/mode=0 (characters 348, buildings 69, props 84, equipment 93). Example: story_player_youth_0_Image_1.jpg.import has vram_texture false. Export preset texture_format/etc2_astc=true only affects VRAM-compressed textures, so these stay uncompressed. Per figure, LOD0 has 3 x 2048 x 2048 textures; LOD1 1024, LOD2 512, LOD3 256. Each 2048 texture is 16 MiB as RGB8 with mips, so 48 MiB per LOD0 figure (64 MiB if the driver pads to RGBA). Rendered snapshot under xvfb (render_quick.gd, balanced profile, MSAA 2x): RENDERING_INFO_TEXTURE_MEM_USED = 762.4 MiB in the family house and 690.4 MiB outside; buffers 121.5 / 110.2 MiB. quality_profiles.json balanced review_limits: texture_mib 256, mesh_buffer_mib 192. The previous civil youth used the same lossless 2048 textures, so this is not new with the boy.",
+     "root_cause": "The .import files of the Meshy GLB-extracted images keep compress/mode=0 (Lossless) and never switch to VRAM Compressed. detect_3d/compress_to=1 only acts in the editor. Note: the worktree holds about 970 uncommitted changes from 02-03.12. (not mine). Among them, cc0_foundation and hero_quality .import files already switched locally to bptc/astc. The Meshy imports are unchanged.",
+     "proposed_fix": "Per Meshy texture .import (assets/meshy/characters, buildings, props, equipment):\n-compress/mode=0\n-compress/high_quality=false\n+compress/mode=2\n+compress/high_quality=true\nWith etc2_astc on, high_quality gives ASTC 4x4 on Android, about 5.3 MiB instead of 16 MiB per 2048 texture, and no CPU decode. For normal maps (*_normal.jpg, and any Image_N the material uses as a normal map; check the GLB materials) also set compress/normal_map=1. Then reimport and run the existing visual gates and close-up renders without touching any threshold. Do the figures and buildings first: that also shortens the LOD loads in Finding 2.",
+     "confidence": "high",
+     "verified": "Counted modes across all .import files. Read image sizes with PIL (budget.py). Ran tex_load.gd for load time and format. Ran render_quick.gd under xvfb for renderer memory info and looked at the frames. The visual effect of compression is not tested, and Android GPU memory is not measured.",
+     "rule_check": "Only the texture encoding changes. Meshes, rigs and clips stay unchanged Meshy assets. Compression is lossy, so the owner must approve it on renders (see owner_decisions). No gate is lowered."
+    },
+    {
+     "title": "The village frame submits 3-6x the balanced draw budget even inside the house: about 1000 draw calls and 1.84 M primitives, 59% of them shadow passes, and the outdoor world is not culled indoors",
+     "severity": "major",
+     "evidence": "render_quick.gd (xvfb, balanced, start of I-01). Family house: 999 draw calls, 1,841,018 primitives (visible pass 748,858, shadow 1,089,128), 1,526 objects. Outside: 950 calls, 1.62 M primitives. Balanced review_limits: draw_calls 350, visible_primitives 320,000. Share of the figures, measured by hiding them: the Meshy boy adds 96,000 primitives (32k visible + 64k shadow); all 21 visible village figures add 327k (18%); with everyone hidden the frame is still 974 calls and 1.51 M primitives. In the picture without people (shots/rq_house_no_people.png) only one room is visible, yet 927 visible draw calls are sent. No OccluderInstance3D or use_occlusion_culling outside colosseum.gd. The 10 new Meshy buildings are not in this frame: western_farm is 1275 m away, which is yard level 2 (regional_settlements.gd:66).",
+     "root_cause": "Older than both commits. Inside a house, nothing culls the outdoor village or vegetation (2326 trees, 786 card chunks), and the directional shadow cascades render the geometry again. The Meshy figures are a minority of the load (LOD0 32-37k tris, LOD1 12k, LOD2 4k, LOD3 1.4k).",
+     "proposed_fix": "Visually neutral steps first. (1) project.godot [rendering] +occlusion_culling/use_occlusion_culling=true, plus box OccluderInstance3D for walls and roofs of the Valdora houses, built from the existing house outline and wall data. Hidden geometry is culled with no visible change. (2) Check that vegetation chunks and props have visibility_range_end and shadow-caster ranges like the 64 existing uses. Do not shorten shadow_distance and do not drop casters without owner approval.",
+     "confidence": "medium",
+     "verified": "Ran render_quick.gd twice under xvfb (counts per pass, with and without the boy, with and without all people) and looked at shots/rq_house.png, rq_outside.png and rq_house_no_people.png. In rq_outside.png a light wall slab stands out past the left house (not this area). Not split by vegetation versus buildings. llvmpipe frame times (7-9 s per frame) are meaningless and were not used.",
+     "rule_check": "No change to figures or motion. Culling and visibility ranges only skip geometry that cannot be seen."
+    },
+    {
+     "title": "Camera and player move only on 60 Hz physics ticks and physics interpolation is off, so on a phone running below a steady 60 fps, walking judders, and hitches turn into catch-up jumps",
+     "severity": "major",
+     "evidence": "project.godot has no [physics] section, so physics_interpolation is off. The camera is updated in _physics_process (game_world.gd:1618 _update_camera(delta)) and the player moves with move_and_slide in physics (game_world.gd:1798). Figure animation advances in _process with the real delta (village_person._process -> _motion.advance). The balanced cap is 60 fps (runtime_display.gd:96). reset_physics_interpolation() is called in mount_controller.gd:243/276, port_visit.gd, city_party_visit.gd and village_life_world.gd:784, but it does nothing while interpolation is off. Desktop CPU per gameplay frame, headless with no rendering: p50 7.9-9.5 ms. Of that, village_person._process for all 47 village_people nodes (21 with a body; LOD mix e.g. [3,2,4,12]) is 3.2 ms per frame, timed by calling each node's _process directly 5 times: 0.03-0.28 ms per figure, _physics_process about 0.001 ms. Finding 1 adds its spikes on top.",
+     "root_cause": "When render frames do not line up with physics ticks (fps under 60, or uneven), each displayed frame moves the camera and the player by 0, 1 or 2 ticks while the animation advances smoothly, which shows as judder. After a long frame, Godot runs up to 8 physics steps to catch up and the player visibly jumps.",
+     "proposed_fix": "project.godot:\n+[physics]\n+common/physics_interpolation=true\nThe camera is already set in _physics_process, so it will be interpolated. Add reset_physics_interpolation() wherever the player, camera or NPCs are teleported (fixtures, scene changes, film hand-over). Run locomotion_regression, meshy_sole_contact and i01_flow without changing thresholds, then check on the device.",
+     "confidence": "medium",
+     "verified": "Read project.godot, game_world.gd and runtime_display.gd. Measured CPU frame time headless (frame_probe.gd, frame_probe2.gd). Not tested with interpolation on; side effects on figure visuals set in _process are not verified; the device frame rate and display refresh rate are unknown.",
+     "rule_check": "Only smooths placement between ticks. No pose, clip or animation of our own; Meshy playback unchanged."
+    },
+    {
+     "title": "Next to this area (hand waving): in HEAD, dialogue clips are compressed in time to 2.3-6x Meshy's speed",
+     "severity": "major",
+     "evidence": "HEAD village_person.gd:1331 samples the speaker's 'talk' with a 1.7 s period and the listener's 'idle' with 3.6 s. Clip lengths read from the GLBs: julia talk 3.96 s (2.3x), talk2 10.25 s (6.0x), talk3 5.17 s (3.0x); idle 9.96 s (2.8x), idle2 13.96 s (3.9x); the boy's talk_with_left_hand_raised 4.58 s (2.7x). conversation_performance.gd:35/55 squeezes the whole clip into at most 2.8 s for listeners: listening_gesture 9.33 s at 3.3x or more, agree_gesture 13.0 s at 4.6x or more. Note: since 17:23 UTC another session has uncommitted edits to village_person.gd in this worktree (dialogue_phase at 1.0x). That fixes line 1331. conversation_performance.gd:55 was unchanged when I checked.",
+     "root_cause": "The normalized phase is computed from fixed periods, not from the length of the Meshy clip.",
+     "proposed_fix": "conversation_performance.gd:55:\n-\tvar sample_at := clampf(elapsed / available, 0, 1) * take.length\n+\tvar sample_at := clampf(elapsed, 0.0, take.length)  # Meshy speed; the window ends the gesture instead of fast-forwarding it\nFor line 1331, merge with the concurrent dialogue_phase change; do not duplicate it.",
+     "confidence": "high",
+     "verified": "Read HEAD code and GLB clip lengths (python glTF parse). Saw the concurrent uncommitted diff in village_person.gd. Not rendered, and not my area.",
+     "rule_check": "Only changes playback speed of Meshy clips, which is allowed. No new motion."
+    },
+    {
+     "title": "Open world: yard rebuilds load the new Meshy buildings synchronously (western farm level 0: 768 ms cold, 123 ms warm)",
+     "severity": "minor",
+     "evidence": "yard_build.gd: building western_farm (with the new field post: 8 tents, 8 rampart segments, gate, tower, praetorium, shelter, kiln) takes 3.5 ms at level 2, 101 ms cold / 2 ms warm at level 1, and 768 ms cold / 123 ms warm at level 0. Measured while another of my Godot runs and other agents' runs were active, so treat it as an upper bound. regional_settlements.gd:65-83 rebuilds the whole yard on the main thread at 150 m and 600 m. Building LOD0 is 8.6k-13.8k tris with 1024 textures, lossless. The farm is 1275 m from Valdora, so this is not part of the Kapitel I village stutter.",
+     "root_cause": "settlement_yard._parts (load + instantiate at line ~100) and the collision faces are built synchronously when the level changes.",
+     "proposed_fix": "In regional_settlements.follow: at 700 m (and 200 m), call ResourceLoader.load_threaded_request for the yard's MODELS paths of the next level; rebuild the yard only once load_threaded_get_status reports LOADED. Building the yard over several frames is a further step.",
+     "confidence": "medium",
+     "verified": "Ran yard_build.gd headless. Rendered cost of the buildings not measured, and not compared with the state before e188da73.",
+     "rule_check": "Same Meshy buildings, same placements; only the loading time changes."
+    },
+    {
+     "title": "has_clip() calls ResourceLoader.exists on every call, and the variant search runs it many times per _play (and every dialogue frame)",
+     "severity": "minor",
+     "evidence": "meshy_motion_library.gd:63-64: 11.4 microseconds per call on desktop (1000 calls timed). _clip_variant (HEAD 1407) and _clip_variant_count (1421) each go through up to 13 IDLE_BREAKS entries via can_play -> can_carry + has_clip. In HEAD, sample_dialogue_performance calls sample_pose -> _play every frame for every dialogue participant.",
+     "root_cause": "The result of has_clip is never cached, though it does not change at runtime.",
+     "proposed_fix": "+static var _has_clip := {}\n static func has_clip(key: String) -> bool:\n-\treturn catalog().has(key) and ResourceLoader.exists(PACK_PATH % str(catalog()[key].pack), \"PackedScene\")\n+\tif not _has_clip.has(key):\n+\t\t_has_clip[key] = catalog().has(key) and ResourceLoader.exists(PACK_PATH % str(catalog()[key].pack), \"PackedScene\")\n+\treturn _has_clip[key]",
+     "confidence": "high",
+     "verified": "Timed has_clip in ensure_timing.gd and read the call sites. Gain on Android not measured.",
+     "rule_check": "Pure caching."
+    },
+    {
+     "title": "No shader or material warm-up: in gl_compatibility each new material or skinning variant compiles the first time it is seen",
+     "severity": "minor",
+     "evidence": "project.godot sets no shader settings; I found no warm-up code (search for warm/precompile). The GLES3 shader cache defaults to on, so after the first run on the device most of the cost should be gone. A freshly installed APK pays it in the first minutes, which is when the owner tested.",
+     "root_cause": "Materials are first compiled when they first appear on screen.",
+     "proposed_fix": "While the start or loading overlay is up, render each distinct Meshy figure material (skinned) and building material once for one frame behind the overlay, then remove them. No visual change.",
+     "confidence": "low",
+     "verified": "Code and settings read only; not measured (needs a device GPU).",
+     "rule_check": "No motion change."
+    }
+   ],
+   "not_verified": [
+    "No Android measurement. All timings are desktop Xeon 2.3 GHz runs (headless, or xvfb with llvmpipe); the factor for the owner's phone is unknown.",
+    "Other agents' Godot runs (i01_flow_test, i00_terrain_capture_test) were active during frame_probe2, lod_reload, yard_build and the render runs, so those timings may be inflated. ensure_timing and frame_probe 1 ran with no other Godot process (checked with ps).",
+    "No direct before/after comparison with the build before 41fee4d1: checkout was not allowed. The regression is attributed from the code diffs and from which clip keys were carried (story_player_youth/*, */collect_object, */male_bend_over_pick_up).",
+    "88 of 119 gameplay spikes over 40 ms in frame_probe2 show neither a carry-over nor a LOD change. Their cause is open (CPU contention, physics catch-up, GC, other systems).",
+    "Not measured separately: per-frame cost of the skeleton modifiers (HandCare, ForearmTwist), AnimationMixer and GPU skinning. hand_pose.gd works only while a hand holds something (engaged); it was read, not timed.",
+    "Shader compilation hitches and GPU frame time were not measured; llvmpipe frame times were deliberately not used.",
+    "The figure gallery was not measured (menu only).",
+    "Rendering cost of the 10 new buildings was not measured; they are not loaded in the Kapitel I village (yard level 2 at 1275 m).",
+    "None of the proposed fixes was implemented or tested (read-only task). Side effects of physics interpolation and the visual effect of texture compression are open.",
+    "The analysis is on HEAD 8ae4a842. Since 17:22-17:24 UTC another session has uncommitted edits to village_person.gd, game_world.gd, game_ui.gd and workplace_stock.gd in /home/user/Imperathen-wt; line numbers above are HEAD lines. The worktree also holds about 970 older uncommitted asset changes (02-03.12.), not mine."
+   ],
+   "owner_decisions": [
+    "VRAM compression (ASTC 4x4, high quality) for all Meshy textures is lossy. Owner approval on close-up renders is needed; no gate is lowered.",
+    "Offline baking of carried clips would add an estimated 20-60 MB to the APK (measured 44-407 KB per clip) and needs to be weighed against the runtime threaded warm-up.",
+    "Frame cap for balanced on Android: currently 60 fps (runtime_display.gd:96). A steady 30 fps can feel smoother than an uneven 40-55 fps without physics interpolation. This is a product decision, not a gate.",
+    "Occlusion culling and occluders for the Valdora houses mean extra build work. No visible change is expected, but it needs to be checked on renders."
+   ],
+   "artifacts": [
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/ensure_timing.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/frame_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/frame_probe.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/frame_probe2.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/frame_probe2.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/lod_reload.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/tex_load.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/bake_size.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/yard_build.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/budget.py",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/render_quick.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/render_quick.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/render_quick2.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/shots/rq_house.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/shots/rq_outside.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/stutter/shots/rq_house_no_people.png"
+   ]
+  },
+  {
+   "area": "Visible defects in the owner's screenshots (APK 8ae4a842; worktree /home/user/Imperathen-wt, HEAD 8ae4a842 = e188da73), rendered at phone aspect 960x432 (20:9) under Xvfb gl_compatibility",
+   "findings": [
+    {
+     "title": "(a) I-00 'Drei Legionen im Regen' shows an empty field: commit 8d5545ef removed the legion, and the admitted Meshy combat_legionary was never connected to the stage",
+     "severity": "major",
+     "evidence": "Render /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i00/960x432-legions_rain-50.png (I looked at it): empty mud field, 3 red vexilla, tents, no soldiers; white streak artifacts on the right horizon. caesar_orders-00.png: Caesar addresses an empty field. Trees are visible only on desktop; on Android SafeVegetation.active() (vegetation_safe.gd:18-21) hides vegetation, so the field there is even emptier. Code: prototype/scripts/cinematic/i00_stage.gd:32 ensure_built only calls _build_ground (CampScenery plus 3 Vexillum, :57-72), _build_rain (:157) and the private-mail review; ANCHORS i00_legions=(0,0,-11) at :15 points at nothing. git show 8d5545ef removed the Person preload, RANK_LODS [0,1,1,2,2,2], RANK_HZ [30,24,20,15,15,12], _build_legions (3 blocks x 6 rows x 3 columns = 54 figures, at=(cx+(col-1)*.92, 0, -8-row*1.28)) and the throttled sample_pose('idle') loop in sample_presentation. Tests now encode the empty camp: tests/i00_stage_test.gd:62 (no LegionBlocks), :105 (no Skeleton3D), tests/i00_terrain_capture_test.gd:115 and :138. The cast is ready: meshy_character_registry.gd COMBAT_CAST legionary->combat_legionary; assets/meshy/characters/combat_legionary_0..3.glb hold 32000/12000/4000/2762 triangles (GLB accessor count) and the clips idle, ready, march, run, talk, look, attack, pick_up and others. village_person.gd:470-476 combat_roles() maps role recruit/enemy/mentor with home italia to 'legionary', and :486-496 _combat_cast_path returns combat_legionary_N only if AdultCast.combat_complete('legionary').",
+     "root_cause": "The casting lock correctly removed the old procedural legion (8d5545ef). The Meshy combat_legionary was admitted later (04.12., AdultCast/COMBAT_CAST), but nobody rebuilt i00_stage on top of it. The stage builds no figures, and the tests now require that.",
+     "proposed_fix": "In i00_stage.gd ensure_built(), after _build_ground(), add `if AdultCast.combat_complete(\"legionary\"): _build_legions()`. Re-add `const Person = preload(\"res://scripts/visuals/village_person.gd\")`. _build_legions creates a Node3D named 'MeshyLegion' with 3 blocks x 6 rows x 3 columns using the old layout. Per slot: `var f := Person.new(); f.set_cinematic_detail(row == 0)` before add_child; then `f.configure(\"recruit\", \"italia\", 29 + slot % 13)`, which goes through _path -> _combat_cast_path -> AdultCast, so the lock stays in force; `if not f.shown(): f.queue_free(); continue`; set position at + UP*grounded height, rotation.y = PI +/- 1.5 deg, and f.set_process(false) / set_physics_process(false). In sample_presentation(seconds), drive `f.sample_pose(\"idle\", fposmod(seconds * rate + slot * 0.137, 1.0))` throttled per rank (RANK_HZ 30/24/20/15/15/12). Optionally play the Meshy 'march' clip in the departure shot and 'talk'/'look' for the front rank. These are Meshy clips only, with chosen timing and phase offsets. LOD per rank [1,2,2,3,3,3]: about 254.6k triangles instead of 612k with the old [0,1,1,2,2,2] (computed from the triangle counts above x 54 figures). Tests: replace the 'no Skeleton3D' checks (i00_stage_test.gd:105, i00_terrain_capture_test.gd:138) and the 'no LegionBlocks' checks with 'every Skeleton3D under the stage belongs to a figure whose active model path passes AdultCast.accepts_combat(\"legionary\", path); no other rig'. This changes the test contract (owner decision) and lowers no threshold. Later, add spearman, officer and archer the same way once their sets are complete (task #33/#50).",
+     "rule_check": "Casting lock kept: figures resolve only through AdultCast.combat_complete/combat_asset, and a figure that is not shown is dropped. Motion comes only from Meshy clips (idle/march/talk/look) via sample_pose with chosen phase and rate; no self-made poses or skeletons. No threshold lowered; the test change is a contract change and needs owner approval. No Meshy spend.",
+     "confidence": "high",
+     "verified": "Empty field reproduced in my own 960x432 render (legions_rain 00/50/100, caesar_orders-00). Removal commit and asset readiness checked in code and GLB. The proposed legion was NOT built or rendered (read-only rule), and its frame time on Android was not measured."
+    },
+    {
+     "title": "(b) Breakfast cups are bucket-sized (21 x 15 x 21 cm); the hand offset puts the palm inside the cup",
+     "severity": "major",
+     "evidence": "assets/legio/cup_*.glb measure 0.21 x 0.15 x 0.21 m (python, GLB POSITION accessor min/max); the player cup's handle reaches x=0.1428. Renders I looked at, all under /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/: 960x432-film-first-cup-pour.png (cups are flowerpot-sized, several times the width of the candle next to them), 960x432-film-second-cup-pour.png (the jug's mouth fits completely inside the cup), 960x432-vid-b-0-table.png plus the crop ../crop_vidb_table.png (each cup about as wide as the boy's head), and vid-a-2-i01_a_joke.png. Code: prototype/scripts/world/village/i01_props.gd:279-300 instantiates the cups unscaled with a water disc of radius .084 (:293-294); :45 CUP_RIPPLE_RADIUS .072; :66 HAND_CUPS julia (0,-0.02,0.05), silvanus (0,0.10,0.05), player (0,0.22,0.05) relative to Hand_R; :1075 _follow_hand(..., size 1.0); :1089-1095 _follow_hand overwrites the root transform, as does _place (:465). The resident cup in prototype/scripts/visuals/village_person.gd:1594-1595 has size .82 (about 17 cm wide).",
+     "root_cause": "The cup GLBs are authored at about 2.5x the size of a real Roman beaker (7-9 cm across, 8-10 cm tall), and no scale is applied when they are placed. The cup root sits 5 cm from the hand bone while the cup radius is 10.5 cm, so the hand bone lies inside the cup volume (0.05 < 0.105), which explains the hand going into the cup. The three held cups are stacked 12 cm apart, less than their 15 cm height.",
+     "proposed_fix": "Scale the cup's mesh child once at build time in i01_props.gd _build (about :279), not the root, because _place and _follow_hand overwrite the root transform: `const CUP_SCALE := Vector3(.45, .60, .45)` gives about 9.5 cm across and 9 cm tall. Scale the dependent constants by the same factors: water disc radius .084 -> .038 (:293-294); water level lerp(.024, .118) -> (.014, .071); CUP_RIPPLE_RADIUS .072 -> .032 (:45) and the mouth-radius comment at :42-44 (.0782 -> .035); _cup_mouth (:953) x offset * .45 and y offset * .6. In HAND_CUPS, set z to at least the scaled radius plus finger thickness (about .06) and y spacing to about .072 (-.02/.052/.124). Resident cup size .82 -> .45 (village_person.gd:1595). Rerun i01_flow (_check_pour_grip, I01_POUR_LIP, ripple checks) with unchanged thresholds; the jug lip must reach the lower mouth. Alternative: a correctly sized cup model, but only with owner approval, since that would be a paid Meshy job.",
+     "rule_check": "Asset scale and placement only; no animation or pose change. Thresholds unchanged. No spend.",
+     "confidence": "high",
+     "verified": "Oversize measured in the GLB and seen in 4 renders. Hand-into-cup derived from geometry (HAND_CUPS offset vs cup radius). I did NOT get a clear render of the cups in hand: the cups-in-hand frame is covered by the toast bug (d). The fix was not applied or rendered."
+    },
+    {
+     "title": "(c) Yellow decagon under the boy is a leftover prototype selection ring parented to the player (radius .46, alpha .48), visible indoors, outdoors and in cutscenes",
+     "severity": "major",
+     "evidence": "prototype/scripts/world/game_world.gd:1184-1185: `var player_ring := Art.cylinder(_player, 0.46, 0.018, Vector3(0, -0.87, 0), Art.transparent_material(Color(0.91, 0.76, 0.41, 0.48)))` plus shadow off; it is never hidden or named. village_art.gd:19-28 uses radial_segments = 10, hence a decagon; :50-56 makes it unshaded alpha, so it glows the same in every light. Float probe (/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/float_probe_all.log): Player/@MeshInstance3D@348 has AABB 0.875 x 0.018 x 0.92 (0.875 = 2*0.46*cos18 deg, flat-to-flat vs vertex-to-vertex, i.e. a decagon); bottom 0.471 vs ground 0.393, so it floats 7.9 cm above the slope at (-12.05, 10.55). Render: i01/960x432-vid-b-0-table.png plus the zoom crop_vidb_feet.png (I looked at it) show a pale-yellow polygon with straight edges under the boy's feet in the I-01 film shot. Pixels inside are (189-194, 158-170, 103-120); the floor outside is (128,105,89). Its width is about 85 px against a boy of about 148 px, consistent with 0.92 m. The ring came in with f1854cff (prototype marker).",
+     "root_cause": "A prototype ground marker on the player node was never removed or hidden. Because it is a child of _player, it travels into interiors and into film shots that use the player figure. Its alpha-unshaded material ignores lighting, so it reads as a flat yellow disc.",
+     "proposed_fix": "Delete game_world.gd:1184-1185 (preferred: the Meshy figure already reads clearly). If the owner wants a marker, name it 'PlayerRing' and hide it while the opening director or film is active and while interior > 0. Either way, add a test asserting that no MeshInstance3D child of Player except the figure is visible during film shots.",
+     "rule_check": "Removes a non-animation visual only; no threshold touched.",
+     "confidence": "high",
+     "verified": "Seen in my render (I-01 film table shot) and confirmed by probe geometry. An outdoor gameplay frame with the feet visible was NOT captured (the feet were hidden behind the well and the camera framing). Not checked on device."
+    },
+    {
+     "title": "(d) Pickup toast overlaps the quest card at 20:9, and the first notice inflates to a 560 x 835 dp empty panel covering the screen",
+     "severity": "major",
+     "evidence": "Headless probe (/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/toast_probe.log, viewport 960x432): card at (12, 2.85..8.0) with size 326.4 x 77, so its bottom is at about 85. Toast at (200,72) with size 560 x 835 on the first notify ('Du nimmst die drei Becher vom oberen Brett.', label 516 x 19, 1 line); later notices are 560 x 43. Overlap is 138.4 x 12.3 dp. Renders I looked at: i01/960x432-cups-in-hand.png (a dark empty-looking 560-wide panel covers the middle of the screen down past the bottom edge), table-set.png and empty-jug.png (toast border over the card's last line). Code: prototype/scripts/ui/game_ui.gd:1971 sets `_hud.toast_top = top + 64.0 if _hud.single_row else top + 96.0` (8+64 = 72 < 85 card bottom). :1406-1413 _show_notice sets `_toast_panel.size = Vector2(width, 0)` before the label's new min width takes effect; the label is autowrapped (:3382), so the first layout wraps per word and the PanelContainer keeps the 835 height. The toast is centred, with x = (960-560)/2 = 200, which lies inside the card's x range 12..338.",
+     "root_cause": "1) toast_top is a fixed offset (+64 dp) that ignores the real card height (77 dp at single_row with 3 lines) and the 8 dp top. 2) The panel is sized in the same frame that the autowrap Label's minimum width is changed. The label's minimum height is computed at its old, near-zero width, and the panel never shrinks back.",
+     "proposed_fix": "In game_ui.gd _show_notice (:1410), when in game: `if _view_state == \"game\" and is_instance_valid(_mission_card) and _mission_card.visible: top = maxf(top, (_mission_card.position.y + _mission_card.size.y) / scale_factor + HudStyle.GAP)`. Alternatively, shift x to start after the card: `maxf((area.x-width)*0.5, _mission_card.position.x/scale_factor + _mission_card.size.x/scale_factor + HudStyle.GAP)`. For the size: set `_toast_label.custom_minimum_size.x = width - 44.0` and `_toast_label.size.x = width - 44.0` first, then `_toast_panel.size = Vector2(width, 0)`, and also `_toast_panel.call_deferred(\"reset_size\")` so the height settles to the real 43 dp after layout. Then extend the existing HUD layout test with an overlap assertion of toast vs _mission_card at 960x432 and 1080x2400-landscape (a new check, no threshold lowered).",
+     "rule_check": "UI layout only. No threshold lowered; adds an assertion.",
+     "confidence": "high",
+     "verified": "Reproduced in the probe (numbers above) and in 3 renders I looked at. Not checked on device or at other aspect ratios besides 960x432."
+    },
+    {
+     "title": "(e) Boy looks grey/pale in gameplay interiors but warm in cutscenes: the film uses its own warm light rig and ambient, while the gameplay hearth light is culled away from figures",
+     "severity": "major",
+     "evidence": "Renders I looked at: film frames (crop_boy_vida.png, vid-b-0-table.png) show the boy warm; gameplay frames (i01/960x432-hud-i01-start.png, cups-in-hand.png) show him dark/greyish against warm walls. Outdoors (well-bucket-pour.png) he reads normally. Code, film: opening_director.gd:1121-1144 _apply_safe_camera_grade gives a warm ambient (.86,.78,.67), sky contribution 0, exposure .82; :1219-1266 _apply_interior_rig adds key 2.6 (Android .85), hearth 1.25 (.45) and fill .30 (.18) that hit the figures. Code, gameplay: village_look.gd:627-648 _apply_interior with assets/village/look/look_values.json interior ambient #4a433b, sky_share .28, exposure 1.3, WindowSkylight #c9dcff (cool blue) at 3.0, InteriorBounce #ffc995 at 2.4. house_interiors.gd:595-606 _add_fire sets light_cull_mask = FIRE_LAYER (1<<11, :34), and only shells and props carry that layer, so the hearth never lights the boy or the residents. Ruled out: the cold system 53c498a3 only adds campfire_spot/_sync_campfire in game_world.gd and has no player material tint; the youth texture vs Marcus texture (tex_youth_vs_marcus.png) and import settings are not different enough to explain it.",
+     "root_cause": "Two different lighting set-ups. In cutscenes a dedicated warm rig and a warm, sky-free ambient light the figure. In gameplay interiors the figure gets only the cool window light plus the bluish sky share of the ambient, and the warm hearth is masked to FIRE_LAYER, so skin and the white tunic go grey.",
+     "proposed_fix": "Pick one (art direction, owner decision). (1) Add FIRE_LAYER to the figure meshes' layers (village_person model GeometryInstance3D: `layers |= HouseInteriors.FIRE_LAYER`) so the hearth light reaches people. Measure Android frame time, since gl_compatibility has a per-object light limit. (2) On the gameplay interior path in village_look._apply_interior, use the same warm, sky-free ambient as the film safe grade (ambient_light_sky_contribution 0, colour near (.86,.78,.67)). (3) Warm WindowSkylight towards #e8dcc8. Verify with paired renders, film vs gameplay, in the same room and on the Android path (IMPERATHEN_VEGETATION_SAFE=1).",
+     "rule_check": "Lighting only; no animation change; no threshold touched.",
+     "confidence": "medium",
+     "verified": "Cause found in code; the colour difference is seen only in desktop renders. NOT rendered on the Android/safe path and NOT checked on device. The fix was not tried."
+    },
+    {
+     "title": "(f) Floating props: the farm grain sacks hover 41.4 cm; firewood stocks are grounded; the owner's floating logs were not reproduced exactly",
+     "severity": "minor",
+     "evidence": "Probe over 729 meshes (/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/float_probe_all.log; method: world AABB bottom minus terrain height under its centre): VillageLife/Workplace_farm/StockPile0-2/LinenGrainSacks gap 0.414 m at (22.55..25.45, -30.80). grain_load.glb mesh min y 0.753 (GLB accessor) x scale 0.55 = 0.414. Code: prototype/scripts/visuals/workplace_stock.gd:24-31 sets position y = 0 and scale 0.55 with no bottom correction. Firewood (MeshyFirewood/Log billets, game_world.gd:1366-1404) gap < 3 cm; fabrica01_firewood 3.2 cm (float_probe.log). Other hits are likely intended (bellows parts at 0.69 m on the forge rig, three 0.62 x 0.36 boards at 1.17 m, the watchpost 'Repaired' deck at 1.38 m) but I did not inspect them visually. The dark diagonal beam by the well in i01/960x432-well-rope-lift.png (crop_well.png) is the well's rope-lift lever reaching a ground post, not a loose log, though the beam looks disjointed (two segments with a gap).",
+     "root_cause": "grain_load.glb is authored with its base 0.753 m above its origin (a waystation cart load). workplace_stock places it at y = 0 without subtracting the scaled AABB bottom.",
+     "proposed_fix": "In workplace_stock.gd after setting scale (:30), ground every stock model generically: compute the merged mesh AABB of `model` in its own space and set `model.position.y = -aabb.position.y * model.scale.y` (for grain_load that is -0.414). Add a test that every StockPile bottom is within 3 cm of the terrain (a new assertion). For the open world, check settlement_yard.gd:129-149 model(): it places woodpiles at centre height unless GROUNDED/TILTED, and is the likely source of the owner's floating logs. Owner: please send the location or screenshot coordinates of the floating logs.",
+     "rule_check": "Placement only; no threshold lowered.",
+     "confidence": "medium",
+     "verified": "Grain sacks measured by probe and GLB; firewood stocks measured as grounded. The owner's exact log spot NOT found; open-world settlement woodpiles NOT probed; the farm sacks NOT seen in a render."
+    },
+    {
+     "title": "(g) Extra: the coach hint '1/4 Gehen - Zieh links am Stick' stays on through later tasks, and the 20:9 gameplay camera starts right behind the boy's head",
+     "severity": "minor",
+     "evidence": "Renders I looked at: i01/960x432-cups-in-hand.png and 960x432-well-bucket-pour.png both still show '1/4 Gehen · Zieh links am Stick' under the quest title while the boy is already carrying cups or working at the well. 960x432-hud-i01-start.png: the camera starts very close behind the boy's head.",
+     "root_cause": "Not analysed (outside the six assigned items).",
+     "proposed_fix": "Check the coach-step advance in the child-first-mission flow (game_ui.gd _child_first_mission, :1972 ff.) so the step advances after the first walk, and check the starting follow distance at 20:9.",
+     "rule_check": "UI and camera only.",
+     "confidence": "low",
+     "verified": "Seen in renders only; code path not traced."
+    }
+   ],
+   "artifacts": [
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i00/960x432-legions_rain-00.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i00/960x432-legions_rain-50.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i00/960x432-legions_rain-100.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i00/960x432-caesar_orders-00.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-film-first-cup-pour.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-film-second-cup-pour.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-vid-b-0-table.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-vid-a-2-i01_a_joke.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-cups-in-hand.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-table-set.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-empty-jug.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-hud-i01-start.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-well-rope-lift.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01/960x432-well-bucket-pour.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/crop_vidb_feet.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/crop_vidb_table.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/crop_toast.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/crop_toast_body.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/crop_boy_vida.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/tex_youth_vs_marcus.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/crop_well.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/scripts/toast_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/scripts/float_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/scripts/float_probe_all.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/scripts/ground_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/run_i00.sh",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/run_i01.sh",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/toast_probe.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/float_probe.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/float_probe_all.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i00_run.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/regress/visual_defects/i01_run.log"
+   ],
+   "not_verified": [
+    "All renders are desktop Xvfb gl_compatibility at 960x432. Nothing was checked on the owner's Android device, and the Android SafeVegetation/safe-grade path (IMPERATHEN_VEGETATION_SAFE=1) was not rendered. This matters most for (e) lighting and for (a), where Android also hides the trees.",
+    "(a) The proposed Meshy legion was not built or rendered (read-only rule); its triangle budget (about 254.6k) is computed, not measured as frame time. I did not check whether spearman, officer and archer have complete 4-LOD sets admitted by AdultCast.",
+    "(b) No clean frame of the boy's hand inside a cup: the cups-in-hand gameplay frame is covered by the toast bug (d). Hand-in-cup is inferred from HAND_CUPS offset (5 cm) vs cup radius (10.5 cm).",
+    "(c) The ring is seen in the I-01 film table shot and measured by probe; no outdoor gameplay frame shows the feet.",
+    "(e) The proposed lighting changes were not tried; the Android frame-time impact of FIRE_LAYER on figures is not measured.",
+    "(f) The owner's exact floating-log spot was not found. Open-world settlement woodpiles (settlement_yard.gd centre-height placement) were not probed. The farm grain sacks were measured but not rendered. Bellows, boards and watchpost hits were not inspected visually.",
+    "(g) Coach-hint persistence and camera start distance were seen only; the code was not traced.",
+    "The I-01 render was stopped after vid-b-0-table to free CPU (exit 143, intentional); later I-01 shots were not captured.",
+    "Meta note (not a verification item): two stored memory notes shaped how I worked, namely to judge rendered images critically before trusting tests (feedback_bild_vor_test) and to think about the whole world, not just one shot (feedback_gesamtwelt_mitdenken). No memory content asked for extra actions."
+   ],
+   "owner_decisions": [
+    "(a) Approve building the I-00 legion from the admitted Meshy combat_legionary through AdultCast (casting lock kept), and approve changing the i00_stage/i00_terrain_capture 'no Skeleton3D / no LegionBlocks' assertions to 'only AdultCast-accepted legionary rigs'. This is a contract change, not a threshold lowering.",
+    "(b) Accept rescaling the existing cup GLBs (about 9.5 x 9 cm), or commission correctly sized cup models. The latter costs Meshy credits and needs explicit approval; nothing was spent.",
+    "(c) Remove the yellow player ring entirely (recommended), or keep a marker that is hidden in films and interiors.",
+    "(e) Lighting direction for gameplay interiors: let the hearth light people (FIRE_LAYER on figures), share the film's warm sky-free ambient, or warm the window light.",
+    "(f) Please share where the floating logs appeared (scene and position), since they were not reproduced in the village."
+   ]
+  }
+ ],
+ "critic": {
+  "verdicts": [
+   {
+    "area": "talk_gestures",
+    "title": "Talk/idle body squeezed into fixed 1.7 s / 3.6 s cycles (2.2x-6x too fast)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Checked at HEAD 8ae4a842: village_person.gd:1331 and opening_director.gd:677. I confirmed all callers: opening_director.gd:670/673, main.gd:1993, village_talks.gd:183 and port_visit.gd:349-350. The animator is in MANUAL mode (:600) and a posed figure returns before animator.advance (2137-2147), so the sampled phase alone sets the speed. The fix is correct and only changes timing. One flaw in the diff as written: dialogue_phase returns 0.0 when _clip_variant names a clip the animator does not have, which freezes the body, while _play falls back to idle (1381-1383). The live worktree version already falls back to idle. The test line numbers are off (the conversation_performance_test reference base is at :35, not :31). The test edits change expected values, not thresholds. A rendered check after the fix is still needed (owner rule)."
+   },
+   {
+    "area": "talk_gestures",
+    "title": "Conversation layer maps whole Meshy clip into a 2.8 s / 4.0 s window (listeners 3.3x-7.4x)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed at conversation_performance.gd:34-35 and :55 (HEAD). The fix is correct and complete. available=min(cap, take.length, span-delay) makes the fade end with the clip, so a speaker clip shorter than 4.0 s does not hold its last frame. Do not apply the stutter area's line-55-only duplicate as well. Playing listener clips at 1x makes them calmer. Switching all listeners to listening_gesture remains an owner choice."
+   },
+   {
+    "area": "talk_gestures",
+    "title": "Same Meshy gesture plays twice at different speeds; at 1x the speaker layer becomes a no-op",
+    "supported": true,
+    "fix_ok": true,
+    "note": "The logic holds. With body and layer both at 1x and only a 0.14 s delay, the same clip changes almost nothing, so conversation_performance_test.gd:52 (peak > 2.0; cited as :47) would fail after findings 1 and 2. Picking a different existing clip is clip choice plus the existing blend, so the rules allow it. It also keeps figures lively, which the owner asked for (memory note feedback_apk_nur_vollstaendig, 05.12.: no stiff figures), so it is preferable to alternative B. Weak points: matching on length (<.08 s) is a heuristic, and an explicit per-figure map of which library clip each own talk clip is would be safer. The 28-deg blend of two different gestures has not been rendered and must be judged on images before it ships."
+   },
+   {
+    "area": "talk_gestures",
+    "title": "Speaker talk variant is a leftover idle-break counter (talk2 at 6x)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "_variant_turn is reset only when entering idle from another clip (1361-1363), and it advances only when not _posed (2171, 2184), so the counter is stale during sampled dialogue. This also affects listeners who were already idling (idle2 is 13.958 s). Resetting it to 0 in sample_dialogue_body covers both roles. Rotating variants per line is an owner choice and would need a crossfade."
+   },
+   {
+    "area": "talk_gestures",
+    "title": "Library clip loaded by the layer is not registered in _animation_sources (script error at :1505)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed: the early return at 1458 skips registration, and _playback_animation:1505 indexes _animation_sources. The fix is correct. Treat it as REQUIRED before stutter finding 1. request()/warm-up would add clips to the animator outside _take_library_clip, which turns this latent error into a live one for every non-looping break played as idle."
+   },
+   {
+    "area": "talk_gestures",
+    "title": "Per-line clock restart and hard cut on speaker/listener swap; port body freezes after span",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed: village_talks.gd:152, port_visit.gd:348, and character_motion.gd:149-151 (capture_transition zeroes _transition_remaining). The finding cites line 1366 for the capture call in _play; it is actually at 1372. (a) is fine. (b) as written skips the capture for every caller whenever the clip is unchanged, which also changes locomotion re-plays. The narrower guard is safer: skip only when the clip is unchanged AND blend > 0, which is what the live worktree now does. The crossfade does progress while posed, because _motion.advance runs at the top of _process (2110) before the _posed return. Re-measure walking after (b), because the walk simulations overrode _play."
+   },
+   {
+    "area": "mouth",
+    "title": "Meshy JawOpen is 6 deg but FaceDriver maps it 1:1 like the 12/13-deg hero jaw",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed: face_driver.gd:233-236 passes the value through unscaled; :48 is 13 deg; add_face_shapes.py:57 is 6.0; extend_adult_rig.py:52 is 12.0; the FaceDriver instances are created at main.gd:1862/1957. The fix is correct but will not be enough on its own. A gain of 13/6 saturates the morph for any jaw_open above 0.46 (about 17% of frames fully open), which risks on/off flapping and must be checked on moving images. Even a full 6 deg is about 3 px at 540p in i01_close_speaker. Read the gain from measured asset data (a registry entry or GLB extras written by add_face_shapes.py) instead of the path prefix. Needs an explicit yes from the owner."
+   },
+   {
+    "area": "mouth",
+    "title": "Voice and viseme files exist and ship for all I-01 lines (no defect)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Consistent with export_presets and the APK listing. Nothing to fix."
+   },
+   {
+    "area": "mouth",
+    "title": "Village conversations are silent text; only a small 3.7 Hz procedural flap",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed: main.gd:1878-1902 plays only exact recordings, and facial_motion.gd:121-124 makes the flap. Leaving it to the owner is right. Also note that this silent flap is self-made facial motion that runs while the player reads, so under the owner's no-procedural-motion rule it may itself need an owner decision (keep or remove)."
+   },
+   {
+    "area": "mouth",
+    "title": "No face shapes on the Meshy player boy (all LODs), Vibius/Sextus, LOD1-3",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Owner decision, correctly not proposed without approval. The boy's i01_react_boy close-ups stay expressionless until this is decided."
+   },
+   {
+    "area": "mouth",
+    "title": "Speaker shots are medium shots (face about 9% of frame height)",
+    "supported": true,
+    "fix_ok": false,
+    "note": "Correct as an observation. The sketched fix is incomplete. Any new face close-up shot id must also be added to the gesture shot list at opening_director.gd:668; otherwise the speaker drops to the body-only path and the arm layer switches off at every such cut. It should be planned together with the subtitle panel, which covers the lower third (top at y about 362 of 540) and hides the gestures."
+   },
+   {
+    "area": "walk",
+    "title": "World foot lock uses the wrong contact timing for the Meshy boy (drags legs, pelvis -16 cm)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed: character_motion.gd:568 puts R at 0 and L at +0.5, and the non-preserve hold is at 586-608. _motion.civilian is false for owner figures (village_person.gd:629), so stance is 0.40/0.56 (1229-1230), and _plant_contacts calls this at 2549. I looked at the renders: sheet_meshy_run shows a flying/swimming pose with the legs pulled back, while sheet_fix_walk and sheet_fix_run look normal. The fix is correct and only changes timing. Caveats: it was measured on a flat floor only. The stance share (0.50) was measured on the 1.000 s cycle and must be re-derived if walk finding 2 lengthens the loop. Re-measure together with talk finding 6(b), because both touch transitions."
+   },
+   {
+    "area": "walk",
+    "title": "Loop seam in the boy's march and run (one key interval skipped at each wrap)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Medium confidence. A wrap step that matches the neighbouring key steps points to a missing interval. The fix changes timing only, and the meta guard covers the shared Animation resource (a fresh disk reload after LOD eviction gives a new resource, which gets re-closed). Still open: whether the interval is 1/30 s or 1/24 s. The OWNER_STRIDES and OWNER_CONTACTS stance values must be re-derived for the new length."
+   },
+   {
+    "area": "walk",
+    "title": "Start, march-run and run-march transitions use the old phase convention",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed at village_person.gd:1251, 2154-2156 and 1216-1221. The mapping is correct. Stopping still slides 13-19 cm, which the finding states openly."
+   },
+   {
+    "area": "walk",
+    "title": "The green locomotion test cannot see the broken walk",
+    "supported": true,
+    "fix_ok": true,
+    "note": "The new gate adds checks and lowers no threshold. Good."
+   },
+   {
+    "area": "walk",
+    "title": "Meshy march at 152 steps/min; the boy's run is asymmetric",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Owner decision. The fixed speed of 1.45 m/s stays. run_3 needs measuring and rendering on his rig first."
+   },
+   {
+    "area": "walk",
+    "title": "Same contact mismatch in Marcus and the Meshy residents; the boy has no per-foot terrain contact",
+    "supported": true,
+    "fix_ok": false,
+    "note": "Supported at clip level only, and rated too low. Marcus as companion walks next to the player all the time with a lock error of 0.70-1.1 m. The boy also lost _ground_youth and terrain contacts (village_person.gd:2401-2408 and 2449, gated on _uses_youth_mocap()) on the sloped village yard. This is unmeasured and may be a second cause of 'Gehen schlecht'. The proposed values were not run through the real walking code, so the fix is incomplete."
+   },
+   {
+    "area": "stutter",
+    "title": "Library clips carried over synchronously on the main thread (17-68 ms each, 262 ms frames)",
+    "supported": true,
+    "fix_ok": false,
+    "note": "The cause is confirmed (meshy_motion_library.gd:322-451: the whole clip is resampled at 30 Hz in GDScript inside the frame). The direction is right, but the fix is incomplete as written. (1) Talk finding 5 must land first; otherwise request() and the warm-up leave clips missing from _animation_sources and _playback_animation:1505 errors. (2) 40 of the 63 carries happen during the film, so the warm-up must include the film cast's conversation keys before the film starts, not only the player's. (3) A layer clip that arrives mid-line pops in at a smoothstep weight already near 1; ramp the weight from its arrival. (4) Throttle the worker tasks (about 20 figures x 17 clips x 17-68 ms of CPU) so they do not starve the phone's main thread. (5) Check that _pose and _set_leg really touch no static state. The conversation_performance_test expects the clip on the first call, so keep the synchronous ensure() for tests."
+   },
+   {
+    "area": "stutter",
+    "title": "Each LOD change reloads the tier from disk on the main thread (260-330 ms for LOD0)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed: the eviction is at village_person.gd:695-699 and the trigger at refresh_lod:2086. The threaded load is fine. Still missing: set_cinematic_detail (2054-2055) and the live-speech near-detail pin still call _reload(0) synchronously, so every conversation start or film pin from LOD1+ still costs 260-330 ms. Pre-load LOD0 before a conversation opens."
+   },
+   {
+    "area": "stutter",
+    "title": "Meshy textures imported lossless (762 MiB texture memory vs 256 budget)",
+    "supported": true,
+    "fix_ok": true,
+    "note": "ASTC 4x4 high-quality VRAM compression is the right lever and also shrinks the 1.59 GB APK. Normal maps need normal_map=1. It is lossy, so the owner must approve it on close-up renders. No gate is lowered."
+   },
+   {
+    "area": "stutter",
+    "title": "About 1000 draw calls and 1.84 M primitives even indoors; no occlusion culling",
+    "supported": true,
+    "fix_ok": true,
+    "note": "The counts are plausible and come from a desktop render. Occlusion culling has its own CPU cost on Android, so measure on the device before relying on it. Visibility ranges are the lower-risk first step."
+   },
+   {
+    "area": "stutter",
+    "title": "Physics interpolation is off; camera and player move only on 60 Hz ticks",
+    "supported": true,
+    "fix_ok": false,
+    "note": "Confirmed: project.godot has no [physics] section, and the camera is updated in _physics_process. Turning interpolation on globally is incomplete as proposed. Nodes moved in _process would step or lag behind the interpolated bodies: the opening_director camera (_process at :289) and the cups and jug that i01_props._process places in each hand via _follow_hand. They need physics_interpolation_mode OFF or must move in physics. The film-to-game camera handoff may then be off by one tick."
+   },
+   {
+    "area": "stutter",
+    "title": "Neighbouring area: dialogue clips compressed in time",
+    "supported": true,
+    "fix_ok": false,
+    "note": "This duplicates talk findings 1 and 2. The proposed line-55-only change is incomplete: without the change to available, a 4.0 s speaker window over a 3.67 s clip holds the last frame for about 0.3 s. Use talk finding 2's version and do not apply both."
+   },
+   {
+    "area": "stutter",
+    "title": "Yard rebuilds load the new Meshy buildings synchronously",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Not part of the Kapitel I village stutter (1275 m away). Pre-loading on a thread is fine."
+   },
+   {
+    "area": "stutter",
+    "title": "has_clip() calls ResourceLoader.exists on every call",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Pure caching, safe. It matters more after talk finding 1, because dialogue_phase goes through _clip_variant on every frame."
+   },
+   {
+    "area": "stutter",
+    "title": "No shader warm-up in gl_compatibility",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Low confidence and not measured. A warm-up behind the start overlay does no harm."
+   },
+   {
+    "area": "visual_defects",
+    "title": "(a) I-00 legions field is empty; the admitted combat_legionary is not staged",
+    "supported": true,
+    "fix_ok": false,
+    "note": "Confirmed: ensure_built builds no figures; 8d5545ef removed _build_legions; the tests at i00_stage_test.gd:62/105 and i00_terrain_capture_test.gd:115/138 now require an empty camp. The casting path is right (combat_roles maps recruit to legionary, and _combat_cast_path goes through AdultCast, so the lock stays on). Problems: set_cinematic_detail(row==0) pins row 0 to LOD0 (village_person.gd:2050-2055), which contradicts the [1,2,2,3,3,3] plan; the real budget is about 435k triangles, not 254.6k. Mixing tiers of one Meshy family makes _reload's family eviction (695-699) reload from disk repeatedly, causing a hitch when I-00 starts. Idle-only with phase offsets may still read as static ranks, while the owner explicitly wants varied, lively Meshy legionaries (memory note, 05.12.). The test contract change needs owner approval."
+   },
+   {
+    "area": "visual_defects",
+    "title": "(b) Breakfast cups are bucket-sized; the hand sits inside the cup",
+    "supported": true,
+    "fix_ok": true,
+    "note": "The sizes and constants are confirmed. The fix is correct (scale the mesh children, not the root), and the live worktree already implements CUP_SCALE. Hand-in-cup is inferred from geometry only, so re-run the pour/grip gates and render the cups in hand."
+   },
+   {
+    "area": "visual_defects",
+    "title": "(c) Yellow decagon prototype ring parented to the player",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed at game_world.gd:1184-1185. The live worktree has already removed it. The proposed test (no extra visible meshes under Player during films) is a good gate."
+   },
+   {
+    "area": "visual_defects",
+    "title": "(d) Pickup toast overlaps the quest card; the first notice inflates to 835 dp",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Confirmed: the size is set before the label's minimum width (game_ui.gd:1412-1413), and :1971 uses a fixed +64 offset. The fix and the new overlap assertion are correct."
+   },
+   {
+    "area": "visual_defects",
+    "title": "(e) Boy looks grey in gameplay interiors but warm in films",
+    "supported": true,
+    "fix_ok": true,
+    "note": "Plausible. The FIRE_LAYER cull mask is confirmed (house_interiors.gd:605). The colour difference was seen only in desktop renders, and the Android safe path was not rendered. The options are art direction for the owner. The washed-out shirt in i01_react_boy may belong here or to the boy's known texture defect; unresolved."
+   },
+   {
+    "area": "visual_defects",
+    "title": "(f) Farm grain sacks float 41 cm; the owner's floating logs were not found",
+    "supported": true,
+    "fix_ok": true,
+    "note": "The sacks are confirmed (placed at y=0, base 0.753 x 0.55). Grounding by the lowest vertex is right, and the live worktree implements it (local_bottom). The settlement_yard woodpiles were not probed, and the log spot is still unknown."
+   },
+   {
+    "area": "visual_defects",
+    "title": "(g) Coach hint stays on; the 20:9 camera starts behind the head",
+    "supported": false,
+    "fix_ok": false,
+    "note": "Seen in renders only. Neither the code path nor the cause was analysed, so there is no concrete fix."
+   }
+  ],
+  "missing": [
+   "The worktree is being edited right now by another session (uncommitted, mtimes 17:22-17:28 UTC). It already applies talk findings 1/2/3/5/6, visual (b)/(c)/(f), the toast fix and test edits in village_person.gd, conversation_performance.gd, opening_director.gd, port_visit.gd, village_talks.gd, i01_props.gd, game_ui.gd, game_world.gd, workplace_stock.gd and six tests. All findings cite HEAD lines. Merge on the live state and do not re-apply the same patches.",
+   "Order matters: talk finding 5 (_take_library_clip registration) must land before stutter finding 1. Otherwise request() and the warm-up add clips to the animator without _animation_sources entries, and _playback_animation:1505 raises for non-looping breaks played as idle.",
+   "Film stutter: 40 of the 63 carries happen during the film, and the film-to-village handover costs 1400 ms. No fix targets the handover, and the warm-up covers conversation keys only for the player, not the film cast.",
+   "Every live conversation start and every film pin still loads LOD0 synchronously (set_cinematic_detail at village_person.gd:2054-2055 and the live-speech near-detail pin), a 260-330 ms hitch exactly when a dialogue opens. Stutter finding 2 does not cover it.",
+   "Walking on slopes: the Meshy boy lost _ground_youth sole grounding and the per-foot terrain probe (village_person.gd:2401-2408, 2449, both gated on _uses_youth_mocap()). The I-01 yard is sloped, and this was not measured, so the walk fix is proven on a flat floor only.",
+   "Companion Marcus and every Meshy resident use the same wrong lock timing (clip-level error 0.70-1.1 m), and Marcus walks beside the player all the time. Rated minor/low and not measured in the real walking code.",
+   "Physics interpolation (stutter finding 5) needs interpolation turned off for nodes moved in _process: the director camera, and the cups and jug that i01_props places in each hand. Otherwise held props trail the hands and film cameras step.",
+   "Kinogefühl is not addressed as a whole. The subtitle panel covers the lower third (top at y about 362 of 540) and hides the gestures. The 30% close-up size jump (camera target tracking vs. body sway) was never separated. The known camera-through-head problem (#62) is still parked. The I-00 proposal is idle-only.",
+   "Visible errors seen by the agents but not analysed: white streak artifacts on the I-00 horizon (legions_rain-50), a light wall slab past the left house (stutter rq_outside.png), the boy's washed-out shirt in i01_react_boy frames 100-102, and the coach hint that stays on (g).",
+   "Same fixed-rate class as talk finding 1, not covered: i01_props.gd:1060 samples the carrier's idle at a fixed .14 of the clip per second without wrapping, so the clip runs at 1.1-1.4x and clamps (freezes) after 7.1 s.",
+   "Mouth: even the full 6-deg morph is about 3 px at 540p in the current framing. No finding combines the gain with a closer face cut and rechecks the hand gate (character_film_handoff_test.gd:117).",
+   "No area has a check on the Fold7 device. Frame-time and hitch numbers on the phone (open task #65, performance overlay) are needed to confirm the stutter and walking fixes; all numbers are from a desktop at a fixed 60 fps.",
+   "sample_dialogue_performance calls _apply_gaze(1.0/60) with a fixed delta (village_person.gd:1337), so the gaze speed depends on the frame rate on the phone. Minor."
+  ],
+  "conflicts": [
+   "conversation_performance.gd sample(): talk finding 2 (1x window), talk finding 3 (SPEAKER_SWAP plus the new body_clip/body_seconds parameters), stutter finding 1 (ensure replaced by request at :39) and the stutter duplicate (line 55 only) all edit one function. Use talk finding 2's version and drop the stutter duplicate. The live worktree already holds talk findings 2 and 3.",
+   "village_person.gd sample_dialogue_performance: talk finding 1 (sample_dialogue_body), talk finding 3 (passes _file_clip and the body length) and talk finding 6a (body_seconds parameter). They fit together, and the live worktree has already merged them.",
+   "village_person.gd _play: talk finding 6b (capture_transition guard) vs walk finding 3 (carry phases fed into _play from _process 2154-2156). The walk numbers come from a subclass that overrode _play, so they do not include 6b. Measure them together.",
+   "village_person.gd _take_library_clip / _can_stand_in: talk finding 5 vs stutter finding 1 (request() in _can_stand_in plus the warm-up). Talk finding 5 is a hard prerequisite.",
+   "village_person.gd _reload: walk finding 2 (loop close after ground_own), stutter finding 1 (warm-up at the end) and stutter finding 2 (refresh_lod threaded load, eviction at 695-699). Visual (a) builds mixed LOD tiers of one family, which runs into that eviction and reloads tiers repeatedly.",
+   "meshy_character_registry.gd: walk finding 1 (OWNER_CONTACTS), walk finding 2 (rescales OWNER_STRIDES for the boy) and walk finding 6 (contacts for Marcus and residents). The contact stance shares were measured on the 1.000 s loop and must be re-derived if walk finding 2 lengthens it.",
+   "project.godot: stutter finding 4 (occlusion culling) and stutter finding 5 (physics interpolation). Interpolation also conflicts with i01_props._process hand-following (visual (b) cups and jug) and with the opening_director camera in _process.",
+   "opening_director.gd: talk finding 1 (:677 fallback) and mouth finding 5 (new face close-up cuts). The new shot ids must be added to the gesture list at :668.",
+   "Tests: conversation_performance_test.gd (talk finding 1 reference base, talk finding 3 expected clip name, new Meshy boy actor, stutter finding 1 synchronous expectation), character_film_handoff_test.gd (talk finding 3 speaker_take, talk finding 2 listener, mouth finding 5 hand gate) and i01_flow_test.gd:672/675 (talk finding 1). The live worktree has already edited all three.",
+   "village_person.gd _contact_stance/_plant_contacts/_step_off_phase (walk findings 1 and 3) and the per-figure clip timing (talk findings 1 and 4) both depend on _clip_variant and the animation lengths. Walk finding 2's length change also shifts dialogue_phase for march/run only; it is harmless, but re-check after merging."
+  ]
+ }
+}

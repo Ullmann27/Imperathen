@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/tmp/imperathen-engine-resume/engine/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-live-native-20261130/fixture/prototype",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/live_bellows_leak_diagnostic.gd"
+  ],
+  "started_at_utc": "2026-11-30T11:55:17.857428+00:00",
+  "finished_at_utc": "2026-11-30T11:55:20.931423+00:00",
+  "exit_code": 0,
+  "error": null,
+  "passed": false,
+  "required_marker": "AUTHORED_WORKPLACE_BELLOWS PASS",
+  "log": "live-bellows-orphan-diagnostic.log",
+  "log_bytes": 7828,
+  "log_sha256": "f64d5901a047a24e9b28fe9555c03d6fd390fc0b0ac7006db1e04e586748c635"
+}

@@ -79,3 +79,52 @@ prototype/assets/city_detail/architecture/city_architecture_library_*.png.import
 # Separate texture graphics packages are built locally (tools/render/build_texture_package.py)
 prototype/packages/*.pck
 prototype/packages/*.json
+
+# Locally staged/baked workplace inputs and outputs (CI: fold7-playable-snapshot
+# "Stage only the exact reviewed Taberna and Fabrica originals" + bake step).
+prototype/assets/architecture/workplaces/valdora_taberna_01.glb
+prototype/assets/architecture/workplaces/valdora_fabrica_01.glb
+prototype/assets/architecture/workplaces/fabrica_r4/
+prototype/assets/architecture/workplaces/*.tscn
+prototype/assets/architecture/workplaces/*_collision.tres
+prototype/assets/architecture/workplaces/build_manifest.json
+
+# Private built tiers of the owner's story figures; never public.
+prototype/assets/meshy/characters/story_*.glb
+prototype/assets/meshy/characters/story_*.glb.import
+prototype/assets/meshy/characters/story_*.jpg
+prototype/assets/meshy/characters/story_*.jpg.import
+prototype/assets/meshy/characters/story_*.png
+prototype/assets/meshy/characters/story_*.png.import
+
+# Further private figures and the Meshy motion packs; they live only in the
+# private backup (imperathen-figuren-privat) and must never reach these
+# public projects, not even through "git add -A".
+prototype/assets/characters/marcus_quality_*
+prototype/assets/characters/marcus_eye_calibration.json
+prototype/assets/meshy/characters/unit_legacy_*
+prototype/assets/meshy/motions/*.glb
+prototype/assets/meshy/motions/*.glb.import
+
+# Private Meshy wildlife runtime overlay (restored alongside the named cast).
+/prototype/assets/meshy/wildlife/
+/prototype/assets/cinematic/valdora_films/
+
+# Private spoken versions of the two Capua tablets.
+/prototype/assets/audio/capua_tablets/
+prototype/assets/meshy/characters/combat_*.glb
+prototype/assets/meshy/characters/combat_*.glb.import
+prototype/assets/meshy/characters/combat_*.jpg
+prototype/assets/meshy/characters/combat_*.jpg.import
+prototype/assets/meshy/characters/combat_*.png
+prototype/assets/meshy/characters/combat_*.png.import
+
+# Meshy buildings (image-to-3d of 03.12.2026): private runtime derivatives, like
+# the named cast. Profiles with source SHA-256 are tracked; the levels live only
+# in the private backup and in authorized QA builds.
+prototype/assets/meshy/buildings/*.glb
+prototype/assets/meshy/buildings/*.glb.import
+prototype/assets/meshy/buildings/*.jpg
+prototype/assets/meshy/buildings/*.jpg.import
+prototype/assets/meshy/buildings/*.png
+prototype/assets/meshy/buildings/*.png.import

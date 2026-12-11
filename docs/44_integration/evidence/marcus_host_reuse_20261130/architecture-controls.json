@@ -1,0 +1,30 @@
+[
+  {
+    "command": [
+      "node",
+      "tools/architecture/build_index.mjs"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.37,
+    "output": "Architecture index: 280 runtime scripts; generated\n"
+  },
+  {
+    "command": [
+      "node",
+      "tools/architecture/test_index.mjs"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.103,
+    "output": "PASS multiline declarations, private callbacks, annotation, nested classes, inline body, strings\nPASS quoted base types\nPASS actual autoload section only\nPASS runtime inclusion\nPASS test-only exclusion\nPASS regression exclusion\nPASS uid exclusion\nPASS cache exclusion\nPASS deterministic ordering\nPASS no test declarations in index\nPASS signature without body\nPASS Markdown code fence safety\nPASS BOM and CRLF\nPASS incomplete signature fails closed\nARCHITECTURE_INDEX_TEST_RESULT checks=14 failures=0\n"
+  },
+  {
+    "command": [
+      "node",
+      "tools/architecture/build_index.mjs",
+      "--check"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.258,
+    "output": "Architecture index: 280 runtime scripts; verified\n"
+  }
+]

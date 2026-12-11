@@ -5,6 +5,7 @@ const Freight = preload("res://scripts/domain/regional_freight.gd")
 const Region = preload("res://scripts/world/world_stream_plan.gd")
 const Footpath = preload("res://scripts/world/regional_footpath.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const WorkshopLibrary = preload("res://scripts/world_expansion/asset_library.gd")
 const WorkshopView = preload("res://scripts/world_expansion/settlement_view.gd")
 const WORKSHOP_MANIFEST := "res://assets/world_expansion/manifest.json"
@@ -35,13 +36,23 @@ func setup(height: Callable) -> void:
 
 func update_nearby(player: Vector3, receipt: Dictionary, delta := 1.0) -> void:
 	var p := Vector2(player.x,player.z)
+	_update_yard(p,true)
+	_update_freight(p,receipt,delta)
+
+## Same buildings, spring and vegetation for the non-playable landscape tour.
+func follow_architecture(point: Vector2) -> void:
+	_update_yard(point,false)
+
+func _update_yard(p: Vector2, staffed: bool) -> void:
 	if p.distance_to(COUNTER) < NEAR and not is_instance_valid(_yard):
 		_yard = Node3D.new()
 		_yard.name = "Yard"
 		add_child(_yard)
-		_build()
+		_build(staffed)
 	elif p.distance_to(COUNTER) > NEAR+60.0 and is_instance_valid(_yard):
 		_yard.free()
+
+func _update_freight(p: Vector2, receipt: Dictionary, delta: float) -> void:
 	if p.distance_to(Freight.DEPOT) < NEAR and not is_instance_valid(_depot):
 		_depot = _asset(ASSETS+"freight_table.glb",self)
 		_depot.name = "EastGateReceivingDesk"
@@ -84,7 +95,7 @@ func _place(asset: String, offset: Vector2, angle: float, solid := false) -> Nod
 			part.create_trimesh_collision()
 	return model
 
-func _build() -> void:
+func _build(staffed: bool) -> void:
 	_place("road_inn",Vector2(-10,1),PI/2,true)
 	_place("storehouse",Vector2(6,4),-PI/2,true)
 	_place("storehouse",Vector2(-4,10),PI,true)
@@ -95,12 +106,14 @@ func _build() -> void:
 		if ResourceLoader.exists(path,"PackedScene"):
 			var art := _asset(path,_yard)
 			art.position = _ground(prop[1])
-	var vendor := Person.new()
-	vendor.name = "Tertia"
-	vendor.set_meta("actor_uid","road:weidenhof_tertia")
-	_yard.add_child(vendor)
-	vendor.position = _ground(Vector2(0,3.1))
-	vendor.configure_resident("italia",39,"civilian_woman",7,null,"road:weidenhof_tertia")
+	if staffed:
+		var vendor := Person.new()
+		vendor.name = "Tertia"
+		vendor.set_meta("actor_uid","road:weidenhof_tertia")
+		_yard.add_child(vendor)
+		vendor.position = _ground(Vector2(0,3.1))
+		vendor.configure_resident("italia",39,"civilian_woman",7,null,"road:weidenhof_tertia")
+		CastReport.note_named(vendor, "waystation", "weidenhof_tertia", "Tertia")
 	var desk := _place("freight_table",Freight.DESK-COUNTER,0)
 	_block_table(desk)
 	_build_grove()

@@ -156,6 +156,26 @@ class ProtocolTest(unittest.TestCase):
                 client.ensure_file(self.version, self.directory, self.record)
         put.assert_not_called()
 
+    def test_manifested_version_with_retired_apk_cannot_be_resurrected(self):
+        client = R.RegistryClient("unit-token-not-real", Network().connect)
+        packages = [{"id": 7, "name": R.PACKAGE_NAME, "version": self.version, "package_type": "generic"}]
+        files = [{"file_name": R.MANIFEST_NAME}, {"file_name": "PUBLICATION.json"}]
+        with patch.object(client, "list_all", side_effect=[packages, files]), \
+                patch.object(client, "readback", return_value=None), patch.object(client, "put") as put:
+            with self.assertRaisesRegex(R.RegistryError, "completed.*never resurrect"):
+                client.ensure_file(self.version, self.directory, self.record)
+        put.assert_not_called()
+
+    def test_incomplete_version_without_manifest_can_resume_missing_file(self):
+        client = R.RegistryClient("unit-token-not-real", Network().connect)
+        packages = [{"id": 7, "name": R.PACKAGE_NAME, "version": self.version, "package_type": "generic"}]
+        readback = {"verified": True, "bytes": self.record["bytes"], "sha256": self.record["sha256"]}
+        with patch.object(client, "list_all", side_effect=[packages, [{"file_name": "PUBLICATION.json"}]]), \
+                patch.object(client, "readback", side_effect=[None, readback]), patch.object(client, "put") as put:
+            result = client.ensure_file(self.version, self.directory, self.record)
+        self.assertTrue(result["uploaded"])
+        put.assert_called_once()
+
     def test_all_metadata_pages_are_read_and_loops_rejected(self):
         client = R.RegistryClient("unit-token-not-real", Network().connect)
         with patch.object(client, "json_get", side_effect=[([{"id": i} for i in range(100)], "2"),
@@ -248,6 +268,21 @@ class PublicationFixture(unittest.TestCase):
             with self.subTest(bad=bad), patch.object(client, "json_get", return_value=(bad, None)):
                 with self.assertRaises(R.RegistryError):
                     R.actual_job(client, self.publication)
+
+    def test_signer_report_must_have_exact_digest_and_contiguous_signer_numbers(self):
+        signer = self.publication["candidate"]["signer_certificates_sha256"][0]
+        proof = self.directory / "certificate-proof.txt"
+        record = next(row for row in self.publication["receipts"] if row["file"] == proof.name)
+        for text in ("certificate SHA-256 digest: " + signer + "\n",
+                     "Signer #1 certificate SHA-256 digest: " + signer + "0\n",
+                     "Signer #2 certificate SHA-256 digest: " + signer + "\n",
+                     "Signer #1 certificate SHA-256 digest: " + signer + "\n"
+                     + "Source Stamp Signer certificate SHA-256 digest: " + "1" * 64 + "\n"):
+            with self.subTest(text=text):
+                proof.write_text(text)
+                record.update(bytes=proof.stat().st_size, sha256=R.digest(proof))
+                with self.assertRaises(R.RegistryError):
+                    R.prepare_manifest(self.directory, self.publication)
 
     def test_metadata_duplicate_foreign_missing_and_wrong_hash_are_rejected(self):
         manifest = R.prepare_manifest(self.directory, self.publication)

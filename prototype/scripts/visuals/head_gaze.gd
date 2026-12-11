@@ -160,23 +160,19 @@ func _chest_motion(yaw: float, pitch: float) -> void:
 
 func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, enabled: bool, natural_scan: bool = false, upper_body: bool = false) -> void:
 	restore()
-	if not available() or not enabled or action not in ["idle", "march", "talk"] or not is_finite(delta) or delta < 0.0:
+	if not available() or not enabled or action not in ["idle", "march", "run", "talk"] or not is_finite(delta) or delta < 0.0:
 		_initialized = false
 		_free_time = 0.0
 		return
 	delta = minf(delta, 0.10)
 	_time += delta
-	if not _initialized:
-		_head_angles = angles_for(direction_world(), actor_basis)
-		_eye_angles = _head_angles
-		_initialized = true
 	var goal := Vector2(deg_to_rad(1.2) * sin(_time * 0.83), deg_to_rad(0.7) * sin(_time * 1.11))
 	var anchor := anchor_world()
 	var focused := point.is_finite() and anchor.is_finite() and point.distance_squared_to(anchor) > 0.01
 	if focused:
 		_free_time = 0.0
 		goal = angles_for(point - anchor, actor_basis)
-	elif natural_scan:
+	elif natural_scan and action in ["idle", "talk"]:
 		_free_time += delta
 		# Brief glances with dwell and smooth return, not a constant rotating head.
 		# Preserve immediate neutral after a conversation or combat.
@@ -193,7 +189,14 @@ func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, ena
 	var yaw_limit := HEAD_YAW if action != "march" else deg_to_rad(40.0)
 	var pitch_limit := HEAD_PITCH if action != "march" else deg_to_rad(18.0)
 	var head_goal := Vector2(clampf(goal.x, -yaw_limit, yaw_limit), clampf(goal.y, -pitch_limit, pitch_limit))
-	_head_angles = damp(_head_angles, head_goal, 5.5 if point.is_finite() else 7.0, delta)
+	if not _initialized:
+		# Start from actor forward unless the normal focus validation accepted
+		# a real target. The first focused frame obeys the current clip's
+		# limits too, instead of inheriting the wider standing limits.
+		_head_angles = head_goal if focused else Vector2.ZERO
+		_eye_angles = _head_angles
+		_initialized = true
+	_head_angles = damp(_head_angles, head_goal, 5.5 if focused else 7.0, delta)
 	_eye_angles = damp(_eye_angles, goal, 20.0, delta)
 	if upper_body and chest >= 0:
 		var chest_yaw := clampf(_head_angles.x*0.10,deg_to_rad(-3.0),deg_to_rad(3.0))
@@ -212,7 +215,7 @@ func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, ena
 			clampf(_eye_angles.y - _head_angles.y, -EYE_PITCH, EYE_PITCH))
 		for eye: int in eyes:
 			var adjusted := eye_goal
-			if point.is_finite():
+			if focused:
 				var centre := eye_center_world(eye)
 				var eye_direction := point - centre
 				var midpoint_direction := point - anchor_world()

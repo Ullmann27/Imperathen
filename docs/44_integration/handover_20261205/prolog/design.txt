@@ -1,0 +1,512 @@
+dict_keys(['maps', 'design'])
+TASK C: SCENE DESIGN. BUILD PLAN FOR A LIVING I-00 PROLOGUE, "Drei Legionen im Regen"
+
+Scope and status
+- This is a plan only. I made no edits, commits or checkouts in /home/user/Imperathen-wt. HEAD is 8ae4a842, and git status shows 992 changed paths that other agents are editing at the same time. I ran no build, spent no money and ran no project tests.
+- Unless a number is marked "calculated" or "Task B", I measured it myself with headless Godot 4.7.2 probes on the LOD1 tiers.
+- Repo paths below are relative to /home/user/Imperathen-wt. The new and edited files are listed with absolute paths in section 4.
+
+## 0. Current state: neither a film nor statues, the camp is empty
+
+- On HEAD, I-00 shows no soldiers at all.
+  - The stage header says so: i00_stage.gd:4-5 reads "With no approved military cast, show the actual Aquileia camp and its standards without posing a stand-in".
+  - Tests pin the empty camp: i00_stage_test.gd:105 (no Skeleton3D), intro_bridge_test.gd:43, and i00_command_acting_test.gd:153-158 (`_no_historical_cast`).
+  - The only things that move today are the rain (i00_stage.gd:157-182, 700 drops), the wind in the standard cloth (:136-153) and the camera paths (opening_director.gd:383-449).
+- The 16 combat GLBs (4 figures, LOD0-3 each) are present locally. They are gitignored (.gitignore:115).
+  - All 16 are byte-identical to the archive branch figuren-archiv-20261205 (b79405f4). Its MANIFEST.sha256 lists combat_legionary_0 at line 1439.
+  - None of the 16 digests appears in DENIED_CAST_DIGESTS (tools/imperathen_delivery_quality.py:14-23), in cast_release_approvals.json or in docs/44_integration. I checked this by grep.
+- I found a second statue trap.
+  - main.gd HEAD:2081 (worktree :2086) has `opening_elapsed = minf(duration, ...)`. In manual reading mode this clamps the beat at its end.
+  - The stage clock only receives beat time (opening_director.gd:653), and the stage's own `_process` is switched off (opening_director.gd:300-309).
+  - So while the player reads, every soldier would freeze. Section 4 fixes this with a hold clock.
+
+## 1. Shot list
+
+I keep every shot id, cut fraction, text, voice line and camera path unchanged.
+- The tests pin the cut fractions, and the voice manifest is bound to the text.
+- Every existing shot already frames an area where the formation will stand.
+
+Stage time T, normal motion. Beats come from opening_story.gd:76-113, durations from :211-216 and the 4.6 s bridge from opening_director.gd:40-45. I read the voice end times (VE) from the voice files' lengths earlier in this task. At runtime, VE must be taken from the stream length, never hardcoded.
+
+| T (s) | Beat | Shot | Voice |
+|---|---|---|---|
+| 0-4.6 | bridge | legions_halt | none |
+| 4.6-11.6 | i00_detail | aquileia_detail | Chronik until 7.72 |
+| 11.6-19.66 | i00_legions | legions_rain | Chronik until 18.28 |
+| 19.66-24.91 | i00_caesar | caesar_orders | Caesar 19.66-23.78 (offscreen) |
+| 24.91-27.16 | i00_caesar | legions_rain (cut at 0.70, opening_story.gd:84) | none |
+| 27.16-32.71 | i00_labienus | labienus_orders | Labienus 27.16-32.54 (offscreen) |
+| 32.71-34.66 | i00_labienus | caesar_orders (cut at 0.74, :88) | none |
+| 34.66-38.49 | i00_departure | caesar_orders, a same-angle re-cut (:93) | Caesar 34.66-41.59 |
+| 38.49-43.78 | i00_departure | legions_depart (cut at 0.42) | none |
+
+### Global rules
+
+- **Real clip speed.** Every clip plays at rate 1.0.
+- **Motion sources.** Motion comes only from each figure's own Meshy clips and from catalog clips carried over by MeshyMotions.
+- **Hand-made motion.** Nothing hand-made is allowed: no poses, no bone writes, and no i00_command_acting.gd.
+- **Voice discipline.** While Caesar or Labienus is speaking, no actor inside the frustum may play a speech clip or a cheer. Speech clips are talk, talk_passionately, sword_shout and signal. This is checked at aspects 2.22 and 1.2.
+- **No figure carries Caesar or Labienus.**
+  - No actor may stand within 2.0 m of the i00_caesar anchor (-2.4, 0, 2.2) or the i00_labienus anchor (2.4, 0, 2.0) (i00_stage.gd:13-21).
+  - unit_roman_signifer is not used at all.
+  - The standards stay as the existing props (i00_stage.gd:57-60), moved only by wind.
+- **Continuity.**
+  - The schedule is a pure function of T and the beat origins.
+  - begin_beat already takes its origin from `stage._legion_clock` (opening_director.gd:145), so time stays continuous across beats and nobody teleports at a beat start. This matters most at 34.66, where the same angle is re-cut.
+  - A position jump is allowed only on a rewind or a seek.
+  - If the player skips a beat early, its pending cues are dropped and any speech or cheer clip in progress crossfades out within 0.35 s.
+- **Rain.** The rain is unchanged. It keeps falling through the hold clock, and it restarts on rewind as it already does (i00_stage.gd:136-153).
+
+### Cue table
+
+Offsets are relative to the beat origin. "peak" is the measured hand-peak time of the clip.
+
+**Bridge (origin 0, legions_halt)**
+- Camera is fixed at (1, 2.45, 7.1) and aimed at (0, 2.12, -3.5), fov 56. 76 of 77 actors are visible at 12-25 m; O_R is out of frame.
+- A pair in Block C rank 2 (C_r2f2 and C_r2f3) plays the own talk clip at +0.6 and +2.5: two men murmuring.
+- O_C plays the own look clip at +1.0.
+
+**i00_detail (origin 4.6, aquileia_detail)**
+- 40 actors are visible. The nearest are S_L at 2.7 m and L_r1f4 at 3.7 m.
+- S_L plays look at +1.4 (T 6.0).
+- L_r1f2 plays lower_weapon_look_raise at +3.4 (T 8.0). This cue depends on the render check passing.
+- L_r2f4 plays own talk at +3.6 (T 8.2), and L_r2f5 at +5.6 (T 10.2). Both start after the narrator has finished.
+- O_R starts talk_passionately at +4.4 (T 9.0-19.25). He is offscreen here and addressing Block R. His hand peak comes 3.90 s into the clip, at T 12.9, which falls in the next shot.
+
+**i00_legions (origin 11.6, legions_rain)**
+- All 77 actors are visible at 18.5-35 m.
+- O_R's talk_passionately reaches its gesture peak at T 12.9.
+- Six men in Block R ranks 1-2 play look at +U(0.5, 5), turning their heads.
+- The 5 men nearest O_R play cheer_with_one_hand_up at +6.0 + 0.05·d + U(0, 0.3), so T 17.6-18.1. The peak is at +0.50 s and every cheer ends by 19.5, before 19.66.
+
+**i00_caesar (origin 19.66, VE 23.78)**
+- Until VE, every actor plays ambient clips only.
+- O_C plays the own signal clip at VE+0.07 (T 23.85). The peak is at T 24.85, still in caesar_orders with O_C about 10.4 m from the camera, before the cut at 24.91.
+- O_L plays signal at VE+0.12.
+- O_R plays sword_shout at VE+0.22 (T 24.00). The peak is at T 25.23, shown in legions_rain after the cut. The clip ends at 30.17 and needs root carry (section 4). O_R is out of frame in labienus_orders at both aspects.
+- Answers:
+  - 50% of Block C at +5.30 + U(0, 0.18), answering O_C.
+  - 50% of Block L at +5.34 + U(0, 0.18), answering O_L.
+  - 70% of Block R at +5.59 + 0.02·d + U(0, 0.12), with every start at or before 25.49, answering O_R.
+  - The archers at +5.4 + U(0, 0.15).
+  - Two men in the column at +5.4.
+  - All answers use cheer_with_one_hand_up (1.667 s), so they all end by 27.157, before the next beat at 27.16.
+- Narrative note: Caesar's line here is spoken to one man. The ranks are answering the centurions' relay call, not the line itself. The owner may prefer a quieter acknowledgment, such as the own "ready" clip. That clip is not measured; an alternative would need its own render check.
+
+**i00_labienus (origin 27.16, VE 32.54)**
+- Until VE, ambient clips only. O_L and O_C are in frame and play no speech clips.
+- K_lead plays the own signal clip at VE+0.46 (T 33.0). The peak is at 34.0, in caesar_orders, with the column visible 33-57 m away.
+
+**i00_departure (origin 34.66, VE 41.59)**
+- K_lead starts the own march clip at +0.0.
+- The column ranks start at +0.30, +0.90, +1.50 and +2.10, each man with an extra U(0, 0.12).
+  - Each man starts the march at a random phase U(0, 1.0 s).
+  - Idle crossfades to march over 0.25 s. Node speed is the crossfade weight times the stride speed.
+  - Marching is allowed while Caesar speaks because it is not a speech clip.
+- Wave 1 starts at VE+0.06 + U(0, 0.5) (T 41.65-42.15): cheer_with_one_hand_up from Blocks L and C.
+- O_R plays sword_shout #2 at VE+0.11 (T 41.70). The peak is at 42.93, in legions_depart.
+- Wave 2 starts at +8.47 + U(0, 0.3) (T 43.13-43.43): Block R answering O_R.
+- 4-6 archers play motivational_cheer at +7.0. Its peak is at 4.63 s into the clip, which is only reached during a reading hold. This cue depends on the render check passing.
+- By 43.78 in normal motion, the column's front rank has reached about z -29 and the leader about -31.1.
+- During a reading hold the column keeps marching to its halt lines.
+  - The front rank halts at z -33 and each rank behind halts 1.5 m further back. The leader halts at -34.8; the platform edge is at -39 (i00_camp_scenery.gd:7).
+  - Each man then crossfades into the own idle clip with the speed ramping down, and continues with ambient clips.
+
+### Ambient layer (every actor not playing a cue)
+
+Each actor gets a deterministic seed from `hash(actor_id)`.
+
+| Figure | Own clips | Carried catalog clips |
+|---|---|---|
+| legionary | idle, look, talk, march | idle_6, idle_3, long_breathe_and_look_around, cheer_with_one_hand_up, lower_weapon_look_raise (render-gated) |
+| spearman | idle, look, talk, march | idle_6, idle_3, long_breathe_and_look_around, cheer_with_one_hand_up |
+| archer | idle, look | idle_6, lower_weapon_look_raise (render-gated), cheer_with_one_hand_up, motivational_cheer (render-gated) |
+| officer | idle, look, signal, march | talk_passionately, sword_shout, cheer_with_one_hand_up, idle_6 |
+
+- **Weights:** own idle 0.45-0.5, look 0.2-0.3, idle_6 0.2, the rest small.
+- **Segments and crossfades:** segments run 5-11 s with 0.35 s crossfades. No single clip instance lasts longer than 14 s.
+- **Phase spread:** each actor's first clip starts at -U(0, 12) s, so nobody moves in sync.
+- **Speech clips** appear only as cues, never in the ambient mix.
+- **Excluded clips (measured):**
+  - idle_12: largest movement in its stillest 3 s window is 0.008 m, which is a statue.
+  - idle_1: hand range of only 0.022 m.
+  - idle_8: knee bend 42-50°, which reads as crouching.
+  - idle_13: excluded as a standing loop (0.26 m excursion).
+- **Measured life in the stillest 3 s window** (largest Head/Hand excursion): own idle 0.040 m, own look 0.049, idle_6 0.057, idle_3 0.064, long_breathe 0.062.
+- **Looping variants of own clips:** own clips are imported without looping. Looping variants are built with CharacterMotion.playback_animation(source, LOOP_LINEAR) (character_motion.gd:88), following the soldier_visual.gd:281-294 pattern.
+- **Crossfades:** `AnimationPlayer.play(name, blend)` with the player in MANUAL mode, as in village_person.gd:600 and :608.
+
+## 2. Formation layout
+
+Coordinates are stage-local metres. The stage OFFSET is (180, 0, 160) (i00_stage.gd:10), and +z points toward the commanders' anchors. My calculator is the layout.py file listed in section 8.
+
+**Blocks**
+- L: centre x -9.0, front rank at z -5.0.
+- C: centre x 0.0, front rank at z -5.2.
+- R: centre x 9.0, front rank at z -5.0.
+- Each block has 6 files 1.0 m apart (x = centre ±2.5) and ranks 1.5 m apart, going back in -z.
+
+**Rank composition**
+- High: legionary, legionary, legionary, spearman.
+- Balanced: legionary, legionary, spearman.
+- Low: legionary, spearman.
+- To avoid clones, the front ranks of Blocks L and C follow the pattern L S L L S L. The two legionaries this displaces take files 2 and 5 of the same block's spearman rank, so the counts stay as tabled below.
+
+**Per-man jitter** (deterministic hash)
+- x ±0.12, z ±0.15, a per-rank lateral shift of ±0.2, yaw ±6° and scale ±2.5%.
+- The column gets no scale jitter, so that its spacing stays exact at the shared stride speed.
+
+**Facing**
+- The blocks face +z. Block R is turned up to 20° toward O_R.
+- O_R faces the centre of Block R: the direction (dx, dz) = (-2.2, -4.85).
+- The column faces -z, north along the via.
+- The GLB faces +Z. Use the convention from village_person.gd:563.
+
+**Archers (auxiliaries, left flank)**
+- Files at x -15, -14 and -13; low uses 2 files.
+- Ranks at z -5.4 and -6.9, plus -8.4 on high.
+
+**Column K on the road**
+- 4 files at x -1.5, -0.5, 0.5 and 1.5 (±0.08), ranks 1.5 m apart.
+- The rearmost rank stands at z -14.0. The front rank is at -14 - (ranks - 1)·1.5: -17.0 on balanced, -18.5 on high, -15.5 on low.
+- K_lead, an officer, stands 1.8 m ahead of the front rank (-18.8 on balanced).
+- The files keep clear of the road puddles, which are at |x| ≥ 4 (i00_camp_scenery.gd:180). The ruts are at |x| ≈ 1.15 (:95).
+
+**Officers**
+- O_R, who addresses the troops, at (11.2, -2.4).
+- O_C at (-3.6, -4.1), on Block C's right flank (facing +z, their right is -x).
+- O_L at (-5.4, -4.0), on the aisle side of Block L.
+- K_lead with the column.
+
+**Sentry**
+- S_L, a legionary, at (-9.85, -3.35), next to the left standard at (-9, 0, -3).
+
+**Exclusion zones and bounds**
+- 2.0 m around the Caesar and Labienus anchors.
+- 0.6 m around each standard.
+- Tents at x ±18, z -18 / -7 / 4. They are rotated ±90° (i00_camp_scenery.gd:245), so their stakes reach ±1.82 in x and ±2.45 in z (:267).
+- Crates at x ≈ ±16.05 (:274). The nearest archer is about 0.9 m away.
+- Roots must be at least 0.55 m apart.
+- Everything stays on the platform: x -26..26, z -39..23 (:7-8).
+
+**Ground**
+- Root y = I00CampScenery.surface_y(x, z) plus the figure's lift from ground.json.
+- surface_y is new. It returns `_ground_point(x, z).y` (:84-88), which lies between 0.006 and 0.024.
+- ground.json has no combat entries yet (meshy_motion_library.gd:262-315). They must be baked.
+
+**Counts**
+
+| Profile | Total | Legionary | Spearman | Officer | Archer |
+|---|---|---|---|---|---|
+| low | 53 | 27 | 18 | 4 | 4 |
+| balanced | 77 | 49 | 18 | 4 | 6 |
+| high | 102 | 71 | 18 | 4 | 9 |
+
+**Visibility per shot** (balanced, aspect 2.22, calculated)
+
+| Shot | Visible | Distance | Out of frame |
+|---|---|---|---|
+| legions_halt | 76 | 12-25 m | O_R |
+| aquileia_detail | 40 | from 2.7 m | O_R, O_C |
+| legions_rain | 77 | 18.5-35 m | none |
+| caesar_orders | 68 | from 8.9 m | O_R |
+| labienus_orders | 75 | from 6.9 m | O_R |
+| legions_depart | 77 | 20-35 m | none |
+
+The column on the road is in frame in legions_halt, legions_rain, caesar_orders and legions_depart at both aspects. It is 33-57 m away and 30-105 px tall (calculated).
+
+## 3. Performance bands
+
+**LOD tier**
+- Projected height h = 1.75 m × 1100 px / (2·d·tan(fov/2)), where d is the closest distance over the shot's known camera path, sampled at 0, 0.25, 0.5, 0.75 and 1.
+- LOD0 above 600 px, LOD1 at 300-600, LOD2 at 110-300, LOD3 below 110.
+- The tier is fixed for the whole shot. Tiers are pre-instantiated (about 139 instances on balanced, about 0.12 MB each, calculated) and swapped only at cuts. Low allows LOD1 at most.
+- Calculated results:
+  - aquileia_detail: S_L and at most 3 of the nearest Block L front-rank men (about 700 px at 3.7 m, fov 41) get LOD0. The rest of that rank gets LOD1. LOD0 is capped at 3 actors.
+  - labienus_orders: S_L (about 350 px) gets LOD1; the Block L front rank is at the LOD1/LOD2 boundary.
+  - caesar_orders: the nearest actors (about 250 px) get LOD2.
+  - Wide shots: LOD3.
+- Correction to my earlier tally: I first estimated "only S_L at LOD0". The more exact numbers put up to 3 LOD0 actors in aquileia_detail, so that shot's triangle estimate below may rise.
+
+**Update rate**
+- Re-evaluated every frame:
+  - Every frame (k=1) at 200 px or more.
+  - Every second frame (k=2) at 60-200 px.
+  - Every third frame (k=3) below 60 px.
+- Marchers update every frame, or every second frame below 60 px. Their root moves on the same frames as their pose.
+- Each actor's update frame is offset by hash % k, so the updates spread across frames.
+- The number of k=1 actors is capped at the profile's animated_valley_actors limit (24 / 40 / 64, quality_profiles.json review_limits). Any excess drops to k=2, smallest first.
+- Actors outside the frustum plus a 1 m margin are hidden and not advanced. When they become visible again they are rebuilt with a seek.
+- cast_shadow is off for LOD3.
+
+**Cost**
+- Per-actor update cost from Task B: 31-38 µs. A mixed crowd of 100 costs 1.56-1.59 ms; for comparison, a VillagePerson costs 100-160 µs.
+- Calculated desktop cost per frame: about 1.2 ms in the wide shots, about 1.75 ms in legions_depart, about 1.3 ms in caesar_orders and about 1.0 ms in aquileia_detail.
+- Triangles (calculated with the earlier tier tally): about 174k in the wide shots, about 242k in caesar_orders and about 210k in aquileia_detail, against the balanced limit of 320k.
+  - Fallback if a shot goes over: cap LOD0 at 2 actors.
+  - The low profile (160k limit) has not been calculated.
+- Textures (calculated): about 80-105 MB with LOD0 resident, about 29-38 MB without it. The limits are 128 / 256 / 384 MiB.
+- Draw calls are not measured. The limits are 220 / 350 / 550.
+
+## 4. Casting admission record, code changes and tests
+
+### A) Admission record
+
+This is a scene-scoped admission recorded in code and tests. The formation lock stays on: soldier_visual.gd:14 `ADMITTED_FORMATION_CAST := false` is unchanged. This follows UEBERGABE_ASTRA_20261203.md:653-659 (S9, "Besetzungssperre nicht lockern") and :954, which says to lift the lock with the missing figure, not by switching it off.
+
+- **meshy_character_registry.gd**, after COMBAT_CAST (:33-34):
+  ```
+  ## I-00 cold open only. Admitted by the owner on 05.12.2026: "die Legion sind also auch schon die echten Charaktere, die Legionäre, und sind ja auch schon vervielfacht und unterschiedlich." Gameplay formations stay locked.
+  const SCENE_CAST := {"i00": ["legionary", "spearman", "officer", "archer"]}
+  ```
+- **adult_cast.gd**, after :22-38:
+  - `static func accepts_scene(scene: String, figure: String) -> bool` returns true when the figure is in SCENE_CAST for that scene and combat_complete(figure).
+  - `static func scene_complete(scene: String) -> bool` checks every listed figure with has_complete_set (registry :105-111).
+- **Pins in the new test.** Pin all 16 SHA-256 digests, with the receipt "figuren-archiv-20261205 @ b79405f4 MANIFEST.sha256", following the adult_cast_inventory_test.gd:16-40 pattern:
+
+  | File | SHA-256 |
+  |---|---|
+  | combat_legionary_0 | 6c1814e3a6401fbab8347a15c8c7528afcd82babc2444efcf55dd930ee42d082 |
+  | combat_legionary_1 | 5472294725c4aedd50b0a38f1a21295c05f900a6e5a320dae50353657138c7a7 |
+  | combat_legionary_2 | b14a56102d9df13e4913d4539a337e1c946adb6bd647bfb21dc11c0db71e7a53 |
+  | combat_legionary_3 | fd4e97f5382dc8ba564dac5f2eb392b802d7ed2cc3b56d0ca7472531d31a27ab |
+  | combat_spearman_0 | 9efdac1c19620511eea61a29a3c6b0aef532280a6b9d54a666c9af2c072c23c3 |
+  | combat_spearman_1 | 40c4293cfe1797db2b205e8d77dacc19ed06f18f0226ebeec2a80b6792d8c434 |
+  | combat_spearman_2 | 3d6600bbfdabee944d9856026f2b7b39d2abf0c62a10600eb1b65e9e0c9b83d4 |
+  | combat_spearman_3 | cc944d4f331e9a0368d286659b626e5e3deaf946956b156a12bc5bbbbbc1e9c2 |
+  | combat_officer_0 | 9400e4a045f2956ed6f5ae6f4fb1917cfb78f17ef99f685b9a673d983912a199 |
+  | combat_officer_1 | 8812c3e09afccf25c66ba6061a2ea775be5d9f90fb8928b8090b4e1af348a3fc |
+  | combat_officer_2 | 7f0cf52a2b9eed7ed0024124015178bcc1b885e51da10525744dfb129077545c |
+  | combat_officer_3 | ae27e62703c72047d7258318f2d850a6c83a80255d9078bcea23251bb19a73bf |
+  | combat_archer_0 | d753b9e831f3046ca2b9804baf2ac1737d8aacf9bf50d14cfb94d3e71a73d7fe |
+  | combat_archer_1 | c757136d36ed6cd88da86bff1583aac269e0df72263f7c1fa56dedf38c0dd110 |
+  | combat_archer_2 | f98a3ad18f6629c68f27116902e48d1bdd7b0a6bff494c62546b1be64e2b30fb |
+  | combat_archer_3 | d28132b8f3dd95e065da482d415b562a22f1d36ec073cf71fa9b5950dfa44395 |
+
+  Negative controls the test must enforce:
+  - Any other combat_* figure (for example combat_raider) is rejected.
+  - unit_roman_signifer is rejected.
+  - Any story_* path is rejected.
+  - Any DENIED_CAST_DIGESTS entry is rejected.
+  - ADMITTED_FORMATION_CAST is still false.
+- **Release acceptance is a separate step.**
+  - prototype/assets/meshy/cast_release_approvals.json keeps accepted_assets as {} until the owner has seen the I-00 review sheets for every figure and LOD tier.
+  - After that, add four entries: i00_legionary, i00_spearman, i00_officer and i00_archer. Each is {asset_sha256: the LOD0 digest, actual_scene_review_sha256: the digest of the accepted sheet}.
+  - The gate (tools/imperathen_delivery_quality.py:129-143) rejects a missing pin, a denied digest or a repeated digest, so an APK cannot ship this cast before the owner accepts it. This follows IMPERATHEN_FIGURE_AND_RELEASE_STANDARD.md:68-77.
+  - The ids and the choice of the LOD0 digest are my proposal; the repo does not define them.
+
+### B) Code changes
+
+**New: /home/user/Imperathen-wt/prototype/scripts/cinematic/i00_legion_schedule.gd** (class I00LegionSchedule)
+- Pure and static, with no nodes and no global RNG.
+- Functions:
+  - `formation(profile) -> Array[Dictionary]`, each entry {id, figure, role, pos, yaw, scale, group, rank, file}.
+  - `ambient(actor)`, giving segments for T from -12 to 120.
+  - `beat_cues(beat_id, origin, voice_end, actors)`.
+  - `state_at(actor, T, origins) -> {clip, clip_time, prev_clip, prev_time, blend_w, pos, yaw}`.
+- Constants: the clip sets, cue table, jitter, halt lines and exclusion zones from sections 1 and 2.
+
+**New: /home/user/Imperathen-wt/prototype/scripts/cinematic/i00_film_extra.gd** (Node3D)
+- Holds the pre-instantiated LOD tiers and one MANUAL AnimationPlayer.
+- Uses one AnimationLibrary per figure, shared across instances (village_person.gd:608 pattern).
+- Applies the figure's ground lift from ground.json (meshy_motion_library.gd ground_own).
+- Methods: `apply(state, k)` and `set_tier(i)`, which is called only at cuts.
+- It has no CollisionObject3D (i00_stage_test.gd:113) and no sample_pose method.
+- It does not attach HandCare or ForearmTwist, because both write bones. Attach them only if the render check proves they are needed (see Risks).
+- Root carry for sword_shout:
+  - Read the net XZ root vector at load from the clip's Hips track (measured net is 0.578 m).
+  - During the 0.35 s crossfade out, move the node by w(t) × net_vector, where w is the idle blend weight. The pelvis and feet then stay put in the world.
+  - Keep the offset afterwards. Two shouts move O_R about 1.16 m toward Block R, and he still keeps about 1.5 m of space.
+
+**New: /home/user/Imperathen-wt/prototype/scripts/cinematic/i00_legion_cast.gd**
+- A Node3D named "LegionCast". It must never be named "LegionBlocks".
+- Functions:
+  - `build(profile)`.
+  - `set_beat(beat_id, origin, voice_end)`.
+  - `set_shot(shot_id, path_samples)`, which picks tiers and the frustum list.
+  - `sample(T, rewound)`.
+  - `admitted_paths()`.
+  - `stats()`, for tests.
+  - `static warm_up(profile)`.
+
+**i00_stage.gd**
+- Rewrite the header at :1-5.
+- `ensure_built` (:32-42): add `_build_legions()`, guarded by AdultCast.scene_complete("i00"). If figures are missing, the camp stays empty and an error is logged.
+- `sample_presentation` (:136-153): after rain and wind, call `_cast.sample(seconds, rewound)`. The existing early return on pause or hidden stays.
+- Add `set_beat` and `set_shot` pass-throughs.
+
+**opening_director.gd**
+- Add `var _i00_hold`.
+  - `sample` (:201-211) adds get_process_delta_time() to it while beat_seconds has not changed and playback is not paused.
+  - Reset it wherever `_i00_beat_origin` resets (:130, :145, :245, :270).
+- `_apply_sample` (:653) becomes `sample_presentation(_i00_beat_origin + _acting_seconds + _i00_hold)`.
+- `begin_beat` (:141-150) calls stage.set_beat after :145. `begin_intro_bridge` (:153-165) calls set_beat("bridge", 0).
+- Call set_shot wherever shot_id changes: `play` (:117-136) and the cut branch.
+- `_ensure_i00_stage` (:300-309) passes the quality profile.
+
+**main.gd**
+- In `_show_menu` (HEAD :549, worktree :552), add an optional warm-up:
+  - threaded loads of the needed tiers;
+  - MeshyMotions.prepare(). This is the uncommitted worker-thread API near worktree meshy_motion_library.gd:368-409.
+- Fallback: call ensure() (HEAD :322) in `_start_new_game` (HEAD :753) before the fade.
+- Nothing else in main.gd changes. Voice timing stays untouched.
+
+**Smaller changes**
+- meshy_character_registry.gd and adult_cast.gd: as described in A.
+- i00_camp_scenery.gd: add `static func surface_y(x, z) -> float`.
+- prototype/assets/meshy/motions/ground.json: add the combat entries with `meshy_sole_contact_test --bake`.
+
+**Asset staging**
+- tools/integration/stage_local_originals.py must stage the 16 combat GLBs and the idle, interacting, acting, lookingaround and pickingupitem motion packs. All are gitignored (.gitignore:106, :115).
+- pickingupitem is needed for the calibration (meshy_motion_library.gd:21).
+
+### C) Tests
+
+Thresholds are only ever tightened or extended, never lowered.
+
+**Rewrite as strict allowlists**
+- i00_stage_test.gd:105 becomes: every Skeleton3D sits under LegionCast, and every one belongs to an admitted path with a pinned digest.
+- i00_command_acting_test.gd:153-158 (`_no_historical_cast`) becomes:
+  - no Caesar, Labienus, signifer or story_* body;
+  - no sample_pose;
+  - Skeleton3Ds only on admitted paths.
+- i00_command_acting_test.gd:58-61: pause still freezes the clock. It is extended so that every bone pose also stays frozen (zero change over 1 s of pause).
+- Also rewrite:
+  - intro_bridge_test.gd:43;
+  - i00_terrain_capture_test.gd:138;
+  - motion_quality_review.gd:565;
+  - motion_world_measurement.gd:446;
+  - opening_graphics_review.gd:190, which has a stale `_formation[0]`.
+
+**Keep unchanged**
+- i00_stage_test.gd:62 (no LegionBlocks), :104 (no Caesar or Labienus) and :113 (no collision).
+- i00_command_acting_test.gd:142 (voice.face == null) and :147 (_speaker == null).
+- i00_weather_test.gd:67 and military_cast_gate.
+
+**Extend**
+- meshy_sole_contact_test.gd: add the 4 combat figures to FIGURES (:15-20), with OWN_LIMIT_M 0.006 and CARRIED_LIMIT_M 0.015 unchanged.
+- meshy_motion_library_test: every planned carried clip resolves on every combat figure, within the existing calibration limit.
+
+**New: /home/user/Imperathen-wt/prototype/tests/i00_legion_cast_test.gd**, marker I00_LEGION_CAST_PASS
+- Register it in tools/check_prototype.py:236-238 and in the workflows story-validation.yml:28/116 and aeterna-i00-terrain-clearance.yml:45/99.
+- If assets are missing, the test must fail with an explicit "MISSING ASSETS" status. It must never pass silently.
+
+Checks:
+- **Admission:** the pins and the negative controls from A.
+- **Motion sources:** every Animation is either the figure's own clip or one made by MeshyMotions from catalog.json. There are no foreign Animations and no bone writes.
+- **No statues:** for every visible actor, in every 3.0 s window, Head, Hand_L or Hand_R moves at least 0.030 m.
+  - Sampled at 10 Hz over the whole film plus a 6 s reading hold, on all profiles, and with reduced motion.
+  - The threshold separates the measured statue clips (idle_12 at 0.008 m, idle_1 at 0.022 m) from the slowest accepted clip (own idle at 0.040 m).
+- **Diversity:**
+  - When 12 or more actors are visible, at least 4 distinct clips are playing.
+  - A group playing the same clip within 0.15 s of the same phase is at most max(2, 10% of the visible actors).
+  - Each actor plays at least 3 clips. No clip instance runs longer than 14 s.
+- **Voice discipline** at aspects 2.22 and 1.2.
+- **Cue windows:**
+  - Every cheer ends before its next beat.
+  - O_R's sword_shout peaks after the cut at 24.91.
+  - K_lead's signal peaks at 34.0 ± 0.1.
+- **Real speed:**
+  - Every clip plays at rate 1.0 ± 0.001.
+  - Marching node speed equals the OWNER_STRIDES march value × scale (registry :48-78), within 1%.
+- **Foot slide on marchers:** stance-foot median 0.08 m/s or less and p95 0.20 m/s or less, excluding 0.4 s around each start and halt.
+- **Grounding:** root y equals surface_y + lift within 0.002 m.
+- **Placement:** all roots inside the platform, at least 0.55 m apart, and outside the exclusion zones.
+- **Budget:** counts per profile, LOD0 at most 3, and k=1 actors at most animated_valley_actors.
+- **Reduced motion:** cuts are disabled (main.gd HEAD :2117), but the cast still lives.
+- **Rewind:** after a rewind the state matches the first pass within 1 mm outside crossfade windows.
+
+**New tool: /home/user/Imperathen-wt/prototype/tests/tools/i00_life_capture.gd** produces the render check below.
+
+## 5. Render check and risks
+
+### Render check
+- Run with xvfb-run, IMPERATHEN_VEGETATION_SAFE=1, at 960x432 and 720x600. The exact launch line should copy the one used for i00_terrain_capture; I have not verified it.
+- Frames (T) per shot:
+
+| Shot | Frames (T) |
+|---|---|
+| halt | 0.8, 1.6, 2.4, 3.2, 4.0 |
+| detail | 5.0, 6.5, 8.0, 9.5, 11.0 |
+| rain | 12.0, 13.5, 15.0, 16.5, 18.0, 19.4, 25.0, 25.6, 26.2, 26.8 |
+| caesar | 20.0, 21.5, 23.0, 24.0, 24.8 |
+| labienus | 27.5, 29.0, 30.5, 32.0 |
+| caesar (re-cut) | 33.0, 34.0, 35.0, 36.5, 38.0 |
+| depart | 38.6, 39.6, 40.6, 41.6, 42.4, 43.0, 43.7 |
+
+- Outputs:
+  - Contact sheets per shot.
+  - Frame-difference maps between frames 0.5 s apart; a living crowd shows a change on every figure.
+  - A side camera on the column to check foot slide.
+  - A low camera at mud level on Block L to check grounding.
+  - Review sheets per figure and LOD tier (front, side, back) for the owner, with the peak frames: sword_shout 1.23 s, talk_passionately 3.90 s, motivational_cheer 4.63 s, cheer_with_one_hand_up 0.50 s, signal 1.00 s.
+  - Close-ups of hands and weapons for lower_weapon_look_raise and motivational_cheer.
+- A short proof video (Godot --write-movie, then H.264 if ffmpeg exists, which I have not verified) shows "lebendig" better than stills. Disk is tight (about 890 MB free): delete the raw AVI and keep images small.
+
+### Risks
+1. Weapons are skinned to the fingers. Measured finger turn: own clips 40-64°, carried clips 33-77°, motivational_cheer 96-105°. Hence the render gates on motivational_cheer and lower_weapon_look_raise.
+2. Carried clips bend the knees more: 20-37° against 7-15° in the own clips. Stance may look lower than own idle.
+3. There is no crowd or cheer audio, only sfx/footstep/dirt_*. Cheers would be silent unless the owner decides otherwise. No audio is generated.
+4. The ground lift for the combat figures has not been baked yet.
+5. Android frame time, GPU skinning, texture memory and draw calls are unmeasured. The owner's Fold7 image is part of the acceptance (S9).
+6. Loading and carrying cause hitches. Each clip carry costs 6-79 ms. prepare() exists only as an uncommitted edit.
+7. Auto mesh LOD on skinned meshes is unverified.
+8. sword_shout needs root carry, or O_R snaps back 0.58 m.
+9. Vegetation streaks on desktop.
+10. Officer hands have only thumb, pinky and middle joints (hand_posture_test).
+11. Same-face clones. Only 4 figures exist, so jitter and the mixed rank patterns are the only defence.
+12. HandCare and ForearmTwist parity with village persons is open.
+13. Without the hold clock, the camp freezes during manual reading.
+14. Other agents are editing main.gd, meshy_motion_library.gd and village_person.gd at the same time, so line numbers shift.
+15. The assets are gitignored and not staged, so CI and the APK need explicit staging.
+16. Narrative: troops cheering after Caesar's first, private line (see section 1).
+
+## 6. Not verified
+
+- Android performance, GPU skinning, draw calls and real texture memory (textures are calculated only).
+- How weapons, fingers and the crouch look in carried clips; none of it is rendered.
+- Ground contact of the combat figures.
+- Auto LOD on skinned meshes.
+- Whether AnimationPlayer crossfades are linear and how they behave after seek(). The root-carry formula assumes a linear blend.
+- Whether bone names are identical across LOD0-3. I probed LOD1 only (officer 54 bones, legionary 88, spearman 70, archer 88). This decides whether carried clips can be shared between tiers.
+- Which motion pack holds which planned clip.
+- How cast rows reach the delivery gate's inventory.
+- Whether valley actors keep processing during I-00.
+- Triangle counts for the low profile.
+- The exact render launch line.
+- The cost numbers from Task B.
+- No project test was run.
+- I inferred, without verifying, that the own look clip matches short_breathe_and_look_around and the own idle clip matches Idle 4.
+
+## 7. Memory
+
+Used, all from memory:
+- feedback_nur_meshy_animation: only Meshy clips, no hand-made motion.
+- feedback_bild_vor_test: images before tests, hence owner review sheets before the approval entries.
+- feedback_figuren_fotos_zeigen: show figure photos, hence sheets per figure and LOD tier.
+- feedback_gesamtwelt_mitdenken: think of the whole world, hence the camp, road, column, rain, puddles and tents.
+
+New items worth saving (source: the user's request relayed in this task, 05.12.2026):
+- The owner says the combat legion figures are the real characters, already multiplied and varied.
+- The owner wants a living, film-like prologue, not motionless statues, and says not to deliver it at all if it is not living.
+- "bitte immer hier auswerfen": deliver the output here.
+
+Project facts the main session may want to keep (found in the repo):
+- The I-00 camp is empty on HEAD 8ae4a842.
+- The manual reading hold freezes the stage clock (main.gd HEAD :2081).
+- The 16 combat digests match the archive manifest and are not on the denied list.
+
+## 8. Scratch files
+
+Directory: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/
+- Layout calculator: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/layout.py
+- Cue probe: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/probe_cues.gd
+- Cue probe log: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/probe_cues.log
+- Finger probe: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/probe_fingers.gd
+- Finger probe log: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/probe_fingers.log
+- Knee probe: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/probe_knees.gd
+- Knee probe log: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/probe_knees.log
+- Archive digests: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/archive.txt
+- Worktree digests: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/prologue/taskC/wt.txt
+
+archive.txt and wt.txt are the digest comparison. No PNGs were written.

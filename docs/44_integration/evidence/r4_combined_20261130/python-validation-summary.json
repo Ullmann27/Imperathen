@@ -1,0 +1,83 @@
+{
+  "schema": "imperathen.r4-combined-python-review/v1",
+  "observed_at_utc": "2026-11-30T11:58:00.089212+00:00",
+  "scope": "Python regression and adapter-contract validation on the reconstructed combined source subset",
+  "worktree": "/tmp/imperathen-resume-integrated",
+  "source_sha256_scope": "Listed relevant source files; this is not a complete Git tree or asset-closure receipt",
+  "source_sha256": {
+    "tools/ci/fabrica_r4_probe.py": "7422da778d8938be52b23ebc0598424be2ddd5bbca7d45cadebe711eb5ecba36",
+    "tests/fabrica_r4_probe_test.py": "4843b45d0ade887b6f0a4e232cc51fdd119a032c49c91377ef8b8f75f1500f2e",
+    "tools/ci/cloud_workflow.py": "8543d988863dbf54959153fd79c4fea87b09ff29164cf438c032e1dfee365629",
+    "tests/cloud_workflow_test.py": "0404c0b2488d95911af45c57287ad5f807858bfba04fd3acdb8888b1d6abfda3",
+    "tools/ci/canonical_source.py": "98772e47adf509b838caab30ccc680cf4f1825f859b702c49d88be547a560e9e",
+    "tests/canonical_source_test.py": "3907c29b00c065be637e3b820303868a4f3778161794ba03767085c6e4857422",
+    "tools/ci/gitlab_nullstand.py": "b9cf4940dabd6537efa06401eaa9946e8571d9e35a8eee914b2b15dee031fd2a",
+    "tools/ci/bootstrap_local_android.py": "4660cef7eba3c2e1f1519648f0f1c52830567202c886839268a1251ac57ea376",
+    "tools/integration/stage_nullstand_build_inputs.py": "b46fc0470632df58eb3b9c456ccae4ddbd9cd39ba06493960e9c5c8303b9fc62",
+    "tests/android_fabrica_r4_payload_test.py": "eb60cd8f136494196dde74b1f6a67c3cbdb1e9c91eb8764348e45e39aeacf591",
+    "tools/validate_android_apk.py": "0f31a2b2eaab25169cf8bb8af019cf0da33871034fb036d188f74ac853f019af",
+    ".github/workflows/fold7-playable-snapshot.yml": "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c",
+    "tools/android_test_snapshot_evidence.py": "411950fda9cf8acb411f7a5a57916cf85a57a6de1e42d1d4cffb15c4f93a0d61",
+    "tests/android_test_snapshot_test.py": "57bbec63c3787dae7e4947dcf49e67c6b4e013f29d6bec4863093931c35556a3"
+  },
+  "passed": true,
+  "tests_executed": 436,
+  "suites": [
+    {
+      "evidence": "python-probe-final.json",
+      "evidence_sha256": "c70b35527ce667ca9a616083859278b85d6bd34743ad626d50057b2c41d19acb",
+      "tests_executed": 8,
+      "exit_code": 0
+    },
+    {
+      "evidence": "python-android-final.json",
+      "evidence_sha256": "41aa6649b2afb604a5635ddad2f9946e0d43f47de40256f7fb5b2b3880364bc2",
+      "tests_executed": 319,
+      "exit_code": 0
+    },
+    {
+      "evidence": "python-controller-final.json",
+      "evidence_sha256": "66c03f7e94cd6682d9162455ce34aba730843b3499621a3e94d51f6b4a35fdcf",
+      "tests_executed": 64,
+      "exit_code": 0
+    },
+    {
+      "evidence": "python-cloud-adapter-final.json",
+      "evidence_sha256": "bb2d809c6a4b3f588ed6fb9aa4fc3c51e3a160ecc8addf31c13ce5ba9cb9391d",
+      "tests_executed": 45,
+      "exit_code": 0
+    }
+  ],
+  "implemented_changes": [
+    "cloud_workflow.py retains the strict Marcus helper by default and enables official-installer fallback only in its infrastructure dispatcher after unchanged workflow/installer/receipt/PATH/binary verification and a successful numeric non-4.3.2 version query.",
+    "No exception is swallowed. Exact 4.3.2 reuse still requires the original numpy and glTF capability proof. Invalid versions, receipts, bytes and failed probes remain errors.",
+    "The regression executes run_job with an explicitly mocked shell transport and proves a verified 4.0.2 host dispatches the complete unchanged official installer/export/validation script; no actual Blender export is claimed.",
+    "The snapshot recipe hash and expected test hash now bind 5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c, including the two additional mandatory R4 groups authored by the root integrator."
+  ],
+  "native_probe_static_review": [
+    "prepare_fixture accepts the actual stage_workplaces files record and requires all eleven original GLBs plus the R4 manifest and exact production scripts.",
+    "verify_engine matches the actual bootstrap engine-only receipt schema and reuses its original component byte-closure verifier. The GitLab provider requirement remains explicit.",
+    "source_receipt already binds cloud_workflow.py, gitlab_nullstand.py and source_parity.py to the canonical checkout; the probe additionally binds its own controller and canonical_source.py.",
+    "The two native tests require nonzero actual check counts, exact pass markers, absence of the original native error pattern, and explicit false render/world/Android/release flags.",
+    "The adapter controls passed. A fresh full canonical checkout, native execution, and genuine CI identity are separate requirements; they were not simulated as accepted."
+  ],
+  "code_whitespace_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "tools/ci/cloud_workflow.py",
+      "tests/cloud_workflow_test.py"
+    ],
+    "exit_code": 0
+  },
+  "full_source_ci_accepted": false,
+  "native_execution_performed_by_this_review": false,
+  "blender_export_performed_by_this_review": false,
+  "android_apk_built_by_this_review": false,
+  "render_accepted": false,
+  "full_world_accepted": false,
+  "android_accepted": false,
+  "release_approved": false
+}

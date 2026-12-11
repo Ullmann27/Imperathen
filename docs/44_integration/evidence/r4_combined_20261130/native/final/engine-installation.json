@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "repository": "Ullmann27/Imperathen",
+  "provider": "local_chatgpt",
+  "toolchain_lock_sha256": "fbd172f94a7f2e5abf64097e4445f70f4695f591275171bead84e632a14d4db1",
+  "tools": {
+    "engine": {
+      "original": {
+        "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip",
+        "bytes": 77860424,
+        "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+        "sha512": "9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65"
+      },
+      "files": [
+        {
+          "path": "/tmp/imperathen-engine-resume/engine/godot",
+          "bytes": 146414384,
+          "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "/tmp/imperathen-engine-resume/engine/godot",
+      "bytes": 146414384,
+      "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+    },
+    {
+      "path": "/usr/bin/blender",
+      "bytes": 94967000,
+      "sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+    },
+    {
+      "path": "/usr/bin/ffmpeg",
+      "bytes": 366984,
+      "sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "bytes": 30894944,
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+    },
+    {
+      "path": "/usr/bin/python3.13",
+      "bytes": 6832784,
+      "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+    },
+    {
+      "path": "/usr/bin/xauth",
+      "bytes": 52736,
+      "sha256": "39e89b8530af1402b6b6f845309fc5a578c9ef9105412fa7198927ce92e7199d"
+    }
+  ],
+  "toolchain": {
+    "godot_bin": "/tmp/imperathen-engine-resume/engine/godot",
+    "java_home": "/tmp/imperathen-engine-resume/jdk",
+    "template_dir": "/tmp/imperathen-engine-resume/templates",
+    "android_sdk_root": "/tmp/imperathen-engine-resume/sdk"
+  },
+  "build_executed": false,
+  "release_approved": false,
+  "system_tools": {
+    "blender": "/usr/bin/blender",
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "/usr/bin/python3": "/usr/bin/python3.13",
+    "xauth": "/usr/bin/xauth"
+  },
+  "complete": false,
+  "observed_utc": "2026-11-30T11:48:57.003346+00:00"
+}

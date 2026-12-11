@@ -31,7 +31,7 @@ SOURCE_SHA = "d9cad7507ecd55beb8718e42c954c8b30d295785"
 REPOSITORY = "Ullmann27/Imperathen"
 PROJECT_ID = "89577832"
 WORKFLOW = ".github/workflows/fold7-city-apk.yml"
-WORKFLOW_SHA256 = "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29"
+WORKFLOW_SHA256 = "4656de3c1b65faad3a70bf0ba20cb69d142a24f4f050d5269d37869049c0ef0e"
 WORKPLACE_SOURCE = "0a03eabc017ae9efad03f25adec10de4c4d9f0b0"
 LOCK = "tools/ci/gitlab_inputs.lock.json"
 JOBS = {"build": "real-city-arm64-qa-apk", "visual": "actual-city-visual-review"}
@@ -257,14 +257,16 @@ class SnapshotAPI:
 
 
 def stage_workplaces(root: Path, module) -> dict:
-    payload = {}
+    payload = module.fabrica_payload(root)
     for name, (checksum, size) in module.WORKPLACE_FILES.items():
         relative = "prototype/assets/architecture/workplaces/" + name
-        if not (root / relative).exists():
+        if not (root / relative).exists() and relative not in payload:
             url = "https://raw.githubusercontent.com/" + REPOSITORY + "/" + WORKPLACE_SOURCE + "/" + relative
             payload[name] = fetch_exact(url, size, checksum)
     result = module.stage_workplace_files(root, payload)
-    return {"public_payload_source_commit": WORKPLACE_SOURCE, "origin": "exact_public_payload_or_verified_checkout", **result}
+    return {"taberna_public_payload_source_commit": WORKPLACE_SOURCE,
+            "fabrica_origin": "committed_r4_production_parts",
+            "origin": "exact_public_payload_or_verified_checkout", **result}
 
 
 def download_artifacts(root: Path, module, api: SnapshotAPI, arguments: dict) -> dict:
@@ -488,7 +490,9 @@ def run_job(root: Path, kind: str) -> int:
                     elif name == REVIEWED_VOICE_STEP:
                         if api is None:
                             api = SnapshotAPI(regular(root, LOCK), cache)
-                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices")
+                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices",
+                                                     godot=environment.get("GODOT_BIN"),
+                                                     evidence=root / "artifacts/voice/recovered-current")
                         voices["metadata_provenance"] = api.receipt()
                         write_json(root / "artifacts/voice/recovered-runtime-proof.json", voices)
                         returncode = 0

@@ -184,13 +184,29 @@ def install(tool_root: Path, cache: Path, receipt: Path, components: list[str], 
         print("IMPERATHEN_TOOLCHAIN_INSTALL", name, flush=True)
         if name == "sdk":
             from android_sdk_direct import install as sdk_install
+            jdk_receipt = tool_root / "receipts/jdk.json"
+            if reusable(tool_root / "jdk", jdk_receipt, pins["jdk"]) is None:
+                raise ValueError("SDK metadata initialization requires the byte-verified pinned JDK; request --components jdk sdk in that order")
             sdk_lock = ROOT / pins["android_sdk_lock"]
             sdk_pin = json.loads(sdk_lock.read_text())
             component_receipt = tool_root / "receipts/sdk.json"
             value = reusable(tool_root / "sdk", component_receipt, sdk_pin)
             if value is None:
                 sdk_install(tool_root / "sdk", cache, tool_root / "receipts/sdk-install.json", sdk_lock)
-                value = {"original": sdk_pin, "files": file_manifest(tool_root / "sdk")}
+                # The original decoder lazily creates package.xml/.knownPackages.
+                # Bind those real SDK metadata bytes before the first receipt;
+                # later native inspection must leave the complete closure intact.
+                command = [str(tool_root / "sdk/cmdline-tools/23.0/bin/apkanalyzer"), "--help"]
+                initialized = subprocess.run(command, cwd=tool_root, text=True, stdout=subprocess.PIPE,
+                                             stderr=subprocess.STDOUT, timeout=60, check=True,
+                                             env={"JAVA_HOME": str(tool_root / "jdk"),
+                                                  "ANDROID_HOME": str(tool_root / "sdk"),
+                                                  "ANDROID_SDK_ROOT": str(tool_root / "sdk"),
+                                                  "PATH": str(tool_root / "jdk/bin") + os.pathsep + os.defpath,
+                                                  "LANG": "C.UTF-8"})
+                value = {"original": sdk_pin, "files": file_manifest(tool_root / "sdk"),
+                         "metadata_initialization": {"command": command, "exit_code": initialized.returncode,
+                                                     "jdk_receipt_sha256": sha(jdk_receipt)}}
                 write_json(component_receipt, value)
         else:
             value = install_component(name, tool_root, cache, pins)

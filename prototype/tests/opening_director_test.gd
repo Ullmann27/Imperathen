@@ -65,7 +65,7 @@ func _run() -> void:
 	var speaking := SpeakingFigure.new()
 	speaking.name = "Figure"
 	companion.add_child(speaking)
-	stage.cast = {"julia": speaking}
+	stage.cast = {"julia": speaking, "marcus": speaking}
 	var label := Label3D.new()
 	stage.add_child(label)
 	var hidden := Label3D.new()

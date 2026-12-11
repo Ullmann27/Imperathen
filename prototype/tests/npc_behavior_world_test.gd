@@ -16,6 +16,10 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 
+## Longest way a resident walking at 0.9 m/s needs to brake to a stand.
+const STOPPING_M := 0.09
+
+
 func _check(value: bool, message: String) -> void:
 	checks += 1
 	if not value:
@@ -34,7 +38,7 @@ func _run() -> void:
 	model.npc_observations = world.npc_observations
 	await physics_frame
 	await physics_frame
-	_check(world.population.actors.size() == 26 and world.village_life_world.actors.size() == 15,"Decisions reuse all existing residents without duplicate bodies")
+	_check(world.population.actors.size() == 28 and world.village_life_world.actors.size() == 15,"Decisions reuse all existing residents without duplicate bodies")
 	var population: Node3D = world.population
 	var actor: CharacterBody3D = population.actors.marcellus
 	var behavior: Dictionary = model.data.village.behavior.people.marcellus
@@ -56,14 +60,21 @@ func _run() -> void:
 	for tick in 7:
 		await physics_frame
 		population.advance_to(population.seconds+0.1)
-	_check(actor.position.distance_to(offsite_rest) < 0.04,"Rest away from work stops actual travel at the current position")
-	_check(is_equal_approx(float(population.behavior_observations().marcellus.route_distance),offsite_distance),"Rest does not rewind the resident's route progress")
+	# A walker brakes to a stand (PedestrianStep.BRAKING) instead of freezing in
+	# mid-stride: at his 0.9 m/s that is at most 0.9²/(2·5) = 8.1 cm.
+	var stopped := actor.position.distance_to(offsite_rest)
+	var progress := float(population.behavior_observations().marcellus.route_distance)-offsite_distance
+	_check(stopped < STOPPING_M,"Rest away from work stops actual travel within one braking distance (%.3f m)" % stopped)
+	_check(progress > -0.001 and progress < STOPPING_M,"Rest does not rewind the resident's route progress (%.3f m)" % progress)
 	_check(actor.get_node("Figure").speed < 0.06,"Offsite rest stops the actual locomotion driver")
 	behavior.activity = "work"
 	behavior.reason = "daily_work"
-	for tick in 24:
+	# He walks back and brakes early at his station; give him the time that takes.
+	for tick in 60:
 		await physics_frame
 		population.advance_to(population.seconds+0.1)
+		if tick >= 23 and actor.get_node("Figure").speed < 0.06:
+			break
 	_check(actor.position.distance_to(original) < 0.15,"Work choice returns through the same safe corridor to the workplace")
 	_check(actor.get_meta("intent","") == "work" and actor.get_node("Figure").speed < 0.06,"The resident stops before working")
 	behavior.activity = "rest"
@@ -72,7 +83,7 @@ func _run() -> void:
 	for tick in 7:
 		await physics_frame
 		population.advance_to(population.seconds+0.1)
-	_check(actor.position.distance_to(resting) < 0.04,"A break actually stops travel instead of only changing a caption")
+	_check(actor.position.distance_to(resting) < STOPPING_M,"A break actually stops travel instead of only changing a caption")
 	_check(actor.get_node("Figure").speed < 0.06,"A resting resident does not walk in place")
 	# Human proximity uses the same physical body; a swept step cannot go through
 	# a nearby building while attempting to be courteous.
@@ -80,7 +91,8 @@ func _run() -> void:
 	behavior.reason = "personal_space"
 	population.update_nearby(actor.global_position+Vector3(-.7,.9,0),true)
 	var before_yield := actor.position
-	for tick in 6:
+	# He turns toward the free side before he steps (3.5 rad/s): up to 0.9 s.
+	for tick in 15:
 		await physics_frame
 		population.advance_to(population.seconds+0.1)
 	_check(actor.position.x > before_yield.x+0.08,"A passerby physically gives the nearby player some room")
@@ -252,32 +264,39 @@ func _check_raider_binding(world: Node3D, data: Dictionary) -> void:
 		var travelled := raider.position.distance_to(before)
 		_check(travelled <= .02001 and is_equal_approx(figure.speed,travelled*60.0),"Raider stride speed follows actual swept per-frame displacement")
 	_check(raider.position.distance_to(spawn+Vector3(.12,0,0)) < .0001,"Six physics steps reach the domain endpoint without overshooting")
-	_check(figure.meshy_asset_id == "unit_germanic_axe_fighter" and figure.active_model_path.begins_with("res://assets/meshy/characters/unit_germanic_axe_fighter_"),"VillageLifeWorld selects the actual imported Meshy axe fighter")
-	figure.set_process(false)
-	figure._process(.13)
-	var rigs: Array[Node] = figure.body.find_children("*","Skeleton3D",true,false)
-	var meshes: Array[Node] = figure.body.find_children("*","MeshInstance3D",true,false)
-	var skinned_bodies := 0
-	for mesh: MeshInstance3D in meshes:
-		if mesh.skin != null:
-			skinned_bodies += 1
-	_check(rigs.size() == 1 and skinned_bodies == 1 and rigs[0].get_bone_count() == 15,"Bound raider carries exactly one imported skinned body and one 15-joint rig")
-	_check(figure.animator != null and figure.animator.has_animation("march") and figure.animator.has_animation("attack") and figure.clip == "march","Raid movement reaches the actual imported locomotion clip")
-	if rigs.size() == 1:
-		var rig := rigs[0] as Skeleton3D
-		var foot := rig.find_bone("Foot_R")
-		if foot >= 0:
-			rig.force_update_all_bone_transforms()
-			var before := rig.get_bone_global_pose(foot).origin
-			fixture.world_seconds += .1
-			fixture.village.raid.enemies[0].x += .12
-			world.village_life_world.sync_state(fixture,"balanced")
-			world.village_life_world._advance_raiders(.1)
-			figure._process(.1)
-			rig.force_update_all_bone_transforms()
-			_check(before.distance_to(rig.get_bone_global_pose(foot).origin) > .001,"Production raid driver animates the bound foot relative to its actually moving body")
-		else:
-			_check(false,"Bound raid rig exposes its animated foot")
+	# An attacker without an approved figure of his own shows nobody (AdultCast,
+	# owner's rule of 03.12.2026: no old kit figure steps in). His collision
+	# body, stride and obstacle handling are judged all the same; his rig only
+	# when such a figure exists.
+	var raider_shown: bool = is_instance_valid(figure.body) and not figure.body.find_children("*","MeshInstance3D",true,false).is_empty()
+	_check(raider_shown or figure.active_model_path.is_empty(),"An attacker without an approved figure shows no body and names no model")
+	if raider_shown:
+		_check(figure.meshy_asset_id == "unit_germanic_axe_fighter" and figure.active_model_path.begins_with("res://assets/meshy/characters/unit_germanic_axe_fighter_"),"VillageLifeWorld selects the actual imported Meshy axe fighter")
+		figure.set_process(false)
+		figure._process(.13)
+		var rigs: Array[Node] = figure.body.find_children("*","Skeleton3D",true,false)
+		var meshes: Array[Node] = figure.body.find_children("*","MeshInstance3D",true,false)
+		var skinned_bodies := 0
+		for mesh: MeshInstance3D in meshes:
+			if mesh.skin != null:
+				skinned_bodies += 1
+		_check(rigs.size() == 1 and skinned_bodies == 1 and rigs[0].get_bone_count() == 15,"Bound raider carries exactly one imported skinned body and one 15-joint rig")
+		_check(figure.animator != null and figure.animator.has_animation("march") and figure.animator.has_animation("attack") and figure.clip == "march","Raid movement reaches the actual imported locomotion clip")
+		if rigs.size() == 1:
+			var rig := rigs[0] as Skeleton3D
+			var foot := rig.find_bone("Foot_R")
+			if foot >= 0:
+				rig.force_update_all_bone_transforms()
+				var before := rig.get_bone_global_pose(foot).origin
+				fixture.world_seconds += .1
+				fixture.village.raid.enemies[0].x += .12
+				world.village_life_world.sync_state(fixture,"balanced")
+				world.village_life_world._advance_raiders(.1)
+				figure._process(.1)
+				rig.force_update_all_bone_transforms()
+				_check(before.distance_to(rig.get_bone_global_pose(foot).origin) > .001,"Production raid driver animates the bound foot relative to its actually moving body")
+			else:
+				_check(false,"Bound raid rig exposes its animated foot")
 	# A newly inserted obstacle must also stop the interpolated body. The model's
 	# own sweep remains a separate rule check; rendering cannot bypass it.
 	var wall := StaticBody3D.new()

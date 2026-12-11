@@ -1,0 +1,39 @@
+{
+  "status": "STAGED_VERIFIED_QA_CANDIDATE",
+  "asset": "unit_legacy_blacksmith",
+  "story_id": "sextus",
+  "files": [
+    {
+      "name": "unit_legacy_blacksmith_0.glb",
+      "sha256": "9087d2b653bde81b6a3542d30561884fabc6b83b9070219922a2dd39e90f0a8d",
+      "bytes": 8612260,
+      "triangles": 15484,
+      "tested_frames": 761,
+      "tear_events": 0
+    },
+    {
+      "name": "unit_legacy_blacksmith_1.glb",
+      "sha256": "b0fd3b707dc099fc26c0b09d719b1a29708304de9aeb9caefed672055dee1996",
+      "bytes": 924556,
+      "triangles": 10000,
+      "tested_frames": 761,
+      "tear_events": 0
+    },
+    {
+      "name": "unit_legacy_blacksmith_2.glb",
+      "sha256": "74350801003b757b615507b98d34f003cf7d1396bb0460424bb0421eae152b00",
+      "bytes": 434136,
+      "triangles": 3497,
+      "tested_frames": 761,
+      "tear_events": 0
+    },
+    {
+      "name": "unit_legacy_blacksmith_3.glb",
+      "sha256": "df96173a9ee3f46805cf6d96324e7dadfd32fe994107529fb0e267f19b1495eb",
+      "bytes": 252908,
+      "triangles": 1196,
+      "tested_frames": 761,
+      "tear_events": 0
+    }
+  ]
+}

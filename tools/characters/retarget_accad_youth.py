@@ -49,6 +49,21 @@ def foot_frame(forward,across):
     x=unit(x);y=unit(np.cross(z,x))
     return np.stack([x,y,z],axis=1)
 
+def attack_frame(positions, indices, joint, peak):
+    """Use the recorded strike target, not the boxer's angled hip stance.
+
+    A jab made from a bladed stance is still aimed at the opponent. Using
+    LeftUpLeg-RightUpLeg as global forward sent the existing jabs about
+    55 degrees beside the player's aim. Only the presentation coordinate
+    frame changes; every captured relative joint direction is retained.
+    """
+    forward = (positions[peak, indices[joint]] - positions[peak, indices["Hips"]]).copy()
+    forward[1] = 0.0
+    if not np.isfinite(forward).all() or np.linalg.norm(forward) < 1e-5:
+        raise ValueError("The recorded strike has no horizontal target direction")
+    forward = unit(forward)
+    return np.stack([unit(np.cross(UP, forward)), UP, forward])
+
 def swing(a,b):
     a,b=unit(a),unit(b);dot=np.clip(np.dot(a,b),-1,1)
     cross=np.cross(a,b);s=np.linalg.norm(cross)
@@ -179,6 +194,10 @@ class Target:
                 direction=v(a,b)
                 if name.startswith("Foot_"):
                     g=foot_global(self,name[-1],foot_angles[name[-1]][0])
+                    # Preserve the recorded footprint bearing when a combat
+                    # clip's global frame is aligned to its intended target.
+                    if len(foot_angles[name[-1]]) > 2:
+                        g=R.from_rotvec(UP*foot_angles[name[-1]][2]).as_matrix()@g
                 elif name.startswith("Toe_"):
                     g=toe_global(self,name[-1],pr,foot_angles[name[-1]][1])
                 else:g=swing(base@axis,direction)@base
@@ -238,6 +257,8 @@ def adapt(target,z,name,spec):
         if not start<peak<end:raise ValueError("Invalid source strike crop")
         axis=p[start:min(start+5,len(p)),idx["LeftUpLeg"]]-p[start:min(start+5,len(p)),idx["RightUpLeg"]]
         across=np.mean(axis,axis=0);across[1]=0;left=unit(across);forward=np.cross(left,UP);A=np.stack([left,UP,forward])
+        if name != "block":
+            A=attack_frame(p,idx,joint,peak)
         t=np.linspace(0,seconds,round(seconds*60)+1)
         frames=np.interp(t,[0,impact,seconds],[start,peak,end]);stance=None
     samples=interpolate(p,frames)
@@ -251,6 +272,12 @@ def adapt(target,z,name,spec):
     source_toes=np.stack([samples[:,idx[x],1] for x in ("LeftToeBase","RightToeBase","LeftFoot","RightFoot")],axis=1)
     floor=float(np.percentile(source_toes,2));flight=np.maximum(0.,source_toes.min(axis=1)-floor)*scale if name=="run" else np.zeros(len(root))
     angles=source_foot_angles(samples,idx,A,start,end,p,gait,name)
+    if not gait and name != "block":
+        for side, source_side in (("L", "Left"), ("R", "Right")):
+            for i, sample in enumerate(samples):
+                footprint=A@(sample[idx[source_side+"ToeBase"]]-sample[idx[source_side+"Foot"]])
+                yaw=math.atan2(float(footprint[0]),float(footprint[2]))
+                angles[side][i]=(*angles[side][i],yaw)
     rotations=[target.pose(s,names,A,{side:values[i] for side,values in angles.items()}) for i,s in enumerate(samples)]
     if gait:
         # Close the cycle at identical local rotations, correcting drift
@@ -288,7 +315,11 @@ def adapt(target,z,name,spec):
     if gait:
         result["stride_m"]=round(float(np.dot(hips[end]-hips[start],A[2])*scale),5);result["stance_fraction"]=stance
         result["sole_clearance_curve_m"]=[round(float(max(0.,x)),5) for x in ground]
-    else:result["source_impact_frame"]=peak;result["domain_impact_seconds"]=impact
+    else:
+        result["source_impact_frame"]=peak;result["domain_impact_seconds"]=impact
+        result["facing_reference"]="recorded_hip_stance" if name=="block" else "recorded_strike_target"
+        result["source_forward"]=A[2].tolist()
+        result["recorded_foot_yaw_preserved"]=name!="block"
     return result
 
 def main():

@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+YOUTH_MELEE_PRESENTER_RESULT {"android_device_test":false,"checks":984,"failures":[],"measurements":[{"lod":0,"maximum_pose_difference":0.0,"outfit":"civil","samples":60},{"lod":1,"maximum_pose_difference":0.0,"outfit":"civil","samples":60},{"lod":2,"maximum_pose_difference":0.0,"outfit":"civil","samples":60},{"lod":3,"maximum_pose_difference":0.0,"outfit":"civil","samples":60},{"lod":0,"maximum_pose_difference":0.0,"outfit":"armoured","samples":60},{"lod":1,"maximum_pose_difference":0.0,"outfit":"armoured","samples":60},{"lod":2,"maximum_pose_difference":0.0,"outfit":"armoured","samples":60},{"lod":3,"maximum_pose_difference":0.0,"outfit":"armoured","samples":60}],"visual_quality_approved":false}

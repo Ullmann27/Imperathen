@@ -1,0 +1,237 @@
+{
+  "schema": "imperathen.runway3d.handback/v1",
+  "provider": "Runway Tripo H3.1",
+  "workspace": "Heinz",
+  "date_utc": "2026-12-01",
+  "production_commit": "770bbc70bde392821e7c2b1ff1d3459608ebd472",
+  "integration_state": "not_integrated_binary_transfer_required",
+  "warning": "Task IDs identify successful generated GLBs, not embedded repository assets. No signed short-lived CDN URLs or private model bytes in git. Dimensions are manual layout targets, not verified geometry scale. The nine exports need the original binary download, inspection, LODs, collider, placement and visual QA before APK.",
+  "character_policy": "Do not change existing original Marcus, adolescent, legionary rigs, animation tracks, skeletons or game missions. These nine assets contain no replacement characters and no rigged animations.",
+  "assets": [
+    {
+      "id": "valdora_farmhouse_a",
+      "task_id": "5c741db3-a4dd-4759-92af-c1cfba30bedb",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 220852,
+      "area": "village",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/valdora_farmhouse_a.glb",
+      "target_size_m_estimate": [
+        7,
+        4.5,
+        5
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "valdora_forge",
+      "task_id": "6e959c92-a4f2-4c31-a5b5-db08d21e6b9c",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 225454,
+      "area": "workplace",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/valdora_forge.glb",
+      "target_size_m_estimate": [
+        8,
+        5,
+        6
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "valdora_taberna",
+      "task_id": "12a6d463-d8a3-4775-a2f4-f7a557ee0697",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 224808,
+      "area": "workplace",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/valdora_taberna.glb",
+      "target_size_m_estimate": [
+        9,
+        5.5,
+        7
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "valdora_granary",
+      "task_id": "e2c1e171-8ab3-4cd5-a3d2-dacc4b327600",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 220882,
+      "area": "village",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/valdora_granary.glb",
+      "target_size_m_estimate": [
+        6,
+        5,
+        4
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "valdora_domus",
+      "task_id": "d4af8795-8171-44d7-917d-2377f34948e1",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 234734,
+      "area": "village",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/valdora_domus.glb",
+      "target_size_m_estimate": [
+        10,
+        5,
+        8
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "valdora_well",
+      "task_id": "bbcea87f-7794-43f9-a728-44f367de4ec2",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 96782,
+      "area": "mission",
+      "role": "visual_only",
+      "glb_path": "prototype/assets/runway3d/valdora_well.glb",
+      "target_size_m_estimate": [
+        2.8,
+        3.8,
+        2.8
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "valdora_market_stall",
+      "task_id": "a62414cf-f5e3-44be-9f82-9f42f33a7afa",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 93776,
+      "area": "market",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/valdora_market_stall.glb",
+      "target_size_m_estimate": [
+        3,
+        2.8,
+        2.6
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "legion_tent",
+      "task_id": "5e543e0d-841c-40f6-8e68-ea2a0716eb72",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 92508,
+      "area": "cinematic",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/legion_tent.glb",
+      "target_size_m_estimate": [
+        3.2,
+        2.6,
+        3.2
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    },
+    {
+      "id": "supply_cart",
+      "task_id": "e044d144-5357-4711-883f-f8825c5d824e",
+      "format": "glb",
+      "has_materials": true,
+      "source_triangles": 93318,
+      "area": "prop",
+      "role": "scene",
+      "glb_path": "prototype/assets/runway3d/supply_cart.glb",
+      "target_size_m_estimate": [
+        3.2,
+        1.9,
+        1.5
+      ],
+      "status": "source_ready_not_yet_imported",
+      "qa_required": [
+        "binary_sha256",
+        "glb_geometry_and_materials",
+        "orientation_and_real_scale",
+        "lod0_lod1_lod2",
+        "collider_navmesh",
+        "original_mission_regression",
+        "android_device_visual"
+      ]
+    }
+  ]
+}

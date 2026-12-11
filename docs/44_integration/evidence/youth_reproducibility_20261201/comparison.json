@@ -1,0 +1,159 @@
+{
+  "schema": "imperathen.youth-reproducibility-comparison/v1",
+  "debian": {
+    "product_commit": "169265454f4efc531ed98f147b5655ea0b1363e4",
+    "pipeline_id": 3139501957,
+    "job_id": 18542084812
+  },
+  "ubuntu": {
+    "product_commit": "d2518fbf3bd9a3cab4592f4822097ad825af56ee",
+    "controller_commit": "b5f09851f372be0e874d5ca8c48df19a526d0d11",
+    "pipeline_id": 3139559371,
+    "job_id": 18542517537,
+    "image": "ubuntu:24.04",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "pillow": "10.2.0"
+  },
+  "original_youth_sha256": "d70e0ba665c16f520d8c859c5c6285a61cbc3375682e21625c3ec70bc1fb47e1",
+  "accad_sha256": "f30dc56f8557d4b9f1bd6b8b0c4218c076471de0a9c1a20f3bc4a8b776cc14b1",
+  "producer_file_comparison": {
+    "pin_introduction_commit": "f1ae039ad70c09796948f8d5a6e1617b116e942b",
+    "current_commit": "d2518fbf3bd9a3cab4592f4822097ad825af56ee",
+    "files_compared": 50,
+    "changed": 0,
+    "scope": "tools/characters/*.py; tools/art/inspect_meshy_glb.py; original youth manifest"
+  },
+  "files": [
+    {
+      "path": "prototype/assets/animations/accad_youth_civil_motion.json",
+      "approved_sha256": "a0805e92f3d826a21368c5590bc2a20d8d92377b6e55b3c0501a9c39d0c01782",
+      "debian_sha256": "34e436967ca6dd450557835d7fbe918bf7e83b0fb4ab4ec1f7ddb6afbb583453",
+      "ubuntu_sha256": "b7c1a3ee3336d12836363ae718a7f4de2756fd687b62d22725b8526a7a6a9cd2",
+      "byte_identical_across_producers": false,
+      "matches_existing_pin": false,
+      "bytes": 83558,
+      "animation_count": null,
+      "skin_joint_counts": null
+    },
+    {
+      "path": "prototype/assets/animations/accad_youth_motion.json",
+      "approved_sha256": "19cf84b398d0bf8529fb6306cdd3cd19816a2ae74063eca8e07b81ef8a955dfd",
+      "debian_sha256": "11a500f1ca30b4cdf98f317ce57ae62016d51bb8a26975b57f6dd2fa578947b0",
+      "ubuntu_sha256": "ed8f9690a8c18acabcbb4e25a9c1e1c05f81d2dda0db48749076b80765691dc0",
+      "byte_identical_across_producers": false,
+      "matches_existing_pin": false,
+      "bytes": 79492,
+      "animation_count": null,
+      "skin_joint_counts": null
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_0.glb",
+      "approved_sha256": "fbdd24f808b97f0b0202dcb0e569090f34e0ba72663b504d650a01b95f24f785",
+      "debian_sha256": "05e755701cff42696d3030af8e8fb030afe49e8d1eb6f40510a285ab3f5373f8",
+      "ubuntu_sha256": "05e755701cff42696d3030af8e8fb030afe49e8d1eb6f40510a285ab3f5373f8",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 6220124,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_1.glb",
+      "approved_sha256": "00b1541d15f37bb767e1b7b5ca5c8f3ebe87eadd8eb1d3a367a6727da06e89ca",
+      "debian_sha256": "face24e74197bd8afbb238015b30b5e4e1e2f8110f3fcd75adf2c6dcc0a54b31",
+      "ubuntu_sha256": "face24e74197bd8afbb238015b30b5e4e1e2f8110f3fcd75adf2c6dcc0a54b31",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 3510372,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_2.glb",
+      "approved_sha256": "4c803f55431792582aa7026f3a3c9bbb04b05cecd6efcb7775debe305dee7794",
+      "debian_sha256": "9748516823eb751c9612f1b77bee5166bcff9f75b83df63b0aa7cb93a61d7605",
+      "ubuntu_sha256": "9748516823eb751c9612f1b77bee5166bcff9f75b83df63b0aa7cb93a61d7605",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 1831288,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_3.glb",
+      "approved_sha256": "efd8fd99ebcc9270a8e322409bbdd26d7b07ffd6be0d9ce7aeb1b79da9ef9297",
+      "debian_sha256": "f6155e5bd980311ab47627c4bb229aef00735d0be32bde82d6f94a68fbd34895",
+      "ubuntu_sha256": "f6155e5bd980311ab47627c4bb229aef00735d0be32bde82d6f94a68fbd34895",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 1289336,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_0.glb",
+      "approved_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+      "debian_sha256": "07d132ffbdc9129b74aaa64c0ce4c09c1be1cf06149a67e993da7ea08c823e6b",
+      "ubuntu_sha256": "07d132ffbdc9129b74aaa64c0ce4c09c1be1cf06149a67e993da7ea08c823e6b",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 7445660,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_1.glb",
+      "approved_sha256": "f312bb1929a87544754ada9f37d72061f0ee02af9b18d637b287173d22503be8",
+      "debian_sha256": "3d42cb7335a2c4620e7f89dd9ae55668c2ca876090e1a809f9f2b583ee0be70a",
+      "ubuntu_sha256": "3d42cb7335a2c4620e7f89dd9ae55668c2ca876090e1a809f9f2b583ee0be70a",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 3847352,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_2.glb",
+      "approved_sha256": "7dc729b697f1930df1023d7aef911f6cd4dc257e740b01e475d2b68e2e994545",
+      "debian_sha256": "f293ddfa5850833ff25b3de4182e851202cf18f3e63b5caf803ea46165fa68b1",
+      "ubuntu_sha256": "f293ddfa5850833ff25b3de4182e851202cf18f3e63b5caf803ea46165fa68b1",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 1925376,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_3.glb",
+      "approved_sha256": "5d81a533ee307c2d4a734cad0ba00e4930a30375405b4c7618d8d2c096392a7a",
+      "debian_sha256": "cdaf12707ae0aab0a13634209e4042d13316d10f56a96f85b2506f0e74c6de68",
+      "ubuntu_sha256": "cdaf12707ae0aab0a13634209e4042d13316d10f56a96f85b2506f0e74c6de68",
+      "byte_identical_across_producers": true,
+      "matches_existing_pin": false,
+      "bytes": 1219388,
+      "animation_count": 19,
+      "skin_joint_counts": [
+        35
+      ]
+    }
+  ],
+  "runtime_published": false,
+  "pins_changed": false,
+  "visual_acceptance": false,
+  "root_cause_resolved": false
+}

@@ -1,0 +1,1560 @@
+{
+  "schema": "imperathen.dialog-raw-snapshot/v1",
+  "captured_utc": "2026-11-30T20:58:52.040491+00:00",
+  "source": "/tmp/imperathen-evolution/prototype",
+  "project": "/tmp/imperathen-dialog-import-qa",
+  "raw_and_import_setting_files": [
+    {
+      "relative_path": "assets/animations/accad_youth_civil_motion.json",
+      "bytes": 83495,
+      "sha256": "06a23d0ab4fd007a10f3983121fa7fad08eaa3314f8a1dbfae4555303e6102d2",
+      "source_sha256_after_copy": "06a23d0ab4fd007a10f3983121fa7fad08eaa3314f8a1dbfae4555303e6102d2"
+    },
+    {
+      "relative_path": "assets/animations/accad_youth_motion.json",
+      "bytes": 79423,
+      "sha256": "af458d48481bc1520b9a9c62426c4c73f1ef789a1a9b7d529cb40114dc98a769",
+      "source_sha256_after_copy": "af458d48481bc1520b9a9c62426c4c73f1ef789a1a9b7d529cb40114dc98a769"
+    },
+    {
+      "relative_path": "assets/animations/hero_cc0_retarget_report.json",
+      "bytes": 8348,
+      "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+      "source_sha256_after_copy": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e"
+    },
+    {
+      "relative_path": "assets/animations/shared_humanoid_gaits.json",
+      "bytes": 31096,
+      "sha256": "997f20852c7f102b44445a217892260bf7b052c91a5a2af1dddf087585a4dd18",
+      "source_sha256_after_copy": "997f20852c7f102b44445a217892260bf7b052c91a5a2af1dddf087585a4dd18"
+    },
+    {
+      "relative_path": "assets/architecture/valdora/family_textures.json",
+      "bytes": 2388,
+      "sha256": "d5da83f70a4d0e6b6cec3acb00ef046c9b13ab9df44d5f8ebe155ac3e017905a",
+      "source_sha256_after_copy": "d5da83f70a4d0e6b6cec3acb00ef046c9b13ab9df44d5f8ebe155ac3e017905a"
+    },
+    {
+      "relative_path": "assets/architecture/valdora/paving_textures.json",
+      "bytes": 2029,
+      "sha256": "017ece4971877d23f037c53aee9580fb69c28928b81f4e142259c013e8d85fbf",
+      "source_sha256_after_copy": "017ece4971877d23f037c53aee9580fb69c28928b81f4e142259c013e8d85fbf"
+    },
+    {
+      "relative_path": "assets/architecture/valdora/valdora_family.json",
+      "bytes": 34090,
+      "sha256": "7ccd0cef3a189157d7af5510a52c0f89388ef07a6800ba2af996124403a2cbdc",
+      "source_sha256_after_copy": "7ccd0cef3a189157d7af5510a52c0f89388ef07a6800ba2af996124403a2cbdc"
+    },
+    {
+      "relative_path": "assets/architecture/workplaces/build_manifest.json",
+      "bytes": 13520,
+      "sha256": "d13c4cf49ddc86c62681a3476efd092c37df2caa276f86406891e48a8aa0ba16",
+      "source_sha256_after_copy": "d13c4cf49ddc86c62681a3476efd092c37df2caa276f86406891e48a8aa0ba16"
+    },
+    {
+      "relative_path": "assets/architecture/workplaces/fabrica_r4_manifest.json",
+      "bytes": 18270,
+      "sha256": "839db869e1f5f647671feb74ed40d2ac14110a149790691ab81b2d95108c5f00",
+      "source_sha256_after_copy": "839db869e1f5f647671feb74ed40d2ac14110a149790691ab81b2d95108c5f00"
+    },
+    {
+      "relative_path": "assets/asset_manifest.json",
+      "bytes": 6133,
+      "sha256": "95024bdbf808873f346c94775ff47f197c10734012caac5755026e241008925b",
+      "source_sha256_after_copy": "95024bdbf808873f346c94775ff47f197c10734012caac5755026e241008925b"
+    },
+    {
+      "relative_path": "assets/atlas/earth.jpg",
+      "bytes": 877235,
+      "sha256": "0b631b5f62abb0c557d0767b13b7b94a28ee426d9e3cd3ce4416840853c37353",
+      "source_sha256_after_copy": "0b631b5f62abb0c557d0767b13b7b94a28ee426d9e3cd3ce4416840853c37353"
+    },
+    {
+      "relative_path": "assets/atlas/earth.jpg.import",
+      "bytes": 932,
+      "sha256": "bb98a2b6faf1cd6f61a8147fe16cdf824dd091751898075dd229512cae09afea",
+      "source_sha256_after_copy": "bb98a2b6faf1cd6f61a8147fe16cdf824dd091751898075dd229512cae09afea"
+    },
+    {
+      "relative_path": "assets/audio/sfx/sfx_manifest.json",
+      "bytes": 40445,
+      "sha256": "16a8246e65231b5b346c7fbda435e2c6732bed631eafb11f62fc7cf330ec53b4",
+      "source_sha256_after_copy": "16a8246e65231b5b346c7fbda435e2c6732bed631eafb11f62fc7cf330ec53b4"
+    },
+    {
+      "relative_path": "assets/audio/voice/manifest.json",
+      "bytes": 70121,
+      "sha256": "c08d3b0f428bfef9e01c1ecb041cfdd3ef2ada154d84019a36a677069c3e11fe",
+      "source_sha256_after_copy": "c08d3b0f428bfef9e01c1ecb041cfdd3ef2ada154d84019a36a677069c3e11fe"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-00.i00_caesar.json",
+      "bytes": 2255,
+      "sha256": "aa13e02094e7bf5c0c9f012e02f58c4f58c566b5897e1a25f5817f22d33ee5c2",
+      "source_sha256_after_copy": "aa13e02094e7bf5c0c9f012e02f58c4f58c566b5897e1a25f5817f22d33ee5c2"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-00.i00_departure.json",
+      "bytes": 3568,
+      "sha256": "949db8621280e0f18995c1bc126b8e5a422cc8a02f1a4b0abd141c065b79c61d",
+      "source_sha256_after_copy": "949db8621280e0f18995c1bc126b8e5a422cc8a02f1a4b0abd141c065b79c61d"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-00.i00_detail.json",
+      "bytes": 5101,
+      "sha256": "c8e1a47572f39fc50431043754f6f57e55c58817e418cabf60c191c9fc1c56cd",
+      "source_sha256_after_copy": "c8e1a47572f39fc50431043754f6f57e55c58817e418cabf60c191c9fc1c56cd"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-00.i00_labienus.json",
+      "bytes": 2128,
+      "sha256": "8869a50a5ff4b27ed3341d80523a61e37c844aa76aaf3b86ac3b4818f394c61e",
+      "source_sha256_after_copy": "8869a50a5ff4b27ed3341d80523a61e37c844aa76aaf3b86ac3b4818f394c61e"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-00.i00_legions.json",
+      "bytes": 4939,
+      "sha256": "36c8d13815f49577893e353fa883d17e16a804fa6af22f2adf031f2094456ddb",
+      "source_sha256_after_copy": "36c8d13815f49577893e353fa883d17e16a804fa6af22f2adf031f2094456ddb"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.family_voice.json",
+      "bytes": 4393,
+      "sha256": "3ddf264efd807c6d0985dede43bb3c4f0d3e3c25d6d04eec50e19bc9ec8a51a2",
+      "source_sha256_after_copy": "3ddf264efd807c6d0985dede43bb3c4f0d3e3c25d6d04eec50e19bc9ec8a51a2"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.father_morning.json",
+      "bytes": 7059,
+      "sha256": "f88afeafd58b773a31d336699c1807dbf693839086fdac9464962e4621a36f94",
+      "source_sha256_after_copy": "f88afeafd58b773a31d336699c1807dbf693839086fdac9464962e4621a36f94"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.father_morning.result.json",
+      "bytes": 2423,
+      "sha256": "b746070746da86f426a01e04a556629b11dc34c5632c96dc57a0a492d57c2b79",
+      "source_sha256_after_copy": "b746070746da86f426a01e04a556629b11dc34c5632c96dc57a0a492d57c2b79"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.fill_water.result.78742b072f1202c1.json",
+      "bytes": 3315,
+      "sha256": "f9e9d2478a426c23bdaaa6b9a65fe8a686ac34a5e10e27221b2f078173f65650",
+      "source_sha256_after_copy": "f9e9d2478a426c23bdaaa6b9a65fe8a686ac34a5e10e27221b2f078173f65650"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.fill_water.result.json",
+      "bytes": 3319,
+      "sha256": "a9d6407a8ec41218da7b508723b360908a9ea2f65893a8f357c8cb69b8bd28a6",
+      "source_sha256_after_copy": "a9d6407a8ec41218da7b508723b360908a9ea2f65893a8f357c8cb69b8bd28a6"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.home_morning.json",
+      "bytes": 4744,
+      "sha256": "3d8b4ef5172fb6a32fb820b04ca226b77ad5f614e115b7a96abb24c149098d5a",
+      "source_sha256_after_copy": "3d8b4ef5172fb6a32fb820b04ca226b77ad5f614e115b7a96abb24c149098d5a"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.mother_morning.a771eeeb079f266c.json",
+      "bytes": 7959,
+      "sha256": "af516cc35611a4e6006e6c21ba77a2b166620c3da193441d8dd6e1f59470f464",
+      "source_sha256_after_copy": "af516cc35611a4e6006e6c21ba77a2b166620c3da193441d8dd6e1f59470f464"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.mother_morning.json",
+      "bytes": 8983,
+      "sha256": "fcf1bfad2fe0a1dd96dfde8af9e42bae2fc5801646af4bd9fdecd0a3cb6f812f",
+      "source_sha256_after_copy": "fcf1bfad2fe0a1dd96dfde8af9e42bae2fc5801646af4bd9fdecd0a3cb6f812f"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.mother_morning.result.json",
+      "bytes": 3491,
+      "sha256": "d05176b6fea286e26397366050c40d32bdf0d324d831f3a309b775813bd35e95",
+      "source_sha256_after_copy": "d05176b6fea286e26397366050c40d32bdf0d324d831f3a309b775813bd35e95"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-01.village_lives.json",
+      "bytes": 4628,
+      "sha256": "1a527cb413afd7b7563ccf71095f9a59463b67beeae75e02e3a1032f34607223",
+      "source_sha256_after_copy": "1a527cb413afd7b7563ccf71095f9a59463b67beeae75e02e3a1032f34607223"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-02.i02_basket.json",
+      "bytes": 4170,
+      "sha256": "81378aa01daa4b2d87ded4863ddf842a31e5bbd50bd421b4209a3de87cdec893",
+      "source_sha256_after_copy": "81378aa01daa4b2d87ded4863ddf842a31e5bbd50bd421b4209a3de87cdec893"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-02.i02_basket.result.json",
+      "bytes": 1075,
+      "sha256": "af8bb4d92ea9ff333425373224c0eeb1a73243ca352d0fb789db2623f4e79077",
+      "source_sha256_after_copy": "af8bb4d92ea9ff333425373224c0eeb1a73243ca352d0fb789db2623f4e79077"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-02.i02_correct.json",
+      "bytes": 3739,
+      "sha256": "ecc6142c224caba8cc8ca22e318745a32667bc6f8fcb4823c7189e9b70b76145",
+      "source_sha256_after_copy": "ecc6142c224caba8cc8ca22e318745a32667bc6f8fcb4823c7189e9b70b76145"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-02.i02_correct.result.json",
+      "bytes": 2131,
+      "sha256": "45cdf9d8ddd5062d489f1f7758ef019b7c29fc16e0a9d3abb285d3218d9c5da6",
+      "source_sha256_after_copy": "45cdf9d8ddd5062d489f1f7758ef019b7c29fc16e0a9d3abb285d3218d9c5da6"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-03.market_meeting.json",
+      "bytes": 4691,
+      "sha256": "47f20d4266eac214b7006f226c48957690e9e315034a30556f059ca9dd20ba1d",
+      "source_sha256_after_copy": "47f20d4266eac214b7006f226c48957690e9e315034a30556f059ca9dd20ba1d"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-03.market_meeting.result.json",
+      "bytes": 1946,
+      "sha256": "0d7a6f3b536050bdb0f80a82b9bd5ec347bb1ef9c68b2f2773d2c8e30e7a5d1e",
+      "source_sha256_after_copy": "0d7a6f3b536050bdb0f80a82b9bd5ec347bb1ef9c68b2f2773d2c8e30e7a5d1e"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-03.market_purchase.json",
+      "bytes": 4296,
+      "sha256": "e57bdf286b67bb6967fa1783f07e423fc5b73ed91fd6dedef6e40e736d98222c",
+      "source_sha256_after_copy": "e57bdf286b67bb6967fa1783f07e423fc5b73ed91fd6dedef6e40e736d98222c"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I-03.market_purchase.result.json",
+      "bytes": 3289,
+      "sha256": "4db7ce158efc465d9335b5da0d014ba7824576f15b3ecda7471d97c915df8ebe",
+      "source_sha256_after_copy": "4db7ce158efc465d9335b5da0d014ba7824576f15b3ecda7471d97c915df8ebe"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_A_BED.json",
+      "bytes": 4164,
+      "sha256": "54f9020ed2dd05d2f9227d4f49aea83dcef26ca91291fd191d263d8117684647",
+      "source_sha256_after_copy": "54f9020ed2dd05d2f9227d4f49aea83dcef26ca91291fd191d263d8117684647"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_A_JOKE.json",
+      "bytes": 3823,
+      "sha256": "06a735c0f2744b645566a25ccdc2ee91ecc25b6e857eb6c5a7e4acba5e7f4d20",
+      "source_sha256_after_copy": "06a735c0f2744b645566a25ccdc2ee91ecc25b6e857eb6c5a7e4acba5e7f4d20"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_A_REACT_HELP.json",
+      "bytes": 3321,
+      "sha256": "a616cf6b38c10e9a978ce2434454baf33bdc0878d56be18cb1b5f63137557265",
+      "source_sha256_after_copy": "a616cf6b38c10e9a978ce2434454baf33bdc0878d56be18cb1b5f63137557265"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_A_REACT_TALK.json",
+      "bytes": 3810,
+      "sha256": "f9e2e2133bfe35a78e3e88e5fd2d1d0809b7af0be80845c24e1e01c4914c3cfa",
+      "source_sha256_after_copy": "f9e2e2133bfe35a78e3e88e5fd2d1d0809b7af0be80845c24e1e01c4914c3cfa"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_A_REACT_YARD.json",
+      "bytes": 1902,
+      "sha256": "646ee4e80e07a5282b0a2729789a1679a730c1d384541e69a009ed362650718f",
+      "source_sha256_after_copy": "646ee4e80e07a5282b0a2729789a1679a730c1d384541e69a009ed362650718f"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_A_TABLE.json",
+      "bytes": 4299,
+      "sha256": "66a44c019587d9c5c3f7b5883a47e3a923be14a9ca16e44605a2607d019bd834",
+      "source_sha256_after_copy": "66a44c019587d9c5c3f7b5883a47e3a923be14a9ca16e44605a2607d019bd834"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_JULIA_ABSENT.json",
+      "bytes": 2413,
+      "sha256": "4c6533377f97a58631169bc13f09ad3f8abf49cd6f3502f516bdcb474db3f4f5",
+      "source_sha256_after_copy": "4c6533377f97a58631169bc13f09ad3f8abf49cd6f3502f516bdcb474db3f4f5"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_JULIA_CUPS.json",
+      "bytes": 2949,
+      "sha256": "a34769ba5d372673f320925dfc7a2c1917b1c1ababf029c8fd16c571d4a0ec22",
+      "source_sha256_after_copy": "a34769ba5d372673f320925dfc7a2c1917b1c1ababf029c8fd16c571d4a0ec22"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_JULIA_DECLINED.json",
+      "bytes": 3867,
+      "sha256": "9974b8ec6dd0aa309dbc6ec5f9a2716c1d06ec1b6f6b6bfe49957e67d354076d",
+      "source_sha256_after_copy": "9974b8ec6dd0aa309dbc6ec5f9a2716c1d06ec1b6f6b6bfe49957e67d354076d"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_JULIA_FULL.json",
+      "bytes": 2822,
+      "sha256": "6a0aed73d4ac24feb45068504030d0e1febb46c9b0ab915eab876cd492e45b71",
+      "source_sha256_after_copy": "6a0aed73d4ac24feb45068504030d0e1febb46c9b0ab915eab876cd492e45b71"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_JULIA_WATER.json",
+      "bytes": 2435,
+      "sha256": "18854e86e48924dee3ba753d37e5407699d851f73955d719cd39a70705dec49c",
+      "source_sha256_after_copy": "18854e86e48924dee3ba753d37e5407699d851f73955d719cd39a70705dec49c"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_SEXTUS.json",
+      "bytes": 8300,
+      "sha256": "589ba3d3302a2cc6eb6f907bf09837d48f3fb39ac54a804f30999e5a17775fa1",
+      "source_sha256_after_copy": "589ba3d3302a2cc6eb6f907bf09837d48f3fb39ac54a804f30999e5a17775fa1"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_TABLE.json",
+      "bytes": 2139,
+      "sha256": "c37020f1495d9510a9db1ef8fd06f90c5cd402271f53b3dba7cb69209c66966b",
+      "source_sha256_after_copy": "c37020f1495d9510a9db1ef8fd06f90c5cd402271f53b3dba7cb69209c66966b"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_TOPIC_CONTACT_AELIA.json",
+      "bytes": 2558,
+      "sha256": "698633e043695942d130c73680721010497ee1141494e1653894c7e03daad435",
+      "source_sha256_after_copy": "698633e043695942d130c73680721010497ee1141494e1653894c7e03daad435"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_TOPIC_CONTACT_CASSIA.json",
+      "bytes": 2447,
+      "sha256": "4cb1748a7252c8e5cc595bff3ba5e4dc728d82d07924167b3371c925cd66b094",
+      "source_sha256_after_copy": "4cb1748a7252c8e5cc595bff3ba5e4dc728d82d07924167b3371c925cd66b094"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_TOPIC_CONTACT_MARCUS.json",
+      "bytes": 3199,
+      "sha256": "74351c741bc678a31ba2df7c41987bab265b57b68a485925061d993e1da5d817",
+      "source_sha256_after_copy": "74351c741bc678a31ba2df7c41987bab265b57b68a485925061d993e1da5d817"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_TOPIC_FIELDS.json",
+      "bytes": 4363,
+      "sha256": "21e337dad1210552799e7784beff8270b13e596a12b1a4072183c9748b8fbb70",
+      "source_sha256_after_copy": "21e337dad1210552799e7784beff8270b13e596a12b1a4072183c9748b8fbb70"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_B_TOPIC_WORKSHOP.json",
+      "bytes": 4851,
+      "sha256": "c15a75795953a30773f81a76268038cb2c1bfb7277fbe3caa4608e60c43cc5e0",
+      "source_sha256_after_copy": "c15a75795953a30773f81a76268038cb2c1bfb7277fbe3caa4608e60c43cc5e0"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_C_CASSIA.json",
+      "bytes": 2798,
+      "sha256": "aeac1a2b2aafe0b81af3d104d6b30ff21ce89af86aa2f61b36eba8b61148ec53",
+      "source_sha256_after_copy": "aeac1a2b2aafe0b81af3d104d6b30ff21ce89af86aa2f61b36eba8b61148ec53"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_C_FAREWELL.json",
+      "bytes": 2539,
+      "sha256": "f1408f9186ebc7c3b93a75b44ee6a2de0c0020033ad4d71d728aa9969365ebf1",
+      "source_sha256_after_copy": "f1408f9186ebc7c3b93a75b44ee6a2de0c0020033ad4d71d728aa9969365ebf1"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_C_HELPED.json",
+      "bytes": 3931,
+      "sha256": "9dba3f7ca67d3d33d0c56940a566187e470609844a877ea14869512e30628555",
+      "source_sha256_after_copy": "9dba3f7ca67d3d33d0c56940a566187e470609844a877ea14869512e30628555"
+    },
+    {
+      "relative_path": "assets/audio/voice/visemes/I01_C_MARCUS.json",
+      "bytes": 2899,
+      "sha256": "4c9fecdf8e6777419755cf59ca5c23f91d53efe16fb9fbab00d5b67c91a7753e",
+      "source_sha256_after_copy": "4c9fecdf8e6777419755cf59ca5c23f91d53efe16fb9fbab00d5b67c91a7753e"
+    },
+    {
+      "relative_path": "assets/audio/voice/voice_registry.json",
+      "bytes": 10547,
+      "sha256": "00e4c123c7f72244fb2b24ae45486fe1d14d95f0d920d8c54a545eb54e6bfb3c",
+      "source_sha256_after_copy": "00e4c123c7f72244fb2b24ae45486fe1d14d95f0d920d8c54a545eb54e6bfb3c"
+    },
+    {
+      "relative_path": "assets/balance/combat_balance.json",
+      "bytes": 9389,
+      "sha256": "1bf078b1bf951d837e44dcb6f66eb57c1f6f2810bbb34eb2eb0c0674fe174a0c",
+      "source_sha256_after_copy": "1bf078b1bf951d837e44dcb6f66eb57c1f6f2810bbb34eb2eb0c0674fe174a0c"
+    },
+    {
+      "relative_path": "assets/cc0_foundation/catalog.json",
+      "bytes": 1292,
+      "sha256": "f7488b54771d3f2def5c4c35da5bbdacedb0af700c667b7b6434474b26df358a",
+      "source_sha256_after_copy": "f7488b54771d3f2def5c4c35da5bbdacedb0af700c667b7b6434474b26df358a"
+    },
+    {
+      "relative_path": "assets/cc0_foundation/fine_grained_wood/manifest.json",
+      "bytes": 7263,
+      "sha256": "fd7f174e36634a4b94948e0bd46447b5df25b8df3546ba7dd4df367116f97daf",
+      "source_sha256_after_copy": "fd7f174e36634a4b94948e0bd46447b5df25b8df3546ba7dd4df367116f97daf"
+    },
+    {
+      "relative_path": "assets/cc0_foundation/forest_floor/manifest.json",
+      "bytes": 6937,
+      "sha256": "aa096522475c982115ee6e35e202618c501cd17390fe50d7471358bd99cb2eee",
+      "source_sha256_after_copy": "aa096522475c982115ee6e35e202618c501cd17390fe50d7471358bd99cb2eee"
+    },
+    {
+      "relative_path": "assets/cc0_foundation/rock_01/manifest.json",
+      "bytes": 6798,
+      "sha256": "b53c86cd46a75989dff10a902645a9c7afd5674b772b0a23cfdd8f58de61aef4",
+      "source_sha256_after_copy": "b53c86cd46a75989dff10a902645a9c7afd5674b772b0a23cfdd8f58de61aef4"
+    },
+    {
+      "relative_path": "assets/characters/frontier_civilian_man_0.glb",
+      "bytes": 5234416,
+      "sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+      "source_sha256_after_copy": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2"
+    },
+    {
+      "relative_path": "assets/characters/frontier_civilian_man_0.glb.import",
+      "bytes": 1270,
+      "sha256": "effd91c7335b19896db31e499eb7b3223ce3e86cae68e3ff8518c644e21e8ac2",
+      "source_sha256_after_copy": "effd91c7335b19896db31e499eb7b3223ce3e86cae68e3ff8518c644e21e8ac2"
+    },
+    {
+      "relative_path": "assets/characters/frontier_civilian_man_1.glb",
+      "bytes": 2635532,
+      "sha256": "4a6f6db0290beeb3944e6a55f6a4da5edd36b65a6e93afff6167e8b29dd0b0e5",
+      "source_sha256_after_copy": "4a6f6db0290beeb3944e6a55f6a4da5edd36b65a6e93afff6167e8b29dd0b0e5"
+    },
+    {
+      "relative_path": "assets/characters/frontier_civilian_man_1.glb.import",
+      "bytes": 1271,
+      "sha256": "09696b967667ee66e1af1aec84b05780f5d200fb75fc9ea6a35816756ad42052",
+      "source_sha256_after_copy": "09696b967667ee66e1af1aec84b05780f5d200fb75fc9ea6a35816756ad42052"
+    },
+    {
+      "relative_path": "assets/characters/frontier_legionary_0.glb",
+      "bytes": 3884464,
+      "sha256": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+      "source_sha256_after_copy": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31"
+    },
+    {
+      "relative_path": "assets/characters/frontier_legionary_0.glb.import",
+      "bytes": 1262,
+      "sha256": "1625db8898e0936949e96c40edcb13aace7ef538c27766c41400d2d8186685a5",
+      "source_sha256_after_copy": "1625db8898e0936949e96c40edcb13aace7ef538c27766c41400d2d8186685a5"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_0.glb",
+      "bytes": 7445660,
+      "sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+      "source_sha256_after_copy": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_0.glb.import",
+      "bytes": 1207,
+      "sha256": "e262b5a434961142d1b119315b561a6b4b39fc66cf37d5f686ea5fc42bb070b4",
+      "source_sha256_after_copy": "e262b5a434961142d1b119315b561a6b4b39fc66cf37d5f686ea5fc42bb070b4"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_1.glb",
+      "bytes": 3847352,
+      "sha256": "f312bb1929a87544754ada9f37d72061f0ee02af9b18d637b287173d22503be8",
+      "source_sha256_after_copy": "f312bb1929a87544754ada9f37d72061f0ee02af9b18d637b287173d22503be8"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_1.glb.import",
+      "bytes": 1208,
+      "sha256": "fc37e19562cc9fd9816c48723744f879275014676c699604929bcec4b6709ed2",
+      "source_sha256_after_copy": "fc37e19562cc9fd9816c48723744f879275014676c699604929bcec4b6709ed2"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_2.glb",
+      "bytes": 1925376,
+      "sha256": "7dc729b697f1930df1023d7aef911f6cd4dc257e740b01e475d2b68e2e994545",
+      "source_sha256_after_copy": "7dc729b697f1930df1023d7aef911f6cd4dc257e740b01e475d2b68e2e994545"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_2.glb.import",
+      "bytes": 1208,
+      "sha256": "4ddf774b4e65fabb35d8cc64f355b5adc5e21acc86a60ff61bc86b3aa1915387",
+      "source_sha256_after_copy": "4ddf774b4e65fabb35d8cc64f355b5adc5e21acc86a60ff61bc86b3aa1915387"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_3.glb",
+      "bytes": 1219388,
+      "sha256": "5d81a533ee307c2d4a734cad0ba00e4930a30375405b4c7618d8d2c096392a7a",
+      "source_sha256_after_copy": "5d81a533ee307c2d4a734cad0ba00e4930a30375405b4c7618d8d2c096392a7a"
+    },
+    {
+      "relative_path": "assets/characters/hero_meshy_italia_civil_3.glb.import",
+      "bytes": 1208,
+      "sha256": "d7a843af01bff63026ce9a3ca40da62082a16eff5e6a1f8882d12462e6996dbc",
+      "source_sha256_after_copy": "d7a843af01bff63026ce9a3ca40da62082a16eff5e6a1f8882d12462e6996dbc"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_0.glb",
+      "bytes": 9265012,
+      "sha256": "7e8fe8260da744812844185cb19f3ca423428642584b33828e46540e27b114f7",
+      "source_sha256_after_copy": "7e8fe8260da744812844185cb19f3ca423428642584b33828e46540e27b114f7"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_0.glb.import",
+      "bytes": 1244,
+      "sha256": "1960b65c7d3fdaeff1bcfa9e2a8bdbbb1a4b0443458661b3d8a75e8766e7cf02",
+      "source_sha256_after_copy": "1960b65c7d3fdaeff1bcfa9e2a8bdbbb1a4b0443458661b3d8a75e8766e7cf02"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_0_young_lightskinned_female_diffuse.png",
+      "bytes": 4391156,
+      "sha256": "b2a6ac8cd4f9febdb447368e29c76cd68410bb66e46d9dcfa2d5f75126eea8fc",
+      "source_sha256_after_copy": "b2a6ac8cd4f9febdb447368e29c76cd68410bb66e46d9dcfa2d5f75126eea8fc"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_0_young_lightskinned_female_diffuse.png.import",
+      "bytes": 1132,
+      "sha256": "9270e48f5c62965b28fcce0b8b328f60079b7f6aa9716bfc16fdfc9331763fa5",
+      "source_sha256_after_copy": "9270e48f5c62965b28fcce0b8b328f60079b7f6aa9716bfc16fdfc9331763fa5"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_1.glb",
+      "bytes": 6045952,
+      "sha256": "6b8205c1f29b9008bdda2eacbb392ad5da4447b0d1ba0134861553a0d55e7bd5",
+      "source_sha256_after_copy": "6b8205c1f29b9008bdda2eacbb392ad5da4447b0d1ba0134861553a0d55e7bd5"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_1.glb.import",
+      "bytes": 1244,
+      "sha256": "2a29b3893f57a9b6822b96e2cd3152a59373f05f82774534ea34d8cbaf2edecb",
+      "source_sha256_after_copy": "2a29b3893f57a9b6822b96e2cd3152a59373f05f82774534ea34d8cbaf2edecb"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_2.glb",
+      "bytes": 3043432,
+      "sha256": "8ba253bcae6ee0c670c4572ec32facdee735c422943454cd3705b1d1c4374d4b",
+      "source_sha256_after_copy": "8ba253bcae6ee0c670c4572ec32facdee735c422943454cd3705b1d1c4374d4b"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_2.glb.import",
+      "bytes": 1244,
+      "sha256": "689a9a84f147611e93bc2bef1ab14c7149be14544897bee249b3ddd9ff30fe70",
+      "source_sha256_after_copy": "689a9a84f147611e93bc2bef1ab14c7149be14544897bee249b3ddd9ff30fe70"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_3.glb",
+      "bytes": 984608,
+      "sha256": "6d365714f2ccac28a1bcd6be17e92aa900bbcdff03ab8dfba16e8b7a70c7b2b4",
+      "source_sha256_after_copy": "6d365714f2ccac28a1bcd6be17e92aa900bbcdff03ab8dfba16e8b7a70c7b2b4"
+    },
+    {
+      "relative_path": "assets/characters/hero_quality_3.glb.import",
+      "bytes": 1243,
+      "sha256": "8b572b85952e75b6bc3e19e1b414ffbdadec87517c6fa84008bdb2c5d8edfc43",
+      "source_sha256_after_copy": "8b572b85952e75b6bc3e19e1b414ffbdadec87517c6fa84008bdb2c5d8edfc43"
+    },
+    {
+      "relative_path": "assets/characters/marcus_eye_calibration.json",
+      "bytes": 264,
+      "sha256": "2113656ee19fc7bd37299b461b06c42b9e11b5baf1f825206d779310c8517a3f",
+      "source_sha256_after_copy": "2113656ee19fc7bd37299b461b06c42b9e11b5baf1f825206d779310c8517a3f"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_0.glb",
+      "bytes": 15301508,
+      "sha256": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
+      "source_sha256_after_copy": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_0.glb.import",
+      "bytes": 1180,
+      "sha256": "f104db634f2480c45819c95827a44b787b37d06c0ff7fa1aec8e460dafa9a9be",
+      "source_sha256_after_copy": "f104db634f2480c45819c95827a44b787b37d06c0ff7fa1aec8e460dafa9a9be"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_1.glb",
+      "bytes": 6441884,
+      "sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+      "source_sha256_after_copy": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_1.glb.import",
+      "bytes": 1181,
+      "sha256": "c4da7f435828620bf05480809f3995080c23b0664d5e8c1aa1c91229b4e21531",
+      "source_sha256_after_copy": "c4da7f435828620bf05480809f3995080c23b0664d5e8c1aa1c91229b4e21531"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_2.glb",
+      "bytes": 3255576,
+      "sha256": "fe11aff89c8bc81f8e6649234bb88b743ccafa0044a6f63c72577a35d4faecc2",
+      "source_sha256_after_copy": "fe11aff89c8bc81f8e6649234bb88b743ccafa0044a6f63c72577a35d4faecc2"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_2.glb.import",
+      "bytes": 1180,
+      "sha256": "67bae91d086a4fc5cea74de43fb359ae34dded2750d7b71115b7866f3f479bce",
+      "source_sha256_after_copy": "67bae91d086a4fc5cea74de43fb359ae34dded2750d7b71115b7866f3f479bce"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_3.glb",
+      "bytes": 1061152,
+      "sha256": "7eaead16a12e2150a99490914ce960d3bbb764a3afea9caf357ae095e17250e1",
+      "source_sha256_after_copy": "7eaead16a12e2150a99490914ce960d3bbb764a3afea9caf357ae095e17250e1"
+    },
+    {
+      "relative_path": "assets/characters/marcus_quality_3.glb.import",
+      "bytes": 1181,
+      "sha256": "4b3939df20c302624fed8332cda751108a35823da17ca793c5a0e0cdc9cd07c2",
+      "source_sha256_after_copy": "4b3939df20c302624fed8332cda751108a35823da17ca793c5a0e0cdc9cd07c2"
+    },
+    {
+      "relative_path": "assets/city/activity_anchors/colosseum_interior.json",
+      "bytes": 217515,
+      "sha256": "49983c359e683e0572b5cdf519c824efae66a37aed7b401e936b8ed2b776c2b1",
+      "source_sha256_after_copy": "49983c359e683e0572b5cdf519c824efae66a37aed7b401e936b8ed2b776c2b1"
+    },
+    {
+      "relative_path": "assets/city/activity_anchors/colosseum_piazza.json",
+      "bytes": 50998,
+      "sha256": "c88922f6cfa940d9dcb3b09effda36c72fccb99f4ddcbb345ae88004cac82d0d",
+      "source_sha256_after_copy": "c88922f6cfa940d9dcb3b09effda36c72fccb99f4ddcbb345ae88004cac82d0d"
+    },
+    {
+      "relative_path": "assets/city/activity_anchors/forum.json",
+      "bytes": 9040,
+      "sha256": "532da4f0487938360293bdc29f83298af859d172daffd985bcb4072d319e188c",
+      "source_sha256_after_copy": "532da4f0487938360293bdc29f83298af859d172daffd985bcb4072d319e188c"
+    },
+    {
+      "relative_path": "assets/city/activity_anchors/market_street.json",
+      "bytes": 76930,
+      "sha256": "13f965a67e6f85715734a6c61bd105e219d55a23df760aec8767d0216956340b",
+      "source_sha256_after_copy": "13f965a67e6f85715734a6c61bd105e219d55a23df760aec8767d0216956340b"
+    },
+    {
+      "relative_path": "assets/city/activity_anchors/residential.json",
+      "bytes": 154112,
+      "sha256": "982b7d976b96014b72c8ab03844db12d9422ff337e678751e42b704d30edc065",
+      "source_sha256_after_copy": "982b7d976b96014b72c8ab03844db12d9422ff337e678751e42b704d30edc065"
+    },
+    {
+      "relative_path": "assets/city/activity_anchors/roman_quarter.json",
+      "bytes": 3281,
+      "sha256": "7d3aa9c8068dbc7186bfdb6e99d3c9cc3037ab0f2f38e6123379fee54954e960",
+      "source_sha256_after_copy": "7d3aa9c8068dbc7186bfdb6e99d3c9cc3037ab0f2f38e6123379fee54954e960"
+    },
+    {
+      "relative_path": "assets/city/bakery/market_bakery.glb",
+      "bytes": 343264,
+      "sha256": "04eea3eb0a563569bcf09ebbb5d2d64a4bda6eb805f80e2298b7511d6e2f2925",
+      "source_sha256_after_copy": "04eea3eb0a563569bcf09ebbb5d2d64a4bda6eb805f80e2298b7511d6e2f2925"
+    },
+    {
+      "relative_path": "assets/city/bakery/market_bakery.glb.import",
+      "bytes": 1172,
+      "sha256": "d8ce442a3855256cd5cd8279ae59a0500b039c945ff099fcda725fdb319f72ac",
+      "source_sha256_after_copy": "d8ce442a3855256cd5cd8279ae59a0500b039c945ff099fcda725fdb319f72ac"
+    },
+    {
+      "relative_path": "assets/city/barks/city_barks.json",
+      "bytes": 7012,
+      "sha256": "26e8ccd926bbdc88a0137a50d380aafdea04870a660a83de513f0ef6647301d1",
+      "source_sha256_after_copy": "26e8ccd926bbdc88a0137a50d380aafdea04870a660a83de513f0ef6647301d1"
+    },
+    {
+      "relative_path": "assets/city/economy/city_economy.json",
+      "bytes": 5590,
+      "sha256": "60dc4f679103f123b671367508b448fd615b3645777b96a4db711eef2781ad35",
+      "source_sha256_after_copy": "60dc4f679103f123b671367508b448fd615b3645777b96a4db711eef2781ad35"
+    },
+    {
+      "relative_path": "assets/city/street_furniture/layouts/colosseum_piazza.json",
+      "bytes": 92411,
+      "sha256": "e416ae1689adc7939b0096ec167a6d620feddef29170b36aa8852ee6240a34d0",
+      "source_sha256_after_copy": "e416ae1689adc7939b0096ec167a6d620feddef29170b36aa8852ee6240a34d0"
+    },
+    {
+      "relative_path": "assets/city/street_furniture/layouts/republic_street_sample.json",
+      "bytes": 14560,
+      "sha256": "a1c48b968749c56d1ac9dcfbde9f2d4ad50cb82cd7a8ee24bef76ab4468133ae",
+      "source_sha256_after_copy": "a1c48b968749c56d1ac9dcfbde9f2d4ad50cb82cd7a8ee24bef76ab4468133ae"
+    },
+    {
+      "relative_path": "assets/city/street_furniture/street_furniture_catalog.json",
+      "bytes": 15922,
+      "sha256": "90dc868447a674080f97bfa34df7240cd7f4b3b19db1899e57eba312d5983f96",
+      "source_sha256_after_copy": "90dc868447a674080f97bfa34df7240cd7f4b3b19db1899e57eba312d5983f96"
+    },
+    {
+      "relative_path": "assets/city/street_graph.json",
+      "bytes": 1014921,
+      "sha256": "635422b84583d95696d4e5a6f28285187285f8ebcc7becb091534710363a55f1",
+      "source_sha256_after_copy": "635422b84583d95696d4e5a6f28285187285f8ebcc7becb091534710363a55f1"
+    },
+    {
+      "relative_path": "assets/city_detail/architecture/architecture_manifest.json",
+      "bytes": 14478,
+      "sha256": "4eabaeba9e508e1cf639ec6f8ca88c136fd0021ca0f9301e5813d6b44566eb91",
+      "source_sha256_after_copy": "4eabaeba9e508e1cf639ec6f8ca88c136fd0021ca0f9301e5813d6b44566eb91"
+    },
+    {
+      "relative_path": "assets/city_detail/characters/provenance.json",
+      "bytes": 5026,
+      "sha256": "f51d1d0e0838cfc793b17831cbe7fd2a79aad94206e0bf762d1e4d2d689e0b68",
+      "source_sha256_after_copy": "f51d1d0e0838cfc793b17831cbe7fd2a79aad94206e0bf762d1e4d2d689e0b68"
+    },
+    {
+      "relative_path": "assets/city_detail/shops/city_market_anchors.json",
+      "bytes": 3191,
+      "sha256": "c22fec437e2464af946a374704e14c89764599fff8acc5f2e2cc7aa874a2ba10",
+      "source_sha256_after_copy": "c22fec437e2464af946a374704e14c89764599fff8acc5f2e2cc7aa874a2ba10"
+    },
+    {
+      "relative_path": "assets/combat/weapons.json",
+      "bytes": 8300,
+      "sha256": "8abe5d247038afaa6de85597a02fee72fced0041da5f2e5710442b88ea40efc0",
+      "source_sha256_after_copy": "8abe5d247038afaa6de85597a02fee72fced0041da5f2e5710442b88ea40efc0"
+    },
+    {
+      "relative_path": "assets/horse/horse-import-proof.json",
+      "bytes": 2333,
+      "sha256": "f6d52bc279a9f9111fb9a37a33ef0daef15b7ce2334b2efbb837af6256ab495a",
+      "source_sha256_after_copy": "f6d52bc279a9f9111fb9a37a33ef0daef15b7ce2334b2efbb837af6256ab495a"
+    },
+    {
+      "relative_path": "assets/horse/valdora_horse_rig.glb",
+      "bytes": 4027628,
+      "sha256": "843ad18683a8e5ee95eae765b61f402d943a724d0cae79c49bbe5189d5f0b361",
+      "source_sha256_after_copy": "843ad18683a8e5ee95eae765b61f402d943a724d0cae79c49bbe5189d5f0b361"
+    },
+    {
+      "relative_path": "assets/horse/valdora_horse_rig.glb.import",
+      "bytes": 1179,
+      "sha256": "5343ccbfa8d6f85cc09de4214c066a9557430c1a051a391eb8aea473745a66bc",
+      "source_sha256_after_copy": "5343ccbfa8d6f85cc09de4214c066a9557430c1a051a391eb8aea473745a66bc"
+    },
+    {
+      "relative_path": "assets/interiors/kit_manifest.json",
+      "bytes": 27223,
+      "sha256": "bac20e592678f95bb3207437aa4603776f2330b984b251c03c2ad56b57bb7276",
+      "source_sha256_after_copy": "bac20e592678f95bb3207437aa4603776f2330b984b251c03c2ad56b57bb7276"
+    },
+    {
+      "relative_path": "assets/interiors/shell_contract.json",
+      "bytes": 27212,
+      "sha256": "59df637994083d750289bcf6364879f857c46c7119ba3f7cd752d3aa429e8a3b",
+      "source_sha256_after_copy": "59df637994083d750289bcf6364879f857c46c7119ba3f7cd752d3aa429e8a3b"
+    },
+    {
+      "relative_path": "assets/interiors/textures/manifest.json",
+      "bytes": 2159,
+      "sha256": "4d5873a978a49a2a2cd16b41f3e2016ec57ca783b86e28a747bb82887b284c38",
+      "source_sha256_after_copy": "4d5873a978a49a2a2cd16b41f3e2016ec57ca783b86e28a747bb82887b284c38"
+    },
+    {
+      "relative_path": "assets/landscape/brook_bed.png",
+      "bytes": 398285,
+      "sha256": "fc59a7d5817e67ccbd86c52a2b7a047fe3f6ab874034425ef3043760b06a837d",
+      "source_sha256_after_copy": "fc59a7d5817e67ccbd86c52a2b7a047fe3f6ab874034425ef3043760b06a837d"
+    },
+    {
+      "relative_path": "assets/landscape/brook_bed.png.import",
+      "bytes": 948,
+      "sha256": "e4266b3ea46f71cb9255145fac22127076c0f4c9cd8166d99210d268a4bb6ca7",
+      "source_sha256_after_copy": "e4266b3ea46f71cb9255145fac22127076c0f4c9cd8166d99210d268a4bb6ca7"
+    },
+    {
+      "relative_path": "assets/landscape/scree_color.png",
+      "bytes": 407271,
+      "sha256": "d372cc876771f844f3ba6122bc91d8035ce3d434e9667d65fcec0467870b1677",
+      "source_sha256_after_copy": "d372cc876771f844f3ba6122bc91d8035ce3d434e9667d65fcec0467870b1677"
+    },
+    {
+      "relative_path": "assets/landscape/scree_color.png.import",
+      "bytes": 954,
+      "sha256": "a9554bcc3b7c6af9cd5f0e270d527878898b764380d7009e9a8396fc46d960c4",
+      "source_sha256_after_copy": "a9554bcc3b7c6af9cd5f0e270d527878898b764380d7009e9a8396fc46d960c4"
+    },
+    {
+      "relative_path": "assets/landscape/terrain_macro.png",
+      "bytes": 100234,
+      "sha256": "840e6659b89e52e377909007a08bfb6b172234328796e6c7d09b93fba827529b",
+      "source_sha256_after_copy": "840e6659b89e52e377909007a08bfb6b172234328796e6c7d09b93fba827529b"
+    },
+    {
+      "relative_path": "assets/landscape/terrain_macro.png.import",
+      "bytes": 959,
+      "sha256": "00a71c7a58ad93deab2c2dcbfd5b9c45d127b0374d9f33f441066964b5fc14d1",
+      "source_sha256_after_copy": "00a71c7a58ad93deab2c2dcbfd5b9c45d127b0374d9f33f441066964b5fc14d1"
+    },
+    {
+      "relative_path": "assets/landscape/water_ripple.png",
+      "bytes": 138845,
+      "sha256": "aa1a629cd7731dc1660fa9177f92fb588ee5c59380d43f03b0d7ca55fc84cc98",
+      "source_sha256_after_copy": "aa1a629cd7731dc1660fa9177f92fb588ee5c59380d43f03b0d7ca55fc84cc98"
+    },
+    {
+      "relative_path": "assets/landscape/water_ripple.png.import",
+      "bytes": 957,
+      "sha256": "1caf3ae99282b7b063ab1f7204200a3ef648b5a62e56f2c8fcd6d032a64eb882",
+      "source_sha256_after_copy": "1caf3ae99282b7b063ab1f7204200a3ef648b5a62e56f2c8fcd6d032a64eb882"
+    },
+    {
+      "relative_path": "assets/legio/water_pitcher.glb",
+      "bytes": 30456,
+      "sha256": "fd889cb6f5e11eb8cbbc4560af13adc3e61cb769e7c423e48aeb7521517a49a7",
+      "source_sha256_after_copy": "fd889cb6f5e11eb8cbbc4560af13adc3e61cb769e7c423e48aeb7521517a49a7"
+    },
+    {
+      "relative_path": "assets/legio/water_pitcher.glb.import",
+      "bytes": 1167,
+      "sha256": "b479a94f72b739d3cb7ebcf9204b3a0986b53363ca8e9d9131d415e5a49e5e5b",
+      "source_sha256_after_copy": "b479a94f72b739d3cb7ebcf9204b3a0986b53363ca8e9d9131d415e5a49e5e5b"
+    },
+    {
+      "relative_path": "assets/meshy/gear_profiles.json",
+      "bytes": 18685,
+      "sha256": "f6d4886bf53adcc1d8ffcc327cc7d4e41c9df3c2f5f9d8e22b052624b9e0327a",
+      "source_sha256_after_copy": "f6d4886bf53adcc1d8ffcc327cc7d4e41c9df3c2f5f9d8e22b052624b9e0327a"
+    },
+    {
+      "relative_path": "assets/meshy/loadouts.json",
+      "bytes": 2668,
+      "sha256": "c69deb5d8b90bfcd6ef52a992e1f184fc350d79456860fe468fd9590f4c77681",
+      "source_sha256_after_copy": "c69deb5d8b90bfcd6ef52a992e1f184fc350d79456860fe468fd9590f4c77681"
+    },
+    {
+      "relative_path": "assets/meshy/lock.json",
+      "bytes": 4330,
+      "sha256": "e5358ca9f75638e0e8e900fa510454f5d2109008c1a47264da737de9e878eb27",
+      "source_sha256_after_copy": "e5358ca9f75638e0e8e900fa510454f5d2109008c1a47264da737de9e878eb27"
+    },
+    {
+      "relative_path": "assets/meshy/manifest.json",
+      "bytes": 19059,
+      "sha256": "eab83e9ace395bbb4178eb351056b5d40b5f1f0db5d5372668f8d515bbcc8d5f",
+      "source_sha256_after_copy": "eab83e9ace395bbb4178eb351056b5d40b5f1f0db5d5372668f8d515bbcc8d5f"
+    },
+    {
+      "relative_path": "assets/meshy/recovery_catalog.json",
+      "bytes": 7511,
+      "sha256": "8195307b856e25c1b5e1533502eb7c690168119172f103a8b31d423bf9d29c9d",
+      "source_sha256_after_copy": "8195307b856e25c1b5e1533502eb7c690168119172f103a8b31d423bf9d29c9d"
+    },
+    {
+      "relative_path": "assets/monuments/colosseum/capture_cameras.json",
+      "bytes": 977,
+      "sha256": "bec2ffa66095cb9d9cfbf06c6618f7cb533b059578f0e25f0fd0d37169d95155",
+      "source_sha256_after_copy": "bec2ffa66095cb9d9cfbf06c6618f7cb533b059578f0e25f0fd0d37169d95155"
+    },
+    {
+      "relative_path": "assets/monuments/colosseum/colosseum_layout.json",
+      "bytes": 50944,
+      "sha256": "f1b33cea99d662cf807e961cb0c802820a8a09dd2449a619616ad7b9e0957d84",
+      "source_sha256_after_copy": "f1b33cea99d662cf807e961cb0c802820a8a09dd2449a619616ad7b9e0957d84"
+    },
+    {
+      "relative_path": "assets/operation_prima/breakfast_bread.gd",
+      "bytes": 563,
+      "sha256": "cdacb87d35e137017dd4a2d8133b498d50e09e827fb93eda500259bd821bdb96",
+      "source_sha256_after_copy": "cdacb87d35e137017dd4a2d8133b498d50e09e827fb93eda500259bd821bdb96"
+    },
+    {
+      "relative_path": "assets/politics/council/council_asset.json",
+      "bytes": 971,
+      "sha256": "5a8ea622501060bd782678308519b28137f6358c8ea66616777bb2a9470ff4b0",
+      "source_sha256_after_copy": "5a8ea622501060bd782678308519b28137f6358c8ea66616777bb2a9470ff4b0"
+    },
+    {
+      "relative_path": "assets/quality_profiles.json",
+      "bytes": 6109,
+      "sha256": "d8f08c9bec60a652c4aa367bd7b65cc84336dfb22ae9dd64c426577a380b445d",
+      "source_sha256_after_copy": "d8f08c9bec60a652c4aa367bd7b65cc84336dfb22ae9dd64c426577a380b445d"
+    },
+    {
+      "relative_path": "assets/rendering/showcase_cameras.json",
+      "bytes": 2713,
+      "sha256": "47c95f63c38a89c6c2af0915ea339dc0d0a0aa07af274f9a78814f392e53d617",
+      "source_sha256_after_copy": "47c95f63c38a89c6c2af0915ea339dc0d0a0aa07af274f9a78814f392e53d617"
+    },
+    {
+      "relative_path": "assets/roman_material_lab/manifest.json",
+      "bytes": 2012,
+      "sha256": "087a284d9d37dee406d48d9f751fe9e22b72768fa4f2b8902117be4439a8eaea",
+      "source_sha256_after_copy": "087a284d9d37dee406d48d9f751fe9e22b72768fa4f2b8902117be4439a8eaea"
+    },
+    {
+      "relative_path": "assets/roman_quarter/paving/metrics.json",
+      "bytes": 389,
+      "sha256": "641a856e9aa70383d8a9c0a929f169f0286ab03ed15ef43b4e39212c7ba6ecad",
+      "source_sha256_after_copy": "641a856e9aa70383d8a9c0a929f169f0286ab03ed15ef43b4e39212c7ba6ecad"
+    },
+    {
+      "relative_path": "assets/roman_quarter/street_names.json",
+      "bytes": 721,
+      "sha256": "f9b2e0b289281856dde90b8ed1253cbaec9c58515ff5807504b8170737d61618",
+      "source_sha256_after_copy": "f9b2e0b289281856dde90b8ed1253cbaec9c58515ff5807504b8170737d61618"
+    },
+    {
+      "relative_path": "assets/shops/gear_catalog.json",
+      "bytes": 18704,
+      "sha256": "ed271b7b6e25b5a055784eeac0e95a90b2e0a58e7ca373d288bdbc0bb27562a9",
+      "source_sha256_after_copy": "ed271b7b6e25b5a055784eeac0e95a90b2e0a58e7ca373d288bdbc0bb27562a9"
+    },
+    {
+      "relative_path": "assets/story/campaign_arc.json",
+      "bytes": 37378,
+      "sha256": "7def599de08526df6c5f9a9d09bfcee7721fcdd18a849447e3b06447464790d2",
+      "source_sha256_after_copy": "7def599de08526df6c5f9a9d09bfcee7721fcdd18a849447e3b06447464790d2"
+    },
+    {
+      "relative_path": "assets/story/chapter1_abilities.json",
+      "bytes": 2692,
+      "sha256": "76e26549fd70372f796c0b36e29197dd05463b810e3e158865c7c6b67c781608",
+      "source_sha256_after_copy": "76e26549fd70372f796c0b36e29197dd05463b810e3e158865c7c6b67c781608"
+    },
+    {
+      "relative_path": "assets/story/investigation/valdora_raid.json",
+      "bytes": 67207,
+      "sha256": "27e7a7fdc4796a9bf3f02a4047efe37cedff5afed7676c866deed5dfb716f64c",
+      "source_sha256_after_copy": "27e7a7fdc4796a9bf3f02a4047efe37cedff5afed7676c866deed5dfb716f64c"
+    },
+    {
+      "relative_path": "assets/story/mission_timeline.json",
+      "bytes": 80570,
+      "sha256": "a7406fbfafea98e8bebcb39c632075f7fd3ab4c8834e0e8798d88f63071a4046",
+      "source_sha256_after_copy": "a7406fbfafea98e8bebcb39c632075f7fd3ab4c8834e0e8798d88f63071a4046"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-01.json",
+      "bytes": 17800,
+      "sha256": "a8a6c53bec8a07d25e093a73d86098dfe3cc1c7900a2a470a3ee8af306a4bb4b",
+      "source_sha256_after_copy": "a8a6c53bec8a07d25e093a73d86098dfe3cc1c7900a2a470a3ee8af306a4bb4b"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-02.json",
+      "bytes": 1667,
+      "sha256": "78133aa00ff39052da5ddaac6eb879a9418e9ca81af465be24b019d24d6a98a6",
+      "source_sha256_after_copy": "78133aa00ff39052da5ddaac6eb879a9418e9ca81af465be24b019d24d6a98a6"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-03.json",
+      "bytes": 19818,
+      "sha256": "b57023f4626f3abb40e4f73a8a0e2416ecc92023fcc5c14b601c642d3fddc486",
+      "source_sha256_after_copy": "b57023f4626f3abb40e4f73a8a0e2416ecc92023fcc5c14b601c642d3fddc486"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-04.json",
+      "bytes": 16234,
+      "sha256": "4e49a0100cdddecc65d850410536db8f2bf82127d531664cb9a607fcc3fe8e8a",
+      "source_sha256_after_copy": "4e49a0100cdddecc65d850410536db8f2bf82127d531664cb9a607fcc3fe8e8a"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-05.json",
+      "bytes": 2326,
+      "sha256": "236b10467142cdb2c119d3d48b68308dac84dc9ea147709af61904a748a77bb4",
+      "source_sha256_after_copy": "236b10467142cdb2c119d3d48b68308dac84dc9ea147709af61904a748a77bb4"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-06.json",
+      "bytes": 3991,
+      "sha256": "394adb0a0c81037e83a17c706c978df447b0c0ed84297de0c3808f6a50b57d48",
+      "source_sha256_after_copy": "394adb0a0c81037e83a17c706c978df447b0c0ed84297de0c3808f6a50b57d48"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-07.json",
+      "bytes": 9953,
+      "sha256": "2f96076e8155783debc0944de52c379e7d3670bdbf6136819c161eecb8869fb5",
+      "source_sha256_after_copy": "2f96076e8155783debc0944de52c379e7d3670bdbf6136819c161eecb8869fb5"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-08.json",
+      "bytes": 2608,
+      "sha256": "566b6a009642bf0c1d5d1279079efc841263d4a3c67857aea358505cda15bba6",
+      "source_sha256_after_copy": "566b6a009642bf0c1d5d1279079efc841263d4a3c67857aea358505cda15bba6"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-09.json",
+      "bytes": 2801,
+      "sha256": "235e1b242c5fd85e7c66c6f8e8c459bc034f397df0e4f778538d881fe04eece6",
+      "source_sha256_after_copy": "235e1b242c5fd85e7c66c6f8e8c459bc034f397df0e4f778538d881fe04eece6"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-10.json",
+      "bytes": 1225,
+      "sha256": "db8a25e47187853e08806db4a61d08366a16e63e94ddf482f8101128003daaaf",
+      "source_sha256_after_copy": "db8a25e47187853e08806db4a61d08366a16e63e94ddf482f8101128003daaaf"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-11.json",
+      "bytes": 1103,
+      "sha256": "4fd8098f5d8c7d0990db08e9caca6cc3950005d57ee18409fa6a66d127ad2e49",
+      "source_sha256_after_copy": "4fd8098f5d8c7d0990db08e9caca6cc3950005d57ee18409fa6a66d127ad2e49"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-12.json",
+      "bytes": 1273,
+      "sha256": "600f60b0fd020ab95527b962f73c7c69a9ffd59558d37ff58af71e88cd8843b6",
+      "source_sha256_after_copy": "600f60b0fd020ab95527b962f73c7c69a9ffd59558d37ff58af71e88cd8843b6"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-13.json",
+      "bytes": 1608,
+      "sha256": "306ce7e9d9c3146de6d723a34c44ec87823ae2e6e3acdc6001040a44a5b3e766",
+      "source_sha256_after_copy": "306ce7e9d9c3146de6d723a34c44ec87823ae2e6e3acdc6001040a44a5b3e766"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/I-14.json",
+      "bytes": 1117,
+      "sha256": "b49b3984612bf0596a3ace24b126e85dee0c73ff0c1489387a3649bcbbbc1fdb",
+      "source_sha256_after_copy": "b49b3984612bf0596a3ace24b126e85dee0c73ff0c1489387a3649bcbbbc1fdb"
+    },
+    {
+      "relative_path": "assets/story/missions/band1/index.json",
+      "bytes": 490,
+      "sha256": "896dbd60799af9e88cdedc7b47845b7ced46a30c935d432158bafc0f5c4f38a4",
+      "source_sha256_after_copy": "896dbd60799af9e88cdedc7b47845b7ced46a30c935d432158bafc0f5c4f38a4"
+    },
+    {
+      "relative_path": "assets/terrain/earth_basecolor.png",
+      "bytes": 131820,
+      "sha256": "fe36eac8927bdd8d7c1371732ca408669b355fb1df308db802c30af7787cdab9",
+      "source_sha256_after_copy": "fe36eac8927bdd8d7c1371732ca408669b355fb1df308db802c30af7787cdab9"
+    },
+    {
+      "relative_path": "assets/terrain/earth_basecolor.png.import",
+      "bytes": 964,
+      "sha256": "d49845894486dfafbec6958af040253d695e77a339e75787ce54519dc0ad3d19",
+      "source_sha256_after_copy": "d49845894486dfafbec6958af040253d695e77a339e75787ce54519dc0ad3d19"
+    },
+    {
+      "relative_path": "assets/troops/item_families.json",
+      "bytes": 16711,
+      "sha256": "5db17e603be5ff41a3d055e871038e5812ef7a17e1288c27a564b634e6a6ccce",
+      "source_sha256_after_copy": "5db17e603be5ff41a3d055e871038e5812ef7a17e1288c27a564b634e6a6ccce"
+    },
+    {
+      "relative_path": "assets/troops/people.json",
+      "bytes": 4964,
+      "sha256": "344632068af45e73219cc4381c4a38272e32cebe958261dc0d57d1ed8758b7c8",
+      "source_sha256_after_copy": "344632068af45e73219cc4381c4a38272e32cebe958261dc0d57d1ed8758b7c8"
+    },
+    {
+      "relative_path": "assets/troops/troops.json",
+      "bytes": 36612,
+      "sha256": "19e5f53c0157fd97499494aabc6bdd5c5f0145d0c775d7d95139fd6b89cbffb1",
+      "source_sha256_after_copy": "19e5f53c0157fd97499494aabc6bdd5c5f0145d0c775d7d95139fd6b89cbffb1"
+    },
+    {
+      "relative_path": "assets/ui/fonts/Cinzel-Variable.ttf",
+      "bytes": 125468,
+      "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
+      "source_sha256_after_copy": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
+    },
+    {
+      "relative_path": "assets/ui/fonts/Cinzel-Variable.ttf.import",
+      "bytes": 785,
+      "sha256": "a20e0e35a61c3bcbbe1c959af971381e061912fa995ed5f6e087d77ae0a6885a",
+      "source_sha256_after_copy": "a20e0e35a61c3bcbbe1c959af971381e061912fa995ed5f6e087d77ae0a6885a"
+    },
+    {
+      "relative_path": "assets/vegetation/manifest.json",
+      "bytes": 4273,
+      "sha256": "e86b2753330ca6d1386b460fecc5e08906a8552b3c99a33caddbeba3efac164d",
+      "source_sha256_after_copy": "e86b2753330ca6d1386b460fecc5e08906a8552b3c99a33caddbeba3efac164d"
+    },
+    {
+      "relative_path": "assets/vegetation/vegetation_profiles.json",
+      "bytes": 2818,
+      "sha256": "7f612a4ed116bdd2827a05c4660fc7de8a2395d182b253ae45a886bf2a9c20df",
+      "source_sha256_after_copy": "7f612a4ed116bdd2827a05c4660fc7de8a2395d182b253ae45a886bf2a9c20df"
+    },
+    {
+      "relative_path": "assets/village/look/lime_plaster_albedo.png",
+      "bytes": 297866,
+      "sha256": "171d1c3531a1ecfab3ac9c16ca46a43d97739f08910c0388f3599048ce3ea160",
+      "source_sha256_after_copy": "171d1c3531a1ecfab3ac9c16ca46a43d97739f08910c0388f3599048ce3ea160"
+    },
+    {
+      "relative_path": "assets/village/look/lime_plaster_albedo.png.import",
+      "bytes": 1234,
+      "sha256": "5848e0fb4caf7cfce98fa0c8ecf67e0975a660d82a910fdac021f5ad314c8d00",
+      "source_sha256_after_copy": "5848e0fb4caf7cfce98fa0c8ecf67e0975a660d82a910fdac021f5ad314c8d00"
+    },
+    {
+      "relative_path": "assets/village/look/lime_plaster_mask.png",
+      "bytes": 1074303,
+      "sha256": "c59414455ebcc2168bd82857688c20de31167bb145b8ccf87ca8c86b0df3b840",
+      "source_sha256_after_copy": "c59414455ebcc2168bd82857688c20de31167bb145b8ccf87ca8c86b0df3b840"
+    },
+    {
+      "relative_path": "assets/village/look/lime_plaster_mask.png.import",
+      "bytes": 1224,
+      "sha256": "c91b3a3b3e4e3aa2161f2a5c56db1cffa49fb8638030b1e36839540cec652ffd",
+      "source_sha256_after_copy": "c91b3a3b3e4e3aa2161f2a5c56db1cffa49fb8638030b1e36839540cec652ffd"
+    },
+    {
+      "relative_path": "assets/village/look/lime_plaster_normal.png",
+      "bytes": 1126762,
+      "sha256": "fec3771b2f9b075fe86e9e28d3e86c29542916abb780363d2caada7a2f8deef0",
+      "source_sha256_after_copy": "fec3771b2f9b075fe86e9e28d3e86c29542916abb780363d2caada7a2f8deef0"
+    },
+    {
+      "relative_path": "assets/village/look/lime_plaster_normal.png.import",
+      "bytes": 1234,
+      "sha256": "dbed7fc478b527f777797bec964d1aa860128dd3fd23b077c22a25528376e8d3",
+      "source_sha256_after_copy": "dbed7fc478b527f777797bec964d1aa860128dd3fd23b077c22a25528376e8d3"
+    },
+    {
+      "relative_path": "assets/village/look/look_values.json",
+      "bytes": 8515,
+      "sha256": "bc3ca4b7914eea64ca09f102c3b0630a265de33083677bdac8ed1dad50446fd1",
+      "source_sha256_after_copy": "bc3ca4b7914eea64ca09f102c3b0630a265de33083677bdac8ed1dad50446fd1"
+    },
+    {
+      "relative_path": "assets/village/look/meadow_sod_color.png",
+      "bytes": 2177094,
+      "sha256": "afeffb3604d92ef4fabcc1b957dbdd624b08befc65c2e76f439585991acb9709",
+      "source_sha256_after_copy": "afeffb3604d92ef4fabcc1b957dbdd624b08befc65c2e76f439585991acb9709"
+    },
+    {
+      "relative_path": "assets/village/look/meadow_sod_color.png.import",
+      "bytes": 1220,
+      "sha256": "ab9839761f900879f57a7193eb92c12df17a797f695c8e81d6374ca9a18c4fce",
+      "source_sha256_after_copy": "ab9839761f900879f57a7193eb92c12df17a797f695c8e81d6374ca9a18c4fce"
+    },
+    {
+      "relative_path": "assets/village/look/meadow_sod_relief.png",
+      "bytes": 860644,
+      "sha256": "f147e355b89ac14be17f3d0db51395ca8f444f58b13fc636280c3a8c7ae37e1c",
+      "source_sha256_after_copy": "f147e355b89ac14be17f3d0db51395ca8f444f58b13fc636280c3a8c7ae37e1c"
+    },
+    {
+      "relative_path": "assets/village/look/meadow_sod_relief.png.import",
+      "bytes": 1225,
+      "sha256": "c6bcd6af86662b00c82a8ac226e645898398597ac220b82f1c11d782d3cd8ae7",
+      "source_sha256_after_copy": "c6bcd6af86662b00c82a8ac226e645898398597ac220b82f1c11d782d3cd8ae7"
+    },
+    {
+      "relative_path": "assets/village/look/trodden_earth_color.png",
+      "bytes": 1169649,
+      "sha256": "527198c6938ba0c7426b4ca4051a19918a7f078ada442336476ac18d6a229c37",
+      "source_sha256_after_copy": "527198c6938ba0c7426b4ca4051a19918a7f078ada442336476ac18d6a229c37"
+    },
+    {
+      "relative_path": "assets/village/look/trodden_earth_color.png.import",
+      "bytes": 1235,
+      "sha256": "c2f342007c48f9beef927c9b2197d5e69ca936c8c8208af8c781cc8bf0e4a24b",
+      "source_sha256_after_copy": "c2f342007c48f9beef927c9b2197d5e69ca936c8c8208af8c781cc8bf0e4a24b"
+    },
+    {
+      "relative_path": "assets/village/look/trodden_earth_relief.png",
+      "bytes": 1324021,
+      "sha256": "01f16dbf69dea6b1d00b9b2377389904326e20e4175a10d9ce1889f2739d2171",
+      "source_sha256_after_copy": "01f16dbf69dea6b1d00b9b2377389904326e20e4175a10d9ce1889f2739d2171"
+    },
+    {
+      "relative_path": "assets/village/look/trodden_earth_relief.png.import",
+      "bytes": 1240,
+      "sha256": "30ade76f1bc7c7dd1ce61e1842cf03215deba08083f0accdbdb6855484f19b10",
+      "source_sha256_after_copy": "30ade76f1bc7c7dd1ce61e1842cf03215deba08083f0accdbdb6855484f19b10"
+    },
+    {
+      "relative_path": "assets/village/look/wear_detail_albedo.png",
+      "bytes": 85289,
+      "sha256": "1c525a5f4ae733a9e8e3e9493fe141e1435e93bd583f2420b60640fc285bcd33",
+      "source_sha256_after_copy": "1c525a5f4ae733a9e8e3e9493fe141e1435e93bd583f2420b60640fc285bcd33"
+    },
+    {
+      "relative_path": "assets/village/look/wear_detail_albedo.png.import",
+      "bytes": 1229,
+      "sha256": "666d44790d2d74c0a3f6ce94cfe37ffad7594236f98cc9db1695ff957e2e649e",
+      "source_sha256_after_copy": "666d44790d2d74c0a3f6ce94cfe37ffad7594236f98cc9db1695ff957e2e649e"
+    },
+    {
+      "relative_path": "assets/village/look/wear_detail_normal.png",
+      "bytes": 230309,
+      "sha256": "d7345eefc7adfef1a3c269b254f2837052f91e13e510c2809a9fce65343a9a5b",
+      "source_sha256_after_copy": "d7345eefc7adfef1a3c269b254f2837052f91e13e510c2809a9fce65343a9a5b"
+    },
+    {
+      "relative_path": "assets/village/look/wear_detail_normal.png.import",
+      "bytes": 1229,
+      "sha256": "759f700d24e611bfe5d59ba224cbc11a1afa4e9e01910813d6550d082df50e96",
+      "source_sha256_after_copy": "759f700d24e611bfe5d59ba224cbc11a1afa4e9e01910813d6550d082df50e96"
+    },
+    {
+      "relative_path": "assets/village/market.glb",
+      "bytes": 238844,
+      "sha256": "d02562f7d191671cd28c411a61c4f4a6c2d285d99fe63b6231f31aca1dbaedfe",
+      "source_sha256_after_copy": "d02562f7d191671cd28c411a61c4f4a6c2d285d99fe63b6231f31aca1dbaedfe"
+    },
+    {
+      "relative_path": "assets/village/market.glb.import",
+      "bytes": 1148,
+      "sha256": "6a2f8e6462e4c98ab4931b8b56e18bcabb0c9a6d8392c6ece2a3ebaa8c4788e1",
+      "source_sha256_after_copy": "6a2f8e6462e4c98ab4931b8b56e18bcabb0c9a6d8392c6ece2a3ebaa8c4788e1"
+    },
+    {
+      "relative_path": "assets/village/palisade_bay.glb",
+      "bytes": 29448,
+      "sha256": "9928ab252666766bab6b20481b02d6963a9c5a0fda13048b43ec879cac8e1975",
+      "source_sha256_after_copy": "9928ab252666766bab6b20481b02d6963a9c5a0fda13048b43ec879cac8e1975"
+    },
+    {
+      "relative_path": "assets/village/palisade_bay.glb.import",
+      "bytes": 1166,
+      "sha256": "efebbc891d0774056f88fa139b2b7e347902ff188d2754a4b43bffd8165f51b5",
+      "source_sha256_after_copy": "efebbc891d0774056f88fa139b2b7e347902ff188d2754a4b43bffd8165f51b5"
+    },
+    {
+      "relative_path": "assets/village/palisade_silhouette.glb",
+      "bytes": 8896,
+      "sha256": "1fc4c22df47795e2f9e3209ed9cd22c1c7253fa5bc970d62a0b57955746459ac",
+      "source_sha256_after_copy": "1fc4c22df47795e2f9e3209ed9cd22c1c7253fa5bc970d62a0b57955746459ac"
+    },
+    {
+      "relative_path": "assets/village/palisade_silhouette.glb.import",
+      "bytes": 1187,
+      "sha256": "b1c67a1521f0ad242704b5fa18702e39c6bed90c26c0db5041ccae87b4d55fd9",
+      "source_sha256_after_copy": "b1c67a1521f0ad242704b5fa18702e39c6bed90c26c0db5041ccae87b4d55fd9"
+    },
+    {
+      "relative_path": "assets/village/sky_clouds.png",
+      "bytes": 111604,
+      "sha256": "bd91813b1128bd5253eb588d6c444e7b25313b83be27cbe4a1c0f31045d33554",
+      "source_sha256_after_copy": "bd91813b1128bd5253eb588d6c444e7b25313b83be27cbe4a1c0f31045d33554"
+    },
+    {
+      "relative_path": "assets/village/sky_clouds.png.import",
+      "bytes": 948,
+      "sha256": "37298e1bd70bb496e9047a0dea11b6109c2feddbbff9097c5e1b1ab8509297e2",
+      "source_sha256_after_copy": "37298e1bd70bb496e9047a0dea11b6109c2feddbbff9097c5e1b1ab8509297e2"
+    },
+    {
+      "relative_path": "assets/village/storehouse.glb",
+      "bytes": 190076,
+      "sha256": "8c85a0d5c0bf416dda54c03de9ec4d5bad3ffc68b5ffd9b5605dba90b9bd423d",
+      "source_sha256_after_copy": "8c85a0d5c0bf416dda54c03de9ec4d5bad3ffc68b5ffd9b5605dba90b9bd423d"
+    },
+    {
+      "relative_path": "assets/village/storehouse.glb.import",
+      "bytes": 1160,
+      "sha256": "637df950aa273d644aad519a7f8cc4d84411176a44f585076866884ede7b37be",
+      "source_sha256_after_copy": "637df950aa273d644aad519a7f8cc4d84411176a44f585076866884ede7b37be"
+    },
+    {
+      "relative_path": "assets/village/timber_billet.glb",
+      "bytes": 14012,
+      "sha256": "39d81ba45c415de9652b44ef12d4db83e466a547686571c9bb31c96d03e9d536",
+      "source_sha256_after_copy": "39d81ba45c415de9652b44ef12d4db83e466a547686571c9bb31c96d03e9d536"
+    },
+    {
+      "relative_path": "assets/village/timber_billet.glb.import",
+      "bytes": 1169,
+      "sha256": "c50664b0a1bfd323540b02a1af29ed170b4fe300ada2a0799961d8f0356fc08b",
+      "source_sha256_after_copy": "c50664b0a1bfd323540b02a1af29ed170b4fe300ada2a0799961d8f0356fc08b"
+    },
+    {
+      "relative_path": "assets/village/track_color.png",
+      "bytes": 395291,
+      "sha256": "1afdf9851d80128863e99556220bdb33882c1405b064ea0165b49f19692d08d3",
+      "source_sha256_after_copy": "1afdf9851d80128863e99556220bdb33882c1405b064ea0165b49f19692d08d3"
+    },
+    {
+      "relative_path": "assets/village/track_color.png.import",
+      "bytes": 1190,
+      "sha256": "80a1a319cffebfdec7ed05b6e5cd5c93496b308e9beb7b5ec2f97dc911f5e123",
+      "source_sha256_after_copy": "80a1a319cffebfdec7ed05b6e5cd5c93496b308e9beb7b5ec2f97dc911f5e123"
+    },
+    {
+      "relative_path": "assets/village/track_relief.png",
+      "bytes": 373980,
+      "sha256": "5027f8271717822e2ec0fa31e44fd9290469ab1aa3b32ab5fdbf8b5a2167ce00",
+      "source_sha256_after_copy": "5027f8271717822e2ec0fa31e44fd9290469ab1aa3b32ab5fdbf8b5a2167ce00"
+    },
+    {
+      "relative_path": "assets/village/track_relief.png.import",
+      "bytes": 1195,
+      "sha256": "e45021d5e9ece85f2ba36f8d154c16ae6419c398cf7f558dce64ef7e504c6351",
+      "source_sha256_after_copy": "e45021d5e9ece85f2ba36f8d154c16ae6419c398cf7f558dce64ef7e504c6351"
+    },
+    {
+      "relative_path": "assets/village/valdorf_color.png",
+      "bytes": 526491,
+      "sha256": "66766588c6cf421b51e4cbce9d6d627067468e0033e6f6ad635dda3b98659e3e",
+      "source_sha256_after_copy": "66766588c6cf421b51e4cbce9d6d627067468e0033e6f6ad635dda3b98659e3e"
+    },
+    {
+      "relative_path": "assets/village/valdorf_color.png.import",
+      "bytes": 1200,
+      "sha256": "ec8ed90d26a4f00348e463fe7ae6bd4cfba1dcbb00cc0cceacc87ebc9b215ec5",
+      "source_sha256_after_copy": "ec8ed90d26a4f00348e463fe7ae6bd4cfba1dcbb00cc0cceacc87ebc9b215ec5"
+    },
+    {
+      "relative_path": "assets/village/valdorf_normal.png",
+      "bytes": 492765,
+      "sha256": "9b36c4e8aca2445ca5ad94cf80e9470498a3ca8d0279fa5cd144a1fcf56745ed",
+      "source_sha256_after_copy": "9b36c4e8aca2445ca5ad94cf80e9470498a3ca8d0279fa5cd144a1fcf56745ed"
+    },
+    {
+      "relative_path": "assets/village/valdorf_normal.png.import",
+      "bytes": 1204,
+      "sha256": "148f086d7cc96c5985f01eac59b61cedede11ce9bad18e7fed2c16f0caf3b238",
+      "source_sha256_after_copy": "148f086d7cc96c5985f01eac59b61cedede11ce9bad18e7fed2c16f0caf3b238"
+    },
+    {
+      "relative_path": "assets/village/valdorf_orm.png",
+      "bytes": 9508,
+      "sha256": "a8699bab88c3fd9f9585197523908a713bb7729641a1ff023ecfe430bfa2a349",
+      "source_sha256_after_copy": "a8699bab88c3fd9f9585197523908a713bb7729641a1ff023ecfe430bfa2a349"
+    },
+    {
+      "relative_path": "assets/village/valdorf_orm.png.import",
+      "bytes": 1190,
+      "sha256": "6338bce5eabe8b0e3d12289656ce5ce909227ac665360831720d64bdff2b0aa0",
+      "source_sha256_after_copy": "6338bce5eabe8b0e3d12289656ce5ce909227ac665360831720d64bdff2b0aa0"
+    },
+    {
+      "relative_path": "assets/village/verge_color.png",
+      "bytes": 433457,
+      "sha256": "785a50ebdb1321306bdd3ff48103f0246f50dabc692aee4869278f45cf55c8b1",
+      "source_sha256_after_copy": "785a50ebdb1321306bdd3ff48103f0246f50dabc692aee4869278f45cf55c8b1"
+    },
+    {
+      "relative_path": "assets/village/verge_color.png.import",
+      "bytes": 1190,
+      "sha256": "9b054ae9a87a872ad04e7d444bebf639ee8f5fc0734b61474fffd47a6d097c12",
+      "source_sha256_after_copy": "9b054ae9a87a872ad04e7d444bebf639ee8f5fc0734b61474fffd47a6d097c12"
+    },
+    {
+      "relative_path": "assets/village/verge_relief.png",
+      "bytes": 390583,
+      "sha256": "d7fd64fc66de89d1c4ab99b5e4e890514a37f2067f32b41e6f9780eb23f8a602",
+      "source_sha256_after_copy": "d7fd64fc66de89d1c4ab99b5e4e890514a37f2067f32b41e6f9780eb23f8a602"
+    },
+    {
+      "relative_path": "assets/village/verge_relief.png.import",
+      "bytes": 1194,
+      "sha256": "a2ef23b764075e4187d4c4fcc6333e6c4c601ab1648ac1b259ac70b7295d0950",
+      "source_sha256_after_copy": "a2ef23b764075e4187d4c4fcc6333e6c4c601ab1648ac1b259ac70b7295d0950"
+    },
+    {
+      "relative_path": "assets/village/workshop.glb",
+      "bytes": 287528,
+      "sha256": "4f33b5dcfb6a9f7e3e8c347ad9ffd892f18ea2cd79c253fd0eac8d56b1a2712d",
+      "source_sha256_after_copy": "4f33b5dcfb6a9f7e3e8c347ad9ffd892f18ea2cd79c253fd0eac8d56b1a2712d"
+    },
+    {
+      "relative_path": "assets/village/workshop.glb.import",
+      "bytes": 1153,
+      "sha256": "8c925d9e9d144303d79d19b42b36722e404079257eb247419614a9d80075293f",
+      "source_sha256_after_copy": "8c925d9e9d144303d79d19b42b36722e404079257eb247419614a9d80075293f"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_0.glb",
+      "bytes": 3760060,
+      "sha256": "310c387fd21f6b6e98b69cd3473d444ea779ac497a56adbf37086587704cf020",
+      "source_sha256_after_copy": "310c387fd21f6b6e98b69cd3473d444ea779ac497a56adbf37086587704cf020"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_0.glb.import",
+      "bytes": 1240,
+      "sha256": "e08753b633143af6f7f1da01241cb274865f5eed5646b8b3910d766300948c66",
+      "source_sha256_after_copy": "e08753b633143af6f7f1da01241cb274865f5eed5646b8b3910d766300948c66"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_1.glb",
+      "bytes": 2886508,
+      "sha256": "161acf4d334d3b4e2bf922268ab7472684f7d20f1c8562adadee4ff7d2083805",
+      "source_sha256_after_copy": "161acf4d334d3b4e2bf922268ab7472684f7d20f1c8562adadee4ff7d2083805"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_1.glb.import",
+      "bytes": 1240,
+      "sha256": "48ff185c62872f82d3a14b4b44627cd82866df3c9efd8f378182d2d578ddc19d",
+      "source_sha256_after_copy": "48ff185c62872f82d3a14b4b44627cd82866df3c9efd8f378182d2d578ddc19d"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_2.glb",
+      "bytes": 2405480,
+      "sha256": "a7df44509a3bfbe76a80edbc595ca39f6626dfc4ccb80f82dfd00553fe8f59bc",
+      "source_sha256_after_copy": "a7df44509a3bfbe76a80edbc595ca39f6626dfc4ccb80f82dfd00553fe8f59bc"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_2.glb.import",
+      "bytes": 1240,
+      "sha256": "780d5e7aae9182a2afd8dae9f77c76dd96f23e46a570c5e29f28d0d78fec73ea",
+      "source_sha256_after_copy": "780d5e7aae9182a2afd8dae9f77c76dd96f23e46a570c5e29f28d0d78fec73ea"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_3.glb",
+      "bytes": 2136312,
+      "sha256": "a4ecdc5cbaa34ccadf0ef75051456ce5d42eacb93c19307b456762db710e3d36",
+      "source_sha256_after_copy": "a4ecdc5cbaa34ccadf0ef75051456ce5d42eacb93c19307b456762db710e3d36"
+    },
+    {
+      "relative_path": "assets/village_characters/villager_3.glb.import",
+      "bytes": 1239,
+      "sha256": "de779ff1a91970fa657e16845728456dd6f35b4c4f72de8dcb29bb5ab61b4902",
+      "source_sha256_after_copy": "de779ff1a91970fa657e16845728456dd6f35b4c4f72de8dcb29bb5ab61b4902"
+    },
+    {
+      "relative_path": "assets/viva_country/hinterland_trees.json",
+      "bytes": 16480,
+      "sha256": "ba11f0bcd4cbc01053ae033a2b5bc09b323fc6f6edccb944c9ce60923473c9f2",
+      "source_sha256_after_copy": "ba11f0bcd4cbc01053ae033a2b5bc09b323fc6f6edccb944c9ce60923473c9f2"
+    },
+    {
+      "relative_path": "assets/viva_country/manifest.json",
+      "bytes": 10872,
+      "sha256": "bbf31d0c9241611643bc9928d1b305dcf9f9bdc5425d7337941ab2c7bbbc3268",
+      "source_sha256_after_copy": "bbf31d0c9241611643bc9928d1b305dcf9f9bdc5425d7337941ab2c7bbbc3268"
+    },
+    {
+      "relative_path": "assets/viva_country/scatter_0.json",
+      "bytes": 421605,
+      "sha256": "45afc426c06b2201641200a117e545c4bd6f791c927a040487559115abbd7868",
+      "source_sha256_after_copy": "45afc426c06b2201641200a117e545c4bd6f791c927a040487559115abbd7868"
+    },
+    {
+      "relative_path": "assets/viva_country/scatter_1.json",
+      "bytes": 436482,
+      "sha256": "d6d3cb9f2eb1cd5e95c3edfff1f2c909ee2b1c7aa3f640fc819b9053f59589e5",
+      "source_sha256_after_copy": "d6d3cb9f2eb1cd5e95c3edfff1f2c909ee2b1c7aa3f640fc819b9053f59589e5"
+    },
+    {
+      "relative_path": "assets/viva_country/scatter_2.json",
+      "bytes": 437204,
+      "sha256": "2087d62751644ef8b8f31332d1c32ffe94945e6a156b6c3a9e7cf82c19939c93",
+      "source_sha256_after_copy": "2087d62751644ef8b8f31332d1c32ffe94945e6a156b6c3a9e7cf82c19939c93"
+    },
+    {
+      "relative_path": "assets/weapons/gladius_lod0_oak_basecolor.png",
+      "bytes": 115206,
+      "sha256": "1e9663cc3281731afdbc412c12dd76e27d2fad9d7f2bf1b724bb233643698d8d",
+      "source_sha256_after_copy": "1e9663cc3281731afdbc412c12dd76e27d2fad9d7f2bf1b724bb233643698d8d"
+    },
+    {
+      "relative_path": "assets/weapons/gladius_lod0_oak_basecolor.png.import",
+      "bytes": 1062,
+      "sha256": "8727eca06ed918fd1602b54f27c96d849853285b6837b066ea3f9ddb22262b0a",
+      "source_sha256_after_copy": "8727eca06ed918fd1602b54f27c96d849853285b6837b066ea3f9ddb22262b0a"
+    },
+    {
+      "relative_path": "assets/weapons/gladius_lod0_oak_normal.png",
+      "bytes": 364306,
+      "sha256": "95490774efffb1e6950d670e3add0d676685fe89bd0f91d7412add5dcd68527a",
+      "source_sha256_after_copy": "95490774efffb1e6950d670e3add0d676685fe89bd0f91d7412add5dcd68527a"
+    },
+    {
+      "relative_path": "assets/weapons/gladius_lod0_oak_normal.png.import",
+      "bytes": 1053,
+      "sha256": "7caf25fc48527b758882314eade4f4c53904b143de86d7ce67d912b4871cc288",
+      "source_sha256_after_copy": "7caf25fc48527b758882314eade4f4c53904b143de86d7ce67d912b4871cc288"
+    },
+    {
+      "relative_path": "assets/weapons/gladius_lod0_oak_roughness.png",
+      "bytes": 146455,
+      "sha256": "39fe9197bdc7f35ac2bf06f2db685f8a35e9d105cab7f3718dfd961d86db5e64",
+      "source_sha256_after_copy": "39fe9197bdc7f35ac2bf06f2db685f8a35e9d105cab7f3718dfd961d86db5e64"
+    },
+    {
+      "relative_path": "assets/weapons/gladius_lod0_oak_roughness.png.import",
+      "bytes": 1063,
+      "sha256": "d680f7751a5075c347d40c90f86eceaf97083d72103568aec7dbcb59eff34174",
+      "source_sha256_after_copy": "d680f7751a5075c347d40c90f86eceaf97083d72103568aec7dbcb59eff34174"
+    },
+    {
+      "relative_path": "assets/weapons/scutum_lod0_linen_basecolor.png",
+      "bytes": 172622,
+      "sha256": "7c2713a515d1fb427e4615a61259ba42728ce5289fd221d26b3ca0ef8d6192d9",
+      "source_sha256_after_copy": "7c2713a515d1fb427e4615a61259ba42728ce5289fd221d26b3ca0ef8d6192d9"
+    },
+    {
+      "relative_path": "assets/weapons/scutum_lod0_linen_basecolor.png.import",
+      "bytes": 1066,
+      "sha256": "8889f7cec2333b3ec0ab8b71d3b506e16d963f041d49b796e88a5d79c213d195",
+      "source_sha256_after_copy": "8889f7cec2333b3ec0ab8b71d3b506e16d963f041d49b796e88a5d79c213d195"
+    },
+    {
+      "relative_path": "assets/weapons/scutum_lod0_linen_normal.png",
+      "bytes": 330013,
+      "sha256": "d62f8e8870d0a15c6df4c96c2f513c205d28666f18ecff2769db9836ebd7d162",
+      "source_sha256_after_copy": "d62f8e8870d0a15c6df4c96c2f513c205d28666f18ecff2769db9836ebd7d162"
+    },
+    {
+      "relative_path": "assets/weapons/scutum_lod0_linen_normal.png.import",
+      "bytes": 1056,
+      "sha256": "45d85c790dd99b278988f3de9a110d5c71b3ebdd1709194c0e3b394b37f4c7c0",
+      "source_sha256_after_copy": "45d85c790dd99b278988f3de9a110d5c71b3ebdd1709194c0e3b394b37f4c7c0"
+    },
+    {
+      "relative_path": "assets/weapons/scutum_lod0_linen_roughness.png",
+      "bytes": 140915,
+      "sha256": "3b125719a8184838dbcfb0f33f41fc4a4e1e28fd8ed94f4dbda2b439afbd661a",
+      "source_sha256_after_copy": "3b125719a8184838dbcfb0f33f41fc4a4e1e28fd8ed94f4dbda2b439afbd661a"
+    },
+    {
+      "relative_path": "assets/weapons/scutum_lod0_linen_roughness.png.import",
+      "bytes": 1066,
+      "sha256": "c516670016c4d59355551ae80c11c28cc15f8d8fe3e4bfaf558725ed9a8a4a22",
+      "source_sha256_after_copy": "c516670016c4d59355551ae80c11c28cc15f8d8fe3e4bfaf558725ed9a8a4a22"
+    },
+    {
+      "relative_path": "assets/world/city_catalog.json",
+      "bytes": 27190,
+      "sha256": "1e134f806d5b7e2066d1bfb76cfd238cf8077b1ca9093e70c7ae3f65bda84328",
+      "source_sha256_after_copy": "1e134f806d5b7e2066d1bfb76cfd238cf8077b1ca9093e70c7ae3f65bda84328"
+    },
+    {
+      "relative_path": "assets/world/city_crowd_layout.json",
+      "bytes": 3927,
+      "sha256": "62823493a8730d2d4e3882e5e1bdf1fed6e152e17cb4b9454ead439e347a4536",
+      "source_sha256_after_copy": "62823493a8730d2d4e3882e5e1bdf1fed6e152e17cb4b9454ead439e347a4536"
+    },
+    {
+      "relative_path": "assets/world/era_registry.json",
+      "bytes": 19738,
+      "sha256": "5496bd9327abb82bdec573352ac935f8fddbf7cc4cb12426cf6c141ffca7a2da",
+      "source_sha256_after_copy": "5496bd9327abb82bdec573352ac935f8fddbf7cc4cb12426cf6c141ffca7a2da"
+    },
+    {
+      "relative_path": "assets/world/political_offices.json",
+      "bytes": 11228,
+      "sha256": "15e64d86fa314e551fac581aedb5913f8168f1ebab904c6d5fb2b9ba6206a97c",
+      "source_sha256_after_copy": "15e64d86fa314e551fac581aedb5913f8168f1ebab904c6d5fb2b9ba6206a97c"
+    },
+    {
+      "relative_path": "assets/world/road_landmarks/old_quarry_asset.json",
+      "bytes": 1032,
+      "sha256": "e1f5288a8001bbf01d1cf8188308a1a454918cd8eebe67b92193ea6ba402ca9f",
+      "source_sha256_after_copy": "e1f5288a8001bbf01d1cf8188308a1a454918cd8eebe67b92193ea6ba402ca9f"
+    },
+    {
+      "relative_path": "assets/world/roman_city_manifest.json",
+      "bytes": 226488,
+      "sha256": "f266a75cca14f65219c70bf4e10d4359850171ecb4a9d2a5951d28ed14eab118",
+      "source_sha256_after_copy": "f266a75cca14f65219c70bf4e10d4359850171ecb4a9d2a5951d28ed14eab118"
+    },
+    {
+      "relative_path": "assets/world/roman_temple_review.json",
+      "bytes": 1386,
+      "sha256": "80707cf1eb54c7d8fc0176c6fb5b6467ca2e6dafb36f96570fe51b3c52721b01",
+      "source_sha256_after_copy": "80707cf1eb54c7d8fc0176c6fb5b6467ca2e6dafb36f96570fe51b3c52721b01"
+    },
+    {
+      "relative_path": "assets/world/tribes/bc58_rhine.json",
+      "bytes": 50520,
+      "sha256": "6d992e2514f435aa6eb4a99626d753165f53fb38a30ab14d2e535d8119ca24f5",
+      "source_sha256_after_copy": "6d992e2514f435aa6eb4a99626d753165f53fb38a30ab14d2e535d8119ca24f5"
+    },
+    {
+      "relative_path": "assets/world/tribes/regional_peoples_aquileia.json",
+      "bytes": 27076,
+      "sha256": "259cf35e3c31bb375d876ca5f1e8c8c9afb3101cba208d55f26feca182117bb1",
+      "source_sha256_after_copy": "259cf35e3c31bb375d876ca5f1e8c8c9afb3101cba208d55f26feca182117bb1"
+    },
+    {
+      "relative_path": "assets/world/waystation/valdora_walk_grid.json",
+      "bytes": 70241,
+      "sha256": "115b0b7a704f7b3ff79fa0795ae8e67f21e32b4aa88dec851ea2e6fce7912179",
+      "source_sha256_after_copy": "115b0b7a704f7b3ff79fa0795ae8e67f21e32b4aa88dec851ea2e6fce7912179"
+    },
+    {
+      "relative_path": "assets/world_expansion/manifest.json",
+      "bytes": 8752,
+      "sha256": "7e11b381d94d94b462a40b214420d80d3bc3cf61040757a75ab26bdd78d08d95",
+      "source_sha256_after_copy": "7e11b381d94d94b462a40b214420d80d3bc3cf61040757a75ab26bdd78d08d95"
+    }
+  ],
+  "total_bytes": 111543304,
+  "source_changed_during_copy": [],
+  "godot_cache_copied": false,
+  "private_godot_directory_exists_before_import": false
+}

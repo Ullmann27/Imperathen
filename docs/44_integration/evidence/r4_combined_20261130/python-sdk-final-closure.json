@@ -1,0 +1,79 @@
+{
+  "schema": "imperathen.r4-combined-final-python/v1",
+  "observed_at_utc": "2026-11-30T12:08:19.173540+00:00",
+  "scope": "local combined Python regression and actual SDK/JDK manifest decoder control",
+  "before": {
+    "jdk": {
+      "verified_files": 454,
+      "component_receipt_sha256": "9a3acaa5b3b72fd1aa91b19664dde18800ac3463b92f0ef91341ca6f477c1029",
+      "bytes": 334282535,
+      "unchanged": true
+    },
+    "sdk": {
+      "verified_files": 11485,
+      "component_receipt_sha256": "50a88ffbb3d1827fb9ce43022e9f5c82bb43078deb0053bd880f50513cf676dd",
+      "bytes": 459735232,
+      "unchanged": true
+    }
+  },
+  "after": {
+    "jdk": {
+      "verified_files": 454,
+      "component_receipt_sha256": "9a3acaa5b3b72fd1aa91b19664dde18800ac3463b92f0ef91341ca6f477c1029",
+      "bytes": 334282535,
+      "unchanged": true
+    },
+    "sdk": {
+      "verified_files": 11485,
+      "component_receipt_sha256": "50a88ffbb3d1827fb9ce43022e9f5c82bb43078deb0053bd880f50513cf676dd",
+      "bytes": 459735232,
+      "unchanged": true
+    }
+  },
+  "post_test_tool_bytes_unchanged": true,
+  "closure_error": null,
+  "source_sha256": {
+    "tools/ci/fabrica_r4_probe.py": "7422da778d8938be52b23ebc0598424be2ddd5bbca7d45cadebe711eb5ecba36",
+    "tests/fabrica_r4_probe_test.py": "4843b45d0ade887b6f0a4e232cc51fdd119a032c49c91377ef8b8f75f1500f2e",
+    "tools/ci/cloud_workflow.py": "8543d988863dbf54959153fd79c4fea87b09ff29164cf438c032e1dfee365629",
+    "tests/cloud_workflow_test.py": "0404c0b2488d95911af45c57287ad5f807858bfba04fd3acdb8888b1d6abfda3",
+    "tools/ci/canonical_source.py": "98772e47adf509b838caab30ccc680cf4f1825f859b702c49d88be547a560e9e",
+    "tests/canonical_source_test.py": "3907c29b00c065be637e3b820303868a4f3778161794ba03767085c6e4857422",
+    "tools/ci/gitlab_nullstand.py": "b9cf4940dabd6537efa06401eaa9946e8571d9e35a8eee914b2b15dee031fd2a",
+    "tools/ci/bootstrap_local_android.py": "995ed1c29aca65ad055da63908e05c2461b98b07afa8eeab5ff121609123a22e",
+    "tools/integration/stage_nullstand_build_inputs.py": "b46fc0470632df58eb3b9c456ccae4ddbd9cd39ba06493960e9c5c8303b9fc62",
+    "tools/validate_android_apk.py": "0f31a2b2eaab25169cf8bb8af019cf0da33871034fb036d188f74ac853f019af",
+    "tools/ci/android_sdk_direct.py": "ae166df188d8b887cdd2c28be48b22f91dc26f2c7348502a660dd2fb9cd159e1",
+    "config/android-sdk-packages.lock.json": "14895cddbc5f08c3928df5141a3fcbb3d6ba0202e4f3b3f0fa534e189391796c",
+    "tools/build_android_prototype.py": "6ccea97c467ba6be5e5495ce081cde18b5d8ad44e228e301c64c8e4825a437eb",
+    "tests/android_manifest_toolchain_test.py": "ee527a2cbde83b3c835288f39a6df6c25b8ebab16524d1b1b6f58bd2191c09be",
+    "tests/android_validation_diagnostics_test.py": "528b08c0edb2d8b428afe81ae5108fdf21c1499bc4e80345de4ecb05df426a5c",
+    ".github/workflows/fold7-playable-snapshot.yml": "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c",
+    "tools/android_test_snapshot_evidence.py": "411950fda9cf8acb411f7a5a57916cf85a57a6de1e42d1d4cffb15c4f93a0d61",
+    "tests/android_test_snapshot_test.py": "57bbec63c3787dae7e4947dcf49e67c6b4e013f29d6bec4863093931c35556a3"
+  },
+  "selected_source_files_unchanged": true,
+  "changed_selected_source_files": [],
+  "suites": [
+    {
+      "path": "python-android-sdk-final.json",
+      "exit_code": 0,
+      "tests": 345,
+      "native_manifest_cases_passed": 9,
+      "skipped": []
+    },
+    {
+      "path": "python-controllers-sdk-final.json",
+      "exit_code": 0,
+      "tests": 117,
+      "native_manifest_cases_passed": 0,
+      "skipped": []
+    }
+  ],
+  "total_tests": 462,
+  "passed": true,
+  "full_source_ci_accepted": false,
+  "game_native_accepted": false,
+  "android_apk_accepted": false,
+  "release_approved": false
+}

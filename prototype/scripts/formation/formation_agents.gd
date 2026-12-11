@@ -836,6 +836,10 @@ func _decide(a: Agent) -> void:
 				and slot_velocity.length() < 0.3 and not u.charging)):
 			# Step back facing the front; in contact never turn away.
 			a.reverse = true
+			if not held and u.command == "hold" and slot_velocity.is_zero_approx():
+				# Back into the actual stationary slot. Facing the company front
+				# here discards the lateral part of a diagonal dressing step.
+				a.heading = atan2(-direction.x, -direction.y)
 		elif held and direction.dot(front) < 0.3:
 			# Sideways in the press: keep facing the enemy, no strafing glide.
 			desired = Vector2.ZERO

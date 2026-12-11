@@ -6,6 +6,7 @@ const Trade = preload("res://scripts/city_trade.gd")
 const Architecture = preload("res://scripts/rendering/city_architecture_detail.gd")
 const CharacterDetail = preload("res://scripts/rendering/city_character_detail.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const MarketPanel = preload("res://scripts/city_support_panel.gd")
 const SAVE_PATH := "user://imperathen_city_support.json"
 const PROFILE_IDS := ["low", "balanced", "high", "very_high"]
@@ -279,6 +280,7 @@ func _build_people() -> void:
 		person.profile = quality_profile
 		body.add_child(person)
 		person.configure_resident("italia", 24 + index * 5, appearances[index], index * 2, camera)
+		CastReport.note_unnamed(person, "district_merchants", appearances[index], str(shop.id))
 		_fit_person(person, 1.64 + 0.025 * float(index % 4))
 		person.rotation.y = PI
 		_actors.append(person)

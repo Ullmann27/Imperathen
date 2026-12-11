@@ -131,12 +131,32 @@ CHAPTER_STORY_RESOURCES = (
     "assets/story/chapter1_abilities.json",
     "scripts/story/mission_data.gd",
     "assets/story/missions/band1/index.json",
-    *(f"assets/story/missions/band1/{mission}.json" for mission in ("I-01", "I-03", "I-04", "I-05", "I-06", "I-07", "I-09")),
+    *(f"assets/story/missions/band1/I-{number:02d}.json" for number in range(1, 15)),
+)
+COMPANION_STORY_RESOURCES = (
+    "scripts/story/companion_story.gd",
+    "scripts/story/companion_follow.gd",
+    "scripts/world/companion_world.gd",
 )
 FIRST_MORNING_RESOURCES = (
     "scripts/story/i01_three_cups.gd",
     "scripts/story/i01_film.gd",
     "scripts/world/village/i01_props.gd",
+)
+VILLAGE_BARK_CATALOG = "assets/village/barks/village_barks.json"
+VALDORA_SMART_OBJECT_RESOURCES = (
+    "scripts/world/village/village_smart_objects.gd",
+    "scripts/world/village/village_barks.gd",
+    "scripts/world/village/well_splash.gd",
+    VILLAGE_BARK_CATALOG,
+)
+VALDORA_WATER_FX_RESOURCES = (
+    "scripts/world/village/i01_props.gd",
+    "scripts/world/village/i01_water_motion.gd",
+    "scripts/world/village/well_splash.gd",
+    "assets/architecture/village_well.glb",
+    "assets/legio/water_pitcher.glb",
+    *(f"assets/legio/cup_{owner}.glb" for owner in ("julia", "silvanus", "player")),
 )
 WORLD_HISTORY_RESOURCES = (
     "scripts/domain/world_calendar.gd",
@@ -425,6 +445,16 @@ AUTHORED_WORKPLACE_RESOURCES = (
     *(WORKPLACE_DIRECTORY + identity + "_collision.tres" for identity in WORKPLACE_IDS),
     VALDORA_WALK_GRID,
 )
+FABRICA_R4_MANIFEST = WORKPLACE_DIRECTORY + "fabrica_r4_manifest.json"
+FABRICA_R4_IDS = (
+    "fabrica01_cold_chisel", "fabrica01_cross_peen_hammer", "fabrica01_double_bellows",
+    "fabrica01_hearth_poker", "fabrica01_iron_file", "fabrica01_long_tongs",
+    "fabrica01_round_punch", "fabrica01_wooden_mallet", "fabrica01_work_knife",
+)
+FABRICA_R4_RESOURCES = (
+    FABRICA_R4_MANIFEST,
+    *(WORKPLACE_DIRECTORY + "fabrica_r4/" + identity + ".glb" for identity in FABRICA_R4_IDS),
+)
 CC0_MATERIAL_RESOURCES = (
     "scripts/rendering/cc0_material_library.gd",
     "assets/cc0_foundation/catalog.json",
@@ -437,6 +467,7 @@ VOICE_RUNTIME = ("scripts/audio/voice_lines.gd", "scripts/audio/dialogue_player.
 
 FEATURE_RESOURCE_GROUPS = (
     ("authored_workplace_content", AUTHORED_WORKPLACE_RESOURCES),
+    ("fabrica_r4_content", FABRICA_R4_RESOURCES),
     ("cc0_material_content", CC0_MATERIAL_RESOURCES),
     ("world_workshop_content", WORLD_WORKSHOP_RESOURCES),
     ("native_character_core_content", CHARACTER_CORE_RESOURCES),
@@ -461,6 +492,11 @@ FEATURE_RESOURCE_GROUPS = (
         *(f"assets/characters/hero_meshy_italia_civil_{level}.glb" for level in range(4)),
         "assets/animations/accad_youth_civil_motion.json",
     )),
+    ("shared_humanoid_locomotion_content", (
+        "assets/animations/shared_humanoid_gaits.json",
+        "scripts/visuals/character_motion.gd",
+        "scripts/visuals/head_gaze.gd",
+    )),
     ("colosseum_runtime_content", (
         "scripts/monuments/colosseum.gd",
         "assets/monuments/colosseum/colosseum_layout.json",
@@ -474,7 +510,10 @@ FEATURE_RESOURCE_GROUPS = (
     ("childhood_content", CHILDHOOD_RESOURCES),
     ("campaign_bible_content", CAMPAIGN_BIBLE_RESOURCES),
     ("chapter_story_content", CHAPTER_STORY_RESOURCES),
+    ("companion_story_content", COMPANION_STORY_RESOURCES),
     ("first_morning_content", FIRST_MORNING_RESOURCES),
+    ("valdora_smart_objects_content", VALDORA_SMART_OBJECT_RESOURCES),
+    ("valdora_water_fx_content", VALDORA_WATER_FX_RESOURCES),
     ("world_history_content", WORLD_HISTORY_RESOURCES),
     ("tribal_world_content", TRIBAL_WORLD_RESOURCES),
     ("meshy_registry_content", MESHY_REGISTRY_RESOURCES),
@@ -487,6 +526,9 @@ FEATURE_RESOURCE_GROUPS = (
     ("world_state_content", WORLD_STATE_RESOURCES),
 )
 FEATURE_ACTIVATION_RESOURCES = {
+    "valdora_smart_objects_content": (VALDORA_SMART_OBJECT_RESOURCES[0], VALDORA_SMART_OBJECT_RESOURCES[1]),
+    "valdora_water_fx_content": (VALDORA_WATER_FX_RESOURCES[1],),
+    "shared_humanoid_locomotion_content": ("assets/animations/shared_humanoid_gaits.json",),
     "authored_workplace_content": AUTHORED_WORKPLACE_MARKERS,
     "cc0_material_content": (CC0_MATERIAL_RESOURCES[0],),
     "world_workshop_content": ("scenes/world_expansion/preview.tscn", "scripts/world_expansion/preview.gd"),
@@ -712,6 +754,105 @@ def inspect_workplace_payload(archive: zipfile.ZipFile, names: set[str], report:
               "Both building bake receipts and the walk grid must match staged sources and actual APK data.",
               resources=payloads, errors=errors,
               hash_scope="Raw JSON and direct payloads are compared; transformed payload hashes are recorded. Not a device or motion acceptance.")
+
+
+def inspect_fabrica_r4_payload(archive: zipfile.ZipFile, names: set[str], report: dict,
+                               source_root: Path, *, packed_only: bool = False) -> None:
+    """Bind all original R4 building/tool inputs to the actual exported resources."""
+    if not any((source_root / resource).is_file() or resolve_resource(archive, names, resource)["entry"]
+               for resource in FABRICA_R4_RESOURCES):
+        return
+    if packed_only:
+        add_check(report, "fabrica_r4_provenance", "incomplete",
+                  "Packed PCK Fabrica R4 bytes cannot be inspected by the ZIP validator.")
+        return
+    errors: list[str] = []
+    incomplete: list[str] = []
+    payloads: list[dict] = []
+    try:
+        entry = "assets/" + FABRICA_R4_MANIFEST
+        if entry not in names or not 0 < archive.getinfo(entry).file_size <= 256 * 1024:
+            raise ValueError("Missing or oversized raw Fabrica R4 manifest")
+        raw = archive.read(entry)
+        local_manifest = source_root / FABRICA_R4_MANIFEST
+        if local_manifest.is_file() and raw != local_manifest.read_bytes():
+            errors.append("Exported Fabrica R4 manifest differs from staged source")
+        manifest = json.loads(raw)
+        rows = manifest.get("files") if isinstance(manifest, dict) else None
+        expected_ids = {"valdora_fabrica_01", *FABRICA_R4_IDS}
+        if (not isinstance(manifest, dict) or manifest.get("schema_version") != 1
+                or manifest.get("asset_id") != "valdora_fabrica_01" or manifest.get("revision") != 4
+                or not isinstance(rows, list) or len(rows) != len(expected_ids)
+                or not all(isinstance(row, dict) for row in rows)
+                or {row.get("id") for row in rows} != expected_ids):
+            raise ValueError("Fabrica R4 manifest must bind all ten unique original resources")
+        for row in rows:
+            identity = row["id"]
+            resource = (WORKPLACE_DIRECTORY + ("" if identity == "valdora_fabrica_01" else "fabrica_r4/")
+                        + identity + ".glb")
+            checksum, size = row.get("sha256"), row.get("bytes")
+            if (row.get("path") != "prototype/" + resource or type(size) is not int or size <= 0
+                    or not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum)):
+                raise ValueError("Invalid Fabrica R4 original identity: " + identity)
+            local = source_root / resource
+            if local.is_file() and (local.stat().st_size != size or sha256_file(local) != checksum):
+                errors.append("Stale Fabrica R4 original receipt: " + resource)
+            resolved = resolve_resource(archive, names, resource)
+            record_payload_hash(archive, resolved)
+            if resolved["mode"] == "direct" and "assets/" + resource + ".import" in names:
+                # Godot may ship a raw original together with its import. The
+                # raw file cannot conceal an unrelated active compiled target.
+                raw_original = dict(resolved)
+                if raw_original["sha256"] != checksum or raw_original["size_bytes"] != size:
+                    errors.append("Exported raw Fabrica R4 original differs from receipt: " + resource)
+                resolved = resolve_resource(archive, names - {"assets/" + resource}, resource)
+                record_payload_hash(archive, resolved)
+                resolved["raw_original"] = raw_original
+            payloads.append(resolved)
+            if resolved["entry"] is None:
+                errors.append("Missing original Fabrica R4 exported resource: " + resource)
+            elif resolved["mode"] == "direct" and (resolved["sha256"] != checksum or resolved["size_bytes"] != size):
+                errors.append("Exported raw Fabrica R4 original differs from receipt: " + resource)
+            elif resolved["mode"] == "remapped":
+                imported = source_root / (resource + ".import")
+                if not local.is_file() or not imported.is_file():
+                    incomplete.append("Native source import identity is unavailable: " + resource)
+                    continue
+                metadata = imported.read_text(encoding="utf-8")
+                paths = re.findall(r'^\s*path(?:\.[\w.-]+)?\s*=\s*"res://([^"\r\n]+)"', metadata, re.MULTILINE)
+                source_paths = re.findall(r'^\s*source_file\s*=\s*"res://([^"\r\n]+)"', metadata, re.MULTILINE)
+                target = str(resolved["entry"])[len("assets/"):]
+                relative = PurePosixPath(target)
+                if (source_paths != [resource] or target not in paths or relative.is_absolute()
+                        or ".." in relative.parts or "\\" in target or relative.as_posix() != target):
+                    errors.append("Exported Fabrica R4 remap differs from its native source import: " + resource)
+                    continue
+                native = source_root / relative
+                if not native.is_file() or not native.resolve().is_relative_to(source_root.resolve()):
+                    incomplete.append("Native imported Fabrica R4 payload is unavailable: " + resource)
+                    continue
+                stamp = native.with_suffix(".md5")
+                if not stamp.is_file():
+                    incomplete.append("Native Fabrica R4 import freshness stamp is unavailable: " + resource)
+                    continue
+                fingerprints = stamp.read_text(encoding="utf-8")
+                source_md5 = re.findall(r'^\s*source_md5\s*=\s*"([a-f0-9]{32})"', fingerprints, re.MULTILINE)
+                dest_md5 = re.findall(r'^\s*dest_md5\s*=\s*"([a-f0-9]{32})"', fingerprints, re.MULTILINE)
+                with local.open("rb") as stream:
+                    current_source_md5 = hashlib.file_digest(stream, "md5").hexdigest()
+                with native.open("rb") as stream:
+                    current_dest_md5 = hashlib.file_digest(stream, "md5").hexdigest()
+                if source_md5 != [current_source_md5] or dest_md5 != [current_dest_md5]:
+                    errors.append("Stale native Fabrica R4 import source or destination stamp: " + resource)
+                    continue
+                if native.stat().st_size != resolved["size_bytes"] or sha256_file(native) != resolved["sha256"]:
+                    errors.append("Exported Fabrica R4 compiled payload differs from the native source import: " + resource)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append(str(error))
+    add_check(report, "fabrica_r4_provenance", "fail" if errors else "incomplete" if incomplete else "pass",
+              "Fabrica R4 building and all nine reusable originals must match their source-bound inventory.",
+              resources=payloads, errors=errors, incomplete=incomplete,
+              hash_scope="Raw originals are bound to the R4 manifest; compiled exports must match the current native source import and its remap. Not a device or visual acceptance.")
 
 
 def inspect_voice_payload(archive: zipfile.ZipFile, names: set[str], report: dict, source_root: Path,
@@ -973,7 +1114,33 @@ def inspect_zip(apk: Path, report: dict, expected_abi: str, source_root: Path,
                           required_by_source=required_by_source, detected_in_archive=detected_in_archive,
                           resources=payloads, missing_resources=missing_payloads,
                           hash_scope="SHA-256 of actual exported APK payloads and import remaps; not a device runtime claim.")
+                if identifier == "shared_humanoid_locomotion_content":
+                    profile = "assets/animations/shared_humanoid_gaits.json"
+                    original = source_root / profile
+                    exported = next(item for item in payloads if item["source"] == profile)
+                    source_hash = hashlib.sha256(original.read_bytes()).hexdigest() if original.is_file() else None
+                    matches = source_hash is not None and exported.get("sha256") == source_hash
+                    add_check(report, "shared_humanoid_locomotion_source_match",
+                              "pass" if matches else "fail" if source_hash is not None else "incomplete",
+                              "The actual Android gait profile must match the measured source bytes exactly.",
+                              resource=profile, source_sha256=source_hash, apk_sha256=exported.get("sha256"))
+                if identifier == "valdora_smart_objects_content":
+                    # The bark catalogue is loaded with FileAccess, not preload.
+                    # Exporting scripts alone would silently suppress resident speech.
+                    original = source_root / VILLAGE_BARK_CATALOG
+                    exported = next(item for item in payloads if item["source"] == VILLAGE_BARK_CATALOG)
+                    source_hash = sha256_file(original) if original.is_file() else None
+                    exact = (source_hash is not None
+                             and exported.get("mode") == "direct"
+                             and exported.get("sha256") == source_hash)
+                    status = ("incomplete" if not valid_config and packs else
+                              "pass" if exact else "fail" if source_hash is not None else "incomplete")
+                    add_check(report, "valdora_bark_catalog_source_match", status,
+                              "Resident bark catalogue must be present as exact raw source bytes in the APK.",
+                              resource=VILLAGE_BARK_CATALOG, source_sha256=source_hash,
+                              apk_sha256=exported.get("sha256"))
             inspect_workplace_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
+            inspect_fabrica_r4_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             inspect_voice_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             if authored_dialogue is not None:
                 inspect_authored_dialogue(archive, names, report, authored_dialogue,

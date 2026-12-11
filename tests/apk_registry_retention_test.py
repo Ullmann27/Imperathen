@@ -144,8 +144,8 @@ class Server:
     def __init__(self, root, count=6):
         self.root = root
         self.packages = {100+i: Package(root, i) for i in range(1, count+1)}
-        self.state_path = root / "fake-server-deletion-state.json"
-        fixtures.save(self.state_path, {"deleted": []})
+        self.state_path = root / "fake-server-retirement-state.json"
+        fixtures.save(self.state_path, {"retired": [], "deleted_file_ids": []})
         self.calls, self.completed, self.deleted_while_reads_incomplete = [], set(), False
         self.page_size = 100
         self.corrupt_body = {}
@@ -157,20 +157,21 @@ class Server:
         self.keep_deleted_readable = False
         self.crash_after_delete = False
         self.force_manifest_race = False
+        self.drop_receipt_after_delete = None
         self.response_status = {}
         self.response_headers = {}
         self.foreign = {"id": 900, "name": "imperathen-assets-original-2gb", "version": "1.0",
                         "package_type": "generic", "status": "default", "created_at": "2026-01-01T00:00:00Z"}
 
-    def deleted(self):
-        return json.loads(self.state_path.read_bytes())["deleted"]
+    def retired(self):
+        return json.loads(self.state_path.read_bytes())["retired"]
 
     def error(self, url, status):
         raise urllib.error.HTTPError(url, status, "synthetic", {}, io.BytesIO(b"never expose provider body"))
 
     def listing(self, rows, query, url):
         page = int(query.get("page", ["1"])[0])
-        size = self.page_size
+        size = min(self.page_size, int(query.get("per_page", ["20"])[0]))
         start = (page - 1) * size
         part = rows[start:start+size]
         headers = {"X-Next-Page": str(page+1) if start+size < len(rows) else ""}
@@ -203,7 +204,7 @@ class Server:
         if path == base:
             status = query.get("status", ["default"])[0]
             rows = [deepcopy(p.metadata) for p in self.packages.values()
-                    if p.identifier not in self.deleted() and p.metadata["status"] == status]
+                    if p.metadata["status"] == status]
             if status == "default":
                 rows.append(deepcopy(self.foreign))  # Deliberately overbroad server result; guard must filter it.
             return self.listing(rows, query, url)
@@ -211,7 +212,11 @@ class Server:
         if path.startswith(generic):
             version, filename = path[len(generic):].split("/", 1)
             package = next((p for p in self.packages.values() if p.version == version), None)
-            if package is None or filename not in package.payload or (package.identifier in self.deleted() and not self.keep_deleted_readable):
+            if package is None or filename not in package.payload:
+                self.error(url, 404)
+            if package.identifier in self.retired() and (
+                    (filename == package.inputs.apk.name and not self.keep_deleted_readable)
+                    or filename == self.drop_receipt_after_delete):
                 self.error(url, 404)
             body = self.corrupt_body.get((package.identifier, filename), package.payload[filename])
             if self.force_manifest_race and filename == g.MANIFEST:
@@ -227,23 +232,33 @@ class Server:
             if identifier == self.foreign["id"]:
                 return Reply(g.local.encoded(self.foreign), url)
             package = self.packages.get(identifier)
-            if package is None or identifier in self.deleted():
+            if package is None:
                 self.error(url, 404)
             if len(parts) == 2 and parts[1] == "package_files":
-                return self.listing(deepcopy(package.file_rows), query, url)
+                rows = [row for row in package.file_rows if identifier not in self.retired()
+                        or row["file_name"] not in {package.inputs.apk.name, self.drop_receipt_after_delete}]
+                return self.listing(deepcopy(rows), query, url)
             if len(parts) == 2 and parts[1] == "pipelines":
+                # This endpoint has a stricter provider limit than package/file
+                # listings. The former permissive fixture hid real HTTP 400s.
+                if int(query.get("per_page", ["20"])[0]) > 20:
+                    self.error(url, 400)
                 return self.listing(deepcopy(package.pipelines), query, url)
             if len(parts) == 1 and method == "GET":
                 return Reply(g.local.encoded(package.metadata), url)
-            if len(parts) == 1 and method == "DELETE":
+            if len(parts) == 3 and parts[1] == "package_files" and parts[2].isdigit() and method == "DELETE":
+                apk_id = next(row["id"] for row in package.file_rows if row["file_name"] == package.inputs.apk.name)
+                assert int(parts[2]) == apk_id, "Attempted to delete an original receipt"
                 if self.delete_status != 204:
                     if self.delete_status >= 400:
                         self.error(url, self.delete_status)
                     return Reply(b"", url, status=self.delete_status)
-                active = [p for p in self.packages.values() if p.identifier not in self.deleted()]
+                active = [p for p in self.packages.values() if p.identifier not in self.retired()]
                 if not all((p.identifier, p.inputs.apk.name) in self.completed for p in active):
                     self.deleted_while_reads_incomplete = True
-                state = {"deleted": self.deleted() + [identifier]}
+                previous = json.loads(self.state_path.read_bytes())
+                state = {"retired": self.retired() + [identifier],
+                         "deleted_file_ids": previous["deleted_file_ids"] + [apk_id]}
                 fixtures.save(self.state_path, state)  # Synthetic remote state survives client-process death.
                 if self.crash_after_delete:
                     os._exit(91)
@@ -262,6 +277,7 @@ class RegistryTests(unittest.TestCase):
         self.current = self.server.packages[106]
         fixtures.save(self.receipt_path, self.current.receipt())
         self.bad_signer = False
+        self.bad_signer_package_ids = set()
         self.observed_signer_environments = []
 
     def signer(self, apk, apksigner, *, expected_sha256=None, environment=None):
@@ -272,7 +288,7 @@ class RegistryTests(unittest.TestCase):
         checksum = g.local.digest(Path(apk).read_bytes())
         package = next(p for p in self.server.packages.values() if p.inputs.sha == checksum)
         result = deepcopy(package.inputs.signing)
-        if self.bad_signer:
+        if self.bad_signer or package.identifier in self.bad_signer_package_ids:
             result["signer_certificates_sha256"] = ["0"*64]
         return result
 
@@ -288,22 +304,42 @@ class RegistryTests(unittest.TestCase):
         result = self.invoke()
         self.assertFalse(result["rotation_complete"])
         self.assertTrue(result["status"].startswith("blocked"), result)
-        self.assertEqual([], self.server.deleted())
+        self.assertEqual([], self.server.retired())
         if category:
             self.assertEqual("blocked_" + category, result["status"])
         return result
 
-    def test_six_to_five_only_after_all_full_downloads_and_confirmed_404(self):
+    def test_six_to_five_preserves_all_original_receipts_and_confirms_only_apk_404(self):
         result = self.invoke()
         self.assertEqual("complete", result["status"], result)
         self.assertTrue(result["rotation_complete"])
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
         self.assertFalse(self.server.deleted_while_reads_incomplete)
         self.assertEqual([106, 105, 104, 103, 102], [r["package_id"] for r in result["retained"]])
         event = result["deletion_events"][0]
         self.assertEqual(204, event["delete_http_status"])
-        self.assertEqual((404, 404), (event["package_get_http_status"], event["apk_get_http_status"]))
+        self.assertEqual((200, 404), (event["package_get_http_status"], event["apk_get_http_status"]))
         self.assertTrue(event["absence_confirmed"])
+        self.assertTrue(event["package_preserved"])
+        self.assertTrue(event["evidence_readback_complete"])
+        self.assertEqual([], result["deleted_package_ids"])
+        self.assertEqual([101], result["retired_package_ids"])
+        self.assertEqual([10101], result["deleted_apk_file_ids"])
+        self.assertEqual((106, "retained"), (result["current_package_id"], result["current_state"]))
+        self.assertEqual([101], [r["package_id"] for r in result["retired"]])
+        archived = self.server.packages[101]
+        expected_names = set(archived.payload) - {archived.inputs.apk.name}
+        self.assertEqual(7, len(expected_names))
+        self.assertEqual(expected_names, set(event["preserved_files"]))
+        self.assertEqual(expected_names, {r["download_url"].rsplit("/", 1)[1] for r in event["preserved_readbacks"]})
+        with mock.patch.object(g.urllib.request, "build_opener", return_value=self.server):
+            client = g.Client(TOKEN)
+            self.assertEqual(archived.metadata, client.package(101))
+            for name in expected_names:
+                with client.response(g.file_url(archived.version, name)) as response:
+                    self.assertEqual(archived.payload[name], response.read())
+        delete_urls = [url for method, url, _ in self.server.calls if method == "DELETE"]
+        self.assertEqual([g.BASE + "/packages/101/package_files/10101"], delete_urls)
         self.assertFalse(result["global_storage_limit_verified"])
         self.assertFalse(result["product_release_approved"])
         self.assertNotIn(TOKEN, self.report_path.read_text())
@@ -316,23 +352,70 @@ class RegistryTests(unittest.TestCase):
         result = self.invoke()
         self.assertTrue(result["rotation_complete"], result)
         self.assertEqual(1, result["verified_versions_remaining"])
-        self.assertEqual([], self.server.deleted())
+        self.assertEqual([], self.server.retired())
 
     def test_plan_is_read_only_even_when_six_verified_exist(self):
         result = self.invoke(apply=False)
         self.assertEqual("planned", result["status"])
         self.assertFalse(result["rotation_complete"])
         self.assertEqual([101], [r["package_id"] for r in result["deletion_plan"]])
-        self.assertEqual([], self.server.deleted())
+        self.assertEqual([], self.server.retired())
 
-    def test_seventh_version_removes_exactly_two_oldest_verified_packages(self):
+    def test_seventh_version_retires_exactly_two_oldest_apks_keeps_both_receipt_archives(self):
         seventh = Package(self.root, 7)
         self.server.packages[107] = seventh
         fixtures.save(self.receipt_path, seventh.receipt())
         result = self.invoke()
         self.assertTrue(result["rotation_complete"], result)
-        self.assertEqual([101, 102], self.server.deleted())
+        self.assertEqual([101, 102], self.server.retired())
+        self.assertEqual([101, 102], [r["package_id"] for r in result["retired"]])
         self.assertEqual([107, 106, 105, 104, 103], [r["package_id"] for r in result["retained"]])
+
+    def test_retired_archive_survives_retry_and_future_version_without_redeletion(self):
+        self.assertTrue(self.invoke()["rotation_complete"])
+        self.server.calls.clear()
+        repeated = self.invoke()
+        self.assertTrue(repeated["rotation_complete"], repeated)
+        self.assertEqual(1, repeated["retired_versions"])
+        self.assertEqual([], repeated["retired_package_ids"])
+        self.assertFalse(any(method == "DELETE" for method, _, _ in self.server.calls))
+        archived = repeated["retired"][0]
+        self.assertEqual("retired", archived["apk_state"])
+        self.assertEqual("original_preserved_receipts_only_apk_absent", archived["signature_verification_scope"])
+        self.assertNotIn("file_id", archived["apk"])
+        self.assertEqual(7, len(archived["readbacks"]))
+        seventh = Package(self.root, 7)
+        self.server.packages[107] = seventh
+        fixtures.save(self.receipt_path, seventh.receipt())
+        later = self.invoke()
+        self.assertTrue(later["rotation_complete"], later)
+        self.assertEqual([101, 102], self.server.retired())
+        self.assertEqual([102], later["retired_package_ids"])
+        self.assertEqual(2, later["retired_versions"])
+
+    def test_old_input_is_explicitly_retired_and_never_reported_as_current_download(self):
+        oldest = self.server.packages[101]
+        fixtures.save(self.receipt_path, oldest.receipt())
+        result = self.invoke()
+        self.assertTrue(result["rotation_complete"], result)
+        self.assertEqual((101, "retired"), (result["current_package_id"], result["current_state"]))
+        self.assertNotIn(101, [r["package_id"] for r in result["retained"]])
+        repeated = self.invoke()
+        self.assertTrue(repeated["rotation_complete"], repeated)
+        self.assertEqual("retired", repeated["current_state"])
+        self.assertEqual([101], self.server.retired())
+        self.assertEqual([], repeated["retired_package_ids"])
+
+    def test_retired_input_cannot_authorize_any_new_deletion(self):
+        fixtures.save(self.receipt_path, self.server.packages[101].receipt())
+        self.assertTrue(self.invoke()["rotation_complete"])
+        self.server.packages[107] = Package(self.root, 7)
+        self.server.calls.clear()
+        result = self.invoke()
+        self.assertEqual("blocked_validation", result["status"], result)
+        self.assertEqual("retired", result["current_state"])
+        self.assertEqual([101], self.server.retired())
+        self.assertFalse(any(method == "DELETE" for method, _, _ in self.server.calls))
 
     def test_pagination_and_fuzzy_name_results_do_not_touch_foreign_assets(self):
         self.server.page_size = 2
@@ -340,7 +423,25 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(result["rotation_complete"], result)
         self.assertTrue(any("page=2" in url for _, url, _ in self.server.calls))
         self.assertFalse(any("/packages/900" in url for _, url, _ in self.server.calls))
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
+
+    def test_package_pipeline_limit_preserves_the_second_page_ci_binding(self):
+        # The correct controller is older than the first 20 pipeline entries;
+        # a legal page size must not truncate independent provenance checking.
+        expected = deepcopy(self.current.pipelines[0])
+        self.current.pipelines = [
+            {**expected, "id": 8000 + i, "sha": "0" * 40} for i in range(20)
+        ] + [expected]
+        result = self.invoke(apply=False)
+        self.assertEqual("planned", result["status"], result)
+        self.assertEqual(6, result["verified_versions"])
+        calls = [urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+                 for method, url, _ in self.server.calls
+                 if method == "GET" and f"/packages/{self.current.identifier}/pipelines?" in url]
+        self.assertGreaterEqual(len(calls), 2)
+        self.assertTrue(all(call["per_page"] == ["20"] for call in calls))
+        self.assertEqual({"1", "2"}, {call["page"][0] for call in calls})
+        self.assertFalse(any(method == "DELETE" for method, _, _ in self.server.calls))
 
     def test_failed_upload_receipt_cannot_trigger_any_rotation(self):
         receipt = self.current.receipt()
@@ -369,7 +470,7 @@ class RegistryTests(unittest.TestCase):
             with self.subTest(bytes=len(body)):
                 self.server.corrupt_body[key] = body
                 self.blocked()
-        self.assertEqual([], self.server.deleted())
+        self.assertEqual([], self.server.retired())
 
     def test_partial_http_response_and_content_range_fail(self):
         name = self.current.inputs.apk.name
@@ -381,6 +482,23 @@ class RegistryTests(unittest.TestCase):
 
     def test_real_signature_mismatch_is_not_replaced_by_manifest_certificate(self):
         self.bad_signer = True
+        self.blocked()
+
+    def test_oldest_apk_with_unexpected_fresh_certificate_blocks_all_retirement(self):
+        self.bad_signer_package_ids = {101}
+        self.blocked()
+        self.assertFalse(any(method == "DELETE" for method, _, _ in self.server.calls))
+
+    def test_oldest_manifest_certificate_cannot_override_actual_apk_signer(self):
+        oldest = self.server.packages[101]
+        oldest.manifest["signer_certificates_sha256"] = ["0" * 64]
+        oldest.publish_manifest()
+        self.blocked()
+
+    def test_production_package_identity_is_never_admitted_to_qa_retention(self):
+        self.current.manifest["package"] = "at.heinz.imperathen"
+        self.current.publish_manifest()
+        fixtures.save(self.receipt_path, self.current.receipt())
         self.blocked()
 
     def test_canonical_tree_workflow_and_ci_pipeline_mismatches_fail(self):
@@ -423,7 +541,7 @@ class RegistryTests(unittest.TestCase):
         self.current.payload[g.MANIFEST] = b"{}"
         self.blocked()
 
-    def test_extra_foreign_file_prevents_package_delete(self):
+    def test_extra_foreign_file_prevents_apk_delete(self):
         oldest = self.server.packages[101]
         oldest.file_rows.append({"id": 999, "package_id": 101, "file_name": "private-signing.keystore",
                                 "size": 12, "file_sha256": "a"*64})
@@ -465,9 +583,38 @@ class RegistryTests(unittest.TestCase):
     def test_post_delete_readable_apk_blocks_completion(self):
         self.server.keep_deleted_readable = True
         result = self.invoke()
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
         self.assertFalse(result["rotation_complete"])
         self.assertTrue(result["status"].startswith("blocked"))
+        self.assertFalse(result["deletion_events"][0]["absence_confirmed"])
+
+    def test_missing_small_receipt_is_never_reclassified_as_retired(self):
+        oldest = self.server.packages[101]
+        name = "PUBLICATION.json"
+        oldest.file_rows = [row for row in oldest.file_rows if row["file_name"] != name]
+        oldest.payload.pop(name)
+        self.blocked()
+
+    def test_retired_archive_with_changed_receipt_blocks_further_retirement(self):
+        self.assertTrue(self.invoke()["rotation_complete"])
+        self.server.packages[107] = Package(self.root, 7)
+        fixtures.save(self.receipt_path, self.server.packages[107].receipt())
+        self.server.corrupt_body[(101, "certificate-proof.txt")] = b"wrong preserved certificate"
+        self.server.calls.clear()
+        result = self.invoke()
+        self.assertEqual("blocked_validation", result["status"], result)
+        self.assertEqual([101], self.server.retired())
+        self.assertFalse(any(method == "DELETE" for method, _, _ in self.server.calls))
+
+    def test_post_delete_receipt_loss_blocks_completion_and_further_deletions(self):
+        seventh = Package(self.root, 7)
+        self.server.packages[107] = seventh
+        fixtures.save(self.receipt_path, seventh.receipt())
+        self.server.drop_receipt_after_delete = "PUBLICATION.json"
+        result = self.invoke()
+        self.assertEqual("blocked_validation", result["status"], result)
+        self.assertFalse(result["rotation_complete"])
+        self.assertEqual([101], self.server.retired())
         self.assertFalse(result["deletion_events"][0]["absence_confirmed"])
 
     def test_incomplete_unmarked_upload_is_untouched_and_not_counted(self):
@@ -476,7 +623,7 @@ class RegistryTests(unittest.TestCase):
         seventh.file_rows = [row for row in seventh.file_rows if row["file_name"] != g.MANIFEST]
         self.server.packages[107] = seventh
         result = self.invoke()
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
         self.assertFalse(result["rotation_complete"])
         self.assertEqual([{"package_id": 107, "reason": "no_complete_ownership_manifest"}], result["untouched"])
 
@@ -484,8 +631,29 @@ class RegistryTests(unittest.TestCase):
         with mock.patch.object(g.urllib.request, "build_opener", return_value=self.server):
             client = g.Client(TOKEN)
             with self.assertRaises(g.RegistryError):
-                client.delete(900, expected=self.server.foreign, files={g.MANIFEST: {}})
-        self.assertEqual([], self.server.deleted())
+                client.delete_apk(900, expected=self.server.foreign, files={g.MANIFEST: {}}, manifest={}, apk={})
+            oldest = self.server.packages[101]
+            files = g.catalog(oldest.file_rows, 101)
+            for apk in [files["PUBLICATION.json"], {**files[oldest.inputs.apk.name], "file_id": 99999}]:
+                with self.subTest(apk=apk), self.assertRaises(g.RegistryError):
+                    client.delete_apk(101, expected=oldest.metadata, files=files, manifest=oldest.manifest, apk=apk)
+            oldest.file_rows[0]["id"] += 1
+            with self.assertRaises(g.RegistryError):
+                client.delete_apk(101, expected=oldest.metadata, files=files,
+                                  manifest=oldest.manifest, apk=files[oldest.inputs.apk.name])
+        self.assertEqual([], self.server.retired())
+        self.assertFalse(any(method == "DELETE" for method, _, _ in self.server.calls))
+
+    def test_whole_package_delete_and_unscoped_endpoints_are_rejected_before_http(self):
+        with mock.patch.object(g.urllib.request, "build_opener", return_value=self.server):
+            client = g.Client(TOKEN)
+            for url in [g.BASE + "/packages/101", g.BASE + "/packages/101/package_files",
+                        g.BASE + "/packages/101/package_files/10101?extra=1",
+                        g.BASE.replace(str(g.PROJECT_ID), "7") + "/packages/101/package_files/10101"]:
+                with self.subTest(url=url), self.assertRaises(g.RegistryError):
+                    with client.response(url, method="DELETE"):
+                        self.fail("Unscoped DELETE reached HTTP transport")
+        self.assertEqual([], self.server.calls)
 
     def test_journal_symlink_or_unrelated_output_is_never_overwritten(self):
         protected = self.root / "protected.json"
@@ -498,7 +666,7 @@ class RegistryTests(unittest.TestCase):
         self.report_path.write_text('{"unrelated":"keep"}')
         with self.assertRaises(g.RegistryError):
             self.invoke()
-        self.assertEqual([], self.server.deleted())
+        self.assertEqual([], self.server.retired())
 
     def test_journal_disk_failure_before_delete_preserves_old_apks(self):
         actual = g.Journal.save
@@ -509,7 +677,7 @@ class RegistryTests(unittest.TestCase):
         with mock.patch.object(g.Journal, "save", fail):
             with self.assertRaises(OSError):
                 self.invoke()
-        self.assertEqual([], self.server.deleted())
+        self.assertEqual([], self.server.retired())
 
     def _crash(self, stage):
         actual = g.Journal.save
@@ -536,26 +704,28 @@ class RegistryTests(unittest.TestCase):
 
     def test_process_death_after_durable_intent_performs_no_early_delete(self):
         self._crash("prepared")
-        self.assertEqual([], self.server.deleted())
+        self.assertEqual([], self.server.retired())
         self.assertEqual("prepared", json.loads(self.report_path.read_bytes())["deletion_events"][0]["state"])
         result = self.invoke()
         self.assertTrue(result["rotation_complete"], result)
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
 
     def test_process_death_after_server_delete_does_not_delete_a_sixth_survivor(self):
         self._crash("server_deleted")
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
         result = self.invoke()
         self.assertTrue(result["rotation_complete"], result)
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
         self.assertEqual([], result["deleted_package_ids"])
+        self.assertEqual([101], [r["package_id"] for r in result["retired"]])
+        self.assertEqual(7, len(result["retired"][0]["readbacks"]))
 
     def test_process_death_after_204_before_confirmation_is_safely_reaudited(self):
         self._crash("delete_responded")
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
         result = self.invoke()
         self.assertTrue(result["rotation_complete"], result)
-        self.assertEqual([101], self.server.deleted())
+        self.assertEqual([101], self.server.retired())
 
     def test_https_redirects_shed_token_and_downgrades_are_blocked(self):
         calls = []

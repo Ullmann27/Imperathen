@@ -148,7 +148,11 @@ func _add_flames(room: Node3D, placed: Array, confined: bool) -> void:
 			if float(flame[2]) > 0.0:
 				var at: Vector3 = pose * (flame[0] as Vector3)
 				if lamp:
-					_add_fire(room, at + Vector3(0, float(flame[1]) + .05, 0), float(flame[2]), confined, 2.7)
+					# A little towards the room as well: a point light a hand's width
+					# from the wall burnt the wall behind a shelf lamp out white
+					# (I-01 cup shelf in film close-up, 10.12.2026).
+					var away := Vector3(-pose.origin.x, 0, -pose.origin.z).limit_length(.25)
+					_add_fire(room, at + away + Vector3(0, float(flame[1]) + .05, 0), float(flame[2]), confined, 2.7)
 				else:
 					# Above the fire and a little towards the room, so the glow
 					# reaches walls and furniture instead of blowing out the ash bed.
@@ -570,7 +574,26 @@ func _collide(room: Node3D, placed: Array) -> void:
 	body.collision_layer = 1
 	body.collision_mask = 0
 	room.add_child(body)
+	var occupied_surfaces := {}
+	for item: Dictionary in placed:
+		occupied_surfaces[item.on] = true
 	for record: Dictionary in placed:
+		if record.prop in ["stool_three", "stool_log", "bench_short", "bench_plain"] and not occupied_surfaces.has(record.id):
+			var seat := Marker3D.new()
+			seat.name = "Seat_" + str(body.get_child_count())
+			var top := float(Kit.TOPS[record.prop][0])
+			seat.transform = record.transform * Transform3D(Basis.IDENTITY, Vector3.UP * top)
+			seat.set_meta("seat_prop", record.prop)
+			body.add_child(seat)
+			seat.add_to_group("valdora_seats")
+		if Kit.SLEEP_TOPS.has(record.prop):
+			# Centre of the lying surface; its +X runs along the length (I01Wake).
+			var sleep := Marker3D.new()
+			sleep.name = "SleepPlace_" + str(body.get_child_count())
+			sleep.transform = record.transform * Transform3D(Basis.IDENTITY, Vector3.UP * float(Kit.SLEEP_TOPS[record.prop]))
+			sleep.set_meta("sleep_prop", record.prop)
+			body.add_child(sleep)
+			sleep.add_to_group("valdora_sleep_places")
 		if not record.collides:
 			continue
 		for part: Dictionary in Kit.collision(record.prop):

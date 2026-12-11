@@ -121,6 +121,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                      mock.patch.object(BUILDER, "REPOSITORY", root), \
                      mock.patch.object(BUILDER, "require_export", return_value=proof), \
                      mock.patch.object(BUILDER, "gate_digest", return_value="d" * 64), \
+                     mock.patch.object(BUILDER, "verify_world_quality", return_value="e" * 64), \
                      mock.patch.object(BUILDER, "run") as run:
                     with self.assertRaisesRegex(BUILDER.BuildError, "runtime dialogue export"):
                         BUILDER.build(args, toolchain, {})
@@ -128,6 +129,13 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                 self.assertFalse(args.output.exists())
 
     def test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk(self):
+        # Keep the synthetic version valid so these cases reach the dialogue gate.
+        presets = BUILDER.read_config(ROOT / "prototype/export_presets.cfg")
+        section = next(section for section in presets.sections()
+                       if BUILDER.unquote(presets.get(section, "name", fallback='""')) == BUILDER.PRESET)
+        options = presets[section + ".options"]
+        version = {"version_code": options.getint("version/code"),
+                   "version_name": BUILDER.unquote(options["version/name"])}
         for mode in ("mutate_source", "missing_coverage", "wrong_coverage_hash"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory(prefix="imperathen-voice-promotion-") as temporary:
                 root = Path(temporary)
@@ -143,7 +151,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                                  output=output, abi="arm64-v8a", authored_dialogue=authored)
                 toolchain = {"project": str(project), "source_sha256": BUILDER.source_fingerprint(project),
                              "godot": "godot", "sdk_root": str(root / "sdk"), "validator": "validator.py",
-                             "version_code": 42, "version_name": "dialogue-coverage-fixture"}
+                             **version}
                 proof = {"source_commit": "a" * 40, "source_fingerprint": "b" * 64}
 
                 def run(command, environment, label, **kwargs):
@@ -162,7 +170,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                                          else hashlib.sha256(original).hexdigest()}}]
                         Path(command[command.index("--report") + 1]).write_text(json.dumps({
                             "overall_status": "pass", "checks": checks,
-                            "manifest": {"version_code": "42", "version_name": "dialogue-coverage-fixture"},
+                            "manifest": {**version, "version_code": str(version["version_code"])},
                             "apk": {"sha256": BUILDER.file_sha256(apk)}}))
                     return ""
 
@@ -172,6 +180,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                 with mock.patch.object(BUILDER, "REPOSITORY", root), \
                      mock.patch.object(BUILDER, "require_export", return_value=proof), \
                      mock.patch.object(BUILDER, "gate_digest", return_value="c" * 64), \
+                     mock.patch.object(BUILDER, "verify_world_quality", return_value="e" * 64), \
                      mock.patch.object(BUILDER, "configure_copy"), \
                      mock.patch.object(BUILDER, "write_isolated_settings"), \
                      mock.patch.object(BUILDER, "run", side_effect=run), \

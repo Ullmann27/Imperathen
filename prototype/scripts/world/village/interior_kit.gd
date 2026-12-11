@@ -18,6 +18,10 @@ const TOPS := {
 	"stool_log": [.42], "table_round": [.70], "cartibulum": [.835], "armarium": [1.66],
 	"wall_shelf_deep": [.235], "anvil_block": [.79], "stall_trestle": [.82], "stall_trestle_b": [.82],
 }
+# Sleeping surfaces: height of the lying surface above the paving, from the kit
+# geometry (pallet top = aabb top). Framed beds are not listed until their
+# mattress height is measured on the render; the headboard sets their aabb top.
+const SLEEP_TOPS := {"pallet_brown": .14, "pallet_madder": .14}
 # Leaning props touch the plaster with their top and the paving with their foot.
 const LEANING := ["amphora_lean", "farm_tools_lean", "loom_warp", "loom_madder", "hide_frame", "guard_kit",
 	"wheel_lean", "broom"]

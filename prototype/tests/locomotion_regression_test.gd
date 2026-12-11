@@ -7,6 +7,7 @@ const Childhood := preload("res://scripts/story/village_childhood.gd")
 const I03 := preload("res://scripts/story/i03_shortcut.gd")
 const I03Support := preload("res://tests/i03_support.gd")
 const Life := preload("res://scripts/story/village_life.gd")
+const Combat := preload("res://scripts/domain/combat_actions.gd")
 var game
 var checks := 0
 var failures: Array[String] = []
@@ -33,15 +34,28 @@ func _run() -> void:
 	game.ui._touch_enabled = true
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game", {})
+	# An unadmitted cast keeps the campaign closed. Report that prerequisite
+	# instead of running into a missing prologue until the job times out.
+	if not (game.screen == "opening" and is_instance_valid(game.opening_overlay)):
+		checks += 1
+		failures.append("Prerequisite: campaign entry must open the native prologue; " + str(game._start_cast_problem()))
+		for failure: String in failures:
+			printerr("LOCOMOTION_FAIL: " + failure)
+		print("LOCOMOTION_RESULT checks=%d failures=%d" % [checks, failures.size()])
+		print("LOCOMOTION_FAIL")
+		quit(1)
+		return
 	game._opening_skip()
 	game._opening_next()
 	game._opening_skip()
-	# I-01 VID-A waits for the player's morning choice (screenplay v4).
-	game.opening_overlay.choice_requested.emit("i01_yard")
-	game._opening_skip()
-	game._opening_next()
+	# I-01 VID-A v4 hands over by itself; the boy then takes the yard way.
+	game._command("village_childhood_action", {"action_id":"i01_yard"})
 	await _frames(5)
 	_check(game.screen == "playing" and Childhood.enabled(game.model.data), "Production openings hand a new child to the actual game")
+	if game.screen != "playing" or not is_instance_valid(game.ui._touch_pad):
+		printerr("LOCOMOTION_FAIL: no playable touch HUD after VID-A; screen=", game.screen)
+		quit(1)
+		return
 
 	# A single down event must continue to drive the body and the animated skin.
 	_place(Vector3(63, 0.92, 40))
@@ -91,7 +105,10 @@ func _run() -> void:
 	game.ui.action_requested.emit("attack", {"technique":"jab_left"})
 	await _frames(8)
 	_check(game.model.data.village.unarmed.technique == "jab_left" and game.world._figure._combat_id == "jab_left", "A station work hint cannot erase an accepted combat pose")
-	await _frames(50)
+	# The boy strikes at his Meshy clip's own speed since 11.12.2026 (jab 1.0 s
+	# instead of the old 0.62 s), so recovery is waited for by the measured
+	# length plus the unchanged 20-frame margin the fixed 58 frames gave.
+	await _frames(ceili(Combat.duration("jab_left", game.model.data) * 60.0) + 20 - 8)
 	_check(game.world._figure.clip == "work", "After combat recovery nearby unfinished work can resume")
 
 	pad = game.ui._touch_pad

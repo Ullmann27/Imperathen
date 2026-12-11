@@ -1,0 +1,334 @@
+{
+  "schema": "imperathen.fabrica-r4-combined-native-evidence/v1",
+  "scope": "Exact local workplace subset: eleven original GLBs, six unchanged-at-execution production scripts, one R4 manifest",
+  "passed": true,
+  "provider": "local_chatgpt",
+  "initial_strict_gate_passed": false,
+  "initial_internal_live_checks": 568,
+  "initial_native_failure": "Original negative fixture rewrote all imported descendant owners; native load/cleanup left the original bellows subtree and AnimationPlayer orphaned. Strict native log gate correctly rejected exit code 0.",
+  "fixture_repair": "Preserve internal imported scene ownership and assign only the imported instance to its temporary test wrapper.",
+  "runtime_repair": "Preserve the raw instantiated Node before casting to Node3D; explicitly free an invalid non-spatial root.",
+  "additional_regressions": [
+    "A non-spatial root containing the real imported subtree is rejected and freed.",
+    "Every negative fixture returns the orphan-node count to its baseline."
+  ],
+  "final_native_checks": {
+    "r4_runtime": 31,
+    "placed_live_bellows": 571
+  },
+  "final_native_logs_clean": true,
+  "source_input_count": 18,
+  "all_eighteen_source_files_equal_between_combined_source_and_executed_fixture": true,
+  "original_glb_count": 11,
+  "fixture_inputs_unchanged_after_execution": true,
+  "engine_unchanged_after_execution": true,
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "engine_binary_bytes": 146414384,
+  "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "runtime_source_sha256": "98a618b8726e4862b4620d80752d1dca8470e6f6706cea23272089f290617997",
+  "test_source_sha256": "ed4bbcf11d981665be8076f246453a6fb0f3d20fb8b3a70ed5af8b01bc9f4d21",
+  "metrics": {
+    "original_fabrica_collision_triangles": 67267,
+    "maximum_collision_error_m": 1.9073486328125e-06,
+    "maximum_root_drift_m": 0.0,
+    "maximum_grip_attachment_error_m": 0.0,
+    "samples_per_quality_profile": 49,
+    "quality_profiles": [
+      "balanced",
+      "high",
+      "low",
+      "very_high"
+    ]
+  },
+  "architecture_public_interface_changed_by_cleanup_repair": false,
+  "whole_checkout_materialized": false,
+  "product_source_commit_claimed": false,
+  "same_commit_dual_platform_acceptance": false,
+  "render_accepted": false,
+  "full_world_accepted": false,
+  "android_accepted": false,
+  "release_approved": false,
+  "physical_device_test": "not_run",
+  "preserved_artifacts": [
+    {
+      "path": "initial/compile-authored_workplace_bellows_test.log.json",
+      "stored_bytes": 307,
+      "stored_sha256": "a105995e6098c88fe7123272e0e72cc0c952663aae0f7f9f354964f6dea9e58e",
+      "original_bytes": 73,
+      "original_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "path": "initial/compile-authored_workplaces.log.json",
+      "stored_bytes": 295,
+      "stored_sha256": "f59b9f105ed722de580e31da38b2c9e02b26063cb63db4b08c8410a1eb2147bf",
+      "original_bytes": 73,
+      "original_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "path": "initial/compile-fabrica_r4_runtime_test.log.json",
+      "stored_bytes": 299,
+      "stored_sha256": "dba6cfe1c7bcffe5bdfcaf62b844953a524831fb5b064df9e16167b31e4aa2ca",
+      "original_bytes": 73,
+      "original_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "path": "initial/engine-installation.json",
+      "stored_bytes": 2565,
+      "stored_sha256": "af9861268f121fa4f54f3eeb3a72bfa0caff027b296e11cb162ce1fe88c11cd7",
+      "original_bytes": 2565,
+      "original_sha256": "af9861268f121fa4f54f3eeb3a72bfa0caff027b296e11cb162ce1fe88c11cd7"
+    },
+    {
+      "path": "initial/fixture-inputs.json",
+      "stored_bytes": 4114,
+      "stored_sha256": "00d6a5d89894bcba6c05a97af9fe1c4ec4beb8f9c95bfcbc9c154ca38fdd1b80",
+      "original_bytes": 4114,
+      "original_sha256": "00d6a5d89894bcba6c05a97af9fe1c4ec4beb8f9c95bfcbc9c154ca38fdd1b80"
+    },
+    {
+      "path": "initial/job.json",
+      "stored_bytes": 6709,
+      "stored_sha256": "ab0ae2cc9ee41f09facca6375c2e4fd46ef93cdb7baddec72cc81b4d58e4f1fc",
+      "original_bytes": 6709,
+      "original_sha256": "ab0ae2cc9ee41f09facca6375c2e4fd46ef93cdb7baddec72cc81b4d58e4f1fc"
+    },
+    {
+      "path": "initial/live-bellows-orphan-diagnostic-process.json",
+      "stored_bytes": 637,
+      "stored_sha256": "a656a1d1d16073dfbc3ce5d028bcdffed0e30dc71c75da878cd8b9b953c63e3c",
+      "original_bytes": 637,
+      "original_sha256": "a656a1d1d16073dfbc3ce5d028bcdffed0e30dc71c75da878cd8b9b953c63e3c"
+    },
+    {
+      "path": "initial/live-bellows-orphan-diagnostic.log.json",
+      "stored_bytes": 8155,
+      "stored_sha256": "125c4517c68746b44484a266ffe9d1159ad06baa0ee37a16ac9abc7ae50a341a",
+      "original_bytes": 7828,
+      "original_sha256": "f64d5901a047a24e9b28fe9555c03d6fd390fc0b0ac7006db1e04e586748c635"
+    },
+    {
+      "path": "initial/live-bellows-verbose-process.json",
+      "stored_bytes": 753,
+      "stored_sha256": "3bbb93184e412572fd5b502d33ed104a68c6fd8ce8e5785efb0632fcb28abfdd",
+      "original_bytes": 753,
+      "original_sha256": "3bbb93184e412572fd5b502d33ed104a68c6fd8ce8e5785efb0632fcb28abfdd"
+    },
+    {
+      "path": "initial/live-bellows-verbose.json",
+      "stored_bytes": 2004,
+      "stored_sha256": "5a4904f3687e884a9e1265460dc6df212d55fa2a8bab08d8af43a0fd31eb49e8",
+      "original_bytes": 2004,
+      "original_sha256": "5a4904f3687e884a9e1265460dc6df212d55fa2a8bab08d8af43a0fd31eb49e8"
+    },
+    {
+      "path": "initial/live-bellows-verbose.log.json",
+      "stored_bytes": 89298,
+      "stored_sha256": "1305f3d4a2a89d419679618d0a45c547d5e86e546ecb8d9e234c0b0b912c8d3f",
+      "original_bytes": 88503,
+      "original_sha256": "a476f8b3f1ceb1c8aa18ea490a10bc337980a81007fc1d2bf83cc6b953cdeaf5"
+    },
+    {
+      "path": "initial/live-bellows.json",
+      "stored_bytes": 2004,
+      "stored_sha256": "5a4904f3687e884a9e1265460dc6df212d55fa2a8bab08d8af43a0fd31eb49e8",
+      "original_bytes": 2004,
+      "original_sha256": "5a4904f3687e884a9e1265460dc6df212d55fa2a8bab08d8af43a0fd31eb49e8"
+    },
+    {
+      "path": "initial/live-bellows.log.json",
+      "stored_bytes": 2516,
+      "stored_sha256": "7171014de7c2d3c7ead938c2fdc48d137dd28a8903b6c9e815d08c1ea55765b9",
+      "original_bytes": 2279,
+      "original_sha256": "687aac87812d2e21616bf882f74b96a7af7c2245f8ae9d0caa3c86318a437d56"
+    },
+    {
+      "path": "initial/materialization.json",
+      "stored_bytes": 2589,
+      "stored_sha256": "2e113c3da8a2ce9b4cede8cbb1d178eefe84461dc1da53f20cb3f9d0965639ce",
+      "original_bytes": 2589,
+      "original_sha256": "2e113c3da8a2ce9b4cede8cbb1d178eefe84461dc1da53f20cb3f9d0965639ce"
+    },
+    {
+      "path": "initial/native-bake-receipt.json",
+      "stored_bytes": 13520,
+      "stored_sha256": "8fb646f61b0249a8f43a7e158d69a4688f4fc32fbd3575811e3b254aa385ee2d",
+      "original_bytes": 13520,
+      "original_sha256": "8fb646f61b0249a8f43a7e158d69a4688f4fc32fbd3575811e3b254aa385ee2d"
+    },
+    {
+      "path": "initial/native-bake.log.json",
+      "stored_bytes": 329,
+      "stored_sha256": "02a233b020eaa5c51811c648d14cbf2f571ca7dfd25310ccdce474ede36c6964",
+      "original_bytes": 121,
+      "original_sha256": "f267748e304c02c2b13866610c1a84662ef03e0f1feb4bbe45222ac5c4562010"
+    },
+    {
+      "path": "initial/native-import.log.json",
+      "stored_bytes": 11025,
+      "stored_sha256": "f6f61fb4966a271e47d1e5c5d156bb83acb2c0f1d1787e1554410cc297558d06",
+      "original_bytes": 7782,
+      "original_sha256": "eafb3ec8f62e4d93acfc9e14aa5d9ae0965a1d4522da5e507d69c37af3c07457"
+    },
+    {
+      "path": "initial/r4-runtime.json",
+      "stored_bytes": 758,
+      "stored_sha256": "f7c7ff662cd3a9f983cefe9ee70b4c69898212fe2df0b6e1d1048ac1fe803c92",
+      "original_bytes": 758,
+      "original_sha256": "f7c7ff662cd3a9f983cefe9ee70b4c69898212fe2df0b6e1d1048ac1fe803c92"
+    },
+    {
+      "path": "initial/r4-runtime.log.json",
+      "stored_bytes": 314,
+      "stored_sha256": "316e22d0cff5cb75c9bf1b17933a65aa42fbe8b802503d58545c5309092b4a34",
+      "original_bytes": 107,
+      "original_sha256": "35f793dba7b38bd4ea184a3d35d5a5c2c0402b523d8922018f8bf715c6deb3bc"
+    },
+    {
+      "path": "initial/source-before-cleanup-fix.json",
+      "stored_bytes": 31795,
+      "stored_sha256": "52ae54218091850ea1302b727949ec57afa861d153559a00db9e55fccf7ba793",
+      "original_bytes": 31795,
+      "original_sha256": "52ae54218091850ea1302b727949ec57afa861d153559a00db9e55fccf7ba793"
+    },
+    {
+      "path": "initial/validated-bake.json",
+      "stored_bytes": 14387,
+      "stored_sha256": "aad85bc58dbc7465d503e5c5a3eaff15d664ce89205ecd0acf029929fdc00859",
+      "original_bytes": 14387,
+      "original_sha256": "aad85bc58dbc7465d503e5c5a3eaff15d664ce89205ecd0acf029929fdc00859"
+    },
+    {
+      "path": "final/compile-authored_workplace_bellows_test.log.json",
+      "stored_bytes": 307,
+      "stored_sha256": "a105995e6098c88fe7123272e0e72cc0c952663aae0f7f9f354964f6dea9e58e",
+      "original_bytes": 73,
+      "original_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "path": "final/compile-authored_workplaces.log.json",
+      "stored_bytes": 295,
+      "stored_sha256": "f59b9f105ed722de580e31da38b2c9e02b26063cb63db4b08c8410a1eb2147bf",
+      "original_bytes": 73,
+      "original_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "path": "final/compile-fabrica_r4_runtime_test.log.json",
+      "stored_bytes": 299,
+      "stored_sha256": "dba6cfe1c7bcffe5bdfcaf62b844953a524831fb5b064df9e16167b31e4aa2ca",
+      "original_bytes": 73,
+      "original_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "path": "final/engine-installation.json",
+      "stored_bytes": 2565,
+      "stored_sha256": "af9861268f121fa4f54f3eeb3a72bfa0caff027b296e11cb162ce1fe88c11cd7",
+      "original_bytes": 2565,
+      "original_sha256": "af9861268f121fa4f54f3eeb3a72bfa0caff027b296e11cb162ce1fe88c11cd7"
+    },
+    {
+      "path": "final/fixture-inputs.json",
+      "stored_bytes": 4114,
+      "stored_sha256": "104730c4e514ef6375c2c482972d166e3c841ac852103bc1391a66a3cb310ed9",
+      "original_bytes": 4114,
+      "original_sha256": "104730c4e514ef6375c2c482972d166e3c841ac852103bc1391a66a3cb310ed9"
+    },
+    {
+      "path": "final/job.json",
+      "stored_bytes": 6960,
+      "stored_sha256": "ae83f145941d665d26cd72c46f14dac99df124e4344e962c47abc56925749c84",
+      "original_bytes": 6960,
+      "original_sha256": "ae83f145941d665d26cd72c46f14dac99df124e4344e962c47abc56925749c84"
+    },
+    {
+      "path": "final/live-bellows.json",
+      "stored_bytes": 2004,
+      "stored_sha256": "cd6a636ecc20812bc3a33a1b46cc09a5b11beae7e8d1f1d7e1c9192e1de7b412",
+      "original_bytes": 2004,
+      "original_sha256": "cd6a636ecc20812bc3a33a1b46cc09a5b11beae7e8d1f1d7e1c9192e1de7b412"
+    },
+    {
+      "path": "final/live-bellows.log.json",
+      "stored_bytes": 325,
+      "stored_sha256": "d02541ed16285b80c1f20c70e6e0c80e232489238e1f2dead6df3ae0e095dce1",
+      "original_bytes": 116,
+      "original_sha256": "e7094bda63ad0b4b83b66816ccd3f073be451919182a2153ed8dbf29fe5244df"
+    },
+    {
+      "path": "final/materialization.json",
+      "stored_bytes": 2589,
+      "stored_sha256": "2e113c3da8a2ce9b4cede8cbb1d178eefe84461dc1da53f20cb3f9d0965639ce",
+      "original_bytes": 2589,
+      "original_sha256": "2e113c3da8a2ce9b4cede8cbb1d178eefe84461dc1da53f20cb3f9d0965639ce"
+    },
+    {
+      "path": "final/native-bake-receipt.json",
+      "stored_bytes": 13520,
+      "stored_sha256": "99a1057a035891bf584d12fa97724a3a91d0abe2edd87377238d2918395b7aee",
+      "original_bytes": 13520,
+      "original_sha256": "99a1057a035891bf584d12fa97724a3a91d0abe2edd87377238d2918395b7aee"
+    },
+    {
+      "path": "final/native-bake.log.json",
+      "stored_bytes": 329,
+      "stored_sha256": "02a233b020eaa5c51811c648d14cbf2f571ca7dfd25310ccdce474ede36c6964",
+      "original_bytes": 121,
+      "original_sha256": "f267748e304c02c2b13866610c1a84662ef03e0f1feb4bbe45222ac5c4562010"
+    },
+    {
+      "path": "final/native-import.log.json",
+      "stored_bytes": 11025,
+      "stored_sha256": "f6f61fb4966a271e47d1e5c5d156bb83acb2c0f1d1787e1554410cc297558d06",
+      "original_bytes": 7782,
+      "original_sha256": "eafb3ec8f62e4d93acfc9e14aa5d9ae0965a1d4522da5e507d69c37af3c07457"
+    },
+    {
+      "path": "final/r4-runtime.json",
+      "stored_bytes": 758,
+      "stored_sha256": "f7c7ff662cd3a9f983cefe9ee70b4c69898212fe2df0b6e1d1048ac1fe803c92",
+      "original_bytes": 758,
+      "original_sha256": "f7c7ff662cd3a9f983cefe9ee70b4c69898212fe2df0b6e1d1048ac1fe803c92"
+    },
+    {
+      "path": "final/r4-runtime.log.json",
+      "stored_bytes": 314,
+      "stored_sha256": "316e22d0cff5cb75c9bf1b17933a65aa42fbe8b802503d58545c5309092b4a34",
+      "original_bytes": 107,
+      "original_sha256": "35f793dba7b38bd4ea184a3d35d5a5c2c0402b523d8922018f8bf715c6deb3bc"
+    },
+    {
+      "path": "final/validated-bake.json",
+      "stored_bytes": 14387,
+      "stored_sha256": "0cc17c1baf4fa99349774e3d08848b40fbdebba769bda9f0466bebe4d9c6616d",
+      "original_bytes": 14387,
+      "original_sha256": "0cc17c1baf4fa99349774e3d08848b40fbdebba769bda9f0466bebe4d9c6616d"
+    },
+    {
+      "path": "local-runner.py.json",
+      "stored_bytes": 6934,
+      "stored_sha256": "74a6f9bdad85d3db38c1de838c223300a2a09cc19a5a1bca2ce61d4baf8a9be6",
+      "original_bytes": 6597,
+      "original_sha256": "7ae95965fa49666f877529e88b7f7779557cb41d2ca74d1082e694d12cff9978"
+    },
+    {
+      "path": "initial/live_bellows_leak_diagnostic.gd.json",
+      "stored_bytes": 18252,
+      "stored_sha256": "a494860f801b2a638ffdbee35e924e6758702471da4b1dfe90305803c5346a77",
+      "original_bytes": 17036,
+      "original_sha256": "8a8ca4bdb75134c7ddf594b807dd696b0e94485b2adeef9eaa7fea76304b3cf8"
+    },
+    {
+      "path": "final/source-after-cleanup-fix.json",
+      "stored_bytes": 32160,
+      "stored_sha256": "aa0301dccd636ebeed57d8b869f16a5fab10fe1e7dab22a2aa22a27fa0d3c6c2",
+      "original_bytes": 32160,
+      "original_sha256": "aa0301dccd636ebeed57d8b869f16a5fab10fe1e7dab22a2aa22a27fa0d3c6c2"
+    },
+    {
+      "path": "engine-component.json",
+      "stored_bytes": 599,
+      "stored_sha256": "690880fb7c2d89358a84a3142b27356c9b6481a9fe4e1a6ac643ab8386cfc4a4",
+      "original_bytes": 599,
+      "original_sha256": "690880fb7c2d89358a84a3142b27356c9b6481a9fe4e1a6ac643ab8386cfc4a4"
+    }
+  ]
+}

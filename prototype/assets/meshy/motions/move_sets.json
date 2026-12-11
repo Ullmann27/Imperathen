@@ -1,0 +1,441 @@
+{
+ "schema": "imperathen.meshy-move-sets/v1",
+ "note": "Which library clips the game uses for what. Fighting moves are learned in lessons (scripts/domain/move_unlocks.gd). Roles are what a figure does by itself as a master of its craft: 'craft' are the moves it goes through, 'rest' what it does between them, 'address' how it speaks to someone (scripts/visuals/role_performer.gd). Keys are those of catalog.json.",
+ "ambient": {
+  "greet": [
+   "wave_one_hand",
+   "big_wave_hello",
+   "formal_bow"
+  ],
+  "listen": [
+   "listening_gesture",
+   "agree_gesture"
+  ],
+  "rest": [
+   "chair_sit_idle_male",
+   "chair_sit_idle_female",
+   "sit_cross_legged_on_floor",
+   "sleep_normally"
+  ],
+  "work": [
+   "male_bend_over_pick_up",
+   "carry_heavy_object_walk",
+   "carry_water_bucket_walk",
+   "push_and_walk_forward"
+  ]
+ },
+ "training": {
+  "fist_basics": {
+   "title": "Faustkampf: Deckung und gerade Schläge",
+   "place": "palus",
+   "needs": [],
+   "moves": [
+    "left_jab_from_guard",
+    "right_jab_from_guard",
+    "block1",
+    "stand_dodge"
+   ],
+   "discipline": "fist",
+   "attempts": 4,
+   "min_gear": 0,
+   "awards_gear": 0
+  },
+  "fist_hooks": {
+   "title": "Faustkampf: Haken und Aufwärtshaken",
+   "place": "palus",
+   "needs": [
+    "fist_basics"
+   ],
+   "moves": [
+    "left_hook_from_guard",
+    "left_short_hook_from_guard",
+    "right_uppercut_from_guard",
+    "left_uppercut_from_guard",
+    "right_upper_hook_from_guard"
+   ],
+   "discipline": "fist",
+   "attempts": 5,
+   "min_gear": 0,
+   "awards_gear": 0
+  },
+  "fist_combos": {
+   "title": "Faustkampf: Schlagfolgen",
+   "place": "palus",
+   "needs": [
+    "fist_hooks"
+   ],
+   "moves": [
+    "punch_combo",
+    "punch_combo_1",
+    "punch_combo_2",
+    "counterstrike",
+    "dodge_and_counter",
+    "elbow_strike"
+   ],
+   "discipline": "fist",
+   "attempts": 6,
+   "min_gear": 0,
+   "awards_gear": 0
+  },
+  "kicks": {
+   "title": "Tritte und Fußfeger",
+   "place": "palus",
+   "needs": [
+    "fist_basics"
+   ],
+   "moves": [
+    "simple_kick",
+    "spartan_kick",
+    "leg_sweep",
+    "roundhouse_kick"
+   ],
+   "discipline": "fist",
+   "attempts": 4,
+   "min_gear": 0,
+   "awards_gear": 0
+  },
+  "sword_basics": {
+   "title": "Holzschwert: Hieb, Stoß und Parade",
+   "place": "palus",
+   "needs": [
+    "fist_basics"
+   ],
+   "moves": [
+    "right_hand_sword_slash",
+    "left_slash",
+    "thrust_slash",
+    "sword_parry",
+    "sword_parry_backward"
+   ],
+   "discipline": "sword",
+   "attempts": 5,
+   "min_gear": 0,
+   "awards_gear": 1
+  },
+  "sword_advanced": {
+   "title": "Schwert: Folgen und schwere Hiebe",
+   "place": "palus",
+   "needs": [
+    "sword_basics"
+   ],
+   "moves": [
+    "double_combo_attack",
+    "triple_combo_attack",
+    "charged_slash",
+    "charged_upward_slash",
+    "two_handed_parry",
+    "jump_attack"
+   ],
+   "discipline": "sword",
+   "attempts": 6,
+   "min_gear": 1,
+   "awards_gear": 2
+  },
+  "shield": {
+   "title": "Schild: Decken und Stoßen",
+   "place": "palus",
+   "needs": [
+    "sword_basics"
+   ],
+   "moves": [
+    "block2",
+    "block3",
+    "shield_push_left"
+   ],
+   "discipline": "sword",
+   "attempts": 3,
+   "min_gear": 0,
+   "awards_gear": 0
+  },
+  "archery_basics": {
+   "title": "Bogen: Spannen und Schießen",
+   "place": "archery_butt",
+   "needs": [],
+   "moves": [
+    "archery_shot",
+    "archery_shot_1",
+    "archery_aim_with_lateral_scan"
+   ],
+   "discipline": "bow",
+   "attempts": 6,
+   "min_gear": 0,
+   "awards_gear": 1
+  },
+  "archery_moving": {
+   "title": "Bogen: Schießen in der Bewegung",
+   "place": "archery_butt",
+   "needs": [
+    "archery_basics"
+   ],
+   "moves": [
+    "walk_forward_with_bow_aimed",
+    "walk_backward_with_bow_aimed",
+    "archery_shot_2",
+    "archery_shot_3"
+   ],
+   "discipline": "bow",
+   "attempts": 6,
+   "min_gear": 1,
+   "awards_gear": 2
+  },
+  "agility": {
+   "title": "Gewandtheit: Ausweichen und Abrollen",
+   "place": "field",
+   "needs": [],
+   "moves": [
+    "roll_dodge",
+    "stand_dodge_1",
+    "regular_jump",
+    "jump_over_obstacle"
+   ],
+   "discipline": "body",
+   "attempts": 4,
+   "min_gear": 0,
+   "awards_gear": 0
+  },
+  "climbing": {
+   "title": "Klettern: Leiter, Mauer, Seil",
+   "place": "field",
+   "needs": [
+    "agility"
+   ],
+   "moves": [
+    "ladder_climb_loop",
+    "climbing_up_wall",
+    "climb_up_rope",
+    "jump_and_grab_wall"
+   ],
+   "discipline": "body",
+   "attempts": 4,
+   "min_gear": 0,
+   "awards_gear": 0
+  },
+  "swimming": {
+   "title": "Schwimmen im Fluss",
+   "place": "river",
+   "needs": [],
+   "moves": [
+    "swim_idle",
+    "swim_forward",
+    "swimming_to_edge"
+   ],
+   "discipline": "body",
+   "attempts": 3,
+   "min_gear": 0,
+   "awards_gear": 0
+  }
+ },
+ "roles": {
+  "trainer": {
+   "title": "Ausbilder",
+   "craft": [
+    "left_jab_from_guard",
+    "right_jab_from_guard",
+    "left_hook_from_guard",
+    "right_uppercut_from_guard",
+    "right_hand_sword_slash",
+    "left_slash",
+    "thrust_slash",
+    "sword_parry",
+    "block2",
+    "stand_dodge"
+   ],
+   "rest": [
+    "hand_on_hip_gesture",
+    "combat_idel",
+    "short_breathe_and_look_around"
+   ],
+   "address": [
+    "talk_with_right_hand_open",
+    "agree_gesture",
+    "finger_wag_no"
+   ],
+   "pause": [
+    2.5,
+    5.0
+   ]
+  },
+  "legionary_sword": {
+   "title": "Legionär am Pfahl",
+   "craft": [
+    "right_hand_sword_slash",
+    "left_slash",
+    "thrust_slash",
+    "charged_slash",
+    "sword_parry",
+    "sword_parry_backward",
+    "two_handed_parry",
+    "block2",
+    "block3",
+    "shield_push_left"
+   ],
+   "rest": [
+    "combat_idel",
+    "lower_weapon_look_raise",
+    "short_breathe_and_look_around"
+   ],
+   "address": [
+    "agree_gesture"
+   ],
+   "pause": [
+    0.4,
+    1.4
+   ]
+  },
+  "legionary_drill": {
+   "title": "Legionär beim Drill",
+   "craft": [
+    "push_up",
+    "air_squat",
+    "jumping_jacks",
+    "situps",
+    "boxing_warm_up",
+    "jump_push_up"
+   ],
+   "rest": [
+    "long_breathe_and_look_around"
+   ],
+   "address": [
+    "agree_gesture"
+   ],
+   "pause": [
+    0.6,
+    2.0
+   ]
+  },
+  "boxer": {
+   "title": "Faustkämpfer",
+   "craft": [
+    "left_jab_from_guard",
+    "right_jab_from_guard",
+    "left_hook_from_guard",
+    "left_short_hook_from_guard",
+    "right_uppercut_from_guard",
+    "left_uppercut_from_guard",
+    "punch_combo",
+    "punch_combo_1",
+    "block1",
+    "stand_dodge"
+   ],
+   "rest": [
+    "boxing_warm_up"
+   ],
+   "address": [
+    "agree_gesture"
+   ],
+   "pause": [
+    0.3,
+    1.2
+   ]
+  },
+  "archer": {
+   "title": "Bogenschütze",
+   "craft": [
+    "archery_shot",
+    "archery_shot_1",
+    "archery_shot_2",
+    "archery_shot_3",
+    "archery_aim_with_lateral_scan"
+   ],
+   "rest": [
+    "crouchlookaroundbow",
+    "long_breathe_and_look_around"
+   ],
+   "address": [
+    "agree_gesture"
+   ],
+   "pause": [
+    0.8,
+    2.2
+   ]
+  },
+  "guard": {
+   "title": "Wache",
+   "craft": [
+    "alert",
+    "lower_weapon_look_raise",
+    "long_breathe_and_look_around",
+    "short_breathe_and_look_around"
+   ],
+   "rest": [
+    "idle_3",
+    "idle_5",
+    "hand_on_hip_gesture"
+   ],
+   "address": [
+    "stand_and_chat",
+    "agree_gesture"
+   ],
+   "pause": [
+    4.0,
+    9.0
+   ]
+  },
+  "officer": {
+   "title": "Truppenführer",
+   "craft": [
+    "talk_with_right_hand_open",
+    "talk_with_left_hand_on_hip",
+    "stand_talking_angry",
+    "call_gesture",
+    "finger_wag_no",
+    "hand_on_hip_gesture",
+    "shouting_angrily"
+   ],
+   "rest": [
+    "idle_4",
+    "hand_on_hip_gesture"
+   ],
+   "address": [
+    "talk_with_hands_open",
+    "agree_gesture",
+    "listening_gesture"
+   ],
+   "pause": [
+    2.0,
+    5.0
+   ]
+  },
+  "messenger": {
+   "title": "Bote und Gehilfe",
+   "craft": [
+    "formal_bow",
+    "listening_gesture",
+    "agree_gesture",
+    "gentlemans_bow"
+   ],
+   "rest": [
+    "idle_2",
+    "listening_gesture"
+   ],
+   "address": [
+    "formal_bow",
+    "agree_gesture"
+   ],
+   "pause": [
+    3.0,
+    7.0
+   ],
+   "travel": "run"
+  },
+  "camp_hand": {
+   "title": "Lagerknecht",
+   "craft": [
+    "male_bend_over_pick_up",
+    "collect_object",
+    "crouch_and_push_forward"
+   ],
+   "rest": [
+    "idle_6"
+   ],
+   "address": [
+    "agree_gesture",
+    "shrug"
+   ],
+   "pause": [
+    1.5,
+    4.0
+   ]
+  }
+ }
+}

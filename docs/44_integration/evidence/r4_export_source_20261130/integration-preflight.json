@@ -1,0 +1,49 @@
+{
+  "schema": "imperathen.r4-export-source-integration-preflight/v1",
+  "checked_on_utc": "2026-11-30",
+  "baseline_commit": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+  "baseline_tree": "b322c085102630dda34cf4e713e44d61308cae1e",
+  "branch_inventory": {
+    "method": "actual git ls-remote --heads, credential helper disabled",
+    "github_count": 297,
+    "gitlab_count": 232,
+    "canonical_github_refs": [
+      {
+        "sha": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+        "ref": "refs/heads/integration/aeterna-resume-r4-20261130"
+      },
+      {
+        "sha": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+        "ref": "refs/heads/integration/github-gitlab-quality-local-apk-20261130"
+      }
+    ],
+    "complete_inventory_sha256": "2c8878cba5ac6f7942d3f96a2136eef3b7ab62493af4bc9560988bdccc66b6fb",
+    "complete_inventory_file": "branch-inventory.json"
+  },
+  "pr": {
+    "number": 229,
+    "draft": true,
+    "base": "integration/github-gitlab-quality-20261130",
+    "base_sha": "d680784f82e721242ed079dd3d9e6c80c18232c1",
+    "head_sha": "43369f34f3e4c8b9df267759aca92c94a2b4fffd"
+  },
+  "architecture": {
+    "commands": [
+      "node tools/architecture/test_index.mjs",
+      "node tools/architecture/build_index.mjs --check"
+    ],
+    "exit_code": 0,
+    "checks": 14,
+    "failures": 0,
+    "runtime_scripts": 280,
+    "source_scope": "same unchanged runtime scripts as b322 baseline; only builder, test, version and evidence changes follow"
+  },
+  "observed_preceding_pipeline": 3132370722,
+  "old_pipeline_has_running_jobs": false,
+  "version": {
+    "name": "0.8.0-cloud-20261130.3",
+    "code": 2026113003
+  },
+  "full_apk_accepted": false,
+  "release_approved": false
+}

@@ -1,0 +1,158 @@
+{
+  "source_commit": "3a8dabceaf6a14831fb5303f9ffc25237be5e493",
+  "base_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "remote_mutation": false,
+  "commit_created": false,
+  "imported_files": [
+    {
+      "path": ".github/workflows/fold7-playable-snapshot.yml",
+      "bytes": 23447,
+      "sha256": "2627b0701db39b00bd753d65abc38695b5e9c3b4d53bdd8c8f6538a5575b6282"
+    },
+    {
+      "path": "docs/44_integration/EVOLUTION_REQUIREMENTS_COVERAGE_SUPPORT_20261130.md",
+      "bytes": 14757,
+      "sha256": "f0663a645965947e708b51c1fba7533ff6943337ac8acf37b66a97c0e7e50c97"
+    },
+    {
+      "path": "docs/44_integration/EVOLUTION_SUPPORT_20261130.md",
+      "bytes": 9892,
+      "sha256": "e7b206b52a3e967c17dd690c8aa6b44d8f5fc37e8f09018aa1c040aa60712281"
+    },
+    {
+      "path": "docs/44_integration/WELL_CAMERA_CORRECTION_20261130.md",
+      "bytes": 4784,
+      "sha256": "618e1300f4b9cb006e4e15906c00adfbb99249bce6b92c8e37e58a6f4d8cbe27"
+    },
+    {
+      "path": "docs/44_integration/evidence/evolution_support_build_20261130/provisioning-status.json",
+      "bytes": 3559,
+      "sha256": "834c6c6710035d650457f4eeb308d6409b198dddfd524bbb0700976988318a26"
+    },
+    {
+      "path": "docs/44_integration/evidence/shoulder_camera_20261130/architecture-index.log",
+      "bytes": 550,
+      "sha256": "793ce92c9ce87fce3da697be842ff281167817a0e60f22e1ee4b2fcafe54f141"
+    },
+    {
+      "path": "docs/44_integration/evidence/shoulder_camera_20261130/baseline.log",
+      "bytes": 281,
+      "sha256": "f37caa9219d460c3a2b33601f17b0e00184f9cb7611377373ae046116d06be30"
+    },
+    {
+      "path": "docs/44_integration/evidence/shoulder_camera_20261130/fixed.log",
+      "bytes": 140,
+      "sha256": "805c39ed3a37044ced34bc7081f9d8ce7c19d315b3b0c9ab6898e7146f5ec265"
+    },
+    {
+      "path": "docs/44_integration/evidence/shoulder_camera_20261130/framing.log",
+      "bytes": 154,
+      "sha256": "23f60026f3bbb8e3234b099c8f4af214f3d0c19f41ea751d33ae90ac57543460"
+    },
+    {
+      "path": "docs/44_integration/evidence/shoulder_camera_20261130/inputs.json",
+      "bytes": 59380,
+      "sha256": "10b559ca411ca57bcfa34ca8f965c3478f290f9dbea9dd4d673f0be8224988e4"
+    },
+    {
+      "path": "docs/44_integration/evidence/shoulder_camera_20261130/native-import.log",
+      "bytes": 19547,
+      "sha256": "9dafe55dd4d82c42b38400e174a95052453baf6723bb80662e399b7ebe2b4449"
+    },
+    {
+      "path": "docs/44_integration/evidence/shoulder_camera_20261130/receipt.json",
+      "bytes": 2179,
+      "sha256": "bc57d77266a6b1c8ff1821dedf152d68efda557818861c810de33846e95a2014"
+    },
+    {
+      "path": "docs/44_integration/evidence/well_camera_20261130/baseline.log",
+      "bytes": 593,
+      "sha256": "ee8d52b2bd24e9a69921e24f731f44cff9b8c8a162efb0952d9ab3be715c7601"
+    },
+    {
+      "path": "docs/44_integration/evidence/well_camera_20261130/fixed.log",
+      "bytes": 146,
+      "sha256": "cb5099480fdfbc6844ac25581c1481d229b3a8e1f1da1f8f64c6643d41d83aec"
+    },
+    {
+      "path": "docs/44_integration/evidence/well_camera_20261130/inputs.json",
+      "bytes": 14733,
+      "sha256": "0f64fbc32dc9c3428434ba5d7d30610cca135b0efe934e6d62e3e874d67fb4c4"
+    },
+    {
+      "path": "docs/44_integration/evidence/well_camera_20261130/native-import.log",
+      "bytes": 1631,
+      "sha256": "61475e3aa526da6c97b3af6e19d32ae144345a6c6bd1e945364c6916904d40a4"
+    },
+    {
+      "path": "docs/44_integration/evidence/well_camera_20261130/opening-director.log",
+      "bytes": 109,
+      "sha256": "3f11fd0f028b62b41458d4b85af266dda0df3a379f95ecfc2639134e84b55f15"
+    },
+    {
+      "path": "docs/44_integration/evidence/well_camera_20261130/receipt.json",
+      "bytes": 2025,
+      "sha256": "68ab4cf2c8e2172a06a6eb2312b748dbfd476661f807a8143e6f56dff899859a"
+    },
+    {
+      "path": "prototype/scripts/cinematic/opening_director.gd",
+      "bytes": 43447,
+      "sha256": "e1d9b443c76970f31d3ee721d13ba595bd271afc443390473d96e76943c0f45e"
+    },
+    {
+      "path": "prototype/scripts/world/camera_obstruction.gd",
+      "bytes": 8091,
+      "sha256": "549fdf5955b4f7fb9ba669fd31ec355267a99fedbceb9f85b06af0a77578c47b"
+    },
+    {
+      "path": "prototype/tests/camera_collision_test.gd",
+      "bytes": 19534,
+      "sha256": "c73571ba48413a7c6f4d5cee79f9811621c009aba94706198ade6a2ec86fd334"
+    },
+    {
+      "path": "prototype/tests/camera_shoulder_framing_test.gd",
+      "bytes": 6037,
+      "sha256": "293aa5d25c4a3df4cabf91c3469372903110955feb46737cd27c0041fc89e9e1"
+    },
+    {
+      "path": "prototype/tests/opening_director_test.gd",
+      "bytes": 14853,
+      "sha256": "db2fd918fef0310f894b7153bddd979918e539c190609e9669281807c22cb101"
+    },
+    {
+      "path": "prototype/tests/opening_well_camera_test.gd",
+      "bytes": 6520,
+      "sha256": "f57895ec01cef69bcd2f6ea16091c224134ab6b293b300fabbed9ad95972c4f3"
+    },
+    {
+      "path": "tests/android_test_snapshot_test.py",
+      "bytes": 6495,
+      "sha256": "6e67bf793c360f933b8dbef8d53d302ad6d1f166250330d59a02ecc10d9ed532"
+    },
+    {
+      "path": "tests/cloud_workflow_test.py",
+      "bytes": 36900,
+      "sha256": "c68e87f6c72f6ca540406dd6b50ec0c37aa7110db0bdc6e43d95b4bff513a9ad"
+    },
+    {
+      "path": "tools/android_test_snapshot_evidence.py",
+      "bytes": 4172,
+      "sha256": "fb789764982990050a8be8be4002eaaa80ec7e8e09e624ecc9b14c6d1c1074e3"
+    },
+    {
+      "path": "tools/check_prototype.py",
+      "bytes": 35678,
+      "sha256": "f053ec47ead894c6ca009019fd5db64c167ddcb9496453e9dd6e8a580d120001"
+    },
+    {
+      "path": "tools/ci/cloud_workflow.py",
+      "bytes": 38654,
+      "sha256": "cb6bfa0f07432e5fa251cd61e62e443c9c053242718e7eaf663f8c4b98771518"
+    }
+  ],
+  "excluded": {
+    "ARCHITEKTUR_INDEX.md": "Root regenerates final combined index",
+    "prototype/scripts/world/game_world.gd": "Two lines delegated to mission_water to preserve concurrent work"
+  },
+  "historical_evidence_is_new_acceptance": false
+}

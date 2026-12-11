@@ -1,0 +1,1280 @@
+{
+  "checks": 55,
+  "events": [
+    "I-01.choice.help",
+    "I-01.cups.taken",
+    "I-01.cup.julia",
+    "I-01.cup.silvanus",
+    "I-01.cup.player",
+    "I-01.cups.table",
+    "I-01.jug.taken",
+    "I-01.water.well",
+    "I-01.water.poured",
+    "I-01.meal",
+    "I-01.topic.workshop"
+  ],
+  "excluded": "reading pauses beyond authored beat durations, decision time, exploration, dialogue reading",
+  "failures": [],
+  "final": {
+    "beat_id": "i03_a_coins",
+    "player_position": [
+      -1.7817667722702,
+      0.890842914581299,
+      4.00408411026001
+    ],
+    "screen": "opening",
+    "sequence_id": "i03_vid_a",
+    "stage": "i03_marcus",
+    "water": "poured"
+  },
+  "observations": [
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "objective_handoff",
+      "label": "before_handoff_i00_aquileia",
+      "player_position": [
+        -12.0500001907349,
+        1.35000002384186,
+        10.5500001907349
+      ],
+      "screen": "opening",
+      "sequence_id": "i00_aquileia",
+      "stage": "i01_choice",
+      "water": "none"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "i01_a_table",
+      "label": "after_handoff_i00_aquileia",
+      "player_position": [
+        -12.0500001907349,
+        1.35000002384186,
+        10.5500001907349
+      ],
+      "screen": "opening",
+      "sequence_id": "childhood_home",
+      "stage": "i01_choice",
+      "water": "none"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "objective_handoff",
+      "label": "before_handoff_childhood_home",
+      "player_position": [
+        -12.0500001907349,
+        1.35000002384186,
+        10.5500001907349
+      ],
+      "screen": "opening",
+      "sequence_id": "childhood_home",
+      "stage": "i01_take_cups",
+      "water": "none"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "",
+      "label": "after_handoff_childhood_home",
+      "player_position": [
+        -12.0500001907349,
+        1.29257822036743,
+        10.5500001907349
+      ],
+      "screen": "playing",
+      "sequence_id": "",
+      "stage": "i01_take_cups",
+      "water": "none"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_1.glb",
+          "bones": 15,
+          "detail": 1,
+          "model_path": "res://assets/characters/frontier_civilian_woman_1.glb",
+          "present": true,
+          "raw_sha256": "1e7370804af1ab74af19676a7e1ac2e10a2ba1eda9b85585da45bf9db77675e7",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_0.glb",
+          "bones": 17,
+          "detail": 0,
+          "model_path": "res://assets/characters/marcus_quality_0.glb",
+          "present": true,
+          "raw_sha256": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_1.glb",
+          "bones": 15,
+          "detail": 1,
+          "model_path": "res://assets/characters/frontier_civilian_man_1.glb",
+          "present": true,
+          "raw_sha256": "4a6f6db0290beeb3944e6a55f6a4da5edd36b65a6e93afff6167e8b29dd0b0e5",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "",
+      "label": "well_action_finished",
+      "player_position": [
+        -6.17414426803589,
+        0.890839815139771,
+        6.21872758865356
+      ],
+      "screen": "playing",
+      "sequence_id": "",
+      "stage": "i01_pour",
+      "water": "jug"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "objective_handoff",
+      "label": "before_handoff_i01_vid_b",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "opening",
+      "sequence_id": "i01_vid_b",
+      "stage": "mother_morning",
+      "water": "poured"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "",
+      "label": "after_handoff_i01_vid_b",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "playing",
+      "sequence_id": "",
+      "stage": "mother_morning",
+      "water": "poured"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "objective_handoff",
+      "label": "before_handoff_mission_transition_father_morning",
+      "player_position": [
+        -14.8333101272583,
+        0.890839695930481,
+        16.1628398895264
+      ],
+      "screen": "opening",
+      "sequence_id": "mission_transition_father_morning",
+      "stage": "i02_basket",
+      "water": "poured"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_woman_0.glb",
+          "present": true,
+          "raw_sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "bones": 15,
+          "detail": 0,
+          "model_path": "res://assets/characters/frontier_civilian_man_0.glb",
+          "present": true,
+          "raw_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "",
+      "label": "after_handoff_mission_transition_father_morning",
+      "player_position": [
+        -14.8333101272583,
+        0.890839695930481,
+        16.1628398895264
+      ],
+      "screen": "playing",
+      "sequence_id": "",
+      "stage": "i02_basket",
+      "water": "poured"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_3.glb",
+          "bones": 15,
+          "detail": 3,
+          "model_path": "res://assets/characters/frontier_civilian_woman_3.glb",
+          "present": true,
+          "raw_sha256": "98f372334e47746355b994a84f6b2aad176ad08b64fcf5938e22632a49de4b32",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_0.glb",
+          "bones": 17,
+          "detail": 0,
+          "model_path": "res://assets/characters/marcus_quality_0.glb",
+          "present": true,
+          "raw_sha256": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_3.glb",
+          "bones": 15,
+          "detail": 3,
+          "model_path": "res://assets/characters/frontier_civilian_man_3.glb",
+          "present": true,
+          "raw_sha256": "7a20a9a10e95400399ceeb653b72ae7c709359cc4d19784863f5c4892609ad69",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "",
+      "label": "continued_at_basket",
+      "player_position": [
+        -14.8333101272583,
+        0.890839695930481,
+        16.1628398895264
+      ],
+      "screen": "playing",
+      "sequence_id": "",
+      "stage": "i02_basket",
+      "water": "poured"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_2.glb",
+          "bones": 15,
+          "detail": 2,
+          "model_path": "res://assets/characters/frontier_civilian_woman_2.glb",
+          "present": true,
+          "raw_sha256": "931f8770ff4cb6b193c188b3c88367a23eda6ca3172ca3bb0c71b9a51f1d035c",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_1.glb",
+          "bones": 17,
+          "detail": 1,
+          "model_path": "res://assets/characters/marcus_quality_1.glb",
+          "present": true,
+          "raw_sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_2.glb",
+          "bones": 15,
+          "detail": 2,
+          "model_path": "res://assets/characters/frontier_civilian_man_2.glb",
+          "present": true,
+          "raw_sha256": "4a5ba3c4767c0b1978d429ea12eeac320b635910b8f465cb00078380f2f3262a",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "objective_handoff",
+      "label": "before_handoff_mission_transition_i02_basket",
+      "player_position": [
+        7.60801076889038,
+        0.885632872581482,
+        19.6852531433105
+      ],
+      "screen": "opening",
+      "sequence_id": "mission_transition_i02_basket",
+      "stage": "i03_marcus",
+      "water": "poured"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_2.glb",
+          "bones": 15,
+          "detail": 2,
+          "model_path": "res://assets/characters/frontier_civilian_woman_2.glb",
+          "present": true,
+          "raw_sha256": "931f8770ff4cb6b193c188b3c88367a23eda6ca3172ca3bb0c71b9a51f1d035c",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_2.glb",
+          "bones": 17,
+          "detail": 2,
+          "model_path": "res://assets/characters/marcus_quality_2.glb",
+          "present": true,
+          "raw_sha256": "fe11aff89c8bc81f8e6649234bb88b743ccafa0044a6f63c72577a35d4faecc2",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_2.glb",
+          "bones": 15,
+          "detail": 2,
+          "model_path": "res://assets/characters/frontier_civilian_man_2.glb",
+          "present": true,
+          "raw_sha256": "4a5ba3c4767c0b1978d429ea12eeac320b635910b8f465cb00078380f2f3262a",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "",
+      "label": "after_handoff_mission_transition_i02_basket",
+      "player_position": [
+        7.60801076889038,
+        0.885632872581482,
+        19.6852531433105
+      ],
+      "screen": "playing",
+      "sequence_id": "",
+      "stage": "i03_marcus",
+      "water": "poured"
+    },
+    {
+      "actors": {
+        "julia": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_woman_2.glb",
+          "bones": 15,
+          "detail": 2,
+          "model_path": "res://assets/characters/frontier_civilian_woman_2.glb",
+          "present": true,
+          "raw_sha256": "931f8770ff4cb6b193c188b3c88367a23eda6ca3172ca3bb0c71b9a51f1d035c",
+          "visible": true,
+          "visible_meshes": 11,
+          "visible_skinned_meshes": 11
+        },
+        "marcus": {
+          "body_scene_path": "res://assets/characters/marcus_quality_0.glb",
+          "bones": 17,
+          "detail": 0,
+          "model_path": "res://assets/characters/marcus_quality_0.glb",
+          "present": true,
+          "raw_sha256": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
+          "visible": true,
+          "visible_meshes": 13,
+          "visible_skinned_meshes": 13
+        },
+        "player": {
+          "body_scene_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "bones": 35,
+          "detail": 0,
+          "model_path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+          "present": true,
+          "raw_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+          "visible": true,
+          "visible_meshes": 1,
+          "visible_skinned_meshes": 1
+        },
+        "silvanus": {
+          "body_scene_path": "res://assets/characters/frontier_civilian_man_2.glb",
+          "bones": 15,
+          "detail": 2,
+          "model_path": "res://assets/characters/frontier_civilian_man_2.glb",
+          "present": true,
+          "raw_sha256": "4a5ba3c4767c0b1978d429ea12eeac320b635910b8f465cb00078380f2f3262a",
+          "visible": true,
+          "visible_meshes": 8,
+          "visible_skinned_meshes": 8
+        }
+      },
+      "beat_id": "i03_a_coins",
+      "label": "marcus_reached",
+      "player_position": [
+        -1.7817667722702,
+        0.890842914581299,
+        4.00408411026001
+      ],
+      "screen": "opening",
+      "sequence_id": "i03_vid_a",
+      "stage": "i03_marcus",
+      "water": "poured"
+    }
+  ],
+  "phases": [
+    {
+      "beat_id": "objective_handoff",
+      "kind": "film",
+      "phase": "I-00 Prolog",
+      "player_position": [
+        -12.0500001907349,
+        1.35000002384186,
+        10.5500001907349
+      ],
+      "screen": "opening",
+      "seconds": 48.4,
+      "sequence_id": "i00_aquileia",
+      "stage": "i01_choice",
+      "water": "none"
+    },
+    {
+      "beat_id": "i01_a_choice",
+      "kind": "film",
+      "phase": "VID-A bis zur Wahl",
+      "player_position": [
+        -12.0500001907349,
+        1.35000002384186,
+        10.5500001907349
+      ],
+      "screen": "opening",
+      "seconds": 29.87,
+      "sequence_id": "childhood_home",
+      "stage": "i01_choice",
+      "water": "none"
+    },
+    {
+      "beat_id": "objective_handoff",
+      "kind": "film",
+      "phase": "VID-A Reaktion und Übergabe",
+      "player_position": [
+        -12.0500001907349,
+        1.35000002384186,
+        10.5500001907349
+      ],
+      "screen": "opening",
+      "seconds": 9.07,
+      "sequence_id": "childhood_home",
+      "stage": "i01_take_cups",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Bett -> Regal",
+      "player_position": [
+        -14.2724504470825,
+        1.29332685470581,
+        11.6742734909058
+      ],
+      "screen": "playing",
+      "seconds": 2.53,
+      "sequence_id": "",
+      "stage": "i01_take_cups",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Becher nehmen",
+      "player_position": [
+        -14.2724504470825,
+        1.29332685470581,
+        11.6742734909058
+      ],
+      "screen": "playing",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "i01_set_table",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Regal -> Tisch",
+      "player_position": [
+        -14.2724504470825,
+        1.29332685470581,
+        11.6742734909058
+      ],
+      "screen": "playing",
+      "seconds": 0.5,
+      "sequence_id": "",
+      "stage": "i01_set_table",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Becher abstellen",
+      "player_position": [
+        -14.2724504470825,
+        1.29332685470581,
+        11.6742734909058
+      ],
+      "screen": "playing",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "i01_set_table",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Becher abstellen",
+      "player_position": [
+        -14.2724504470825,
+        1.29332685470581,
+        11.6742734909058
+      ],
+      "screen": "playing",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "i01_set_table",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Becher abstellen",
+      "player_position": [
+        -14.2724504470825,
+        1.29332685470581,
+        11.6742734909058
+      ],
+      "screen": "playing",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "i01_take_jug",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Tisch -> Krug",
+      "player_position": [
+        -11.9582643508911,
+        1.29333937168121,
+        11.3317756652832
+      ],
+      "screen": "playing",
+      "seconds": 2.45,
+      "sequence_id": "",
+      "stage": "i01_take_jug",
+      "water": "none"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Den leeren Familienkrug aufnehmen",
+      "player_position": [
+        -11.9582643508911,
+        1.29333937168121,
+        11.3317756652832
+      ],
+      "screen": "playing",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "i01_well",
+      "water": "empty_jug"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Krug -> Brunnen",
+      "player_position": [
+        -8.10542297363281,
+        0.890839815139771,
+        7.81175088882446
+      ],
+      "screen": "playing",
+      "seconds": 15.8,
+      "sequence_id": "",
+      "stage": "i01_well",
+      "water": "empty_jug"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Wasser schöpfen",
+      "player_position": [
+        -8.10542297363281,
+        0.890839815139771,
+        7.81175088882446
+      ],
+      "screen": "playing",
+      "seconds": 0.0,
+      "sequence_id": "",
+      "stage": "i01_well",
+      "water": "empty_jug"
+    },
+    {
+      "beat_id": "",
+      "kind": "interaction",
+      "phase": "Brunnen bedienen und Krug aufnehmen",
+      "player_position": [
+        -6.17414426803589,
+        0.890839815139771,
+        6.21872758865356
+      ],
+      "screen": "playing",
+      "seconds": 27.05,
+      "sequence_id": "",
+      "stage": "i01_pour",
+      "water": "jug"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Brunnen -> Tisch",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "playing",
+      "seconds": 21.02,
+      "sequence_id": "",
+      "stage": "i01_pour",
+      "water": "jug"
+    },
+    {
+      "beat_id": "i01_b_table",
+      "kind": "action",
+      "phase": "Becher füllen",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "opening",
+      "seconds": 0.1,
+      "sequence_id": "i01_vid_b",
+      "stage": "i01_topic",
+      "water": "poured"
+    },
+    {
+      "beat_id": "i01_b_choice",
+      "kind": "film",
+      "phase": "VID-B bis zur Themenwahl",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "opening",
+      "seconds": 39.73,
+      "sequence_id": "i01_vid_b",
+      "stage": "i01_topic",
+      "water": "poured"
+    },
+    {
+      "beat_id": "objective_handoff",
+      "kind": "film",
+      "phase": "VID-B Antwort und Übergabe",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "opening",
+      "seconds": 14.93,
+      "sequence_id": "i01_vid_b",
+      "stage": "mother_morning",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "kind": "walk",
+      "phase": "Silvanus geht hinaus (warten)",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "playing",
+      "seconds": 3.35,
+      "sequence_id": "",
+      "stage": "mother_morning",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Julia ansprechen",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "village_dialog",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "mother_morning",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Krug nehmen",
+      "player_position": [
+        -13.7621850967407,
+        1.29333662986755,
+        11.6916074752808
+      ],
+      "screen": "playing",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "father_morning",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Tisch -> Silvanus",
+      "player_position": [
+        -13.0078163146973,
+        0.890842914581299,
+        15.4717206954956
+      ],
+      "screen": "playing",
+      "seconds": 3.57,
+      "sequence_id": "",
+      "stage": "father_morning",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Silvanus folgen",
+      "player_position": [
+        -14.8333101272583,
+        0.890839695930481,
+        16.1628398895264
+      ],
+      "screen": "playing",
+      "seconds": 1.92,
+      "sequence_id": "",
+      "stage": "father_morning",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Silvanus ansprechen",
+      "player_position": [
+        -14.8333101272583,
+        0.890839695930481,
+        16.1628398895264
+      ],
+      "screen": "village_dialog",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "father_morning",
+      "water": "poured"
+    },
+    {
+      "beat_id": "objective_handoff",
+      "kind": "film",
+      "phase": "VID-C Übergang zu I-02",
+      "player_position": [
+        -14.8333101272583,
+        0.890839695930481,
+        16.1628398895264
+      ],
+      "screen": "opening",
+      "seconds": 26.93,
+      "sequence_id": "mission_transition_father_morning",
+      "stage": "i02_basket",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Familienhaus → Aurelia",
+      "player_position": [
+        7.60801076889038,
+        0.885632872581482,
+        19.6852531433105
+      ],
+      "screen": "playing",
+      "seconds": 19.9,
+      "sequence_id": "",
+      "stage": "i02_basket",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "kind": "action",
+      "phase": "Aurelia ansprechen",
+      "player_position": [
+        7.60801076889038,
+        0.885632872581482,
+        19.6852531433105
+      ],
+      "screen": "village_dialog",
+      "seconds": 0.1,
+      "sequence_id": "",
+      "stage": "i02_basket",
+      "water": "poured"
+    },
+    {
+      "beat_id": "objective_handoff",
+      "kind": "film",
+      "phase": "Übergang zum Marktweg",
+      "player_position": [
+        7.60801076889038,
+        0.885632872581482,
+        19.6852531433105
+      ],
+      "screen": "opening",
+      "seconds": 15.2,
+      "sequence_id": "mission_transition_i02_basket",
+      "stage": "i03_marcus",
+      "water": "poured"
+    },
+    {
+      "beat_id": "",
+      "detours": 0,
+      "kind": "walk",
+      "phase": "Aurelia → Marcus",
+      "player_position": [
+        -1.7817667722702,
+        0.890842914581299,
+        4.00408411026001
+      ],
+      "screen": "playing",
+      "seconds": 14.77,
+      "sequence_id": "",
+      "stage": "i03_marcus",
+      "water": "poured"
+    },
+    {
+      "beat_id": "i03_a_coins",
+      "kind": "action",
+      "phase": "Marcus begrüßen",
+      "player_position": [
+        -1.7817667722702,
+        0.890842914581299,
+        4.00408411026001
+      ],
+      "screen": "opening",
+      "seconds": 0.1,
+      "sequence_id": "i03_vid_a",
+      "stage": "i03_marcus",
+      "water": "poured"
+    }
+  ],
+  "requested_marcus": true,
+  "route": "help path, workshop topic, scripted waypoints",
+  "totals_seconds": {
+    "action": 1.1,
+    "film": 184.13,
+    "interaction": 27.05,
+    "walk": 85.81
+  },
+  "walked_metres": 101.0,
+  "water_capture": {
+    "display": "headless",
+    "enabled": false,
+    "every_ticks": 5,
+    "fps": 0.0,
+    "frames": 0,
+    "gameplay_ticks": 1623,
+    "pattern": "",
+    "seconds": 27.05,
+    "source_hz": 60
+  }
+}

@@ -1,0 +1,193 @@
+[
+ {
+  "type": "result",
+  "result": {
+   "key": "gestures",
+   "files_changed": [
+    "/home/user/Imperathen-wt/prototype/scripts/visuals/village_person.gd",
+    "/home/user/Imperathen-wt/prototype/scripts/visuals/conversation_performance.gd",
+    "/home/user/Imperathen-wt/prototype/scripts/cinematic/opening_director.gd",
+    "/home/user/Imperathen-wt/prototype/scripts/world/village/village_talks.gd",
+    "/home/user/Imperathen-wt/prototype/scripts/world/port_visit.gd",
+    "/home/user/Imperathen-wt/prototype/tests/conversation_performance_test.gd",
+    "/home/user/Imperathen-wt/prototype/tests/i01_flow_test.gd",
+    "/home/user/Imperathen-wt/prototype/tests/character_film_handoff_test.gd"
+   ],
+   "done": [
+    "(1)+(4) village_person.gd: added dialogue_phase(action, seconds) and sample_dialogue_body(is_speaker, seconds). The phase is fposmod(seconds / real clip length, 1.0), so it plays at 1.0x; before, it used a fixed 1.7 s cycle (about 2.3x on the 3.9 s Meshy talk clips). sample_dialogue_body sets _variant_turn = 0, so a variant turn left over from walking no longer swaps the talk clip. sample_dialogue_performance now uses it. sample_pose gained an optional blend argument that it passes through to _play.",
+    "(1) opening_director.gd (the fallback path at the former :677) now calls _speaker.sample_dialogue_body(true, _acting_seconds). The old 1.7 s formula stays only for a speaker without the method.",
+    "(2) conversation_performance.gd: the Meshy layer clip plays at 1.0x (sample_at = clamp(elapsed, 0, take.length)). The window is limited by min(4.0 s speaking / 2.8 s listening, clip length, span - delay) and skipped when it is shorter than 0.45 s. The weight smoothsteps and the 28/16/8 degree caps are unchanged.",
+    "(3) conversation_performance.gd: added the SPEAKER_SWAP table (hands_open -> right_hand_open -> left_hand_raised -> hands_open). The speaker layer switches to the next clip when its pick equals the body's own clip (body_clip passed from village_person as _file_clip). It also switches when its sample time falls within 0.08 s of the body's time, so the layer never doubles the body's talk clip.",
+    "(5) _take_library_clip: when the animator already has the clip (for example one the layer loaded), it is now also registered in _animation_sources. The Meshy-boy case that used to raise a script error now runs: file_clip and current animation are both talk_with_right_hand_open, with no error.",
+    "(6a) village_talks.gd passes talk_time = now - talk.since as body_seconds, through _act into sample_dialogue_performance (new 5th parameter body_seconds := -1.0). Bodies run on one continuous clock while the layer keeps the per-line clock. port_visit.gd adds conversation_body_time (reset in _begin_dialogue, += delta in _physics_process). It is passed as body_seconds to both sample calls, so the body no longer freezes when the capped conversation_time stops at the span.",
+    "(6b) _play: capture_transition now runs only when the action or file clip changes, or when blend <= 0. A new clip or role starts a crossfade (DIALOGUE_ROLE_BLEND 0.35 s on a talk<->idle swap). A same-clip call with blend > 0 lets a running crossfade finish instead of killing it. blend == 0 still captures, so every existing snap caller behaves as before. Kept because the full gate showed no new failure caused by it: raid_strike_timing_test and action_adapter_test give IDENTICAL output with 6b on and off.",
+    "Tests updated as the findings say:\n- conversation_performance_test: added the Meshy boy actor (configure_meshy_youth(true, \"meshy\")). The base pose now uses dialogue_phase with _variant_turn = 0. The expected speaker clip is now talk_with_hands_open for player and talk_with_right_hand_open for others.\n- conversation_performance_test, new checks: the layer never doubles the body clip; the body clip plays at 1.0x (phase difference over 0.5 s times clip length == 0.5 s); the body phase follows the line clock.\n- i01_flow_test, two phase checks only (the 'Body animation phase follows absolute beat seconds' and 'Returning to the speaker retains continuous beat timing' checks, now about lines 679/682): fposmod(x/1.7) replaced by father.dialogue_phase(\"talk\", x).\n- character_film_handoff_test:113: speaker_take expects talk_with_right_hand_open (swap rule).\n- No threshold was lowered or loosened.",
+    "Hand speed measured before and after with the investigator's hand_speed_probe and my production-path gesture_probe (60 Hz, world-space hand bones). Numbers are in the evidence field.",
+    "Rendered I-01 I01_A_REACT_HELP at 960x540 (gl_compatibility, xvfb). I looked at the frames: close_speaker 12/14 and 80/82, react_boy 100/102. See visual_assessment.",
+    "Scratch cleaned: the render profile and shader caches were deleted and the 2.7 MB log was cut to a summary. Remaining size is 6.9 MB."
+   ],
+   "not_done": [
+    "The user's relayed message 'Also apk bauen mein ich' (build the APK) is the lead's job. I did not build an APK.",
+    "Port: each new line still starts with reset_motion via _release_dialogue/_begin_dialogue. That is outside my scope list. Only the freeze at the end of the span is fixed. A truly continuous port body needs port_visit's release/begin flow changed. Lead decision.",
+    "The wide shots of I-01 (the opening_director fallback path, sample_dialogue_body without the layer) were not rendered, only close_speaker and react_boy.",
+    "No check on a device.",
+    "The Meshy boy's talk_with_left_hand_raised loop snap at the wrap was not addressed. The clip's end and start poses differ and nothing in my scope blends the wrap.",
+    "Which listener clip to use (agree_gesture vs listening_gesture) is an owner decision and was left unchanged.",
+    "6b differs on purpose from the finding's literal wording ('only when action/variant changes'). blend == 0 still re-captures, which keeps every existing snap. Only same-clip calls with blend > 0 keep a running crossfade going."
+   ],
+   "tests": [
+    {
+     "command": "GODOT=<godot 4.7.2> tools/dev/run_godot_test.sh conversation_performance_test",
+     "result": "rc=0 script_errors=0, 157 checks / 0 failures (before: 93/0; the new checks include the boy actor, the no-doubling check and the 1.0x body-rate gate)"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh opening_director_test",
+     "result": "rc=0, 466 checks / 0 failures (unchanged from baseline)"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh village_talks_test",
+     "result": "rc=0, 54/0 (baseline 54/0)"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh character_film_handoff_test",
+     "result": "rc=0, 20/0; GESTURE_FRAMING visible_hand_frames stays 21"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh i01_flow_test",
+     "result": "314 checks / 3 failures, all 'Camera focus matches real water endpoints' (julia/silvanus/player). Cause: another agent's i01_props.gd CUP_SCALE change, not mine. My two edited phase checks pass. Note: the working tree now also holds another agent's edit to _check_live_pour_focus in this test (scaled cup mesh mouth), which may already fix those 3. I did not rerun after that edit."
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh rutilus_smile_test / port_cast_district_test",
+     "result": "Same before and after: rutilus rc=1 'Named actor present in school'; port_cast_district 8/6 because the original figures are not installed, so the dialogue checks are never reached. Pre-existing."
+    },
+    {
+     "command": "6b gate: village_person_test, locomotion_regression_test, meshy_owner_story_test, civil_youth_library_test, youth_mocap_test, marcus_character_test, operation_prima_breakfast_acting_test, valdora_resident_walk_style_test, resident_rounds_test, youth_combat_entry_test, i02_props_test, live_npc_voice_test, i01_family_eyeline_test, i03_flow_test",
+     "result": "All green: 234/0, 24/0, 207/0, 20/0, 171039/0, 64/0, 29/0, 44/0, 20/0, 720/0, 96/0, 19/0, rc=0, 122/0"
+    },
+    {
+     "command": "6b gate, red tests with an unrelated cause",
+     "result": "Each is red for a cause outside my change:\n- natural_motion: fixture has no admitted animator.\n- meshy_character and resident_identity: null body under the cast lock.\n- cc0_runtime_gestures: null skeleton, timeout.\n- pose_dress_runtime: parse error, 'Skin' shadows a native class.\n- combat_motion_roles: missing soldier animators.\n- training_yard: 276/1, Titus figure cast.\n- port_visit_main: 7/2, reachable action/stories.\n- action_adapter: 65/3, target selection.\n- raid_strike_timing: 7 finger-readability FAILs on combat_raider_0.glb, plus an out-of-bounds script error at raid_strike_timing_test.gd:130.\naction_adapter and raid_strike_timing were rerun with 6b forced off: output IDENTICAL."
+    },
+    {
+     "command": "character_motion_test",
+     "result": "Not usable: it crashes on a null body (pre-existing cast lock) and hangs. I dropped it from the gate."
+    }
+   ],
+   "visual_assessment": "I rendered I01_A_REACT_HELP at 960x540 and looked at the frames myself.\n\nclose_speaker frames 12->14: Julia's right forearm moves from crossed at the waist to lowered with an open palm over two frames. It is a moderate, readable change. Before, the arm swung all the way to hanging and her figure size jumped about 30%; neither happens now. Framing is stable.\n\nclose_speaker frames 80->82: almost identical. Her torso no longer pitches toward the lens.\n\nreact_boy frames 100->102: almost identical, with a head shift of about 3 px.\n\nArms and hands under the 28-degree layer blend look natural, with no broken wrists, elbows or fingers. Julia's phase now advances 0.0168 per frame, which is 1.0x (before: 0.0392).\n\nOn-screen hand movement per frame:\n\n| Shot | Median px | p90 px | Max px |\n|---|---|---|---|\n| close_speaker, before | 10.2 | 34.2 | 118 |\n| close_speaker, after | 5.8 | 17.9 | 99.6 |\n| react_boy, before | 10.8 | 28.5 | — |\n| react_boy, after | 5.0 | 16.3 | — |\n\nHonest limits:\n- In these shots the hands are mostly behind the subtitle panel, as before, so the hand improvement is easier to see in the numbers than in the picture.\n- The boy's shirt looks washed out. That was already the case and is outside my area.\n- Wide shots were not rendered, and nothing was checked on a device.",
+   "evidence": [
+    "Hand speed on the production path (gesture_probe.gd, 60 Hz, values in m/s), before -> after:\n\n| Case | Mean | p95 | Max frame jump (m) |\n|---|---|---|---|\n| I-01 react, Julia speaking | 0.582 -> 0.288 | 1.750 -> 0.873 | 0.048 -> 0.021 |\n| Boy listening | 0.273 -> 0.098 | 1.025 -> 0.326 | 0.077 -> 0.021 |\n| Silvanus, i01_b_sextus | 0.545 -> 0.364 | 1.846 -> 1.011 | — |\n| Julia, leftover variant turn 1 | 1.526 -> 0.271 | 4.934 -> 0.815 | 0.159 -> 0.021 |\n| Village market, 2 lines | 0.447 -> 0.217 | 1.264 -> 0.716 | 0.296 -> 0.019 |\n| Village joke, listener | 0.489 -> 0.196 | 1.412 -> 0.681 | 0.131 -> 0.019 |\n| Port report | 0.452 -> 0.374 | 1.703 -> 1.028 | — |",
+    "Village role swap with 6b emulated off: max frame jump 0.133 m. So 6a takes the jump from 0.296 to 0.133 m and 6b takes it from 0.133 to 0.019 m.",
+    "Investigator's hand_speed_probe (values in m/s), before -> after:\n\n| Case | Mean | p95 |\n|---|---|---|\n| Julia speaker, turn 0 | 0.594 -> 0.271 | 1.811 -> 0.815 |\n| Julia listener | 0.311 -> 0.096 | 0.937 -> 0.364 |\n| Silvanus speaker | 0.545 -> 0.364 | 1.846 -> 1.011 |\n| Boy speaker | 0.537 -> 0.249 | 1.649 -> 0.748 |\n| Boy listener | 0.326 -> 0.113 | 1.244 -> 0.426 |\n\nVariant turns 1 and 2 now also play the first talk clip.",
+    "Swap probe, i.e. which clip the layer picks for each speaker:\n- Julia: right_hand_open.\n- Silvanus: left_hand_raised on i01_b_sextus, hands_open on react_help.\n- Civil youth: hands_open, no swap needed; his body talk is his own 1.36 s clip.\n- Meshy boy: right_hand_open; his body plays hands_open.\nThe body-rate gate gives 0.5000 s for every actor. Layer arm peaks stay at 28.0 degrees speaking and 16.0 degrees listening.",
+    "Scratch output in /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/gestures/:\n- Probe and logs: gesture_probe.gd, before_gesture_probe.log, after_gesture_probe2.log, before_hand_speed.summary.log, after_hand_speed.log, after_hand_speed_boy.log.\n- Render script: i01_capture_after.gd.\n- Frames: frames_after/i01_react_{012,014,080,082}_i01_close_speaker.png and frames_after/i01_react_{100,102}_i01_react_boy.png.",
+    "The 6b guard is confirmed restored at village_person.gd:1410 ('if changed or blend <= 0.0:') after the temporary on/off comparison.",
+    "Memory used: the notes feedback_nur_meshy_animation (motion only from Meshy clips) and feedback_bild_vor_test (look at the picture before trusting tests). Both match the task rules. Nothing suspicious found in memory."
+   ],
+   "risks": [
+    "i01_flow_test.gd in the working tree also holds another agent's edits: the scaled cup mouth in _check_live_pour_focus and the new _check_player_bare. Only the two dialogue_phase lines are mine, so the lead should commit them separately or together knowingly.",
+    "6b: a same-clip _play call with blend > 0 no longer resets a running crossfade. This affects cue() re-cues of the same action, cancel_action while already idle, and the dialogue role swap. Gate runs found no regression, but the gate is not complete: several motion tests are red for causes unrelated to this change.",
+    "The speaker swap changes which Meshy layer clip plays for Julia and the Meshy boy (now right_hand_open). character_film_handoff_test was updated to match. Any other test or check that hardcodes talk_with_hands_open for the speaker layer would need the same update. I found none in my runs.",
+    "The layer window is now limited by the clip length, so a 2.8 s port line gets a shorter gesture than before. The owner may perceive this as fewer gestures.",
+    "There is no device or APK check of the change."
+   ]
+  }
+ },
+ {
+  "type": "result",
+  "result": {
+   "key": "mouth",
+   "files_changed": [
+    "/home/user/Imperathen-wt/prototype/scripts/audio/face_driver.gd",
+    "/home/user/Imperathen-wt/prototype/scripts/main.gd",
+    "/home/user/Imperathen-wt/prototype/tests/live_npc_voice_test.gd"
+   ],
+   "done": [
+    "Changed face_driver.gd exactly as the findings proposed. It has a new export `jaw_morph_gain := 1.0` with a doc comment. In _shape_weight, the jaw_open/jawOpen/JawOpen branch still returns 0.0 for named morphs when the face has a Jaw bone. Otherwise it returns params.jaw_open * (jaw_morph_gain if name == \"JawOpen\" else 1.0). _apply_mesh already clamps the result to 0..1. With gain 1.0, hero faces, the generic 'jaw_open' test head and the bone path behave exactly as before.",
+    "main.gd, changed in three places only. (1) New constant `const MESHY_JAW_MORPH_GAIN := 13.0 / 6.0` with a comment, next to the FaceDriver preload. (2) In _update_opening_voice, right after `var face := FaceDriver.new()`: `face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(speaker_figure.get(\"active_model_path\")).begins_with(\"res://assets/meshy/characters/\") else 1.0`. (3) The same line in _bind_live_voice_face, using _live_dialogue_figure. No other code in main.gd was touched, and before my edit main.gd had no changes from anyone else.",
+    "live_npc_voice_test.gd: one NEW check after the existing 'Audio morph visibly opens...' check. No existing check or threshold was changed. It samples the whole recorded line I01_A_BED at 60 Hz through the real speech FaceDriver (sample + _apply) and reads the real imported mother mesh's JawOpen value each frame. It requires a Meshy model path, more than 60 frames, and JawOpen >= 0.5 on at least 33% of frames. It also prints LIVE_NPC_VOICE_JAW_SHARE. I chose the bound from measurements. After the fix, the share across all 28 voiced lines of Meshy speakers (julia, silvanus, cassia, aurelia) is 0.384-0.598 (I01_A_BED: 0.417; overall 0.467). With the old 1:1 mapping it is 0.061-0.212 (overall 0.125). So 0.33 passes every line after the fix and fails every line before it.",
+    "Showed that the new gate catches the regression. A scratch copy of the test that forces jaw_morph_gain = 1.0 fails: half_open=0.124, LIVE_NPC_VOICE_RESULT checks=20 failures=1.",
+    "Rendered before and after under xvfb (gl_compatibility, llvmpipe, 1280x720, 'low' quality). Setup: real Main, I-01 i01_help reaction, line I01_A_REACT_HELP, shot i01_close_speaker, Julia story_julia_0.glb at detail 0. The camera is 1.93 m away with FOV 46. Julia's face was captured at fixed line times 0.55/0.95/1.35/1.75/2.15/2.55 s through the real FaceDriver. The genuine before-run (unmodified code) and the after-run row with gain forced to 1.0 are pixel-identical: 0 changed pixels in every tile. Gain 1.0 therefore reproduces the old behaviour exactly, and both runs show the same frame.",
+    "What I see in the frames. Before: at every sampled time the mouth looks the same, a closed, smiling lip line with painted teeth, mesh weights 0.09-0.29. After (gain 13/6, mesh weights 0.19-0.62): at t=0.95, 1.35 and 2.55 s (weights 0.52, 0.62, 0.60) the lower lip and chin drop by about 1 source pixel, and the dark band under the upper teeth gets wider. Compared with the old frames, 10-49 native pixels change per frame, inside a box of about 27x34 px at 1280x720. The difference is clear in the 6x mouth zoom, but at real size it is still small, about 1-2 px of lip drop. Julia's face is only about 67 px tall in this medium shot, so the fix makes the mouth move, but this framing limits how visible that is (see risks).",
+    "Live playback of the same line after the fix: mean JawOpen 0.267 -> 0.486, frames >= 0.5 13.5% -> 48.5%, and the jaw moves on 82-83% of frames both before and after.",
+    "Voice pipeline report. tools/audio/generate_voices.py is a LOCAL, free pipeline, not a paid service, and I did not run it. It loads Apache-2.0 Qwen3-TTS (Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + -Base, pinned revisions) with transformers on the CPU (device_map=\"cpu\") and checks each line with openai/whisper-small run locally. It also uses pyloudnorm, praat-parselmouth and ffmpeg (libvorbis). It calls no API, needs no key and makes no HTTP requests. The only network use is the one-time download of model weights from the Hugging Face Hub at pinned revisions (free). tools/audio/align_visemes.py works the same way: locally run espeak-ng plus facebook/wav2vec2-xlsr-53-espeak-cv-ft, with weights from the HF hub. tools/audio/run_pipeline.sh chains them. Cost: a lot of CPU time (1.7B TTS models on CPU) and the model downloads.",
+    "Unrecorded lines report, made by running the repo's own tests/tools/export_dialogue_lines.gd into scratch and matching each line against assets/audio/voice/manifest.json by speaker_id + text_key + exact text. Kapitel I is mission band1, I-01..I-14; the i01/i03/i04 films are labelled 'Kapitel I'. Of 155 authored band1 lines (I-00: 5 more, all recorded), 35 are recorded and 120 are not. By mission: I-01 3 missing of 30 (contact lines of marcus, cassia, aelia). I-02 1/5 (directed_intro). I-03 27/31 (the whole I03 film: 17 marcus, 5 cassia, 4 narrator, julia deliver_food). I-04 28/28 (the whole I04 film: 17 sextus, 3 silvanus, 8 narrator). I-05 5/5. I-06 7/7. I-07 25/25. I-08 4/4. I-09 4/4. I-10 3/3. I-11 2/2. I-12 3/3. I-13 3/3. I-14 2/2. Village: all 10 village.idle lines are unrecorded (decimus, aelia, varro, fabius, aurelia, cassia, severus, julia, silvanus, sextus). So are the 3 legacy.marcus lines. Marcus and Sextus have no recorded line at all. The village conversation panel (main.gd _npc_dialog = VillageLife.dialogue + npc_behavior.gd greetings such as 'Im Haus ist immer etwas zu tun...' + Decimus' politics paragraphs) is built at runtime, is not in the export, and has no recording either, so village conversations stay silent and get no lip sync. The full list with ids and texts is in /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/missing_lines.json."
+   ],
+   "not_done": [
+    "operation_prima_dialogue_test could not be judged. It dies with a SCRIPT ERROR at tests/operation_prima_dialogue_test.gd:21 ('Cannot call method find_child on a null value': actor.body is null after Person.configure(\"player\",\"italia\",12)). The test then hangs and I stopped my own process (rc=143). The crash happens before the test uses FaceDriver, and that test only checks blinks, never JawOpen, so it is not caused by my change. The likely cause is the player-figure / village_person.gd configure path; village_person.gd is being edited by another agent in the worktree, and the figure was switched to the Meshy boy. This needs an owner on that file.",
+    "No device run. On Android the audio clock follows the stream position rather than frame time; that was not observed.",
+    "Only Julia was rendered. Silvanus, Cassia and Aurelia use the same code path and the same 6-degree morph tool but were not rendered.",
+    "Not done because they are owner decisions in the findings: face shapes for story_player_youth, Vibius and Sextus; a deeper JawOpen morph; tighter face close-ups; recording the village and Kapitel I lines. facial_motion.gd's silent flap bounds were left unchanged, as instructed."
+   ],
+   "tests": [
+    {
+     "command": "GODOT=<scratch godot> LOG_DIR=<scratch>/fix/mouth/logs PROFILE_DIR=<scratch>/fix/mouth/profiles tools/dev/run_godot_test.sh live_npc_voice_test",
+     "result": "PASS rc=0 checks=20 failures=0 (was 19 checks; 1 new). LIVE_NPC_VOICE_JAW_SHARE line=I01_A_BED meshy=true frames=523 half_open=0.417. Run twice, the second time at the end of my work."
+    },
+    {
+     "command": "scratch copy of live_npc_voice_test with speech.jaw_morph_gain = 1.0 forced (godot --headless --path prototype --fixed-fps 60 -s <scratch>/fix/mouth/live_npc_voice_gain1_probe.gd)",
+     "result": "rc=1 checks=20 failures=1: half_open=0.124. The new gate fails on the old 1:1 mapping, as intended."
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh face_shapes_test",
+     "result": "PASS rc=0 FACE_SHAPES_RESULT checks=486 failures=0 figures=18"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh dialogue_lipsync_test",
+     "result": "PASS rc=0 DIALOGUE_LIPSYNC_RESULT checks=483 failures=0"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh opening_voice_test",
+     "result": "PASS rc=0 OPENING_VOICE_PASS (no failures; the test prints no count, it has 11 check() calls)"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh character_film_handoff_test",
+     "result": "PASS rc=0 CHARACTER_FILM_HANDOFF checks=20 failures=0"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh hero_face_test",
+     "result": "PASS rc=0 HERO_FACE_TEST 32 checks, 0 failed"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh mission_result_voice_test",
+     "result": "PASS rc=0 checks=11 failures=0"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh i03_flow_test",
+     "result": "PASS rc=0 I03_FLOW_PASS checks=122 failures=0"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh i01_flow_test",
+     "result": "PASS rc=0 I01_FLOW_PASS checks=316 failures=0 (read only; other agents edit files in this flow)"
+    },
+    {
+     "command": "tools/dev/run_godot_test.sh operation_prima_dialogue_test",
+     "result": "NOT JUDGEABLE rc=143 (I stopped it after it hung): SCRIPT ERROR at operation_prima_dialogue_test.gd:21, actor.body is null after configure('player','italia',12). The crash comes before any FaceDriver use and the test checks only blinks, so my change does not cause it."
+    }
+   ],
+   "visual_assessment": "I looked at the frames myself. Before the fix (and the after-run with gain forced to 1.0, which is pixel-identical), Julia's mouth is a closed, smiling lip line in all six samples from the middle of the line. Her lips do not visibly move, which matches the owner's 'keine Mundbewegungen'. After the fix (gain 13/6), the frames with vowels (mesh 0.52-0.62) show the lower lip and chin dropped by about 1 source pixel, a wider dark gap under the upper teeth, and 10-49 changed pixels per frame. The opening and closing is clearly visible in the 6x mouth zoom. At real size in the current i01_close_speaker medium shot, where the face is about 67 px tall at 720p, the movement is still subtle, about 1-2 px. Across the line the jaw is at least half open on about 48% of frames instead of 13%. The fix removes the 'mouth never moves' effect at the source. How strong it looks on the phone also depends on the framing (owner or camera decision) and on the 6-degree morph depth. Evidence: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/mouth_before_after_zoom.png (rows: before run / after gain 13/6 / after run with gain forced 1.0), strip_before.png, strip_after.png, context_after.png; logs render_before.log, render_after.log; probe render_mouth.gd and jaw_share.gd in the same folder.",
+   "evidence": [
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/mouth_before_after_zoom.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/strip_before.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/strip_after.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/context_after.png",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/render_before.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/render_after.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/render_mouth.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/jaw_share.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/live_npc_voice_gain1_probe.gd",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/gain1_probe.log",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/missing_lines.json",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/lines_export.json",
+    "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/fix/mouth/logs/"
+   ],
+   "risks": [
+    "The owner rule needs confirmation: Meshy delivers no facial animation. This change only rescales the existing audio-aligned viseme jaw onto the existing, already approved JawOpen morph. No pose, clip or skeleton was created, but the findings list it as an owner decision under the Meshy-only rule.",
+    "Visibility is still limited by the camera. In i01_close_speaker the face is about 9% of frame height, so even a full 6-degree opening is a few pixels. The owner may still say the mouth hardly moves until the shots are tighter or the morph is deeper. Both are owner decisions and outside my scope.",
+    "At 13/6, about 17% of speech frames saturate at the full 6-degree opening (clamped to 1.0). Vowel peaks therefore all look equally open, a bit less nuanced than the bone path.",
+    "The gain is chosen by path prefix (res://assets/meshy/characters/). Any future Meshy figure whose JawOpen comes from a tool other than add_face_shapes.py (not 6 degrees) would get the wrong scale. Today only the 11 story_* LOD0 figures carry JawOpen under that prefix.",
+    "The new check requires the live mother to be a Meshy model. If the cast for 'julia' ever changes to a non-Meshy body, the check fails by design and needs revisiting.",
+    "Kept out of my scope: operation_prima_dialogue_test crashes on actor.body == null at line 21 (player figure configure path, village_person.gd / player cast). The lead should route it to whoever owns those files."
+   ]
+  }
+ }
+]

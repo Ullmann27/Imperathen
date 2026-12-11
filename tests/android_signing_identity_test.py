@@ -177,6 +177,10 @@ class BuildPromotionSigningTest(unittest.TestCase):
         toolchain["source_sha256"] = BUILDER.source_fingerprint(project)
         # This fixture tests signing and artifact promotion, not motion measurement.
         motion_proof = {"source_fingerprint": "b" * 64, "source_commit": "a" * 40}
+        # Nor world quality: the builder still hashes, restages and copies this file itself.
+        quality = directory / "artifacts" / "quality" / BUILDER.WORLD_QUALITY_FILENAME
+        quality.parent.mkdir(parents=True)
+        quality.write_bytes(b"world quality fixture, content not judged here")
 
         def run(command, environment, label, **kwargs):
             if "--export-debug" in command:
@@ -191,6 +195,7 @@ class BuildPromotionSigningTest(unittest.TestCase):
         with mock.patch.object(BUILDER, "REPOSITORY", directory), \
                 mock.patch.object(BUILDER, "require_export", return_value=motion_proof), \
                 mock.patch.object(BUILDER, "gate_digest", return_value="c" * 64), \
+                mock.patch.object(BUILDER, "verify_world_quality", side_effect=lambda path, *rest: BUILDER.file_sha256(path)), \
                 mock.patch.object(BUILDER, "verify_build_source"), \
                 mock.patch.object(BUILDER, "configure_copy"), mock.patch.object(BUILDER, "write_isolated_settings"), \
                 mock.patch.object(BUILDER, "run", side_effect=run), \

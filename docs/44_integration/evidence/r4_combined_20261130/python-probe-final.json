@@ -1,0 +1,43 @@
+{
+  "schema": "imperathen.process-output/v1",
+  "scope": "local_combined_source_subset_python_validation",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "-m",
+    "unittest",
+    "tests.fabrica_r4_probe_test",
+    "-v"
+  ],
+  "cwd": "/tmp/imperathen-resume-integrated",
+  "started_at_utc": "2026-11-30T11:56:15.917085+00:00",
+  "finished_at_utc": "2026-11-30T11:56:16.273733+00:00",
+  "exit_code": 0,
+  "tests_executed": 8,
+  "source_sha256": {
+    "tools/ci/fabrica_r4_probe.py": "7422da778d8938be52b23ebc0598424be2ddd5bbca7d45cadebe711eb5ecba36",
+    "tests/fabrica_r4_probe_test.py": "4843b45d0ade887b6f0a4e232cc51fdd119a032c49c91377ef8b8f75f1500f2e",
+    "tools/ci/cloud_workflow.py": "8543d988863dbf54959153fd79c4fea87b09ff29164cf438c032e1dfee365629",
+    "tests/cloud_workflow_test.py": "0404c0b2488d95911af45c57287ad5f807858bfba04fd3acdb8888b1d6abfda3",
+    "tools/ci/canonical_source.py": "98772e47adf509b838caab30ccc680cf4f1825f859b702c49d88be547a560e9e",
+    "tests/canonical_source_test.py": "3907c29b00c065be637e3b820303868a4f3778161794ba03767085c6e4857422",
+    "tools/ci/gitlab_nullstand.py": "b9cf4940dabd6537efa06401eaa9946e8571d9e35a8eee914b2b15dee031fd2a",
+    "tools/ci/bootstrap_local_android.py": "4660cef7eba3c2e1f1519648f0f1c52830567202c886839268a1251ac57ea376",
+    "tools/integration/stage_nullstand_build_inputs.py": "b46fc0470632df58eb3b9c456ccae4ddbd9cd39ba06493960e9c5c8303b9fc62",
+    "tests/android_fabrica_r4_payload_test.py": "eb60cd8f136494196dde74b1f6a67c3cbdb1e9c91eb8764348e45e39aeacf591",
+    "tools/validate_android_apk.py": "0f31a2b2eaab25169cf8bb8af019cf0da33871034fb036d188f74ac853f019af",
+    ".github/workflows/fold7-playable-snapshot.yml": "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c",
+    "tools/android_test_snapshot_evidence.py": "411950fda9cf8acb411f7a5a57916cf85a57a6de1e42d1d4cffb15c4f93a0d61",
+    "tests/android_test_snapshot_test.py": "57bbec63c3787dae7e4947dcf49e67c6b4e013f29d6bec4863093931c35556a3"
+  },
+  "output_bytes": 1758,
+  "output_sha256": "134c12db8da0f8e86dc4ac24bb457400b24434cf5cff4e748f38ba62c54e8422",
+  "output_encoding": "utf-8",
+  "stdout_and_stderr": "test_existing_log_cannot_be_replaced (tests.fabrica_r4_probe_test.NativeProbeControls.test_existing_log_cannot_be_replaced) ... IMPERATHEN_FABRICA_R4_STEP preserved\nok\ntest_fixed_probe_ref_does_not_change_original_canonical_source_or_forward_secrets (tests.fabrica_r4_probe_test.NativeProbeControls.test_fixed_probe_ref_does_not_change_original_canonical_source_or_forward_secrets) ... ok\ntest_fixture_keeps_exact_inputs_and_detects_a_changed_original (tests.fabrica_r4_probe_test.NativeProbeControls.test_fixture_keeps_exact_inputs_and_detects_a_changed_original) ... ok\ntest_job_remains_manual_supplemental_and_has_no_full_recipe_dependency (tests.fabrica_r4_probe_test.NativeProbeControls.test_job_remains_manual_supplemental_and_has_no_full_recipe_dependency) ... ok\ntest_marker_exit_and_original_log_are_required (tests.fabrica_r4_probe_test.NativeProbeControls.test_marker_exit_and_original_log_are_required) ... IMPERATHEN_FABRICA_R4_STEP no-marker\nIMPERATHEN_FABRICA_R4_STEP bad-exit\nIMPERATHEN_FABRICA_R4_STEP good\nok\ntest_missing_native_test_stops_before_creating_fixture (tests.fabrica_r4_probe_test.NativeProbeControls.test_missing_native_test_stops_before_creating_fixture) ... ok\ntest_reports_need_actual_checks_and_explicit_acceptance_limits (tests.fabrica_r4_probe_test.NativeProbeControls.test_reports_need_actual_checks_and_explicit_acceptance_limits) ... ok\ntest_zero_exit_with_engine_errors_never_passes (tests.fabrica_r4_probe_test.NativeProbeControls.test_zero_exit_with_engine_errors_never_passes) ... IMPERATHEN_FABRICA_R4_STEP bad-0\nIMPERATHEN_FABRICA_R4_STEP bad-1\nIMPERATHEN_FABRICA_R4_STEP bad-2\nIMPERATHEN_FABRICA_R4_STEP bad-3\nok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.205s\n\nOK\n",
+  "full_source_ci_accepted": false,
+  "native_accepted": false,
+  "android_accepted": false,
+  "release_approved": false
+}

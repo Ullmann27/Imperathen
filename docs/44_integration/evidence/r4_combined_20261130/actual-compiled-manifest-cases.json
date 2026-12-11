@@ -1,0 +1,1656 @@
+{
+  "scope": "real compiled manifest fixtures only",
+  "sdk": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk",
+  "java": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/jdk",
+  "game_accepted": false,
+  "apk_accepted": false,
+  "release_approved": false,
+  "inspections": [
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_alias_stays_failed",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"false\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1055,
+      "compiled_apk_sha256": "5799b145d7fc979de7f6c7fd16151ed07005f0b4782326300ff281e37a86b3a2",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-ul1oe3do/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-ul1oe3do/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-ul1oe3do/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"true\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"true\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"false\"\n            android:exported=\"true\"\n            android:targetActivity=\".Target\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "fail",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": true,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": false,
+                    "exported": true,
+                    "exported_attribute": "true",
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": true,
+                    "target_activity": "at.heinz.imperathen.qa.Target",
+                    "target_declared_before_alias": true,
+                    "target_enabled": true,
+                    "target_exported": false,
+                    "rejection_reasons": [
+                      "component_enabled_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": null,
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": true,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": false,
+                "exported": true,
+                "exported_attribute": "true",
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": true,
+                "target_activity": "at.heinz.imperathen.qa.Target",
+                "target_declared_before_alias": true,
+                "target_enabled": true,
+                "target_exported": false,
+                "rejection_reasons": [
+                  "component_enabled_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_application_stays_failed",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"false\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"true\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1055,
+      "compiled_apk_sha256": "94cf5374ed3601b853bd353fac3f6a9116fe2d5b927f122ca2f8abeb91211571",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-xo4tkjky/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-xo4tkjky/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-xo4tkjky/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"false\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"true\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"true\"\n            android:exported=\"true\"\n            android:targetActivity=\".Target\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "fail",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": false,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "application_enabled_false",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": true,
+                    "exported": true,
+                    "exported_attribute": "true",
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": true,
+                    "target_activity": "at.heinz.imperathen.qa.Target",
+                    "target_declared_before_alias": true,
+                    "target_enabled": true,
+                    "target_exported": false,
+                    "rejection_reasons": [
+                      "application_enabled_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": null,
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": false,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "application_enabled_false",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": true,
+                "exported": true,
+                "exported_attribute": "true",
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": true,
+                "target_activity": "at.heinz.imperathen.qa.Target",
+                "target_declared_before_alias": true,
+                "target_enabled": true,
+                "target_exported": false,
+                "rejection_reasons": [
+                  "application_enabled_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_target_stays_failed",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"false\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"true\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1055,
+      "compiled_apk_sha256": "46d199b6a4aeed3e443ee8bc6ccd563d09ce12cccb1c6a51a4d0708f9a7a3b9c",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-4m7hxllw/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-4m7hxllw/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-4m7hxllw/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"true\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"false\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"true\"\n            android:exported=\"true\"\n            android:targetActivity=\".Target\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "fail",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": true,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": false,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "component_enabled_false",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": true,
+                    "exported": true,
+                    "exported_attribute": "true",
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": true,
+                    "target_activity": "at.heinz.imperathen.qa.Target",
+                    "target_declared_before_alias": true,
+                    "target_enabled": false,
+                    "target_exported": false,
+                    "rejection_reasons": [
+                      "alias_target_disabled"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": null,
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": true,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": false,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "component_enabled_false",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": true,
+                "exported": true,
+                "exported_attribute": "true",
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": true,
+                "target_activity": "at.heinz.imperathen.qa.Target",
+                "target_declared_before_alias": true,
+                "target_enabled": false,
+                "target_exported": false,
+                "rejection_reasons": [
+                  "alias_target_disabled"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_exported_alias_with_private_target_is_proved_from_actual_binary_manifest",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"true\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1051,
+      "compiled_apk_sha256": "a23a15a74686f7654864c9a105ca45f2a208b2e8d0389159afda0dcd32a66f33",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-i0gkv2r_/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-i0gkv2r_/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-i0gkv2r_/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"true\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"true\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"true\"\n            android:exported=\"true\"\n            android:targetActivity=\".Target\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": "at.heinz.imperathen.qa.Launcher"
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "pass",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": "at.heinz.imperathen.qa.Launcher",
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": true,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": true,
+                    "exported": true,
+                    "exported_attribute": "true",
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": true,
+                    "target_activity": "at.heinz.imperathen.qa.Target",
+                    "target_declared_before_alias": true,
+                    "target_enabled": true,
+                    "target_exported": false,
+                    "rejection_reasons": [],
+                    "unresolved_attributes": [],
+                    "usable_launcher": true
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": "at.heinz.imperathen.qa.Launcher",
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": true,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": true,
+                "exported": true,
+                "exported_attribute": "true",
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": true,
+                "target_activity": "at.heinz.imperathen.qa.Target",
+                "target_declared_before_alias": true,
+                "target_enabled": true,
+                "target_exported": false,
+                "rejection_reasons": [],
+                "unresolved_attributes": [],
+                "usable_launcher": true
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_missing_explicit_exported_at_sdk36_stays_failed",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"true\" ><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1047,
+      "compiled_apk_sha256": "a2bcebc9602c00598b253db5bf0a3cb757d0fb41a7ab57cfca863fcfa2a9e7d9",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-o05azfjc/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-o05azfjc/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-o05azfjc/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"true\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"true\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"true\"\n            android:targetActivity=\".Target\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "fail",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": true,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": true,
+                    "exported": null,
+                    "exported_attribute": null,
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": true,
+                    "target_activity": "at.heinz.imperathen.qa.Target",
+                    "target_declared_before_alias": true,
+                    "target_enabled": true,
+                    "target_exported": false,
+                    "rejection_reasons": [
+                      "explicit_exported_required_for_target_sdk_31_or_newer"
+                    ],
+                    "unresolved_attributes": [
+                      "component_exported_unresolved"
+                    ],
+                    "usable_launcher": false
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": null,
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": true,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": true,
+                "exported": null,
+                "exported_attribute": null,
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": true,
+                "target_activity": "at.heinz.imperathen.qa.Target",
+                "target_declared_before_alias": true,
+                "target_enabled": true,
+                "target_exported": false,
+                "rejection_reasons": [
+                  "explicit_exported_required_for_target_sdk_31_or_newer"
+                ],
+                "unresolved_attributes": [
+                  "component_exported_unresolved"
+                ],
+                "usable_launcher": false
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_missing_xml_decoder_reproduces_incomplete_launcher_evidence",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"true\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1051,
+      "compiled_apk_sha256": "a23a15a74686f7654864c9a105ca45f2a208b2e8d0389159afda0dcd32a66f33",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-6ajm8kcb/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-6ajm8kcb/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "incomplete",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "aapt",
+              "diagnostics": null
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "debuggable": true,
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "launchable_activity": null,
+          "permissions": [],
+          "decoded_with": "aapt"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_private_alias_stays_failed",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"true\" android:exported=\"false\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1051,
+      "compiled_apk_sha256": "da444056aeca2610f3c4eb5bba0b7a9a80a01f35dd6b97486f2dafe62d61faf5",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-m3b9kjr_/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-m3b9kjr_/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-m3b9kjr_/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"true\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"true\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"true\"\n            android:exported=\"false\"\n            android:targetActivity=\".Target\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "fail",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": true,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": true,
+                    "target_activity": "at.heinz.imperathen.qa.Target",
+                    "target_declared_before_alias": true,
+                    "target_enabled": true,
+                    "target_exported": false,
+                    "rejection_reasons": [
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": null,
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": true,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": true,
+                "target_activity": "at.heinz.imperathen.qa.Target",
+                "target_declared_before_alias": true,
+                "target_enabled": true,
+                "target_exported": false,
+                "rejection_reasons": [
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_split_main_launcher_filters_stay_failed",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Target\"\n                  android:enabled=\"true\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/></intent-filter><intent-filter><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1055,
+      "compiled_apk_sha256": "fb8e5e18bc73124989892b5570b1ae2fa4fd915467dbdca6fc4249ceb9d863cd",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-0u2yluc2/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-0u2yluc2/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-0u2yluc2/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"true\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"true\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"true\"\n            android:exported=\"true\"\n            android:targetActivity=\".Target\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n            </intent-filter>\n\n            <intent-filter>\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "fail",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": true,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": true,
+                    "exported": true,
+                    "exported_attribute": "true",
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": []
+                      },
+                      {
+                        "actions": [],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": false,
+                    "target_activity": "at.heinz.imperathen.qa.Target",
+                    "target_declared_before_alias": true,
+                    "target_enabled": true,
+                    "target_exported": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": null,
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": true,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": true,
+                "exported": true,
+                "exported_attribute": "true",
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": []
+                  },
+                  {
+                    "actions": [],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": false,
+                "target_activity": "at.heinz.imperathen.qa.Target",
+                "target_declared_before_alias": true,
+                "target_enabled": true,
+                "target_exported": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    },
+    {
+      "case": "android_manifest_toolchain_test.NativeManifestDecoderTests.test_unresolved_alias_target_stays_failed",
+      "input_xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n            package=\"at.heinz.imperathen.qa\" android:versionCode=\"42\" android:versionName=\"manifest-fixture\">\n            <uses-sdk android:minSdkVersion=\"24\" android:targetSdkVersion=\"36\"/>\n            <application android:enabled=\"true\" android:debuggable=\"true\" android:label=\"Fixture\">\n              <activity android:name=\".Target\" android:enabled=\"true\" android:exported=\"false\"/>\n              <activity-alias android:name=\".Launcher\" android:targetActivity=\".Missing\"\n                  android:enabled=\"true\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity-alias>\n            </application></manifest>",
+      "compiled_apk_bytes": 1067,
+      "compiled_apk_sha256": "b40c3dc131d9292a5e3fc8e889511ea761cda8f5001d008c2a30bf12af40beb3",
+      "report": {
+        "checks": [
+          {
+            "id": "manifest_metadata",
+            "status": "pass",
+            "required": true,
+            "detail": "Compiled manifest decoded by an existing Android SDK tool.",
+            "evidence": {
+              "attempts": [
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-ktjnr7s7/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/aapt2",
+                    "dump",
+                    "badging",
+                    "/tmp/imperathen-real-manifest-ktjnr7s7/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "package: name='at.heinz.imperathen.qa' versionCode='42' versionName='manifest-fixture' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'24'\ntargetSdkVersion:'36'\napplication: label='Fixture' icon=''\napplication-debuggable\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                },
+                {
+                  "command": [
+                    "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+                    "manifest",
+                    "print",
+                    "/tmp/imperathen-real-manifest-ktjnr7s7/fixture.apk"
+                  ],
+                  "exit_code": 0,
+                  "error": null,
+                  "stdout_tail": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:versionCode=\"42\"\n    android:versionName=\"manifest-fixture\"\n    android:compileSdkVersion=\"35\"\n    android:compileSdkVersionCodename=\"15\"\n    package=\"at.heinz.imperathen.qa\"\n    platformBuildVersionCode=\"35\"\n    platformBuildVersionName=\"15\">\n\n    <uses-sdk\n        android:minSdkVersion=\"24\"\n        android:targetSdkVersion=\"36\" />\n\n    <application\n        android:label=\"Fixture\"\n        android:enabled=\"true\"\n        android:debuggable=\"true\">\n\n        <activity\n            android:name=\".Target\"\n            android:enabled=\"true\"\n            android:exported=\"false\" />\n\n        <activity-alias\n            android:name=\".Launcher\"\n            android:enabled=\"true\"\n            android:exported=\"true\"\n            android:targetActivity=\".Missing\">\n\n            <intent-filter>\n\n                <action\n                    android:name=\"android.intent.action.MAIN\" />\n\n                <category\n                    android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity-alias>\n    </application>\n</manifest>\n",
+                  "stderr_tail": "",
+                  "output_truncated": false,
+                  "decoded_package": "at.heinz.imperathen.qa",
+                  "decoded_launcher": null
+                }
+              ]
+            }
+          },
+          {
+            "id": "package_identity",
+            "status": "pass",
+            "required": true,
+            "detail": "Decoded package must equal the intended application ID.",
+            "evidence": {
+              "expected": "at.heinz.imperathen.qa",
+              "actual": "at.heinz.imperathen.qa"
+            }
+          },
+          {
+            "id": "launcher_activity",
+            "status": "fail",
+            "required": true,
+            "detail": "A launcher activity or alias must be enabled and exported, with MAIN and LAUNCHER in the same intent filter. A private alias target is permitted. Missing XML evidence never creates a PASS.",
+            "evidence": {
+              "activity": null,
+              "decoded_with": "apkanalyzer",
+              "diagnostics": {
+                "application_present": true,
+                "application_enabled": true,
+                "components": [
+                  {
+                    "type": "activity",
+                    "name": "at.heinz.imperathen.qa.Target",
+                    "enabled": true,
+                    "exported": false,
+                    "exported_attribute": "false",
+                    "intent_filters": [],
+                    "has_launcher_filter": false,
+                    "rejection_reasons": [
+                      "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                      "component_exported_false"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  },
+                  {
+                    "type": "activity-alias",
+                    "name": "at.heinz.imperathen.qa.Launcher",
+                    "enabled": true,
+                    "exported": true,
+                    "exported_attribute": "true",
+                    "intent_filters": [
+                      {
+                        "actions": [
+                          "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                          "android.intent.category.LAUNCHER"
+                        ]
+                      }
+                    ],
+                    "has_launcher_filter": true,
+                    "target_activity": "at.heinz.imperathen.qa.Missing",
+                    "target_declared_before_alias": false,
+                    "target_enabled": null,
+                    "target_exported": null,
+                    "rejection_reasons": [
+                      "alias_target_not_declared_before_alias"
+                    ],
+                    "unresolved_attributes": [],
+                    "usable_launcher": false
+                  }
+                ],
+                "unresolved_candidate": false
+              }
+            }
+          }
+        ],
+        "manifest": {
+          "package": "at.heinz.imperathen.qa",
+          "version_code": "42",
+          "version_name": "manifest-fixture",
+          "min_sdk": "24",
+          "target_sdk": "36",
+          "debuggable": true,
+          "launchable_activity": null,
+          "permissions": [],
+          "launcher_diagnostics": {
+            "application_present": true,
+            "application_enabled": true,
+            "components": [
+              {
+                "type": "activity",
+                "name": "at.heinz.imperathen.qa.Target",
+                "enabled": true,
+                "exported": false,
+                "exported_attribute": "false",
+                "intent_filters": [],
+                "has_launcher_filter": false,
+                "rejection_reasons": [
+                  "no_MAIN_and_LAUNCHER_in_same_intent_filter",
+                  "component_exported_false"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              },
+              {
+                "type": "activity-alias",
+                "name": "at.heinz.imperathen.qa.Launcher",
+                "enabled": true,
+                "exported": true,
+                "exported_attribute": "true",
+                "intent_filters": [
+                  {
+                    "actions": [
+                      "android.intent.action.MAIN"
+                    ],
+                    "categories": [
+                      "android.intent.category.LAUNCHER"
+                    ]
+                  }
+                ],
+                "has_launcher_filter": true,
+                "target_activity": "at.heinz.imperathen.qa.Missing",
+                "target_declared_before_alias": false,
+                "target_enabled": null,
+                "target_exported": null,
+                "rejection_reasons": [
+                  "alias_target_not_declared_before_alias"
+                ],
+                "unresolved_attributes": [],
+                "usable_launcher": false
+              }
+            ],
+            "unresolved_candidate": false
+          },
+          "decoded_with": "apkanalyzer"
+        }
+      }
+    }
+  ]
+}

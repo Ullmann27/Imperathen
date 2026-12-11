@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/iron_albedo.jpg-237c85b96e3f2987ee3462f75f00b
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

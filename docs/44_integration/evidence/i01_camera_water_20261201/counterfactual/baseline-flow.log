@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2326 card_chunks=786
+IMPERATHEN_READY: Godot prototype, intro -> menu -> persistent frontier loop
+ROUTE_FIRE_SITES 31 ValdoraRouteFires
+I01_PHASE voice_catalog
+I01_PHASE vid_a_normal
+IMPERATHEN_OPENING_STARTED i00_aquileia
+IMPERATHEN_SESSION_STARTED: saved frontier world
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"i00_aquileia","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_OPENING_CHAINED i00_aquileia -> childhood_home
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1215.5,52.0]},"companion_choice":"","elapsed":4.0,"final":false,"index":3,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_FILM_CHOICE i01_help
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":4,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+I01_PHASE hud_and_props
+IMPERATHEN_PAUSED
+IMPERATHEN_CONTINUED
+I01_FLOW_FAIL: Pending well action leaves mission water and events unchanged
+I01_FLOW_FAIL: A second well command or breakfast cannot overtake the unfinished action
+IMPERATHEN_PAUSED
+I01_FLOW_FAIL: Paused commands cannot book pending water
+I01_FLOW_FAIL: Resume preserves the pending action without a success event
+I01_FLOW_FAIL: Production cancellation releases control and leaves the jug empty
+I01_FLOW_FAIL: A stale completion after cancellation cannot book water
+I01_FLOW_FAIL: The empty jug can retry the real interaction after cancellation
+IMPERATHEN_CONTINUED
+I01_FLOW_FAIL: Continue restores an empty jug and cancels pending choreography without water success
+I01_FLOW_FAIL: An obsolete completion after Continue cannot alter the restored mission
+I01_FLOW_RUNTIME [{"action_clock":0.0,"animating":true,"approach_failure":"","events":["I-01.choice.help","I-01.cups.taken","I-01.cup.julia","I-01.cup.silvanus","I-01.cup.player","I-01.cups.table","I-01.jug.taken","I-01.water.well"],"label":"well_started_pending","screen":"playing","sequence_id":"","stage":"i01_pour","water":"jug"},{"action_clock":0.0,"animating":false,"approach_failure":"","events":["I-01.choice.help","I-01.cups.taken","I-01.cup.julia","I-01.cup.silvanus","I-01.cup.player","I-01.cups.table","I-01.jug.taken","I-01.water.well"],"label":"well_cancelled","screen":"playing","sequence_id":"","stage":"i01_pour","water":"jug"},{"action_clock":0.0,"animating":false,"approach_failure":"","events":["I-01.choice.help","I-01.cups.taken","I-01.cup.julia","I-01.cup.silvanus","I-01.cup.player","I-01.cups.table","I-01.jug.taken","I-01.water.well"],"label":"well_continue_pending_save","screen":"playing","sequence_id":"","stage":"i01_pour","water":"jug"}]
+I01_FLOW_FAILED checks=144 failures=9

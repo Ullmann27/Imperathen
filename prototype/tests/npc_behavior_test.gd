@@ -27,7 +27,7 @@ func _run() -> void:
 	_check(not Behavior.enabled(legacy.data),"Legacy village keeps its published simulation")
 	var model := Model.new()
 	model.new_game("italia",true,true)
-	_check(Behavior.enabled(model.data) and model.data.village.behavior.people.size() == 42,"All 42 existing villagers and companion have one saved decision record")
+	_check(Behavior.enabled(model.data) and model.data.village.behavior.people.size() == 44,"All 43 villagers and the companion have one saved decision record each")
 	_check(model._validate_state(model.data).is_empty(),"New childhood world is strictly valid")
 	_check(Behavior.profile("julia").interest == "family" and Behavior.profile("sextus").interest == "craft" and Behavior.profile("marcus").interest == "learning","Canonical family and mentor have distinct interests")
 	_check(Behavior.profile("flavia") != Behavior.profile("marius"),"Residents have stable individual traits")
@@ -37,6 +37,7 @@ func _run() -> void:
 		activities[view.activity] = true
 		_check(not view.interest_label.is_empty() and not view.mood_label.is_empty() and not view.reason.is_empty(),"Visible motive and mood exist for "+id)
 	_check(activities.size() >= 2,"Residents do not all choose one identical routine")
+	_check(Behavior._position([10.0,1200.0,10.0]) and Behavior._position([10.0,Behavior.Region.MAX_SAVE_HEIGHT_M,10.0]) and not Behavior._position([10.0,Behavior.Region.MAX_SAVE_HEIGHT_M + 1.0,10.0]),"A companion beside the player on the Nordkamm (above 1000 m) stays observed, nothing above the player's save height")
 	_test_observations(model)
 	_test_needs_and_work()
 	_test_senses()

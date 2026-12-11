@@ -120,7 +120,9 @@ func _test_consumption() -> void:
 	_ok(model.execute("village_unarmed_attack",{"technique":"jab_left","target_id":"air","facing_x":0.0,"facing_z":-1.0}),"Real air gesture consumes stamina")
 	before=_snapshot(model)
 	_check(not model.execute("city_consume",{"item_id":"water"}).ok and _snapshot(model)==before,"Cannot consume during attack")
-	model.advance(0.70)
+	# The jab runs at the player's own Meshy clip speed since 11.12.2026 (1.0 s
+	# instead of 0.62 s); waiting for its end keeps the margin it had.
+	model.advance(0.70+maxf(0.0,Combat.duration("jab_left",model.data)-0.62))
 	_check(model.data.village.unarmed.stamina<100.0,"Attack left a real stamina deficit")
 	_ok(model.execute("city_consume",{"item_id":"water"}),"Water restores actual stamina")
 	_check(is_equal_approx(model.data.village.unarmed.stamina,100.0),"Drink recovery is capped at actual stamina limit")
@@ -229,7 +231,7 @@ func _trained_villager():
 	_ok(model.execute("train"),"Existing legacy adult transition follows lived defense")
 	for i in 3:
 		_ok(_attack(model,"practice"),"Actual adult training contact")
-		model.advance(0.7)
+		model.advance(0.7+maxf(0.0,Combat.duration("jab_left",model.data)-0.62))
 	_check(model.data.player.age==18 and model.data.progress.training_complete,"Adult training genuinely completed")
 	_valid(model,"Trained source world")
 	return model

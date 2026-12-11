@@ -49,6 +49,14 @@ const ACTIVITY_SIL := 0
 @export var jaw_axis := Vector3(1.0, 0.0, 0.0)
 @export var jaw_bone_name := "Jaw"
 @export var blink_enabled := true
+## A full "JawOpen" morph equals this share of jaw_max_angle. Hero morphs: 1.0
+## (12 deg, extend_adult_rig.py). Meshy story faces turn 6 deg (add_face_shapes.py
+## JAW_TURN_DEG), so the caller sets 13/6 to reach the same speech range.
+@export var jaw_morph_gain := 1.0
+## Largest JawOpen morph weight this face shows (facial_motion.gd PERSONAS
+## jaw_cap); 1.0 = no cap. Under a cap the weight eases into it instead of
+## clipping, so loud and soft syllables still differ.
+@export var jaw_morph_cap := 1.0
 
 var track: Dictionary = {}
 ## Callable returning the dialogue clock in seconds since line start.
@@ -233,7 +241,12 @@ func _shape_weight(name: String) -> float:
 		"jaw_open", "jawOpen", "JawOpen":
 			# Rigs with a Jaw bone open the mouth through the bone; a mesh-level
 			# jaw morph on the same face would double the opening.
-			return float(params.jaw_open) * (0.0 if _jaw != -1 and name != "jaw_open" else 1.0)
+			if _jaw != -1 and name != "jaw_open":
+				return 0.0
+			var weight := float(params.jaw_open) * (jaw_morph_gain if name == "JawOpen" else 1.0)
+			if name == "JawOpen" and jaw_morph_cap < 1.0 and weight > 0.0:
+				weight = jaw_morph_cap * (1.0 - exp(-weight / jaw_morph_cap))
+			return weight
 		"lip_round":
 			return float(params.lip_round)
 		"mouthFunnel":

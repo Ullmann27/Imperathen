@@ -17,6 +17,8 @@ const REF_HEAD := 1.46
 const Core = preload("res://scripts/domain/melee/melee_core.gd")
 const KITS := {
 	"youth_unarmed": {"stance":"unarmed", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.ZERO, "shield_normal":Vector3.ZERO},
+	"youth_civil": {"stance":"unarmed", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.ZERO, "shield_normal":Vector3.ZERO},
+	"youth_armoured": {"stance":"unarmed", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.ZERO, "shield_normal":Vector3.ZERO},
 	"legionary": {"stance":"roman", "weapon_axis":Vector3.UP, "weapon_edge":Vector3.RIGHT, "shield_normal":Vector3.BACK},
 	"axe_fighter": {"stance":"germanic", "weapon_axis":Vector3.UP, "weapon_edge":Vector3.BACK, "shield_normal":Vector3.BACK},
 	"spearman": {"stance":"roman", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.RIGHT, "shield_normal":Vector3.BACK},
@@ -113,6 +115,10 @@ var _rest: Array[Transform3D] = []
 var _global_rest: Array[Transform3D] = []
 var _pose: Array[Transform3D] = []
 var _parent := PackedInt32Array()
+# Child bones per bone: rigs with chest, upper-chest and clavicle bones between
+# the spine and the arms must carry those in-between bones along when a parent
+# is re-oriented, or the shoulder and arm aim are computed in a stale frame.
+var _children: Array = []
 var _k := 1.0
 var _arm_len := {}
 var _leg_len := {}
@@ -127,6 +133,8 @@ var _blend_total := 0.0
 ## Optional world-planted feet for stance/guard: fighter-space metres
 ## {"l":Vector3, "r":Vector3, "lift_l":m, "lift_r":m} (x right, z forward).
 var _feet_override := {}
+## Nominal feet of the strike being posed while planted feet override them.
+var _reference_feet := {}
 
 
 ## `weapon_axis_in_hand` overrides the kit axis with a measured hand-space
@@ -135,7 +143,7 @@ func bind(model: Node3D, kit_id: String, weapon_axis_in_hand: Vector3 = Vector3.
 	available = false
 	kit = kit_id
 	_model = model
-	_ids.clear(); _rest.clear(); _global_rest.clear(); _pose.clear(); _parent.clear()
+	_ids.clear(); _rest.clear(); _global_rest.clear(); _pose.clear(); _parent.clear(); _children.clear()
 	if model == null or not KITS.has(kit_id):
 		return false
 	var found := model.find_children("*", "Skeleton3D", true, false)
@@ -148,6 +156,10 @@ func bind(model: Node3D, kit_id: String, weapon_axis_in_hand: Vector3 = Vector3.
 		_global_rest.append(skeleton.get_bone_global_rest(index))
 		_pose.append(skeleton.get_bone_global_rest(index))
 		_parent.append(skeleton.get_bone_parent(index))
+		_children.append(PackedInt32Array())
+	for index in skeleton.get_bone_count():
+		if _parent[index] >= 0:
+			_children[_parent[index]].append(index)
 	for required: String in ["Pelvis", "Spine", "Head", "Arm_L", "Forearm_L", "Hand_L", "Arm_R", "Forearm_R", "Hand_R", "Thigh_L", "Shin_L", "Foot_L", "Thigh_R", "Shin_R", "Foot_R"]:
 		if not _ids.has(required):
 			return false
@@ -214,7 +226,13 @@ func strike(move: String, normalized: float) -> bool:
 	keys.append(_stance_key(stance, 1.0))
 	var at := clampf(normalized, 0.0, 1.0)
 	var feet := _feet_at(stance, program.get("steps", []), at)
+	# The track was measured from the nominal stance. Planted footwork may stand
+	# a little closer or wider; the pelvis keeps the measured height so the
+	# rendered weapon stays on that track, and sinks further only where the
+	# planted feet themselves need it.
+	_reference_feet = _nominal_feet_at(stance, program.get("steps", []), at) if not _feet_override.is_empty() else {}
 	_apply(_sample(keys, at, stance), feet)
+	_reference_feet = {}
 	return true
 
 
@@ -419,6 +437,14 @@ func _hermite(keys: Array, i: int, u: float, field: String) -> Variant:
 	return p0 * (2.0 * u3 - 3.0 * u2 + 1.0) + m0 * (u3 - 2.0 * u2 + u) + p1 * (-2.0 * u3 + 3.0 * u2) + m1 * (u3 - u2)
 
 
+func _nominal_feet_at(stance: Dictionary, steps: Array, at: float) -> Dictionary:
+	var saved := _feet_override
+	_feet_override = {}
+	var feet := _feet_at(stance, steps, at)
+	_feet_override = saved
+	return feet
+
+
 func _feet_at(stance: Dictionary, steps: Array, at: float) -> Dictionary:
 	if not _feet_override.is_empty():
 		# A strike that starts from planted footwork steps from where the
@@ -465,11 +491,12 @@ func _apply(key: Dictionary, feet: Dictionary) -> void:
 	# clamped leg solve drag a support foot across the ground.
 	for iteration in 6:
 		var deficit := 0.0
-		for side: String in ["L", "R"]:
-			var foot_target := _foot_target(side, feet)
-			var hip := pelvis_point + Basis(Vector3.UP, pyaw) * (_origin("Thigh_" + side) - _origin("Pelvis"))
-			var excess := hip.distance_to(foot_target) - float(_leg_len[side]) * 0.985
-			deficit = maxf(deficit, excess)
+		for placement: Dictionary in ([feet] if _reference_feet.is_empty() else [feet, _reference_feet]):
+			for side: String in ["L", "R"]:
+				var foot_target := _foot_target(side, placement)
+				var hip := pelvis_point + Basis(Vector3.UP, pyaw) * (_origin("Thigh_" + side) - _origin("Pelvis"))
+				var excess := hip.distance_to(foot_target) - float(_leg_len[side]) * 0.985
+				deficit = maxf(deficit, excess)
 		if deficit <= 0.0:
 			break
 		pelvis_point.y -= deficit + 0.002
@@ -571,6 +598,15 @@ func _place(name: String, basis: Basis, point: Vector3) -> void:
 	skeleton.set_bone_pose_position(bone, local.origin)
 	skeleton.set_bone_pose_rotation(bone, local.basis.get_rotation_quaternion())
 	_pose[bone] = transform
+	_carry(bone)
+
+
+## Descendants keep their local pose, so their model-space frame follows the
+## bone just placed (as the skeleton itself will draw them).
+func _carry(bone: int) -> void:
+	for child: int in _children[bone]:
+		_pose[child] = _pose[bone] * skeleton.get_bone_pose(child)
+		_carry(child)
 
 
 func _orient(name: String, basis: Basis) -> void:

@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+COMPANION_DIALOG_FRAME gap 2.8 / (1280, 720) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.51644, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 2.8 / (2184, 1968) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.526337, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 2.8 / (1080, 2520) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.568197, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME wall / portrait {"camera":"(-4.044496, 1.489283, 2.892267)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.632366, 0.732586)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (1280, 720) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.51644, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (2184, 1968) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.526337, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (1080, 2520) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.568197, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_CAMERA_RESULT checks=75 failures=0 visible_meshes=13
+COMPANION_DIALOG_CAMERA_PASS

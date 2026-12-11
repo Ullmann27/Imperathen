@@ -9,6 +9,8 @@ const Registry = preload("res://scripts/domain/person_registry.gd")
 const MeshyCore = preload("res://scripts/character_core/meshy_core_adapter.gd")
 const Calendar = preload("res://scripts/domain/world_calendar.gd")
 const Era = preload("res://scripts/domain/era_registry.gd")
+const MeshyCharacters = preload("res://scripts/visuals/meshy_character_registry.gd")
+const AdultCast = preload("res://scripts/visuals/adult_cast.gd")
 var checks := 0
 var failures: Array[String] = []
 var capture_dir := ""
@@ -83,6 +85,8 @@ func _walk_and_reply(visit: City, world: World, expected_family: String) -> void
 	var sample_started := Time.get_ticks_usec()
 	var max_step := 0.0
 	var previous := start
+	var previous_phase := float(leader.get_meta("city_watch_gait_phase", 0.0))
+	var march_phase_error := 0.0
 	var forward_samples := 0
 	var backward_samples := 0
 	for i in 75:
@@ -90,7 +94,13 @@ func _walk_and_reply(visit: City, world: World, expected_family: String) -> void
 		max_step = maxf(max_step,leader.position.distance_to(previous))
 		var movement := leader.position-previous
 		movement.y = 0.0
+		var current_phase := float(leader.get_meta("city_watch_gait_phase", 0.0))
 		if movement.length() > .003:
+			# The leader is the officer's own Meshy figure (COMBAT_CAST), no longer
+			# the locked company rig whose STRIDES soldier_visual.gd keeps.
+			var stride: float = MeshyCharacters.owner_stride(AdultCast.combat_asset("officer"), "march")
+			var expected_phase := previous_phase + movement.length() / stride
+			march_phase_error = maxf(march_phase_error, absf(wrapf(current_phase - expected_phase, -0.5, 0.5)))
 			var figure := leader.get_node("Soldier") as Node3D
 			# The authored physical front of the company mesh is +Z.
 			var forward := figure.global_basis.z.normalized()
@@ -99,9 +109,11 @@ func _walk_and_reply(visit: City, world: World, expected_family: String) -> void
 			if forward.dot(movement.normalized()) < -.75:
 				backward_samples += 1
 		previous = leader.position
+		previous_phase = current_phase
 	if recovered != null:
 		check(recovered.position.distance_to(recovered_start) > .35,"Original Meshy follower actually travels with the existing roster")
 		check(recovered.get_animation_tree().active,"Follower uses Astra AnimationTree, not a second player")
+	check(march_phase_error < 0.001, "The patrol step advances by the measured ground distance divided by the march stride")
 	check(forward_samples > 20 and backward_samples == 0,"The visible company front, not just the collision body, faces the direction of travel")
 	check(start.distance_to(leader.position)>1.2 and max_step < .15,"The unit advances in physical steps on the road")
 	var travel := start.distance_to(leader.position)
@@ -151,6 +163,21 @@ func _walk_and_reply(visit: City, world: World, expected_family: String) -> void
 	check(patrol._panel.is_visible_in_tree() and patrol._answer.text == "Widersprechen","Player chooses how to answer")
 	patrol._answer.pressed.emit()
 	check(patrol.phase == "dispute" and Watch.reputation(world.data) == -2,"An argument changes local standing exactly once")
+	# Stay in the actual conversation. Holding an officer in place may advance
+	# his idle breathing, but his next march step still belongs to his last footfall.
+	await physics_frame
+	var waiting_origin := leader.global_position
+	var waiting_phase: float = leader.get_meta("city_watch_gait_phase")
+	var waiting_model = leader.get_node("Soldier")
+	var breathing_start: float = waiting_model.player.current_animation_position
+	for i in 30:
+		await physics_frame
+	var displacement := Vector2(leader.global_position.x - waiting_origin.x, leader.global_position.z - waiting_origin.z).length()
+	var step_drift := absf(wrapf(float(leader.get_meta("city_watch_gait_phase")) - waiting_phase, -0.5, 0.5))
+	var breathing_delta: float = absf(waiting_model.player.current_animation_position - breathing_start)
+	print("WATCH_IDLE_CONTACT ", JSON.stringify({"distance_m": displacement, "stride_cycles": step_drift, "idle_clip_delta_s": breathing_delta}))
+	check(displacement < 0.002 and step_drift < 0.002, "The stopped commander's march phase is independent of the conversation duration")
+	check(waiting_model.state == "idle" and breathing_delta > 0.1, "The actual idle clip continues during the conversation")
 	if not adult:
 		check(not world.execute("city_watch_reply",{"choice":"resist"}).ok and not patrol._answer.visible,"A child can argue and withdraw safely")
 	if not capture_dir.is_empty() and not adult:

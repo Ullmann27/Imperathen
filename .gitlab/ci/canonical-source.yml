@@ -15,7 +15,9 @@
     GIT_LFS_SKIP_SMUDGE: "1"
   before_script:
     - bash tools/ci/gitlab_bootstrap.sh minimal
-    - apt-get install -y --no-install-recommends git-lfs
+    - |
+      set -o pipefail
+      apt-get install -y --no-install-recommends git-lfs 2>&1 | tee artifacts/gitlab/canonical-packages.log
   retry: 0
   artifacts:
     access: developer
@@ -27,7 +29,10 @@
       - artifacts/canonical-source-diagnostic/
       - artifacts/canonical-source-candidate/
     exclude:
-      # Large verified APKs use the fixed Generic Package Registry plus full GET readback.
+      # Large checked QA snapshots use the fixed Generic Registry with full GET readback.
+      # Cover both QA and full-recipe candidates. Receipt JSON/text remains
+      # in the small job artifact; verified APK bytes stay in their registry
+      # or independent original-file backup, never the size-limited ZIP.
       - artifacts/**/*.apk
       - artifacts/**/*.jks
       - artifacts/**/*.keystore
@@ -46,11 +51,36 @@ canonical-source-test-candidate:
   resource_group: imperathen-canonical-source-candidate
   before_script:
     - bash tools/ci/gitlab_bootstrap.sh minimal
-    - >-
-      apt-get install -y --no-install-recommends git-lfs blender python3-numpy
-      python3-scipy python3-pil ffmpeg xvfb xauth mesa-utils
-      libx11-6 libxcursor1 libxinerama1 libxi6 libxrandr2 libxxf86vm1 libsm6
-      libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig
+    - |
+      set -o pipefail
+      apt-get install -y --no-install-recommends git-lfs blender python3-numpy \
+        python3-scipy python3-pil ffmpeg xvfb xauth mesa-utils \
+        libx11-6 libxcursor1 libxinerama1 libxi6 libxrandr2 libxxf86vm1 libsm6 \
+        libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig \
+        2>&1 | tee artifacts/gitlab/canonical-packages.log
   script:
     - python3 -B tools/ci/canonical_source.py candidate
 
+# Reuse only the existing runner setup and optional manual scheduling. Each
+# explicit command selects the unchanged full release recipe, never a snapshot.
+canonical-source-release-build:
+  extends: canonical-source-test-candidate
+  timeout: 3 hours
+  resource_group: imperathen-canonical-source-release
+  script:
+    - python3 -B tools/ci/canonical_source.py release-build
+  artifacts:
+    paths:
+      - artifacts/gitlab/
+      - artifacts/canonical-source-release-build/
+
+canonical-source-release-visual:
+  extends: canonical-source-test-candidate
+  timeout: 2 hours
+  resource_group: imperathen-canonical-source-release
+  script:
+    - python3 -B tools/ci/canonical_source.py release-visual
+  artifacts:
+    paths:
+      - artifacts/gitlab/
+      - artifacts/canonical-source-release-visual/

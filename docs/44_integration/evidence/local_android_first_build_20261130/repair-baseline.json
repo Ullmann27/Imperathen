@@ -1,0 +1,9 @@
+{
+  "repository": "Ullmann27/Imperathen",
+  "original_failure_log": "/tmp/imperathen-local-release-9d91f9d/logs/03.log",
+  "baseline_test_sha256": "50dcda97199f29679cf5710a1e12ac1fa52dd7dadefd62afd0f7a79adbc1c749",
+  "builder_sha256": "213fae7bb7e5b8d4c4ac588f7795227c39c5800ce27b3fc66fb6f3e14ac5f3ed",
+  "preset_sha256": "2ae54b80b8305b4cb19af05a315ffb4b7cfa07f85fe0d931d097988f7a7d2e61",
+  "negative_version_tests_sha256": "2406cbcfeb601233fce813d9bed40c661ea37715e3d5d839b9c1e6ea9de32669",
+  "scope": "only synthetic dialogue builder fixture; production source untouched"
+}

@@ -208,38 +208,39 @@ func _check_trailer_and_profiles() -> void:
 
 
 func _check_menu_buttons() -> void:
-	var expected := {
-		"Fortsetzen": "continue", "Neues Leben": "new_game", "Stadt frei erkunden": "city_exploration", "Rom 100 n. Chr. · Kolosseum": "imperial_city_exploration", "Talgefecht erproben": "valley_demo",
-		"Weltkugel erkunden": "atlas_demo", "Weltwerkstatt": "world_workshop", "Figuren": "@gallery", "Einstellungen": "@settings", "Spiel beenden": "@confirm",
-	}
-	_ui.show_menu(true)
-	await _frames()
-	var buttons: Array[Button] = []
-	_collect_buttons(_ui.get("_screen"), buttons)
-	_check(buttons.size() == expected.size(), "menu has exactly the functional buttons: %s" % [buttons.map(func(b): return b.text)])
-	var city: Button = _find(_ui.get("_screen"), "FreeCityExploration") as Button
-	_check(city != null and city.text == "Stadt frei erkunden" and not city.disabled, "free city test entry is visible, correctly named and usable")
-	for caption: String in expected.keys():
-		_ui.show_menu(true)
+	var primary := {"Fortsetzen":"continue","Neues Leben":"new_game","Extras":"@menu_extras","Einstellungen":"@settings","Spiel beenden":"@confirm"}
+	var secondary := {"Zum Hauptmenü":"@menu","Arena · Marcus spielen":"marcus_arena","Stadt frei erkunden":"city_exploration","Rom 100 n. Chr. · Kolosseum":"imperial_city_exploration","Formationsübersicht":"valley_demo","Weltkugel erkunden":"atlas_demo","Weltwerkstatt":"world_workshop","Historischen Prolog anhören":"preview_prologue","Figuren":"@gallery"}
+	secondary["Land und Städte überblicken"] = "regional_survey"
+	for extra: bool in [false,true]:
+		var expected := secondary if extra else primary
+		_ui.show_menu(true,true,extra)
 		await _frames()
-		var button := _find_button(_ui.get("_screen"), caption)
-		if button == null:
-			_check(false, "menu button exists: " + caption)
-			continue
-		_check(button.get_theme_stylebox("normal") is RomanStyle.TabulaBox, caption + " uses the Roman tabula style")
-		_check(button.get_theme_font("font") is FontVariation and (button.get_theme_font("font") as FontVariation).base_font.resource_path.ends_with("Cinzel-Variable.ttf"), caption + " uses Cinzel")
-		_events.clear()
-		button.pressed.emit()
-		await _frames()
-		var target: String = expected[caption]
-		if target.begins_with("@"):
-			_check(_ui.get("_view_state") == target.substr(1), caption + " opens " + target.substr(1))
-		else:
-			_check(_events.has(target), caption + " requests " + target)
+		var buttons: Array[Button] = []
+		_collect_buttons(_ui.get("_screen"),buttons)
+		_check(buttons.size() == expected.size(),"Menu tier shows exactly its own actions")
+		for caption: String in expected.keys():
+			_ui.show_menu(true,true,extra)
+			await _frames()
+			var button := _find_button(_ui.get("_screen"),caption)
+			if button == null:
+				_check(false,"menu button exists: " + caption)
+				continue
+			_check(button.get_theme_stylebox("normal") is RomanStyle.TabulaBox,caption + " uses the Roman tabula style")
+			_check(button.get_theme_font("font") is FontVariation and (button.get_theme_font("font") as FontVariation).base_font.resource_path.ends_with("Cinzel-Variable.ttf"),caption + " uses Cinzel")
+			_events.clear()
+			button.pressed.emit()
+			await _frames()
+			var target: String = expected[caption]
+			if target.begins_with("@"):
+				_check(_ui.get("_view_state") == target.substr(1),caption + " opens " + target.substr(1))
+			else:
+				_check(_events.has(target),caption + " requests " + target)
 	_ui.show_menu(false)
 	await _frames()
-	var resume := _find_button(_ui.get("_screen"), "Fortsetzen")
-	_check(resume.disabled and resume.tooltip_text != "", "continue without a save is disabled and explains why")
+	_check(_find_button(_ui.get("_screen"),"Fortsetzen") == null,"no continuation is offered without a save")
+	_ui.show_menu(true,false)
+	await _frames()
+	_check(_find_button(_ui.get("_screen"),"Spielstand ansehen") != null and _find_button(_ui.get("_screen"),"Fortsetzen") == null,"a read-only save does not claim that it can continue")
 
 
 func _check_campaign_action_priority() -> void:
@@ -264,9 +265,8 @@ func _check_campaign_action_priority() -> void:
 				primary_count += 1
 				_check(button.text == primary_caption, button.text + " is the expected campaign primary action")
 		_check(primary_count == 1, "exactly one enabled primary campaign action")
-		for caption in ["Stadt frei erkunden", "Rom 100 n. Chr. · Kolosseum", "Weltwerkstatt"]:
-			var demo := _find_button(screen, caption)
-			_check(demo != null and not demo.disabled, caption + " remains accessible")
+		var extras := _find_button(screen,"Extras")
+		_check(extras != null and not extras.disabled,"the primary menu still leads to the independent previews")
 
 
 func _check_menu_layout() -> void:

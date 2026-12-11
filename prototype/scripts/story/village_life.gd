@@ -34,11 +34,17 @@ const NPCS := {
 	"cassia": {"name":"Cassia", "role":"Händlerin", "x":5.0, "z":0.0, "profession":"trader", "cost":{"wood":2}, "greeting":"Ohne sichere Wege kommt kein Händler. Zwei Holzstücke richten die gebrochene Wagenstrebe. Danach kann ich dir zeigen, wie man Vorrat, Fracht und Preis zusammenrechnet.", "reply":"Der Wagen hält wieder. Eine gute Zusage ist nur so viel wert wie das, was anschließend tatsächlich ankommt."},
 	"severus": {"name":"Severus", "role":"Wachausbilder", "x":0.0, "z":-7.0, "profession":"guard", "cost":{"wood":2}, "greeting":"Mut ist nicht blindes Losrennen. Für den Übungsschild fehlen zwei Holzstücke. Bei einer Warnung läutest du am Nordposten Alarm. Im Kampf zählen Abstand, Ausdauer und der richtige Augenblick.", "reply":"Der Übungsschild ist bereit. Beobachte den Ansatz eines Angriffs: Blocken und Ausweichen wirken nur im richtigen Zeitfenster."}
 }
+## Cassia sells rations from her own table: the one small purchase in the
+## village that asks for no office and no age. Game balance, not a historical
+## price; the emergency store stays dearer to open and cheaper per ration.
+const PROVISION_PRICE := 1
+const PROVISION_GRAIN := 2
 const PROFESSIONS := {"":"Noch offen", "mason":"Steinmetzlehre", "scout":"Späherlehre", "woodcutter":"Holzfällerlehre", "healer":"Heilkundelehre", "trader":"Handelslehre", "guard":"Wachausbildung", "smith":"Beginnende Schmiedelehre"}
 const COMMAND_FIELDS := {
 	"village_talk":["npc_id","choice"], "village_learn":["npc_id"], "village_ally":["npc_id"],
 	"village_scout":[], "village_alarm":[], "village_strike":["enemy_id"],
 	"village_block":[], "village_dodge":[], "village_rescue":[], "village_recover":[],
+	"village_buy_provisions":[],
 	"village_childhood_action":["action_id"], "village_childhood_begin_raid":[],
 	"village_investigation_question":["npc_id","topic"], "village_investigation_compare":["deduction_id"]
 }
@@ -266,6 +272,17 @@ static func _apply(data: Dictionary, command: String, args: Dictionary) -> Dicti
 			raid.block_window = 0.9 + Abilities.effect_value(data,"block_window_bonus_seconds") if command == "village_block" else 0.0
 			raid.dodge_window = 0.55 if command == "village_dodge" else 0.0
 			return _ok("Schild oben. Erfahrung gibt es erst für einen wirklich abgewehrten Treffer." if command == "village_block" else "Du weichst aus. Das Zeitfenster schützt nur vor einem tatsächlich folgenden Angriff.")
+		"village_buy_provisions":
+			var held := provisions_reason(data)
+			if not held.is_empty():
+				return _fail(held)
+			_pay(data,{"denarii":PROVISION_PRICE})
+			data.resources.grain = int(data.resources.grain)+PROVISION_GRAIN
+			social.ledger.grain += PROVISION_GRAIN
+			var stocks: Variant = data.village.get("economy",{}).get("stocks")
+			if stocks is Dictionary and int(stocks.get("merchant_denarii",1000000)) <= 1000000-PROVISION_PRICE:
+				stocks.merchant_denarii = int(stocks.merchant_denarii)+PROVISION_PRICE
+			return _ok("Cassia zählt dir %d Rationen ab. %d Denar bezahlt. Vorrat: %d Rationen." % [PROVISION_GRAIN,PROVISION_PRICE,int(data.resources.grain)])
 		"village_recover":
 			if raid.active or raid.status == "warning" or data.get("encounter",{}).get("active",false):
 				return _fail("Eine ruhige Behandlung ist erst nach der akuten Gefahr möglich.")
@@ -673,7 +690,36 @@ static func view(data: Dictionary) -> Dictionary:
 		"npcs":npcs, "raid":raid.duplicate(true), "history":history, "training_ready":training_ready(data), "defenders":defense_strength(data)}
 
 
+## Why Cassia cannot sell rations right now; empty when she can.
+static func provisions_reason(data: Dictionary) -> String:
+	var raid: Dictionary = data.village.raid
+	if raid.active or raid.status == "warning" or data.get("encounter",{}).get("active",false):
+		return "Während der Gefahr bleibt der Stand geschlossen."
+	if not is_available(data,"cassia"):
+		return _absence_reason(data,"cassia")
+	if not relationship(data,"cassia").get("met",false):
+		return "Stelle dich Cassia zuerst vor."
+	if _distance(data,actor_position(data,"cassia")) > RANGE:
+		return "Gehe zu Cassia, um bei ihr einzukaufen."
+	if int(data.resources.denarii) < PROVISION_PRICE:
+		return "%d Rationen kosten %d Denar. Den verdienst du dir mit Botengängen und Aufträgen im Dorf." % [PROVISION_GRAIN,PROVISION_PRICE]
+	if int(data.resources.grain) > 1000000-PROVISION_GRAIN:
+		return "Mehr Vorrat kannst du nicht lagern."
+	return ""
+
+
 static func dialogue(data: Dictionary, npc_id: String) -> Dictionary:
+	var dialog := _dialogue(data, npc_id)
+	# Whatever else is being talked about, Cassia's table stays a shop.
+	if npc_id == "cassia" and not dialog.is_empty() and is_available(data,"cassia") and relationship(data,"cassia").get("met",false):
+		var held := provisions_reason(data)
+		var choices: Array = dialog.get("choices", [])
+		choices.append(_choice("Proviant kaufen · %d Rationen für %d Denar" % [PROVISION_GRAIN,PROVISION_PRICE], "village_buy_provisions", {}, held.is_empty(), held))
+		dialog["choices"] = choices
+	return dialog
+
+
+static func _dialogue(data: Dictionary, npc_id: String) -> Dictionary:
 	if Childhood.active(data) or Childhood.has_npc(data, npc_id):
 		return Childhood.dialogue(data, npc_id)
 	if not NPCS.has(npc_id) or not validate(data).is_empty():

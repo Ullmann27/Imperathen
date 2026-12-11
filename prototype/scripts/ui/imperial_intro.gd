@@ -32,6 +32,14 @@ const MOTTO_GAP := 0.3
 ## Where the short title card starts in the trailer audio (just before impact).
 const SHORT_AUDIO_OFFSET := SWEEP_END - 0.35
 const BLUR_GHOSTS := 4
+## The legion decelerates and stands before the fade (Regie A, 01.12.2026):
+## the title ends on a halted formation that I-00 picks up as a standing 3D
+## formation (opening_director.begin_intro_bridge). March clock only; wind,
+## fog and light keep the scene clock. Reduced motion: the ranks stand.
+const HALT_START := 8.0
+const HALT_END := 9.2
+const SHORT_HALT_START := 1.0
+const SHORT_HALT_END := 2.0
 
 var full := true
 var reduce_motion := false
@@ -74,6 +82,15 @@ var _title_rect := Rect2()
 var _eagle_home := Vector2.ZERO
 var _portrait := false
 var _content := Rect2()
+## Session-wide: the title ran (in this app session) until its legion stood.
+## Set when the halt is reached during playback or by show_halt_frame(); a
+## title skipped before the halt does not set it. consume_halt_seen() reads and
+## clears it (opening_director.begin_intro_bridge decides the bridge form).
+static var halt_seen := false
+
+## Bridge mode: only the halted legion layers, no title, sound or input.
+var _bridge := false
+var bridge_mix := 1.0
 
 
 ## Blood trail: layered wet body with a moving specular line, drips with heavy
@@ -235,6 +252,7 @@ func _ready() -> void:
 	_camera.add_child(_stage)
 	if _level >= 1:
 		_far = Fx.LegionColumn.new()
+		_far.hide()
 		_far.name = "FarCohort"
 		_stage.add_child(_far)
 		_far_standards = Fx.StandardBearers.new()
@@ -260,6 +278,7 @@ func _ready() -> void:
 	eagle_metal.set_shader_parameter("ramp", 0.0)
 	_eagle.material = eagle_metal
 	_near = Fx.LegionColumn.new()
+	_near.hide()
 	_near.name = "NearCohort"
 	_stage.add_child(_near)
 	_near_standards = Fx.StandardBearers.new()
@@ -374,6 +393,61 @@ func play(full_sequence: bool, reduced_motion: bool) -> void:
 	_apply()
 
 
+## Holds the last legion frame of the title (halted) as the first image of the
+## I-00 bridge. Static: no own clock, no sound, no input; set_bridge_mix fades it.
+func show_halt_frame(reduced_motion: bool) -> void:
+	_bridge = true
+	full = true
+	reduce_motion = reduced_motion
+	duration = FULL_DURATION
+	elapsed = HALT_END
+	_done = true
+	_sound_played = true
+	bridge_mix = 1.0
+	halt_seen = true
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_process(false)
+	if is_instance_valid(_embers):
+		_embers.emitting = false
+	_apply()
+
+
+func set_bridge_mix(value: float) -> void:
+	bridge_mix = clampf(value, 0.0, 1.0)
+	if _bridge:
+		modulate.a = bridge_mix
+		visible = bridge_mix > 0.0
+
+
+## Legion march clock: equals the scene clock until the halt, then a linear
+## deceleration to standstill (continuous position, no jump at either mark).
+func march_clock(t: float) -> float:
+	var base := 0.0 if full else 8.0
+	if reduce_motion and not full:
+		return base
+	var a := HALT_START if full else SHORT_HALT_START
+	var b := HALT_END if full else SHORT_HALT_END
+	if t <= a:
+		return base + t
+	var s := minf(t, b) - a
+	return base + a + s - s * s / (2.0 * (b - a))
+
+
+func legion_halted() -> bool:
+	return is_equal_approx(march_clock(elapsed), march_clock(elapsed + 0.5))
+
+
+## The halt mark of the running variant (full title or short card).
+func halt_mark() -> float:
+	return HALT_END if full else SHORT_HALT_END
+
+
+static func consume_halt_seen() -> bool:
+	var seen := halt_seen
+	halt_seen = false
+	return seen
+
+
 func set_quality(profile: String) -> void:
 	quality = profile
 
@@ -397,6 +471,8 @@ func advance(delta: float) -> void:
 	if _done:
 		return
 	elapsed += delta
+	if not _bridge and elapsed >= halt_mark() and legion_halted():
+		halt_seen = true
 	if not _sound_played and _sound.stream != null:
 		_sound_played = true
 		if RomanStyle.audio_available():
@@ -570,19 +646,31 @@ func _apply() -> void:
 	material.set_shader_parameter("rays", 0.3 * legion_on + 0.9 * eagle_on + impact * 0.7)
 	material.set_shader_parameter("flash", hit_flash * 0.22)
 	_flash.color.a = hit_flash * (0.12 if calm else 0.24)
-	# Cohorts march through the haze; light from the eagle rims them.
+	# Cohorts march through the haze; light from the eagle rims them, then halt.
+	var march := march_clock(t)
+	# After the halt each figure runs out to a closed cell and stands (B's
+	# stand column when present); reduced motion stands from the start.
+	var standing := reduce_motion and not full
+	var settle := -1.0
+	if _bridge:
+		settle = FULL_DURATION - HALT_END
+		standing = reduce_motion
+	elif not standing and t >= halt_mark():
+		settle = t - halt_mark()
 	if _far != null:
-		_far.set_clock(clock)
+		_far.set_halt(settle, standing)
+		_far.set_clock(march)
 		_far.modulate.a = legion_on
-		_far_standards.set_state(clock, standards_on)
+		_far_standards.set_state(march, standards_on)
 		_far_standards.glow = 0.45 + 0.35 * eagle_on
 		_far_standards.modulate.a = legion_on * 0.75
 		(_fog_back.material as ShaderMaterial).set_shader_parameter("clock", clock)
 		_fog_back.modulate.a = 0.35 + 0.65 * legion_on
-	_near.set_clock(clock)
+	_near.set_halt(settle, standing)
+	_near.set_clock(march)
 	_near.modulate.a = legion_on
 	(_near.material as ShaderMaterial).set_shader_parameter("rim_strength", 0.5 + 0.7 * eagle_on + impact * 0.6)
-	_near_standards.set_state(clock, standards_on)
+	_near_standards.set_state(march, standards_on)
 	_near_standards.glow = 0.6 + 0.5 * eagle_on + impact * 0.4
 	(_fog_front.material as ShaderMaterial).set_shader_parameter("clock", clock * 1.3)
 	for banner in _banners:
@@ -679,6 +767,18 @@ func _apply() -> void:
 		for mark in [HIT_LEGION, HIT_STANDARDS, HIT_EAGLE]:
 			shake = maxf(shake, _kick(t, mark, 0.08) * area.y * 0.006)
 	_camera.position = Vector2(sin(t * 91.0), cos(t * 73.0)) * shake
+	if _bridge:
+		# Halt frame for the I-00 bridge: legion, standards, banners and light
+		# only. Without the title gap the centre standards stand mid-frame,
+		# matching the centred standard of the 3D formation.
+		for node: CanvasItem in [_title_clip, _motto, _flare, _cut, _eagle, _eagle_glow]:
+			node.visible = false
+		_flash.color.a = 0.0
+		_near_standards.clear_from = 0.0
+		_near_standards.clear_to = 0.0
+		_near_standards.queue_redraw()
+		_camera.position = Vector2.ZERO
+		modulate.a = bridge_mix
 
 
 func _ease_out(value: float) -> float:

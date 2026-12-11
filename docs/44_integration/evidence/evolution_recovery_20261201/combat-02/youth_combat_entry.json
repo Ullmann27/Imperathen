@@ -1,0 +1,674 @@
+{
+	"android_device_test": false,
+	"checks": 684,
+	"failures": [],
+	"measurements": [
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.000000185068586233683,
+			"frames": 57,
+			"incoming": "idle",
+			"move": "elbow_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000699518641340546
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000149011611938477,
+			"frames": 57,
+			"incoming": "march",
+			"move": "elbow_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000699518641340546
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 57,
+			"incoming": "run",
+			"move": "elbow_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000699518641340546
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000748774056091861,
+			"frames": 57,
+			"incoming": "idle",
+			"move": "elbow_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000757756715756841
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 57,
+			"incoming": "march",
+			"move": "elbow_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000757756715756841
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 57,
+			"incoming": "run",
+			"move": "elbow_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000757756715756841
+		},
+		{
+			"entry_capsule_error_m": 0.000000261195708617379,
+			"entry_jump_m": 0.00000002981687075021,
+			"frames": 64,
+			"incoming": "idle",
+			"move": "front_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000773062056396157
+		},
+		{
+			"entry_capsule_error_m": 0.0000004498201349179,
+			"entry_jump_m": 0.0,
+			"frames": 64,
+			"incoming": "march",
+			"move": "front_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.000077282682468649
+		},
+		{
+			"entry_capsule_error_m": 0.000000796097253896733,
+			"entry_jump_m": 0.0000000307759471240843,
+			"frames": 64,
+			"incoming": "run",
+			"move": "front_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000773482897784561
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.000000120655712976259,
+			"frames": 46,
+			"incoming": "idle",
+			"move": "headbutt",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000729371167835779
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000298023223876953,
+			"frames": 46,
+			"incoming": "march",
+			"move": "headbutt",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000729371167835779
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 46,
+			"incoming": "run",
+			"move": "headbutt",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000729371167835779
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.000000127805151350913,
+			"frames": 79,
+			"incoming": "idle",
+			"move": "high_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000793112340033986
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000210734238947907,
+			"frames": 79,
+			"incoming": "march",
+			"move": "high_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000793112340033986
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 79,
+			"incoming": "run",
+			"move": "high_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000793112340033986
+		},
+		{
+			"entry_capsule_error_m": 0.000000119209289550781,
+			"entry_jump_m": 0.000000123385305528245,
+			"frames": 50,
+			"incoming": "idle",
+			"move": "hook_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000730846586520784
+		},
+		{
+			"entry_capsule_error_m": 0.000000120137002568299,
+			"entry_jump_m": 0.00000000465661287307739,
+			"frames": 50,
+			"incoming": "march",
+			"move": "hook_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000731045438442379
+		},
+		{
+			"entry_capsule_error_m": 0.00000012287812012346,
+			"entry_jump_m": 0.0000000149011611938477,
+			"frames": 50,
+			"incoming": "run",
+			"move": "hook_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000731173931853846
+		},
+		{
+			"entry_capsule_error_m": 0.000000066640019724673,
+			"entry_jump_m": 0.00000000745058059692383,
+			"frames": 50,
+			"incoming": "idle",
+			"move": "hook_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000755491491872817
+		},
+		{
+			"entry_capsule_error_m": 0.00000012287812012346,
+			"entry_jump_m": 0.0,
+			"frames": 50,
+			"incoming": "march",
+			"move": "hook_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000755673390813172
+		},
+		{
+			"entry_capsule_error_m": 0.0000000745058059692383,
+			"entry_jump_m": 0.000000123778335137104,
+			"frames": 50,
+			"incoming": "run",
+			"move": "hook_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000755538640078157
+		},
+		{
+			"entry_capsule_error_m": 0.0000000702886353565191,
+			"entry_jump_m": 0.0000000298023223876953,
+			"frames": 38,
+			"incoming": "idle",
+			"move": "jab_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000856526457937434
+		},
+		{
+			"entry_capsule_error_m": 0.0000000745058059692383,
+			"entry_jump_m": 0.0000000210734238947907,
+			"frames": 38,
+			"incoming": "march",
+			"move": "jab_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000856526457937434
+		},
+		{
+			"entry_capsule_error_m": 0.0000000968575477600098,
+			"entry_jump_m": 0.000000176470265955686,
+			"frames": 38,
+			"incoming": "run",
+			"move": "jab_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000856266560731456
+		},
+		{
+			"entry_capsule_error_m": 0.0000000897168703772877,
+			"entry_jump_m": 0.000000120655712976259,
+			"frames": 41,
+			"incoming": "idle",
+			"move": "jab_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000729732419131324
+		},
+		{
+			"entry_capsule_error_m": 0.0000000683872372064798,
+			"entry_jump_m": 0.0000000671586235512223,
+			"frames": 41,
+			"incoming": "march",
+			"move": "jab_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000729765379219316
+		},
+		{
+			"entry_capsule_error_m": 0.0000000702886353565191,
+			"entry_jump_m": 0.0000000307759471240843,
+			"frames": 41,
+			"incoming": "run",
+			"move": "jab_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.00007297818956431
+		},
+		{
+			"entry_capsule_error_m": 0.000000795783421381202,
+			"entry_jump_m": 0.00000000745058059692383,
+			"frames": 73,
+			"incoming": "idle",
+			"move": "side_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000767097080824897
+		},
+		{
+			"entry_capsule_error_m": 0.000000887088560830307,
+			"entry_jump_m": 0.0000000687918983999225,
+			"frames": 73,
+			"incoming": "march",
+			"move": "side_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000767279780120589
+		},
+		{
+			"entry_capsule_error_m": 0.00000102116450761969,
+			"entry_jump_m": 0.0,
+			"frames": 73,
+			"incoming": "run",
+			"move": "side_kick",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000766586963436566
+		},
+		{
+			"entry_capsule_error_m": 0.0000000745058059692383,
+			"entry_jump_m": 0.000000123385305528245,
+			"frames": 55,
+			"incoming": "idle",
+			"move": "uppercut_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000690798478899524
+		},
+		{
+			"entry_capsule_error_m": 0.000000066640019724673,
+			"entry_jump_m": 0.0000000210734238947907,
+			"frames": 55,
+			"incoming": "march",
+			"move": "uppercut_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000690597735228948
+		},
+		{
+			"entry_capsule_error_m": 0.000000066640019724673,
+			"entry_jump_m": 0.0000000149011611938477,
+			"frames": 55,
+			"incoming": "run",
+			"move": "uppercut_left",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000690597735228948
+		},
+		{
+			"entry_capsule_error_m": 0.000000240274005136598,
+			"entry_jump_m": 0.00000000833000246558413,
+			"frames": 55,
+			"incoming": "idle",
+			"move": "uppercut_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000794835286797024
+		},
+		{
+			"entry_capsule_error_m": 0.000000134110450744629,
+			"entry_jump_m": 0.0000000690938435354838,
+			"frames": 55,
+			"incoming": "march",
+			"move": "uppercut_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.0000795009182184003
+		},
+		{
+			"entry_capsule_error_m": 0.000000242115220316919,
+			"entry_jump_m": 0.0000000307759471240843,
+			"frames": 55,
+			"incoming": "run",
+			"move": "uppercut_right",
+			"outfit": "civil",
+			"recorded_capsule_error_m": 0.000079484554589726
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.000000185068586233683,
+			"frames": 57,
+			"incoming": "idle",
+			"move": "elbow_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000699518641340546
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000210734238947907,
+			"frames": 57,
+			"incoming": "march",
+			"move": "elbow_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000699518641340546
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 57,
+			"incoming": "run",
+			"move": "elbow_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000699518641340546
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000748774056091861,
+			"frames": 57,
+			"incoming": "idle",
+			"move": "elbow_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000757756715756841
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 57,
+			"incoming": "march",
+			"move": "elbow_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000757756715756841
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 57,
+			"incoming": "run",
+			"move": "elbow_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000757756715756841
+		},
+		{
+			"entry_capsule_error_m": 0.000000265307619429223,
+			"entry_jump_m": 0.00000002981687075021,
+			"frames": 64,
+			"incoming": "idle",
+			"move": "front_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000773062056396157
+		},
+		{
+			"entry_capsule_error_m": 0.000000404052343583317,
+			"entry_jump_m": 0.0,
+			"frames": 64,
+			"incoming": "march",
+			"move": "front_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.000077282682468649
+		},
+		{
+			"entry_capsule_error_m": 0.000000796097253896733,
+			"entry_jump_m": 0.0000000307759471240843,
+			"frames": 64,
+			"incoming": "run",
+			"move": "front_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000773482897784561
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.000000120655712976259,
+			"frames": 46,
+			"incoming": "idle",
+			"move": "headbutt",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000729371167835779
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000210734238947907,
+			"frames": 46,
+			"incoming": "march",
+			"move": "headbutt",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000729371167835779
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 46,
+			"incoming": "run",
+			"move": "headbutt",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000729371167835779
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.000000127805151350913,
+			"frames": 79,
+			"incoming": "idle",
+			"move": "high_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000793112340033986
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0000000333200098623365,
+			"frames": 79,
+			"incoming": "march",
+			"move": "high_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000793112340033986
+		},
+		{
+			"entry_capsule_error_m": 0.0,
+			"entry_jump_m": 0.0,
+			"frames": 79,
+			"incoming": "run",
+			"move": "high_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000793112340033986
+		},
+		{
+			"entry_capsule_error_m": 0.000000119209289550781,
+			"entry_jump_m": 0.000000123385305528245,
+			"frames": 50,
+			"incoming": "idle",
+			"move": "hook_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000730846586520784
+		},
+		{
+			"entry_capsule_error_m": 0.000000120137002568299,
+			"entry_jump_m": 0.0000000149011611938477,
+			"frames": 50,
+			"incoming": "march",
+			"move": "hook_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000731045438442379
+		},
+		{
+			"entry_capsule_error_m": 0.00000012287812012346,
+			"entry_jump_m": 0.0,
+			"frames": 50,
+			"incoming": "run",
+			"move": "hook_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000731173931853846
+		},
+		{
+			"entry_capsule_error_m": 0.0000000745058059692383,
+			"entry_jump_m": 0.00000000745058059692383,
+			"frames": 50,
+			"incoming": "idle",
+			"move": "hook_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000741741678211838
+		},
+		{
+			"entry_capsule_error_m": 0.00000012287812012346,
+			"entry_jump_m": 0.0,
+			"frames": 50,
+			"incoming": "march",
+			"move": "hook_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000741719995858148
+		},
+		{
+			"entry_capsule_error_m": 0.0000000802452078119131,
+			"entry_jump_m": 0.000000123778335137104,
+			"frames": 50,
+			"incoming": "run",
+			"move": "hook_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000741863041184843
+		},
+		{
+			"entry_capsule_error_m": 0.0000000702886353565191,
+			"entry_jump_m": 0.0000000298023223876953,
+			"frames": 38,
+			"incoming": "idle",
+			"move": "jab_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000856526457937434
+		},
+		{
+			"entry_capsule_error_m": 0.0000000745058059692383,
+			"entry_jump_m": 0.0000000333200098623365,
+			"frames": 38,
+			"incoming": "march",
+			"move": "jab_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000856526457937434
+		},
+		{
+			"entry_capsule_error_m": 0.0000000968575477600098,
+			"entry_jump_m": 0.000000176470265955686,
+			"frames": 38,
+			"incoming": "run",
+			"move": "jab_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000856266560731456
+		},
+		{
+			"entry_capsule_error_m": 0.0000000897168703772877,
+			"entry_jump_m": 0.000000120655712976259,
+			"frames": 41,
+			"incoming": "idle",
+			"move": "jab_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.000077526638051495
+		},
+		{
+			"entry_capsule_error_m": 0.0000000614390600617298,
+			"entry_jump_m": 0.0000000671586235512223,
+			"frames": 41,
+			"incoming": "march",
+			"move": "jab_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000774977888795547
+		},
+		{
+			"entry_capsule_error_m": 0.0000000745058059692383,
+			"entry_jump_m": 0.0000000307759471240843,
+			"frames": 41,
+			"incoming": "run",
+			"move": "jab_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000775346488808282
+		},
+		{
+			"entry_capsule_error_m": 0.000000782594725023955,
+			"entry_jump_m": 0.00000000745058059692383,
+			"frames": 73,
+			"incoming": "idle",
+			"move": "side_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000767097080824897
+		},
+		{
+			"entry_capsule_error_m": 0.000000887088560830307,
+			"entry_jump_m": 0.0000000687918983999225,
+			"frames": 73,
+			"incoming": "march",
+			"move": "side_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000767279780120589
+		},
+		{
+			"entry_capsule_error_m": 0.00000103552349628444,
+			"entry_jump_m": 0.0,
+			"frames": 73,
+			"incoming": "run",
+			"move": "side_kick",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000766586963436566
+		},
+		{
+			"entry_capsule_error_m": 0.0000000745058059692383,
+			"entry_jump_m": 0.000000123385305528245,
+			"frames": 55,
+			"incoming": "idle",
+			"move": "uppercut_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000690798478899524
+		},
+		{
+			"entry_capsule_error_m": 0.000000066640019724673,
+			"entry_jump_m": 0.0000000333200098623365,
+			"frames": 55,
+			"incoming": "march",
+			"move": "uppercut_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000690597735228948
+		},
+		{
+			"entry_capsule_error_m": 0.000000066640019724673,
+			"entry_jump_m": 0.0,
+			"frames": 55,
+			"incoming": "run",
+			"move": "uppercut_left",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000690597735228948
+		},
+		{
+			"entry_capsule_error_m": 0.000000240274005136598,
+			"entry_jump_m": 0.00000000833000246558413,
+			"frames": 55,
+			"incoming": "idle",
+			"move": "uppercut_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000770648548495956
+		},
+		{
+			"entry_capsule_error_m": 0.000000134110450744629,
+			"entry_jump_m": 0.0000000690938435354838,
+			"frames": 55,
+			"incoming": "march",
+			"move": "uppercut_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000770431288401596
+		},
+		{
+			"entry_capsule_error_m": 0.000000242115220316919,
+			"entry_jump_m": 0.0000000307759471240843,
+			"frames": 55,
+			"incoming": "run",
+			"move": "uppercut_right",
+			"outfit": "armoured",
+			"recorded_capsule_error_m": 0.0000770499900681898
+		},
+		{
+			"collision_entry_speed_m_s": 0.0,
+			"commands": 1,
+			"entry_ticks": 8,
+			"speed_at_command_m_s": 0.0
+		},
+		{
+			"collision_entry_speed_m_s": 1.45,
+			"commands": 1,
+			"entry_ticks": 19,
+			"speed_at_command_m_s": 0.0
+		},
+		{
+			"collision_entry_speed_m_s": 3.8,
+			"commands": 1,
+			"entry_ticks": 37,
+			"speed_at_command_m_s": 0.0
+		}
+	],
+	"visual_quality_approved": false
+}

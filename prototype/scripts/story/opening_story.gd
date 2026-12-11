@@ -8,7 +8,7 @@ const WorldCalendar = preload("res://scripts/domain/world_calendar.gd")
 const STORY_VERSION := 1
 const HELP_WOOD := 4
 const HUT_WOOD := 8
-const SHOT_IDS := ["aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
+const SHOT_IDS := ["aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "i01_room_door", "i01_door_ots", "i01_julia_door", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
 const REGIONS := {
 	"italia": {
 		"location": "Römische Grenzsiedlung",
@@ -74,8 +74,23 @@ static func campaign_year_label() -> String:
 
 
 static func historical_prologue() -> Dictionary:
-	var chapter := "Prolog · I-00 · Drei Legionen im Regen"
+	var chapter := "Prolog · Drei Legionen im Regen"
 	var location := "Aquileia und Umland · " + campaign_year_label()
+	var caesar := _beat("i00_caesar","caesar_orders","Caesar","Prokonsul",
+		"»Berichte, was du gesehen hast. Nicht, was du glaubst, dass ich hören will.«",
+		7.5,chapter,location)
+	# Caesar speaks offscreen. Stay with the listening ranks, then show
+	# the three blocks. Timing, recording and subtitle stay with the line.
+	caesar["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.70,"shot_id":"legions_rain"}]
+	var labienus := _beat("i00_labienus","labienus_orders","Labienus","Legat",
+		"»Wenn du Zweifel hast, melde sie. Wenn du Befehle hast, führe sie aus.«",
+		7.5,chapter,location)
+	labienus["cuts"] = [{"at":0.0,"shot_id":"labienus_orders"},{"at":0.74,"shot_id":"caesar_orders"}]
+	var departure := _beat("i00_departure","legions_depart","Caesar","Prokonsul",
+		"»Eine Armee bewegt sich nicht durch Mut allein. Sie bewegt sich, weil Brot, Wege und Befehle zur gleichen Zeit ankommen.«",
+		8.0,chapter,location)
+	# The offscreen order carries from the listening ranks into the wide shot.
+	departure["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.42,"shot_id":"legions_depart"}]
 	return {
 		"id":"i00_aquileia","version":2,"origin_id":"italia",
 		"source_mission_id":"I-00",
@@ -84,20 +99,14 @@ static func historical_prologue() -> Dictionary:
 		"chain_to":"childhood_home",
 		"beats":[
 			_beat("i00_detail","aquileia_detail","Chronik","Aquileia · " + campaign_year_label(),
-				"Regen läuft über Leder, Holz und Metall. Bei Aquileia werden Caesars Legionen zum Marsch bereitgemacht; erst das Detail, dann öffnet sich der Blick auf Lager und Straße.",
+				"Regen läuft über Leder, Holz und Metall.",
 				7.0,chapter,location),
 			_beat("i00_legions","legions_rain","Chronik","Drei Legionen",
-				"Drei Legionen stehen bei Aquileia bereit. Männer ordnen Gepäck und Waffen, Befehle gehen durch die Reihen. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
+				"Drei Legionen stehen bei Aquileia bereit. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
 				8.0,chapter,location),
-			_beat("i00_caesar","caesar_orders","Caesar","Dramatisierter Produktionsdialog",
-				"»Berichte, was du gesehen hast. Nicht, was du glaubst, dass ich hören will.«",
-				7.5,chapter,location),
-			_beat("i00_labienus","labienus_orders","Labienus","Dramatisierter Produktionsdialog",
-				"»Wenn du Zweifel hast, melde sie. Wenn du Befehle hast, führe sie aus.«",
-				7.5,chapter,location),
-			_beat("i00_departure","legions_depart","Caesar","Dramatisierter Produktionsdialog",
-				"»Eine Armee bewegt sich nicht durch Mut allein. Sie bewegt sich, weil Brot, Wege und Befehle zur gleichen Zeit ankommen.«",
-				8.0,chapter,location)
+			caesar,
+			labienus,
+			departure
 		],
 		"objective_title":"Valdora · Am selben Morgen",
 		"objective_text":"Im Raum Aquileia liegt Valdora. Dort beginnt am selben Morgen die Geschichte eines zwölfjährigen Kindes, seiner Familie und der drei Becher."

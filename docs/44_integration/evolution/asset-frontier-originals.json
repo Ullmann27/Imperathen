@@ -1,0 +1,649 @@
+{
+  "source_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "rows": [
+    {
+      "path": "prototype/assets/characters/frontier_archer_0.glb",
+      "bytes": 3828632,
+      "sha256": "0efe780fd5d3bf57642ea921863f7e46ed63f97e647235a285c269053136803c",
+      "git_blob": "97f2b285e3656e7ff23329218ffa75f74334fd5e",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_archer_1.glb",
+      "bytes": 2373844,
+      "sha256": "743aa9128a8363ebe7328e1c8414d153c2efc401f45c4fbc115692ef2f62884c",
+      "git_blob": "8b309d6bc02085999dc95e0f306e647dfc0f0c5e",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_archer_2.glb",
+      "bytes": 700172,
+      "sha256": "55d5392556ed5fddc945e0ee82c0af42e6a2be8c297ea35dbc6b2b6c8803c2db",
+      "git_blob": "6d34d8c6dcc3418ccde16bced35bffa928f3dd4e",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_archer_3.glb",
+      "bytes": 329400,
+      "sha256": "2493d07b4cc313acf827f548e705cb20ac4a3a75a6dbbfae3af86a037739e24f",
+      "git_blob": "5b47fe3b64ec75730ab68b64b8c83108dba7fb97",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_man_0.glb",
+      "bytes": 5234416,
+      "sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+      "git_blob": "24c40a142414ddbef03c8da1edeb9cdc7917f635",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_man_1.glb",
+      "bytes": 2635532,
+      "sha256": "4a6f6db0290beeb3944e6a55f6a4da5edd36b65a6e93afff6167e8b29dd0b0e5",
+      "git_blob": "4e2251785994d3a4e87afff51831a52060bb4099",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_man_2.glb",
+      "bytes": 774268,
+      "sha256": "4a5ba3c4767c0b1978d429ea12eeac320b635910b8f465cb00078380f2f3262a",
+      "git_blob": "d2279a9cbd67e0a32089c92a7bbbe0fae49c26fe",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_man_3.glb",
+      "bytes": 345156,
+      "sha256": "7a20a9a10e95400399ceeb653b72ae7c709359cc4d19784863f5c4892609ad69",
+      "git_blob": "d8a820661166e48907cf595153fb22b33d75e4ce",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_woman_0.glb",
+      "bytes": 5527724,
+      "sha256": "a3c673fc0ebeeabda862b0ac277c7b2afab82c432f3c6eb200523836390f588e",
+      "git_blob": "832153a77e6141b108a9370ef648e5a048e08368",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_woman_1.glb",
+      "bytes": 2709960,
+      "sha256": "1e7370804af1ab74af19676a7e1ac2e10a2ba1eda9b85585da45bf9db77675e7",
+      "git_blob": "81280a46aa5bcc764ac34f9695fc295c3ae6953f",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_woman_2.glb",
+      "bytes": 799460,
+      "sha256": "931f8770ff4cb6b193c188b3c88367a23eda6ca3172ca3bb0c71b9a51f1d035c",
+      "git_blob": "1a76739e1ec17ec9e8166fd3c837888bd7c49675",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_civilian_woman_3.glb",
+      "bytes": 350320,
+      "sha256": "98f372334e47746355b994a84f6b2aad176ad08b64fcf5938e22632a49de4b32",
+      "git_blob": "ebab38bd02d317a218affdce924abc8f221ab765",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_elder_0.glb",
+      "bytes": 4680492,
+      "sha256": "50fdd03555d834a9aab45d98730c8451ef4d6cf722e4f71d484b0c67a0edb8a4",
+      "git_blob": "b704a4035698d4405b200733bbf817b3f1b1dcde",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_elder_1.glb",
+      "bytes": 2487576,
+      "sha256": "ad27a629126548d88a08210356fd05f7a2facc5f1f739d1b3ab6743e2be2728c",
+      "git_blob": "e431bf0a49572f9b4ccf2f34fc431bfcad273fc8",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_elder_2.glb",
+      "bytes": 736476,
+      "sha256": "a7b550137b60ab8744d6d8b9326d8ec066929c228bc067c92ca3199e9889d316",
+      "git_blob": "da9c9467c60e18988ef72cd800849a2a87c7c535",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_elder_3.glb",
+      "bytes": 335252,
+      "sha256": "92dc75b2411ef749fed0315396f6c2a6389ab0e186600c007f5b9d43a030096b",
+      "git_blob": "9bb76bb1d9355a9a03d5f76b1f187ac72f94a04c",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_legionary_0.glb",
+      "bytes": 3884464,
+      "sha256": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+      "git_blob": "a40e2a1e710dfb809fbecb48b77c640dcdfec6e7",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_legionary_1.glb",
+      "bytes": 2372756,
+      "sha256": "e643c8d95b32873e4833e7865891d3ffd0e2f1e37a2aa72c544ed6f0ea938850",
+      "git_blob": "e77e23b4784e8ee1b7bc3be19991b164d95f87f6",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_legionary_2.glb",
+      "bytes": 698176,
+      "sha256": "ff7279745ab8ba3b04a5b6ac4a29c7cd3cf6f02fa364f193bb66ce553613961e",
+      "git_blob": "440f56491f4265382915d3166d64e3ee913d955a",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_legionary_3.glb",
+      "bytes": 310592,
+      "sha256": "0d6f8b2f2436bafb353df1f57ae68c3eb66fd9f41309e55961e3829fcf73108f",
+      "git_blob": "667e497be20daa6ee5c7b380f182358be9844cef",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_officer_0.glb",
+      "bytes": 3932588,
+      "sha256": "248e901d928c707f5d0984915fd26a4314028a4f8c25aa14a35c7e4c11030213",
+      "git_blob": "fc4ceed32d5f86e73ba01463b6a54152a8dc203e",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_officer_1.glb",
+      "bytes": 2409008,
+      "sha256": "729a5b3a6093d5de2b2f58031a23a747d4ba9e0a803e1949be83007e51f4fb1f",
+      "git_blob": "96d45fe9cd8110a30631ee61b9d537ccc13b775f",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_officer_2.glb",
+      "bytes": 706080,
+      "sha256": "bc6e4e0d969027018f4d4393cf63675b93c49ba1f365bbc59fa4c2b8fe02c955",
+      "git_blob": "a89ebe28b91631e42dbec5cc6e6dcb52ce66bff2",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_officer_3.glb",
+      "bytes": 317832,
+      "sha256": "bb72871f352796cdf444f93ca2aba0bd629c05217da480883a94a1c90bc0022c",
+      "git_blob": "63cbba1742b745ef3fd15692593111351b205225",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_spearman_0.glb",
+      "bytes": 3904240,
+      "sha256": "04c01c56386599fa19868e08415227069118ece6213cdb77bcdd262e35c21321",
+      "git_blob": "8324eee4778e913256fffaf9fbdd0305396c9f55",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_spearman_1.glb",
+      "bytes": 2397172,
+      "sha256": "d6e6d641d2bd3fd0ef7b60b391a4eb5210b78d436307d72e63df9dbaeb0e51e8",
+      "git_blob": "3ec1e3dfb43d8e0ae77f91d448a1f1205e372198",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_spearman_2.glb",
+      "bytes": 700324,
+      "sha256": "df316b3ce37635b97244f94eb53604146aa83bd28a3ec26b28d1bcf8a24543b9",
+      "git_blob": "1d0820656bb36c972bdd984fa52373e6e4f216fa",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    },
+    {
+      "path": "prototype/assets/characters/frontier_spearman_3.glb",
+      "bytes": 314008,
+      "sha256": "4babcc578fa8f222a5fb83374a82b938be137c9b05c98f122a6832e2b259dd22",
+      "git_blob": "b2fdb76e34b979f25465e1794f928690f947374c",
+      "source_git_blob_match": true,
+      "skin_joint_counts": [
+        15
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ]
+    }
+  ]
+}

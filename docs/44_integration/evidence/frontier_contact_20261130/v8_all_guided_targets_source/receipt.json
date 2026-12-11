@@ -1,0 +1,8 @@
+{
+  "scope": "Isolated single-condition candidate: include every valid full-weight guided foot target in the existing geometric pelvis reach calculation",
+  "status": "not_yet_tested",
+  "previous_sha256": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+  "sha256": "558445b2793cb551301f70dd5d4d06ee8fd274e98c01f7a349b0146606731070",
+  "limits_unchanged": true,
+  "files": []
+}

@@ -1,0 +1,203 @@
+{
+  "schema": "imperathen.fabrica-r4-local-native/v1",
+  "provider": "local_chatgpt",
+  "scope": "exact eleven-GLB workplace subset and six production scripts",
+  "whole_checkout_materialized": false,
+  "product_source_commit_claimed": false,
+  "passed": true,
+  "steps": [
+    {
+      "command": [
+        "/tmp/imperathen-engine-resume/engine/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+        "--script",
+        "res://scripts/world/village/authored_workplaces.gd",
+        "--check-only"
+      ],
+      "started_at_utc": "2026-11-30T11:57:54.428058+00:00",
+      "finished_at_utc": "2026-11-30T11:57:54.742829+00:00",
+      "exit_code": 0,
+      "error": null,
+      "passed": true,
+      "required_marker": null,
+      "log": "compile-authored_workplaces.log",
+      "log_bytes": 73,
+      "log_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "command": [
+        "/tmp/imperathen-engine-resume/engine/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+        "--script",
+        "res://tests/fabrica_r4_runtime_test.gd",
+        "--check-only"
+      ],
+      "started_at_utc": "2026-11-30T11:57:54.743130+00:00",
+      "finished_at_utc": "2026-11-30T11:57:54.907624+00:00",
+      "exit_code": 0,
+      "error": null,
+      "passed": true,
+      "required_marker": null,
+      "log": "compile-fabrica_r4_runtime_test.log",
+      "log_bytes": 73,
+      "log_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "command": [
+        "/tmp/imperathen-engine-resume/engine/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+        "--script",
+        "res://tests/authored_workplace_bellows_test.gd",
+        "--check-only"
+      ],
+      "started_at_utc": "2026-11-30T11:57:54.908017+00:00",
+      "finished_at_utc": "2026-11-30T11:57:55.072269+00:00",
+      "exit_code": 0,
+      "error": null,
+      "passed": true,
+      "required_marker": null,
+      "log": "compile-authored_workplace_bellows_test.log",
+      "log_bytes": 73,
+      "log_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+    },
+    {
+      "command": [
+        "/tmp/imperathen-engine-resume/engine/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+        "--editor",
+        "--import"
+      ],
+      "started_at_utc": "2026-11-30T11:57:55.072639+00:00",
+      "finished_at_utc": "2026-11-30T11:58:20.173674+00:00",
+      "exit_code": 0,
+      "error": null,
+      "passed": true,
+      "required_marker": null,
+      "log": "native-import.log",
+      "log_bytes": 7782,
+      "log_sha256": "eafb3ec8f62e4d93acfc9e14aa5d9ae0965a1d4522da5e507d69c37af3c07457"
+    },
+    {
+      "command": [
+        "/tmp/imperathen-engine-resume/engine/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+        "--script",
+        "/tmp/imperathen-live-native-final-20261130/fixture/tools/world/build_authored_workplaces.gd"
+      ],
+      "started_at_utc": "2026-11-30T11:58:20.174303+00:00",
+      "finished_at_utc": "2026-11-30T11:58:22.669518+00:00",
+      "exit_code": 0,
+      "error": null,
+      "passed": true,
+      "required_marker": "AUTHORED_WORKPLACES_BUILD PASS",
+      "log": "native-bake.log",
+      "log_bytes": 121,
+      "log_sha256": "f267748e304c02c2b13866610c1a84662ef03e0f1feb4bbe45222ac5c4562010"
+    },
+    {
+      "command": [
+        "/tmp/imperathen-engine-resume/engine/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/fabrica_r4_runtime_test.gd",
+        "--",
+        "--report",
+        "/tmp/imperathen-live-native-final-20261130/evidence/r4-runtime.json"
+      ],
+      "started_at_utc": "2026-11-30T11:58:22.738361+00:00",
+      "finished_at_utc": "2026-11-30T11:58:25.312677+00:00",
+      "exit_code": 0,
+      "error": null,
+      "passed": true,
+      "required_marker": "FABRICA_R4_RUNTIME PASS",
+      "log": "r4-runtime.log",
+      "log_bytes": 107,
+      "log_sha256": "35f793dba7b38bd4ea184a3d35d5a5c2c0402b523d8922018f8bf715c6deb3bc"
+    },
+    {
+      "command": [
+        "/tmp/imperathen-engine-resume/engine/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/authored_workplace_bellows_test.gd",
+        "--",
+        "--report",
+        "/tmp/imperathen-live-native-final-20261130/evidence/live-bellows.json"
+      ],
+      "started_at_utc": "2026-11-30T11:58:25.313401+00:00",
+      "finished_at_utc": "2026-11-30T11:58:27.833984+00:00",
+      "exit_code": 0,
+      "error": null,
+      "passed": true,
+      "required_marker": "AUTHORED_WORKPLACE_BELLOWS PASS",
+      "log": "live-bellows.log",
+      "log_bytes": 116,
+      "log_sha256": "e7094bda63ad0b4b83b66816ccd3f073be451919182a2153ed8dbf29fe5244df"
+    }
+  ],
+  "render_accepted": false,
+  "full_world_accepted": false,
+  "android_accepted": false,
+  "release_approved": false,
+  "same_commit_dual_platform_acceptance": false,
+  "physical_device_test": "not_run",
+  "engine_receipt_sha256": "af9861268f121fa4f54f3eeb3a72bfa0caff027b296e11cb162ce1fe88c11cd7",
+  "controller_inputs": [
+    {
+      "path": "tools/ci/fabrica_r4_probe.py",
+      "sha256": "7422da778d8938be52b23ebc0598424be2ddd5bbca7d45cadebe711eb5ecba36"
+    },
+    {
+      "path": "tools/integration/stage_nullstand_build_inputs.py",
+      "sha256": "b46fc0470632df58eb3b9c456ccae4ddbd9cd39ba06493960e9c5c8303b9fc62"
+    },
+    {
+      "path": "tools/ci/bootstrap_local_android.py",
+      "sha256": "4660cef7eba3c2e1f1519648f0f1c52830567202c886839268a1251ac57ea376"
+    },
+    {
+      "path": "tools/ci/gitlab_nullstand.py",
+      "sha256": "b9cf4940dabd6537efa06401eaa9946e8571d9e35a8eee914b2b15dee031fd2a"
+    },
+    {
+      "path": "config/local-android-toolchain.json",
+      "sha256": "fbd172f94a7f2e5abf64097e4445f70f4695f591275171bead84e632a14d4db1"
+    }
+  ],
+  "native_failure_pattern": "SCRIPT ERROR:|Parse Error:|^ERROR:|^USER ERROR:",
+  "r4-runtime": {
+    "path": "r4-runtime.json",
+    "bytes": 758,
+    "sha256": "f7c7ff662cd3a9f983cefe9ee70b4c69898212fe2df0b6e1d1048ac1fe803c92",
+    "checks": 31,
+    "passed": true
+  },
+  "live-bellows": {
+    "path": "live-bellows.json",
+    "bytes": 2004,
+    "sha256": "cd6a636ecc20812bc3a33a1b46cc09a5b11beae7e8d1f1d7e1c9192e1de7b412",
+    "checks": 571,
+    "passed": true
+  },
+  "fixture_inputs_unchanged": true,
+  "engine_unchanged": true,
+  "completed_at_utc": "2026-11-30T11:58:27.962181+00:00"
+}

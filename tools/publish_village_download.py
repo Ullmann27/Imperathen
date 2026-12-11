@@ -295,6 +295,13 @@ def verify_and_stage(android: Path, runtime: Path, public: Path, source: str, ru
                        "apk_size_bytes": size, "abi": "arm64-v8a", "package": PACKAGE,
                        "status": "verified_debug_apk"}.items():
         require(build.get(key) == value, "Build proof mismatch: " + key)
+    # Do not publish a pre-gate APK or a detached/stale proof for another build.
+    from imperathen_delivery_quality import APPROVALS as WORLD_APPROVALS, verify as verify_world_quality
+    world_quality = android / (prefix + "-arm64.world-quality.json")
+    measured_quality = verify_world_quality(world_quality, source, build.get("motion_source_fingerprint"),
+                                           Path(__file__).resolve().parents[1] / WORLD_APPROVALS)
+    require(build.get("world_quality_sha256") == measured_quality,
+            "The reviewed world proof is not bound to the exact APK builder receipt")
     validation = read_json(android / (prefix + "-arm64.validation.json"))
     require(validation.get("passed") is True and validation.get("overall_status") == "pass",
             "APK validation did not pass")

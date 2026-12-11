@@ -18,7 +18,8 @@ class CandidateStatusTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.proof = {"source_commit": "a" * 40, "source_fingerprint": "b" * 64,
-                      "validation_sha256": "c" * 64}
+                      "validation_sha256": "c" * 64,
+                      "evolution_capture": {"manifest_sha256": "d" * 64}}
         self.report = {"passed": True, "source_unchanged_during_checks": True,
                        "scope": "selected check groups", "engine": "4.7.2.stable.official.ed1daf0bf",
                        "source_commit": self.proof["source_commit"],
@@ -47,6 +48,8 @@ class CandidateStatusTests(unittest.TestCase):
         self.assertEqual(result["motion_quality_gate"], "failed")
         self.assertIs(result["release_approved"], False)
         self.assertIs(result["same_commit_dual_platform_acceptance"], False)
+        self.assertEqual(result["evolution_capture_manifest_sha256"], "d" * 64)
+        self.assertEqual(json.loads((self.root / "delivery.json").read_text())["evolution_capture_manifest_sha256"], "d" * 64)
 
     def test_missing_duplicate_foreign_or_empty_producer_rows_fail(self):
         for rows in ([], self.report["checks"][:1], self.report["checks"] * 2,

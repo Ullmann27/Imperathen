@@ -21,11 +21,14 @@ const RETARGET_DISTANCE := 4.0
 const RETARGET_INTERVAL := 0.4
 const MAX_TURN_RATE := 4.5
 const START_ACCELERATION := 8.0
+const ARRIVAL_DECELERATION := 6.0
+const ARRIVAL_SETTLE_SECONDS := 0.10
 const DIRECTIONS := [Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1),
 	Vector2i(1,1),Vector2i(-1,1),Vector2i(-1,-1),Vector2i(1,-1)]
 
 var actual_speed := 0.0
 var _requested_speed := 0.0
+var _anticipate_arrival: bool
 var status := "idle"
 var expanded_nodes := 0
 var path: Array[Vector3] = []
@@ -47,6 +50,10 @@ var _ground_cache: Dictionary = {}
 var _serial := 0
 var _body_id := 0
 var _foot_bottom := 0.04
+
+
+func _init(anticipate_arrival := false) -> void:
+	_anticipate_arrival = anticipate_arrival
 
 
 func reset() -> void:
@@ -128,7 +135,18 @@ func move(body: CharacterBody3D, target: Vector3, delta: float, speed := 3.8, st
 			_retry_at = _clock
 			_blocked_seconds = 0.0
 	motion.y = 0.0
-	var requested := minf(speed,motion.length()/delta)
+	var pace := speed
+	if _anticipate_arrival and not motion.is_zero_approx():
+		# A moving target can switch from catch-up speed to walking in one tick.
+		pace = maxf(pace, _requested_speed - ARRIVAL_DECELERATION * delta)
+		if path.is_empty() and not _searching:
+			# Only brake for the destination on a clear approach. An A* corner
+			# is an intermediate waypoint, not a place to come to rest.
+			var distance_left := maxf(0.0, gap - stop_distance)
+			var settle_speed := ARRIVAL_DECELERATION * ARRIVAL_SETTLE_SECONDS
+			var approach_speed := sqrt(settle_speed * settle_speed + 2.0 * ARRIVAL_DECELERATION * distance_left) - settle_speed
+			pace = minf(pace, approach_speed)
+	var requested := minf(pace, motion.length() / delta)
 	var direction := motion.normalized() if motion.length_squared() > 0.000001 else Vector3.ZERO
 	if not direction.is_zero_approx():
 		# Face the next path segment before committing to its full pace. Moving

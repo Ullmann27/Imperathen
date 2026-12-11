@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-30 12:23:34 UTC",
+  "repository": "Ullmann27/Imperathen",
+  "gitlab_project_id": 89577832,
+  "pipeline_id": 3132370722,
+  "pipeline_url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132370722",
+  "frozen_github_source": {
+    "commit": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+    "tree": "b322c085102630dda34cf4e713e44d61308cae1e",
+    "url": "https://github.com/Ullmann27/Imperathen/commit/43369f34f3e4c8b9df267759aca92c94a2b4fffd"
+  },
+  "gitlab_controller_commit": "bccf254ffe092d5293c7d36fb3f095894e067977",
+  "controller_file_readback": [
+    {
+      "path": ".gitlab-ci.yml",
+      "matched": true,
+      "github_blob": "c5d420760776fadb9741d4ad085b88545db127aa",
+      "github_characters": 3706,
+      "gitlab_characters": 3706
+    },
+    {
+      "path": ".gitlab/ci/fabrica-r4.yml",
+      "matched": true,
+      "github_blob": "477f00db48e856dd8ed2790a89d9e832f973d8c8",
+      "github_characters": 963,
+      "gitlab_characters": 963
+    },
+    {
+      "path": "tests/fabrica_r4_probe_test.py",
+      "matched": true,
+      "github_blob": "bc1de3bd22228a1048e8bb0e7a315176db107ab2",
+      "github_characters": 6920,
+      "gitlab_characters": 6920
+    },
+    {
+      "path": "tools/ci/cloud_workflow.py",
+      "matched": true,
+      "github_blob": "e0bd11b9a774c181019b1e44fb64361b23a70746",
+      "github_characters": 38654,
+      "gitlab_characters": 38654
+    },
+    {
+      "path": "tools/ci/fabrica_r4_probe.py",
+      "matched": true,
+      "github_blob": "b5f4d135a74db97003bd9a167a38bba8433681ee",
+      "github_characters": 14308,
+      "gitlab_characters": 14308
+    },
+    {
+      "path": "tools/ci/gitlab_nullstand.py",
+      "matched": true,
+      "github_blob": "ce0c8725f4061d8764d2e07d4a43e4e28e3e8640",
+      "github_characters": 30755,
+      "gitlab_characters": 30755
+    }
+  ],
+  "gitlab_read_schema": {
+    "project_id_type": "string",
+    "project_id": "89577832",
+    "file_path": "URL-encoded repository path"
+  },
+  "native": {
+    "id": 18487055142,
+    "name": "fabrica-r4-native-probe",
+    "status": "success",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18487055142",
+    "started_at": "2026-11-30T12:14:04.943Z",
+    "finished_at": "2026-11-30T12:17:41.628Z",
+    "duration": 216.68465,
+    "controller_commit": "bccf254ffe092d5293c7d36fb3f095894e067977",
+    "pipeline_id": 3132370722,
+    "artifacts_file": {
+      "filename": "imperathen-fabrica-r4-native-3132370722-18487055142.zip",
+      "size": 19229
+    },
+    "scope": "Fresh supplemental Fabrica R4 and live-bellows probe",
+    "pass_marker": "IMPERATHEN_FABRICA_R4_NATIVE_PASS",
+    "observed_trace_lines": [
+      "2026-11-30T12:16:19.240438Z 01O IMPERATHEN_FABRICA_R4_STEP adapter-controls",
+      "2026-11-30T12:16:20.549946Z 01O IMPERATHEN_FABRICA_R4_STEP engine-installation",
+      "2026-11-30T12:16:24.608775Z 01O IMPERATHEN_FABRICA_R4_STEP native-import",
+      "2026-11-30T12:17:00.638075Z 01O IMPERATHEN_FABRICA_R4_STEP native-bake",
+      "2026-11-30T12:17:04.474147Z 01O IMPERATHEN_FABRICA_R4_STEP r4-runtime",
+      "2026-11-30T12:17:08.700956Z 01O IMPERATHEN_FABRICA_R4_STEP live-bellows",
+      "2026-11-30T12:17:38.913785Z 01O IMPERATHEN_FABRICA_R4_NATIVE_PASS",
+      "2026-11-30T12:17:41.442862Z 00O Job succeeded"
+    ],
+    "artifact_downloaded": false
+  },
+  "qa": {
+    "id": 18487055139,
+    "name": "canonical-source-test-candidate",
+    "status": "canceled",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18487055139",
+    "started_at": "2026-11-30T12:14:05.213Z",
+    "finished_at": "2026-11-30T12:20:13.641Z",
+    "duration": 368.427673,
+    "controller_commit": "bccf254ffe092d5293c7d36fb3f095894e067977",
+    "pipeline_id": 3132370722,
+    "artifacts_file": {
+      "filename": "imperathen-canonical-canonical-source-test-candidate-3132370722-18487055139.zip",
+      "size": 1659278
+    },
+    "last_stage_index": 9,
+    "last_stage": "Retarget recorded human walk run and unarmed combat onto the exact original youth",
+    "observed_trace_lines": [
+      "2026-11-30T12:17:49.391599Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/0: actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "2026-11-30T12:17:49.391609Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/1: Require integrated Nullstand runtime sources before starting production",
+      "2026-11-30T12:17:49.658525Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/2: Stage only the exact reviewed Taberna and Fabrica originals",
+      "2026-11-30T12:17:50.104638Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/3: Document immutable source and run isolated QA package tests",
+      "2026-11-30T12:17:51.436073Z 01O setUpClass (android_manifest_toolchain_test.NativeManifestDecoderTests) ... skipped 'Actual pinned SDK/JDK17 paths were not supplied'",
+      "2026-11-30T12:17:53.739197Z 01O Ran 336 tests in 3.084s",
+      "2026-11-30T12:17:53.739203Z 01O OK (skipped=1)",
+      "2026-11-30T12:17:53.777648Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/4: Install Blender and verified glTF dependencies",
+      "2026-11-30T12:17:56.408038Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/5: Stage exact owner story models for Android QA",
+      "2026-11-30T12:17:58.267072Z 01O OWNER_SEXTUS_RUNTIME_STAGED lods=4 clips=11",
+      "2026-11-30T12:18:01.691218Z 01O OWNER_VIBIUS_RUNTIME_STAGED lods=4 clips=11",
+      "2026-11-30T12:18:01.735962Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/6: Stage all 19 original-source model families from pinned derivatives",
+      "2026-11-30T12:18:17.455915Z 01O MESHY_DERIVED_STAGE_PASS 19 families 49 GLBs 265138964 bytes",
+      "2026-11-30T12:18:17.740499Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/7: Build original city, forum geometry and grounded NPC layout",
+      "2026-11-30T12:19:19.331344Z 01O CITY_COLLISION_MATCH_PASS",
+      "2026-11-30T12:19:19.378312Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/8: Import the user's already rigged original boy without new secrets",
+      "2026-11-30T12:19:19.752120Z 01O IMPERATHEN_ORIGINAL_YOUTH_STAGED bones=35 clips=11 lods=4",
+      "2026-11-30T12:19:19.795887Z 01O IMPERATHEN_CLOUD_STEP playable-snapshot/build/9: Retarget recorded human walk run and unarmed combat onto the exact original youth",
+      "2026-11-30T12:20:10.900340Z 00O+WARNING: script canceled externally (UI, API)",
+      "2026-11-30T12:20:13.456571Z 00O ERROR: Job failed: canceled"
+    ],
+    "android_python_checks": {
+      "ran": 336,
+      "reported_result": "OK (skipped=1)",
+      "skipped_class": "NativeManifestDecoderTests",
+      "reason": "Actual pinned SDK/JDK17 paths were not supplied",
+      "native_fixture_cases_not_executed_in_this_stage": 9
+    },
+    "external_cancellation_confirmed": true,
+    "sigterm_classification": "Retarget subprocess terminated after external cancellation; not an independent observed product failure",
+    "artifact_downloaded": false
+  },
+  "cancellation_reason": {
+    "decision_source": "Root reported deliberate pipeline cancellation after an independently reproduced export-identity defect",
+    "gitlab_trace_does_not_encode_this_technical_reason": true,
+    "independent_evidence_read_by_observer": true,
+    "evidence_path": "/workspace/scratch/50b99d04bd22/imperathen-r4-export-proof-20261130/evidence/equal-settings-export-proof.json",
+    "evidence_sha256": "4620d6994c7ed814e3dc90647bada4e7a8fead7b981c26afdc9b07cee60fea5a",
+    "source_commit": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+    "project_settings_and_export_presets_identical": true,
+    "source_fingerprint_before_import_identical": true,
+    "original_glbs_with_identical_hashes": 11,
+    "compiled_scn_payloads_changed_by_fresh_import": 11,
+    "unchanged_validator_with_original_source_cache": {
+      "status": "fail",
+      "resource_errors": 10
+    },
+    "unchanged_validator_with_actual_export_copy": {
+      "status": "pass",
+      "resource_errors": 0
+    },
+    "actual_export_archive_readback": {
+      "path": "/workspace/scratch/50b99d04bd22/imperathen-r4-export-proof-20261130/equal-settings-android-data.zip",
+      "bytes": 65305434,
+      "sha256": "0c8433b19a3d1315030e01c4b99a3d4c6bc57d79321bdf965505d3c0d4e8077c",
+      "compiled_entries_independently_verified": 11
+    },
+    "scope": "Actual Android data-only export; not APK or game acceptance"
+  },
+  "monitoring": {
+    "stopped_after_confirmed_canceled": true,
+    "jobs_started_by_observer": 0,
+    "refs_changed_by_observer": 0,
+    "frozen_branch_modified": false
+  },
+  "acceptance": {
+    "focused_native_r4_on_this_source": true,
+    "whole_world_accepted": false,
+    "android_apk_accepted": false,
+    "physical_device_accepted": false,
+    "same_commit_dual_platform_acceptance": false,
+    "release_approved": false
+  }
+}

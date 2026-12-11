@@ -1,0 +1,7 @@
+*.glb
+*.glb.import
+# Texture extraction sidecars from the two locally staged GLBs.
+amphora_storage_lod1_*.png
+amphora_storage_lod1_*.png.import
+crate_market_lod1_*.png
+crate_market_lod1_*.png.import

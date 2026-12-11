@@ -1,0 +1,2835 @@
+{
+  "audit_utc": "2026-11-30T20:16:31Z",
+  "github_branches": [
+    {
+      "name": "aeterna/imperium-politicum-20261126",
+      "sha": "0f5637f8e90e8a8492490707289f17109010ca03"
+    },
+    {
+      "name": "aeterna/living-empire-20261126",
+      "sha": "13d173d658a7d4bb4adc9ee271ed7cc3d17e5098"
+    },
+    {
+      "name": "aeterna/regional-roads-20261126",
+      "sha": "1ab12647deafb8645c97b327fc584587b962343e"
+    },
+    {
+      "name": "aeterna/roman-street-20261126",
+      "sha": "817777f127783cfac163bafdeb280574f540608e"
+    },
+    {
+      "name": "art/meshy-unit-library-20261123",
+      "sha": "d0bb6a3b8b07e4ab5ad25448fa60c63c8dc75aa2"
+    },
+    {
+      "name": "art/meshy-unit-library-rebase-20261123",
+      "sha": "a0f500b568ea2a55b29e09798e5d2a08a8466d60"
+    },
+    {
+      "name": "art/roman-life-materials-followup-20261125",
+      "sha": "391331e01efcd929a9becd219f6d6e233fce310f"
+    },
+    {
+      "name": "art/roman-life-shops-interiors-20261125",
+      "sha": "1c0575096bd51c7da9e1ab83bcb2abf61306d0b9"
+    },
+    {
+      "name": "art/viva-roma-country-road-20261125",
+      "sha": "21c3a8bf142465448b09573d98509389650c9918"
+    },
+    {
+      "name": "art/viva-roma-sprint1-20261125",
+      "sha": "9385c3d487adb17e618978c5a52e9997c25233f5"
+    },
+    {
+      "name": "art/viva-roma-sprint2-20261125",
+      "sha": "b846c67db7f6a167d4092eb33f520644550ee5aa"
+    },
+    {
+      "name": "asset-payload/nullstand-workplaces-20261129",
+      "sha": "0a03eabc017ae9efad03f25adec10de4c4d9f0b0"
+    },
+    {
+      "name": "audit/all-agent-runtime-coverage-20261126",
+      "sha": "d310c47c0b4794520d3251726612ecc99fe9acf7"
+    },
+    {
+      "name": "build/imperathen-integrated-arm64-qa-20261126",
+      "sha": "1e8fadf6bf48042c5932f77577d46809397cf832"
+    },
+    {
+      "name": "candidate/aeterna-i02-basket-20261128",
+      "sha": "b34adfdf014625828bf13ec47e60a220b9732da5"
+    },
+    {
+      "name": "chapter1/band1-alignment-20261124",
+      "sha": "38344fffb703f64978d4f6904f542e1912de668d"
+    },
+    {
+      "name": "checkpoint/aeterna-recovery-20261129",
+      "sha": "12c7c34a7a18d3624970f8a7142f4031f42fb1af"
+    },
+    {
+      "name": "checkpoint/character-core-adapter-20261130",
+      "sha": "b6318e1d95d081820ca134b6952c2330dd1d725d"
+    },
+    {
+      "name": "docs/apk-production-delivery-active-20261130",
+      "sha": "964678ef043406262957fa1c972e3efdda319924"
+    },
+    {
+      "name": "docs/apk-production-standard-main-20261130",
+      "sha": "5a29d5655b5e5f3ef40e28a666ea050aeaf80495"
+    },
+    {
+      "name": "docs/bootstrap-governance-20261122",
+      "sha": "a3e036ba24b99416b016337d81ab2b4067350fa3"
+    },
+    {
+      "name": "docs/game-direction-20261126",
+      "sha": "f413c65f8297e2943d1671f9a63c4315a4046a69"
+    },
+    {
+      "name": "docs/handover-gpt-fable-20261126",
+      "sha": "3e51be714ff39b625ba58487d6c26e1b84508266"
+    },
+    {
+      "name": "feat/adult-parent-anatomy-voice-production-20261127",
+      "sha": "d23ea7b4c2bca68bd485deb0c6fcbc2318b8ef4c"
+    },
+    {
+      "name": "feat/aeterna-i00-camp-detail-20261127",
+      "sha": "5855a2336983ba03acbb81621dea4cd608d6c7c9"
+    },
+    {
+      "name": "feat/aeterna-i00-vexillum-legion-20261127",
+      "sha": "75585794decd7bd2ea0bfbe9b50294d505b41150"
+    },
+    {
+      "name": "feat/aeterna-nemotron-fold7-quality-20261127",
+      "sha": "1949489ecabf3ef12651b68ce3c8cc7e0d1fcbce"
+    },
+    {
+      "name": "feat/architecture-families-20261126",
+      "sha": "c881b67f52faaf60f1f2b2822014e036bba2851b"
+    },
+    {
+      "name": "feat/colosseum-plaza-20261126",
+      "sha": "060d06733e8697a9930801aaa6eb9b5e96542b68"
+    },
+    {
+      "name": "feat/entry-foundation-three-agents-20261122",
+      "sha": "201298a7c8b11a70c503fe5e68da292dca055ea1"
+    },
+    {
+      "name": "feat/facial-eye-rig-20261127",
+      "sha": "a71fba22ab36bff1eedd947684b4c7ee1147e7c5"
+    },
+    {
+      "name": "feat/formation-movement-20261126",
+      "sha": "2c6c34de8e4a800dd694e60fdd2cd4c92d7a18c8"
+    },
+    {
+      "name": "feat/four-android-quality-presets-20261122",
+      "sha": "465ba3728cd8cb237f2489f3b0a3d57a8e15071c"
+    },
+    {
+      "name": "feat/germanic-tribes-ai-20261126",
+      "sha": "82367a8e7ee6315448218f575b837e7711f798ab"
+    },
+    {
+      "name": "feat/germanic-warrior-families-20261126",
+      "sha": "58185a19d0cb82980a4155821a87186d7cf65e71"
+    },
+    {
+      "name": "feat/house-interiors-detail-20261126",
+      "sha": "932ec4b73446658f6d800f3579db5d1f35c305fb"
+    },
+    {
+      "name": "feat/i01-three-cups-slice-20261126",
+      "sha": "0cb01956660cbc027c951be7bf9fd56a897f1fd9"
+    },
+    {
+      "name": "feat/i01-water-physical-continuity-20261127",
+      "sha": "b13be32c0ef7d476f9fb9aaf69b0375f511543bc"
+    },
+    {
+      "name": "feat/kimi-3d-special-operations-20261127",
+      "sha": "afe20dcfff3012e3ae376cb3d12a60a0013b5f42"
+    },
+    {
+      "name": "feat/living-city-20261126",
+      "sha": "c2d4ab3b9b3f78a1db6f2b95773acc64b28037ef"
+    },
+    {
+      "name": "feat/marcus-authored-character-20261126",
+      "sha": "77f7944a46021e4c1522cee3f0ccb4902526c913"
+    },
+    {
+      "name": "feat/melee-combat-core-20261126",
+      "sha": "2bfbf99bbdf90a11614a306230c9aa582dd0c1fe"
+    },
+    {
+      "name": "feat/meshy-assets-shops-20261126",
+      "sha": "b9016ff0a9e937e2e76c147e941d59a4c6c60eef"
+    },
+    {
+      "name": "feat/meshy-world-night-recovery-20261127",
+      "sha": "476b2cb41f489c0e36451f1091bff2a7fc3d8c3b"
+    },
+    {
+      "name": "feat/motion-gate-blockers-20261126",
+      "sha": "cf9e64b19c9bc8e98369c8788f021062e9bc9181"
+    },
+    {
+      "name": "feat/people-detail-realism-20261126",
+      "sha": "01af2fbd3a447d269a9e2f5b94f13a3c5b320e83"
+    },
+    {
+      "name": "feat/raid-conspiracy-investigation-20261126",
+      "sha": "6c89d4003269a3feb929e3fbd63d29ab937792af"
+    },
+    {
+      "name": "feat/raid-investigation-witness-journal-20261126",
+      "sha": "c5db2e7358e7e799152ca5c264a255febadfbb3c"
+    },
+    {
+      "name": "feat/render-profiles-study-20261126",
+      "sha": "6b52a3c5ffbb391119105ed3372cc925702ca9c9"
+    },
+    {
+      "name": "feat/roman-hud-20261126",
+      "sha": "fb1779274ed2b5f756ea1ba868925d4ed971d51f"
+    },
+    {
+      "name": "feat/troops-command-core-20261126",
+      "sha": "ee57ec60597720e4c0287b47c469e954e96152e8"
+    },
+    {
+      "name": "feat/vegetation-20261126",
+      "sha": "6050b1564e5d6cf70eeffc3985eb72e34e9000bb"
+    },
+    {
+      "name": "feat/village-lookdev-20261126",
+      "sha": "39e7ae40c52968703ffeaee0d02aea092b96d68f"
+    },
+    {
+      "name": "feat/visual-quality-three-agents-20261122",
+      "sha": "1afdbf45afb66495d6433eb51d4ec1e35dbb411f"
+    },
+    {
+      "name": "feat/voices-lipsync-sfx-20261126",
+      "sha": "82eb3b7eeb453558b80defdef6d54c416203a53b"
+    },
+    {
+      "name": "feat/world-calendar-20261126",
+      "sha": "d1ca5ec8ade88842e675ba9b2d2078978d99ce33"
+    },
+    {
+      "name": "feat/youth-civil-clothing-20261126",
+      "sha": "c08d18d73a96a0749f7b7550dc763ed79ee61d89"
+    },
+    {
+      "name": "feature/aeterna-character-core-phase1-20261128",
+      "sha": "7ad8e47ca5bd6b7f2fb9eef078c1c85173fdee9b"
+    },
+    {
+      "name": "feature/aeterna-character-equipment-phase2-20261128",
+      "sha": "e3a535b05441c44f1460886e3975151a50dce188"
+    },
+    {
+      "name": "feature/aeterna-character-foundation-integration-20261128",
+      "sha": "db3153cb401963e7e54f1665b00a3efebb6358d9"
+    },
+    {
+      "name": "feature/aeterna-production-foundation-20261129",
+      "sha": "675736e33c4c4201ef80af9e65f0e3a99d5555df"
+    },
+    {
+      "name": "feature/aeterna-r4-qa-evidence-20261130",
+      "sha": "fbc161e57ae2f545031a0b7814423c82ca431d23"
+    },
+    {
+      "name": "feature/android-graphics-qa-20261122",
+      "sha": "9ef240738782fac9abf8c8396628e4f144d54e73"
+    },
+    {
+      "name": "feature/ap1-ap2-companions-20261124",
+      "sha": "5e0b90c7a0bb5b44c8c72e1ecef51802a49357f8"
+    },
+    {
+      "name": "feature/astra-sol-live-npc-dialogue-20261128",
+      "sha": "8be5b2fb362418cc0e9647a3c4d55a0fdcb825e2"
+    },
+    {
+      "name": "feature/astra-sol-mission-result-narration-20261128",
+      "sha": "d5244a71d9c7c7e4f3b265fc24791288f5487225"
+    },
+    {
+      "name": "feature/astra-sol-voice-runtime-integration-20261128",
+      "sha": "5b3141bc28a9337ca38d00173598b72d72773723"
+    },
+    {
+      "name": "feature/astra-sol-workshop-runtime-entry-20261128",
+      "sha": "3bd669c2bff117030b4b009f47d4fa2a8a64fe1e"
+    },
+    {
+      "name": "feature/astra-sol-workshop-world-vegetation-20261128",
+      "sha": "cc160b8c9cf5dfc70018f7768b5dccc3c33cd2c1"
+    },
+    {
+      "name": "feature/blender-weapons-procedural-20261122",
+      "sha": "f6c533abc23b20bc0df0f6d84fb628126de14ead"
+    },
+    {
+      "name": "feature/cc0-motion-import-20261124",
+      "sha": "c4cced15bfd80e924ad3493b911b5df83a88f53a"
+    },
+    {
+      "name": "feature/cc0-source-foundation-20261129",
+      "sha": "680f17cfeeb77875542250091f0e469d5b86cda7"
+    },
+    {
+      "name": "feature/chat-a-movement-combat-20261123",
+      "sha": "c52ad1ab6b31a1f914f2d8b073de06573709ff95"
+    },
+    {
+      "name": "feature/chat-b-village-world-20261123",
+      "sha": "7ca4873ab8b2d174ffbe7ac475299ae1d6ee1c28"
+    },
+    {
+      "name": "feature/chatgpt-apk-retention-20261130",
+      "sha": "aedf9eec9823a6acf975ba32d15e2effe4895b17"
+    },
+    {
+      "name": "feature/childhood-village-20261123",
+      "sha": "e5735509622c9a94564dc5fe21257c07074f9df5"
+    },
+    {
+      "name": "feature/cinematic-opening-20261123",
+      "sha": "ea9987c08a7a98f3bca6b793a424d396b2c0dab6"
+    },
+    {
+      "name": "feature/city-ambient-people-detail-20261125",
+      "sha": "620348e0b4ae4fab1598745c7d93f91fb661d5d2"
+    },
+    {
+      "name": "feature/city-detail-commerce-support-20261125",
+      "sha": "8315d7b27e635ab09653de4767451e11acb5a673"
+    },
+    {
+      "name": "feature/city-detail-overlay-20261125",
+      "sha": "de2aeaad19ded95ca055261b2a5b9cc3f668aa1e"
+    },
+    {
+      "name": "feature/city-facade-street-microdetail-20261125",
+      "sha": "52c037bd3b53d78df79b938c7f43820d7786e7bf"
+    },
+    {
+      "name": "feature/city-market-wayfinding-20261125",
+      "sha": "8515544599827fad5585fb085a7e24820d4821a1"
+    },
+    {
+      "name": "feature/combat-weapon-tests-20261122",
+      "sha": "e1ab038786da98c0fc460c1d3fb48b35cfdbb20f"
+    },
+    {
+      "name": "feature/fabrica-r4-runtime-20261130",
+      "sha": "7d2a95fca08c0210b4f5750d11ded31404199af7"
+    },
+    {
+      "name": "feature/fold7-high-sustained-graphics-20261125",
+      "sha": "c91b9f208958668d313d4e6337dea89eb2ce602d"
+    },
+    {
+      "name": "feature/fold7-qa-installable-not-release-20261125",
+      "sha": "b3d3ae82b2a7e055b07e7898dee3ffe99071eaa0"
+    },
+    {
+      "name": "feature/genesis-city-resident-integration-20261128",
+      "sha": "313986d6d998520659fe92a740014a2fb5c3f686"
+    },
+    {
+      "name": "feature/github-gitlab-standard-20261130",
+      "sha": "77ef53d2dc084677d4dd77216ad4f0d0dfbcb0be"
+    },
+    {
+      "name": "feature/hero-realism-20261122",
+      "sha": "148dd69a417c155392791e3b20afc6f8e599e730"
+    },
+    {
+      "name": "feature/hoplite-operation-genesis-universal-core",
+      "sha": "42e6579d3da5d23b84ea7976e259f40d7e515ed8"
+    },
+    {
+      "name": "feature/hoplite-operation-prima-i01",
+      "sha": "7070382016ec38bffb1d382ae8e031217fb24d91"
+    },
+    {
+      "name": "feature/imperathen-blender-production-20261130",
+      "sha": "9e707d4e9f66a41d77eeb697fc600d20ec394a7b"
+    },
+    {
+      "name": "feature/legio-aeterna-valdora-20261126",
+      "sha": "4209e5504e857f31d76a79cff18676ed743de7db"
+    },
+    {
+      "name": "feature/living-frontier-20261123",
+      "sha": "148dd69a417c155392791e3b20afc6f8e599e730"
+    },
+    {
+      "name": "feature/living-npcs-meshy-movement-20261124",
+      "sha": "c28f345a28a80f3e8d48f51ac6455b27b858fa35"
+    },
+    {
+      "name": "feature/meshy-player-city-exploration-20261125",
+      "sha": "5b5eecad31e395e3ead48b3e631d9f48690480a6"
+    },
+    {
+      "name": "feature/motion-quality-gate-20261124",
+      "sha": "e2255759f93b11dce4764fe042a6182ac03e5c06"
+    },
+    {
+      "name": "feature/npc-perception-rest-regression-20261124",
+      "sha": "e2f78833ca355076d43aeb200dbff4b5372ab855"
+    },
+    {
+      "name": "feature/npc-schedule-household-lighting-20261129",
+      "sha": "fec7bcbdb46213b1b0ab4b9e6e10edb353891441"
+    },
+    {
+      "name": "feature/prototype-foundation-20261122",
+      "sha": "11909b76453a1e07dab2754ea9323c69c306bed3"
+    },
+    {
+      "name": "feature/roman-city-asset-build-20261125",
+      "sha": "6f4bfd3abd9f7a1fd56cfe07533613d1a4f99b5f"
+    },
+    {
+      "name": "feature/team-a-character-gameplay-20261124",
+      "sha": "fba220ba635e942a66642da9208b8c4b156aa221"
+    },
+    {
+      "name": "feature/team-b-living-world-20261124",
+      "sha": "7af39f35b1947595f95e365eb7762592feabf234"
+    },
+    {
+      "name": "feature/team-c-presentation-delivery-20261124",
+      "sha": "6c94e1e8fd0a3a5d309a4690e2ca200663e87816"
+    },
+    {
+      "name": "feature/valdora-taberna01-asset-pipeline-20261129",
+      "sha": "f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01"
+    },
+    {
+      "name": "feature/village-life-delivery-20261123",
+      "sha": "f2900eb86b90b185627dcd490fef550fd0cbed11"
+    },
+    {
+      "name": "feature/weapon-contract-20261122",
+      "sha": "5b32c600cf3245cc6f996114313a7d746d2b61b0"
+    },
+    {
+      "name": "feature/world-expansion-blender-20261125",
+      "sha": "3070fdedf2abc019207bcaf4b46b3671e3c2429a"
+    },
+    {
+      "name": "fix/aeterna-adult-contact-fixture-20261127",
+      "sha": "6fce2e98f61958afea69359bcd587d462bb9b04e"
+    },
+    {
+      "name": "fix/aeterna-backdrop-ray-provenance-20261127",
+      "sha": "ffbea5820907f8c517818235d435ffea9638ec48"
+    },
+    {
+      "name": "fix/aeterna-camera-overlap-20261125",
+      "sha": "261639105dcaa72f8dd92e73f4db1d9ab7d90a23"
+    },
+    {
+      "name": "fix/aeterna-character-core-null-contract-20261128",
+      "sha": "cd5ed71f9547f93870c7180a8d509286374736e9"
+    },
+    {
+      "name": "fix/aeterna-cinematic-beat-clock-20261127",
+      "sha": "fd7a1ca33c384078c99f1db3a5f7a6fbe613c6e4"
+    },
+    {
+      "name": "fix/aeterna-city-fountain-water-20261128",
+      "sha": "077075ed08e1e90ee4b865d10bb66437f187b4ac"
+    },
+    {
+      "name": "fix/aeterna-city-market-staff-20261128",
+      "sha": "d4a7477988f1fbaa6c92a0c7ecd2c8618f689844"
+    },
+    {
+      "name": "fix/aeterna-city-mortar-20261128",
+      "sha": "154a5ee4359d77b6552b6cecaee279c9b0adb995"
+    },
+    {
+      "name": "fix/aeterna-city-resident-departure-20261128",
+      "sha": "527b5b4f71c0e4a70e16439c4ee43aa419dd20de"
+    },
+    {
+      "name": "fix/aeterna-city-weather-travel-20261127",
+      "sha": "b730eca31eb7423fa3066e00939f986d193ff352"
+    },
+    {
+      "name": "fix/aeterna-contact-validation-20261125",
+      "sha": "7240463b9803d747d6d5648c988d3def528e3c5e"
+    },
+    {
+      "name": "fix/aeterna-facial-lod-lifecycle-20261128",
+      "sha": "0bb3ed22ec0e90a3fd430a3d1cfa6d0b24cae715"
+    },
+    {
+      "name": "fix/aeterna-family-jug-grip-20261127",
+      "sha": "c48b0121e2173cc22937b0abdd0ce102a890e74c"
+    },
+    {
+      "name": "fix/aeterna-final-hand-camera-20261128",
+      "sha": "2c99933cfa5e477490ba70a2e3df112cf0611f2e"
+    },
+    {
+      "name": "fix/aeterna-final-i03-live-props-20261129",
+      "sha": "9cf9359b4d8033f84f60644d49d5ae4343aa97cb"
+    },
+    {
+      "name": "fix/aeterna-final-market-replenishment-20261129",
+      "sha": "0e84f727147a944a996f19988235cd796c912297"
+    },
+    {
+      "name": "fix/aeterna-final-material-hand-lifecycle-20261129",
+      "sha": "131ee9e67a54454f604578cd973aa8d81c115782"
+    },
+    {
+      "name": "fix/aeterna-final-motion-transition-20261128",
+      "sha": "b619b2f0a9c8a852e38b3b76026358602a8cd044"
+    },
+    {
+      "name": "fix/aeterna-final-resident-visuals-20261128",
+      "sha": "a825ad6f35e2ef2c0c90eb987de331c4f6c7cdb4"
+    },
+    {
+      "name": "fix/aeterna-final-voice-recovery-20261129",
+      "sha": "a2633ea9b836bdc5611f6668f07af181906d89ec"
+    },
+    {
+      "name": "fix/aeterna-final-youth-ground-contact-20261129",
+      "sha": "40d2aa957de4412f7c049a0ff0f5af47fe688542"
+    },
+    {
+      "name": "fix/aeterna-fold7-frame-observations-20261127",
+      "sha": "bbadb84665d1dfc86be8cda988f55370ec340b8c"
+    },
+    {
+      "name": "fix/aeterna-formation-authored-gait-20261128",
+      "sha": "aacbcac802cc89cabcd9dba163400cfef68ff1eb"
+    },
+    {
+      "name": "fix/aeterna-formation-body-sweep-20261128",
+      "sha": "65fd1e53dcb9de04b1a3a254f4b6c3d1a33e00de"
+    },
+    {
+      "name": "fix/aeterna-formation-casualty-gaps-20261127",
+      "sha": "158e22df72a8fafb1ab690bd55011a16f27b801d"
+    },
+    {
+      "name": "fix/aeterna-formation-contact-trace-20261128",
+      "sha": "c1bb82e924e8d936300851e72bfcb4aefb5918fa"
+    },
+    {
+      "name": "fix/aeterna-formation-order-continuity-20261127",
+      "sha": "553ceab39d7d9a4a9936f24c69ac4672a789edce"
+    },
+    {
+      "name": "fix/aeterna-formation-wheel-attribution-20261128",
+      "sha": "b3cdf9fff354b612b20dc86a36086acec2c0f105"
+    },
+    {
+      "name": "fix/aeterna-formation-wheel-authority-20261128",
+      "sha": "842f995bdb2bd08f03b43ba77cc3a80a3e38893a"
+    },
+    {
+      "name": "fix/aeterna-guard-weather-fixture-20261127",
+      "sha": "fde8360c5662e0ba3f3d94479ae54061368aef0d"
+    },
+    {
+      "name": "fix/aeterna-house-campaign-reconciliation-20261127",
+      "sha": "ff781d006963ec71eb7e3be1a5f37d0708ff41ca"
+    },
+    {
+      "name": "fix/aeterna-house-grille-contract-20261127",
+      "sha": "8de95763ec77c93307acf87d2fd60bae4a9fd39a"
+    },
+    {
+      "name": "fix/aeterna-house-interiors-test-type-20261127",
+      "sha": "1b87724a9fe62c751d02a04668f8c924b7c7c7a0"
+    },
+    {
+      "name": "fix/aeterna-house-window-hit-provenance-20261127",
+      "sha": "c1f0dfb7755c2fb86d6af40237f6f606ac6d3d1f"
+    },
+    {
+      "name": "fix/aeterna-i00-terrain-clearance-20261127",
+      "sha": "ce523afa28bd165699ab8f6b93d4348bb94227f8"
+    },
+    {
+      "name": "fix/aeterna-i01-checkpoint-render-evidence-20261127",
+      "sha": "e1fde65250271592d6309a056d1c4d5e352a87bd"
+    },
+    {
+      "name": "fix/aeterna-i02-basket-qa-20261128",
+      "sha": "5ee56ef700e0b17e4201cd8afa67bab3c24df467"
+    },
+    {
+      "name": "fix/aeterna-i03-water-transition-20261127",
+      "sha": "9d0ead3c52ca32614ab6118a5d1d97794e3c271a"
+    },
+    {
+      "name": "fix/aeterna-i04-props-lifecycle-20261128",
+      "sha": "5e37472d69b97a5301897cd93e893cc13779f040"
+    },
+    {
+      "name": "fix/aeterna-iii-market-outfit",
+      "sha": "3c72aa85a79bebd1764761ba4bd358d513bc8561"
+    },
+    {
+      "name": "fix/aeterna-indoor-camera-spacing-20261127",
+      "sha": "9d795174e8f71508d14c7bf58bcf3db889edbde6"
+    },
+    {
+      "name": "fix/aeterna-market-jug-grip-20261127",
+      "sha": "c9fe2960008cf52787fa51c4afe09c4528d236b1"
+    },
+    {
+      "name": "fix/aeterna-market-jug-physics-sync-20261127",
+      "sha": "9f8504f5eb03188e64175f5e88d2c9eeb7a302fb"
+    },
+    {
+      "name": "fix/aeterna-measured-combat-targets-20261127",
+      "sha": "2e761e544022d03b0a813ee7cbc0c3f095ce7329"
+    },
+    {
+      "name": "fix/aeterna-mounted-pose-ownership-20261127",
+      "sha": "9bf365aa62f8abadd42003a30e16f5d99d8c8a17"
+    },
+    {
+      "name": "fix/aeterna-mounted-socket-diagnostic-20261127",
+      "sha": "32bedab0817b135ec7a6cd6a9e38845b8cb82847"
+    },
+    {
+      "name": "fix/aeterna-nemotron-bridge-diagnostics-20261127",
+      "sha": "e814cbc14727ba4440e878b62d1f32a5e2d50317"
+    },
+    {
+      "name": "fix/aeterna-night-bench-light-accounting-20261127",
+      "sha": "4ebd7cb5eecd1d4d8d6d1919241ab97de83c8cf0"
+    },
+    {
+      "name": "fix/aeterna-night-route-lifecycle-20261127",
+      "sha": "e5354465628fab36a69844d2b5c55013c54e7da2"
+    },
+    {
+      "name": "fix/aeterna-npc-memory-overlap-20261128",
+      "sha": "1f4143e4dfd331e562e27eeeda65b98e65ed8ce0"
+    },
+    {
+      "name": "fix/aeterna-parallel-stability-20261127",
+      "sha": "0e996ed8cb2af81ef721572e223786c457cee253"
+    },
+    {
+      "name": "fix/aeterna-preview-companion-steering-20261127",
+      "sha": "378083244b63bdab3be855b31357313eb026171b"
+    },
+    {
+      "name": "fix/aeterna-preview-companion-turn-20261127",
+      "sha": "1327bd623dc5a67ce1b3611a743b481addd8bf26"
+    },
+    {
+      "name": "fix/aeterna-rain-surface-contract-20261127",
+      "sha": "6e15e33edaffe951bf3dc35529207953b58a148c"
+    },
+    {
+      "name": "fix/aeterna-regional-map-scale-20261127",
+      "sha": "ef965a4ea4a993a1413b0dd6a862fec54b6d78aa"
+    },
+    {
+      "name": "fix/aeterna-register-n27-n28-20261127",
+      "sha": "e2fd018056aa07c296ab037f5f5d282e820fc6cb"
+    },
+    {
+      "name": "fix/aeterna-support-validation-20261129",
+      "sha": "13cd37575b737b193b3831cad681de38da5899a4"
+    },
+    {
+      "name": "fix/aeterna-terrain-predictive-support-20261127",
+      "sha": "3d2fb971a19699bac11aca4d6bfb183ee9894346"
+    },
+    {
+      "name": "fix/aeterna-tribal-guard-pose-20261128",
+      "sha": "89e62f50d75a4a9cdc39efa0311cd9169b832670"
+    },
+    {
+      "name": "fix/aeterna-tribal-lod-contract-20261128",
+      "sha": "2612b01b00951facf8ce77303325903b6189e77a"
+    },
+    {
+      "name": "fix/aeterna-tribal-sole-topology-20261128",
+      "sha": "603e4354ddfcd1545d26e6d695239f9efe6876f0"
+    },
+    {
+      "name": "fix/aeterna-valley-muster-identity-20261127",
+      "sha": "6d1aad82174764751cb2e2d3c0f610804518d512"
+    },
+    {
+      "name": "fix/aeterna-vexillum-import-contract-20261127",
+      "sha": "9fa7b141fe7800e1e04a6142a6fd56d4f3c7505c"
+    },
+    {
+      "name": "fix/aeterna-visual-camera-regression-20261127",
+      "sha": "f0925a30c99b6e17bfdcfc9cd870290e4e81c96f"
+    },
+    {
+      "name": "fix/aeterna-well-candidate-gates-20261127",
+      "sha": "4e22ab58c4aa34a90af88a960bbfc855f5e8145f"
+    },
+    {
+      "name": "fix/aeterna-well-export-city-event-20261127",
+      "sha": "e1a374f6b40ea16801ea2dc616266eba24c314d1"
+    },
+    {
+      "name": "fix/aeterna-youth-armour-constrained-20261128",
+      "sha": "3d765a385a3c7d25c002300f36f641f836076205"
+    },
+    {
+      "name": "fix/aeterna-youth-armour-import-weights-20261128",
+      "sha": "8d915d6af14516ab2ff375a8599a313f54497e98"
+    },
+    {
+      "name": "fix/aeterna-youth-armour-local-weights-20261128",
+      "sha": "458bb1d666d4f440d2459a78c76bed629d128c18"
+    },
+    {
+      "name": "fix/aeterna-youth-armour-source-mapping-20261128",
+      "sha": "aecdc9f730e1a7031767eaa2178dc8441ab15b0d"
+    },
+    {
+      "name": "fix/aeterna-youth-cap-binding-20261127",
+      "sha": "4d518cb8600a4a3636e10dd9c02d9b88b412e776"
+    },
+    {
+      "name": "fix/aeterna-youth-capture-on-demand-20261128",
+      "sha": "bd4af0b2b33cfcb6cb753386915ad4bf40596c0c"
+    },
+    {
+      "name": "fix/android-manifest-evidence-20261130",
+      "sha": "9aa4da95243bb1e0bd9acc46b0cb45b25dea6bc2"
+    },
+    {
+      "name": "fix/android-vegetation-render-20261126",
+      "sha": "f95251da1fc8f47171a47321d4b1fd93a7a3c367"
+    },
+    {
+      "name": "fix/astra-sol-apk-payload-parity-20261128",
+      "sha": "7fa973ed2642b0151b1b27d98f360cd340b16ac4"
+    },
+    {
+      "name": "fix/astra-sol-character-callback-integration-20261128",
+      "sha": "e9be1085817808a594b4da8dd47ac63da5e7605b"
+    },
+    {
+      "name": "fix/astra-sol-city-fixture-parity-20261128",
+      "sha": "c1c34a21667e7d963648206b1dbed6c559891b41"
+    },
+    {
+      "name": "fix/astra-sol-city-kerb-traversal-20261128",
+      "sha": "7ccb48fece608d2b844c5913fd1df35f4322f128"
+    },
+    {
+      "name": "fix/astra-sol-city-runtime-parity-20261128",
+      "sha": "b0d54b1fdb47046e5e0fd47d1798d464e753ff90"
+    },
+    {
+      "name": "fix/astra-sol-city-seam-continuity-20261128",
+      "sha": "d46d263160006ee00efa28edb0ca8e47db3a09cc"
+    },
+    {
+      "name": "fix/astra-sol-encoded-voice-onsets-20261128",
+      "sha": "fbe1439238fb2c1a398cc9993eefecce2baab7f5"
+    },
+    {
+      "name": "fix/astra-sol-final-dialogue-recovery-20261128",
+      "sha": "6efc42e561ba1264b6dc91c967fdaf6ffa9fe861"
+    },
+    {
+      "name": "fix/astra-sol-sextus-exact-voice-20261128",
+      "sha": "7834cb980ae8b0cae1e1fe555d7d4ff3878e5b06"
+    },
+    {
+      "name": "fix/astra-sol-speech-face-authority-20261128",
+      "sha": "d2c37c329ac49fa0c174929a72740fbb6e022386"
+    },
+    {
+      "name": "fix/astra-sol-voice-recovery-20261128",
+      "sha": "123a361a24a8418643a22ce3513bf865de338ca8"
+    },
+    {
+      "name": "fix/astra-sol-youth-campaign-grounding-20261128",
+      "sha": "e3801990db143a8f309928596052f353da175375"
+    },
+    {
+      "name": "fix/character-head-conversation-focus-20261127",
+      "sha": "b566a4e6b9e57dcfb235772d0e09b9b8d54093dc"
+    },
+    {
+      "name": "fix/city-graphics-release-blockers-20261125",
+      "sha": "3bc805ac59ae993a6a2a2271894b827027f8cd45"
+    },
+    {
+      "name": "fix/city-ground-walls-20261126",
+      "sha": "015ee2b690afad81d28075109d9440766e6a3fc6"
+    },
+    {
+      "name": "fix/city-inventory-interaction-20261125",
+      "sha": "95752213861fa014343be7817d3607957b9676e2"
+    },
+    {
+      "name": "fix/city-render-resource-lifecycle-20261125",
+      "sha": "94235b92ed16afd8c89ccc39464d633fbd21e066"
+    },
+    {
+      "name": "fix/cloud-workflow-recovery-20261130",
+      "sha": "7e906dffb689e2fdf6a12cad0f8de8ef73fc675a"
+    },
+    {
+      "name": "fix/company-death-ground-contact-20261126",
+      "sha": "037ac6ea3ef88b1ab76ab6f8b7fcd1a4c6aee2b3"
+    },
+    {
+      "name": "fix/core-contact-recovery-20261130",
+      "sha": "cd08fca0fea4eda65b92c0f410b8b826f619ac56"
+    },
+    {
+      "name": "fix/core-ground-apk-retention-20261130",
+      "sha": "ccc4f37479f4daa9aace1dadec472f87cc019c92"
+    },
+    {
+      "name": "fix/dialogue-runtime-contract-20261127",
+      "sha": "a5f1a7e246b7a5451e2d29cd91a2b2f2e395b492"
+    },
+    {
+      "name": "fix/fabrica-r4-export-source-20261130",
+      "sha": "077f84567255a29757d9670876ee73ec97dc2d00"
+    },
+    {
+      "name": "fix/fold7-device-visual-gameplay-recovery-20261126",
+      "sha": "62bd372ad2aef997cf086d126a21fca95ba90657"
+    },
+    {
+      "name": "fix/frontier-cloth-weight-refit-20261126",
+      "sha": "293d4b6b9a7ccdd63c55694932f3eb9e3adc36f2"
+    },
+    {
+      "name": "fix/frontier-kit-rivets-20261126",
+      "sha": "95adade4f52c42e9ccc0859d3de9964d690beb29"
+    },
+    {
+      "name": "fix/frontier-soldier-sole-lift-20261126",
+      "sha": "e5bf8b9a0d6159368b68c513d59531366820af44"
+    },
+    {
+      "name": "fix/full-candidate-original-youth-proof-20261125",
+      "sha": "6787a63c46f3fec61bd639ed8431cf795aa94658"
+    },
+    {
+      "name": "fix/genesis-mission-receipt-integrity-20261128",
+      "sha": "d00fa3241120d25a28f7e31d517a68466bca127b"
+    },
+    {
+      "name": "fix/genesis-stand0-formation-recovery-20261128",
+      "sha": "5d798af5729727144653464b1533987154b23191"
+    },
+    {
+      "name": "fix/hero-death-gather-ground-20261126",
+      "sha": "704329698727b15773b1403220776f2175d12671"
+    },
+    {
+      "name": "fix/hero-identity-city-motion-20261125",
+      "sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e"
+    },
+    {
+      "name": "fix/kimi-api-diagnostics-adaptive-20261127",
+      "sha": "540a3edef6458204057e48a66c606dc85a88735e"
+    },
+    {
+      "name": "fix/kimi-journey-menu-primary-20261127",
+      "sha": "4f109b9853f7fa1213ed2ed548d421dca3da39d4"
+    },
+    {
+      "name": "fix/kimi-register-workflow-scope-20261127",
+      "sha": "c956482919c3baebe85eebc9c8b5c8ffb8afe772"
+    },
+    {
+      "name": "fix/kimi-timeout-receipts-20261127",
+      "sha": "1b453c2a0262bc0a62a704e32f09fdeab77e04f2"
+    },
+    {
+      "name": "fix/local-android-toolchain-recovery-20261130",
+      "sha": "96d0d4df77672dd650cd86484d6a970417503f36"
+    },
+    {
+      "name": "fix/lod-active-motion-continuity-20261125",
+      "sha": "5fe8f96cfc81993ec5c65db470db323a7f56820e"
+    },
+    {
+      "name": "fix/meshy-cloak-seam-20261126",
+      "sha": "df15a2eb4658ad98ff41d7806975bedb877112ce"
+    },
+    {
+      "name": "fix/npc-physical-conversation-detail-20261125",
+      "sha": "9eb10f924db2f93e4f15d601745fec14b16c0aa9"
+    },
+    {
+      "name": "fix/nullstand-apk-build-20261129",
+      "sha": "d9cad7507ecd55beb8718e42c954c8b30d295785"
+    },
+    {
+      "name": "fix/nullstand-gitlab-apt-bootstrap-20261130",
+      "sha": "9ed24a2570fbdd7822367518b8768ccdbd45359b"
+    },
+    {
+      "name": "fix/recover-i01-voices-and-runtime-audit-20261126",
+      "sha": "158fe66a93c6fa3050726efc3b7caeb7f3937f1b"
+    },
+    {
+      "name": "fix/recover-melee-level-a-20261126",
+      "sha": "af3cf2a8178235afa0838549e7bc69fe9d28a8d4"
+    },
+    {
+      "name": "fix/recover-resident-identity-20261126",
+      "sha": "f5fe093c37f75db45ff14ab4457592c6a9694e6d"
+    },
+    {
+      "name": "fix/roman-city-real-visuals-20261125",
+      "sha": "5bde307a49ded13a1555e7ca8d94b540e474889b"
+    },
+    {
+      "name": "fix/use-ai-001-tribal-lod-reconstruction",
+      "sha": "8a8256a30145918739312588d70c4585768fa568"
+    },
+    {
+      "name": "fix/valdora-authored-forge-shell-20261126",
+      "sha": "ac6dc1f1e80ddc9cc5e8168ab2aaa6c036b13ec2"
+    },
+    {
+      "name": "fix/valdora-authoritative-navigation-20261126",
+      "sha": "4a9d32cdd36f1a556cc8705bd01707ec7de907e2"
+    },
+    {
+      "name": "fix/valdora-ground-voice-acceptance-20261126",
+      "sha": "b743db08b17b27b7618c8835b09f54563e0a3556"
+    },
+    {
+      "name": "fix/valdora-landscape-vegetation-qa-20261126",
+      "sha": "5e70577afc62c624d4b20085fcddec30f07358fc"
+    },
+    {
+      "name": "fix/valdora-original-workstations-20261126",
+      "sha": "56cf52ea9c18f9db82c0b5ca5a2adaf944c46ebe"
+    },
+    {
+      "name": "fix/verified-marcus-blender-reuse-20261130",
+      "sha": "554e030a3943301fcb9fc2cbe29c460c99c74463"
+    },
+    {
+      "name": "fix/village-backdrop-terrain-20261126",
+      "sha": "9cc2f00e66f1bf577fdfe1534adfeda8b6e4bb19"
+    },
+    {
+      "name": "fix/village-gather-ground-20261126",
+      "sha": "f30caec1cee763d9738a6e92b1f355409c6af824"
+    },
+    {
+      "name": "fix/village-raid-approach-20261126",
+      "sha": "8d94d0c4fe6ed3fe94870961d486b9417bb82d6b"
+    },
+    {
+      "name": "fix/viva-blender-pack-operator-20261125",
+      "sha": "82ed861ba213bc4214f0e7dc5d90c07bfc397b98"
+    },
+    {
+      "name": "fix/youth-hand-tunic-separation-20261126",
+      "sha": "6478fefc575a09f89fc8b31c87943f3ff513317c"
+    },
+    {
+      "name": "fix/youth-sole-slab-calibration-20261125",
+      "sha": "89e735df9d619a1c55a7393bf3066f2b81a50ba6"
+    },
+    {
+      "name": "governance/dual-platform-quality-20261130",
+      "sha": "48adade23158214071e61166a5f94c49d02c94da"
+    },
+    {
+      "name": "handoff/sol-20261124",
+      "sha": "94bb7cdd76a3fe2577610eac8da6948e29b0faab"
+    },
+    {
+      "name": "hoplite/kolophon-ac55f0d6--continuity-wip",
+      "sha": "fc4f86012f6165777e133046d3f1ec1adec18b47"
+    },
+    {
+      "name": "hoplite/kolophon-ac55f0d6--stand-zero",
+      "sha": "4d14cd50e3b9e5c7faebcdeab04c6ef41ad961be"
+    },
+    {
+      "name": "hoplite/kolophon-ac55f0d6--viva-imperium",
+      "sha": "409818d6904e43dd744fbbada0c7fc364dbf79b7"
+    },
+    {
+      "name": "hoplite/pantikapaion-bosporos-45f18bd6",
+      "sha": "7c53d286e99ecaefc9cc2b73cc4b0fc126d58ed2"
+    },
+    {
+      "name": "integ/reference-candidate-20261126",
+      "sha": "7f46fa0a2332f1b9b853979a60bce6a798647971"
+    },
+    {
+      "name": "integ/world-state-20261126",
+      "sha": "9f14a11c8c551031cb4a97236279f4057e9550c1"
+    },
+    {
+      "name": "integration/aeterna-campaign-continuity-20261127",
+      "sha": "ff781d006963ec71eb7e3be1a5f37d0708ff41ca"
+    },
+    {
+      "name": "integration/aeterna-final-20261128",
+      "sha": "fec7bcbdb46213b1b0ab4b9e6e10edb353891441"
+    },
+    {
+      "name": "integration/aeterna-iii-campaign-city",
+      "sha": "df6ef5fc2e0724fac69dd4fec2a9a5ddfd587752"
+    },
+    {
+      "name": "integration/aeterna-nemotron-candidate-20261127",
+      "sha": "9fa7b141fe7800e1e04a6142a6fd56d4f3c7505c"
+    },
+    {
+      "name": "integration/aeterna-night-consolidated-20261128",
+      "sha": "7820c4c6d8f0cb9df550956c041ed08c53a0624e"
+    },
+    {
+      "name": "integration/aeterna-preview-20261127",
+      "sha": "1327bd623dc5a67ce1b3611a743b481addd8bf26"
+    },
+    {
+      "name": "integration/aeterna-repair-city-life-20261126",
+      "sha": "3f61a2d9080b6c1df5dfae87cf9dd7f33530b792"
+    },
+    {
+      "name": "integration/aeterna-resume-r4-20261130",
+      "sha": "bd4b711560ca798d6163f2f30682d41ebef2606a"
+    },
+    {
+      "name": "integration/aeterna-verified-map-mount-20261127",
+      "sha": "e113d4ded6b05a05106c34bb0e34e7eaf53df410"
+    },
+    {
+      "name": "integration/aeterna-visual-candidate-20261127",
+      "sha": "d5cdcf3edb14dce44a11f1beed1942c131f5339f"
+    },
+    {
+      "name": "integration/aeterna-visual-mounted-20261128",
+      "sha": "8a8256a30145918739312588d70c4585768fa568"
+    },
+    {
+      "name": "integration/android-formation-20261122",
+      "sha": "b2d28ee1795d35c04102432a4fcaa408262b700a"
+    },
+    {
+      "name": "integration/astra-sol-apk-finalization-20261128",
+      "sha": "db645df086edeaf37993e731ce9df4819c199899"
+    },
+    {
+      "name": "integration/astra-sol-apk-finalization-v2-20261128",
+      "sha": "23b9cc2f307afff8266859a0bab821b25093641c"
+    },
+    {
+      "name": "integration/astra-sol-complete-20261128",
+      "sha": "7f21a5e6475e8720bdc7925162ca942194602fc4"
+    },
+    {
+      "name": "integration/astra-sol-stand-zero-20261128",
+      "sha": "9f697e1ec98b3b9d1d38a58e4672e5ef3754c4ca"
+    },
+    {
+      "name": "integration/build68-story-meshy-20261123",
+      "sha": "d7e3a7306f84ee61d74609e127b87d6b34a96efd"
+    },
+    {
+      "name": "integration/city-stand0-20261125",
+      "sha": "e756f1eb3204f615335cccd7c833d9fd98460bb7"
+    },
+    {
+      "name": "integration/city-visuals-npc-details-20261125",
+      "sha": "f74a44ac4103c2a33b4162da69688913137d4005"
+    },
+    {
+      "name": "integration/fold7-asset-restoration-20261128",
+      "sha": "3c20f06c9d84fc0048ee79fcb630278713a4690f"
+    },
+    {
+      "name": "integration/fold7-playable-snapshot-20261128",
+      "sha": "9f66de1d584b0d7351131f050487705de8334d1c"
+    },
+    {
+      "name": "integration/fold7-quality-latest-20261125",
+      "sha": "09a631560a6632eb86308068ed3b67a4bca52405"
+    },
+    {
+      "name": "integration/fold7-release-candidate-20261125",
+      "sha": "d555cc158a11559660a20296c945ae781bb3f939"
+    },
+    {
+      "name": "integration/github-gitlab-quality-20261130",
+      "sha": "ed7748feae5391c1c12c210ff162018ea225c65c"
+    },
+    {
+      "name": "integration/github-gitlab-quality-local-apk-20261130",
+      "sha": "bd4b711560ca798d6163f2f30682d41ebef2606a"
+    },
+    {
+      "name": "integration/imperathen-complete-qa-20261126",
+      "sha": "a1bd1d2da7aeb2ba11385d584c54bf47e2278fba"
+    },
+    {
+      "name": "integration/imperathen-gear-qa-20261126",
+      "sha": "1d62abce86a7841678341e36e92b3b75edea2d10"
+    },
+    {
+      "name": "integration/imperathen-player-visible-recovery-20261126",
+      "sha": "614d846dec6682879776edf54b335568fb316259"
+    },
+    {
+      "name": "integration/imperathen-unified-20261125",
+      "sha": "2c549548497aad901bda32d71c19c2a1961d9591"
+    },
+    {
+      "name": "integration/legio-story-qa-20261126",
+      "sha": "2aeb14b5ffcdce71fdf62d7837d81d5e7cddc333"
+    },
+    {
+      "name": "integration/motion-combat-cc0-20261124",
+      "sha": "7c3194db13acef2702e5e92336b94e9be41c7b58"
+    },
+    {
+      "name": "integration/nullstand-four-chats-20261129",
+      "sha": "75b2eed6e233e38282d21e6da80cfe8a16733b08"
+    },
+    {
+      "name": "integration/realistic-android-23",
+      "sha": "0f23134460ed0565b36c44adefd22bc6a7da75b1"
+    },
+    {
+      "name": "integration/unity-cli-exploration-20261127",
+      "sha": "5c917b9e3ee7a33c950eee24f4429fc972539073"
+    },
+    {
+      "name": "integration/verified-city-blender-20261125",
+      "sha": "9d1328e5027ae5dff03ce0cab3fee8f1e8b12979"
+    },
+    {
+      "name": "main",
+      "sha": "f7501abb1ebf86e23bd0adb80f4ed7bbb84070de"
+    },
+    {
+      "name": "ops/fix-apt-network-probe-20261130",
+      "sha": "f5539ed92c9caf5f46bdb825843cfcebcb925dcf"
+    },
+    {
+      "name": "ops/render-apk-delivery-20261130",
+      "sha": "4dc5c1b1ea6b7ae053e281a057e4e687c11e655d"
+    },
+    {
+      "name": "perf/runtime-optimization-20261126",
+      "sha": "350496da0a518d1444f420e4aca80de3f00af628"
+    },
+    {
+      "name": "planning/aeterna-masterplan-20261124",
+      "sha": "fc84e29f81138d7ac406c71b470397a60d645353"
+    },
+    {
+      "name": "qa/aeterna-formation-stride-contact-20261128",
+      "sha": "467d442aceee2a82a62346f3b18eadd351b4fd82"
+    },
+    {
+      "name": "qa/aeterna-i02-basket-20261128",
+      "sha": "a2d474b4d76ffa48057aa739b29bca5641128929"
+    },
+    {
+      "name": "qa/legio-regression-runner-20261126",
+      "sha": "fdd5f75b6734d9cf5741e6ba79d1dc546e6dfc86"
+    },
+    {
+      "name": "recovery/fabrica-r4-native-probe-20261130",
+      "sha": "10775837cfedf3bfa417eb239f04c5603d15fac9"
+    },
+    {
+      "name": "recovery/live-bellows-test-draft-20261130",
+      "sha": "a8a7402166e4414fd38df16066f70f1b04cd48c6"
+    },
+    {
+      "name": "recovery/untested-live-bellows-20261130",
+      "sha": "7ac04df86a763e4208fe345528245f3822982990"
+    },
+    {
+      "name": "render/imperathen-atelier-20261127",
+      "sha": "82b9394b69e1bea66c7ba48dea0b454465c12f6d"
+    },
+    {
+      "name": "render/imperathen-atelier-batch2-20261127",
+      "sha": "326e11fc98ff735c4670439ac46d5964e7fd5589"
+    },
+    {
+      "name": "review/kimi-campaign-start-20261127",
+      "sha": "b3f28fa11ed9de4ed03eb8495680d28ea55ba407"
+    },
+    {
+      "name": "setup/architecture-foundation",
+      "sha": "fda9f38748a712d422fee8e526d642ce8d85f64e"
+    },
+    {
+      "name": "staging/hero-transfer-20261122",
+      "sha": "3306c4a6662229b84947c33262e40fc702719b3b"
+    },
+    {
+      "name": "story/canonical-bible-alignment-20261123",
+      "sha": "73f6f5f338e11f21c8866222e713bb266d70888e"
+    },
+    {
+      "name": "story/i00-aquileia-cold-open-20261123",
+      "sha": "1a22a2d1fe00b41b0dd923f3aa078dc3661a47d3"
+    },
+    {
+      "name": "test/kimi-api-smoke-20261127",
+      "sha": "d8b96bfa96b98489f3acedf8c34f35082dfa9a25"
+    },
+    {
+      "name": "ui/roman-menu-intro-20261124",
+      "sha": "d9a251d4aa0fa5520c8e81370989ba500bb0c4e1"
+    }
+  ],
+  "gitlab_branches": [
+    {
+      "name": "aeterna/imperium-politicum-20261126",
+      "sha": "0f5637f8e90e8a8492490707289f17109010ca03",
+      "title": "Prüfe politische Speicherfehler und historische Lebensdaten"
+    },
+    {
+      "name": "aeterna/living-empire-20261126",
+      "sha": "13d173d658a7d4bb4adc9ee271ed7cc3d17e5098",
+      "title": "Dokumentiere Spielabnahme, Altstände und offene Freigaben"
+    },
+    {
+      "name": "aeterna/regional-roads-20261126",
+      "sha": "1ab12647deafb8645c97b327fc584587b962343e",
+      "title": "Verbinde den Pferdehandel und das vorhandene animierte Pferd mit Rom"
+    },
+    {
+      "name": "aeterna/roman-street-20261126",
+      "sha": "817777f127783cfac163bafdeb280574f540608e",
+      "title": "Schließe die Gasse mit einem begehbaren Stadtwohnhaus"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/asset-payload/nullstand-voices-20261130",
+      "sha": "2957b2203c808814bc9ef20be7f3343e66b1db06",
+      "title": "ci: publish pinned original voice inputs with full registry readback"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/candidate/aeterna-i02-basket-20261128",
+      "sha": "fb30624dd7a90cb0d3cd5724daa6fd68b01f02e8",
+      "title": "test(i02): cover basket state, save restore and rig LOD lifetime"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/ci/source-standard-migration-20261130",
+      "sha": "5770b64c5abc0105d11a464d79683e23da5d889f",
+      "title": "ci: activate reviewed additive source identity check [skip ci]"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/feat/kimi-3d-special-operations-20261127",
+      "sha": "23cddd2a6108304d2a677ccb399dabbf74e31b06",
+      "title": "coord: record actual guard CI and reserve source weight import mapping"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/feature/chatgpt-apk-retention-20261130",
+      "sha": "f25d54fb9a9c40ae721c378f85fcf1e3567bfa4c",
+      "title": "Install actual git dependency for the unchanged checkout regression"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/integration/nullstand-complete-20261130",
+      "sha": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+      "title": "Fix CI world and landscape regressions; preserve actual release evidence (6/6) [skip ci]"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/integration/nullstand-gitlab-20261130",
+      "sha": "ebe37c31369ec8e46c90e5f508237254f99cfa5b",
+      "title": "migration: preserve exact GitHub d9cad750 source, batch 28/34 [skip ci]"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/ops/gitlab-sync-20261128",
+      "sha": "86ad95b7c6507c977d6d88ddc8d5f73ec455f979",
+      "title": "ops: add isolated read-only GitHub parity audit and opt-in safe sync"
+    },
+    {
+      "name": "archive/pre-convergence-20261130/ops/gitlab-transfer-20261130",
+      "sha": "faa8b0584503585392c8f30ed4bbd8fad3d6f44d",
+      "title": "ops: store complete verified project archives in GitLab generic packages"
+    },
+    {
+      "name": "art/meshy-unit-library-20261123",
+      "sha": "d0bb6a3b8b07e4ab5ad25448fa60c63c8dc75aa2",
+      "title": "fix(meshy): map repository asset paths into Godot res paths"
+    },
+    {
+      "name": "art/meshy-unit-library-rebase-20261123",
+      "sha": "a0f500b568ea2a55b29e09798e5d2a08a8466d60",
+      "title": "rebase: keep Meshy CI on latest combat head"
+    },
+    {
+      "name": "art/roman-life-materials-followup-20261125",
+      "sha": "391331e01efcd929a9becd219f6d6e233fce310f",
+      "title": "art: finish material review maps with lime plaster"
+    },
+    {
+      "name": "art/roman-life-shops-interiors-20261125",
+      "sha": "1c0575096bd51c7da9e1ab83bcb2abf61306d0b9",
+      "title": "docs: Zuständigkeiten und Assetvertrag für römische Innenräume festhalten"
+    },
+    {
+      "name": "art/viva-roma-country-road-20261125",
+      "sha": "21c3a8bf142465448b09573d98509389650c9918",
+      "title": "feat: connect seamless 3D countryside and animated vegetation; refine soil and sunlight"
+    },
+    {
+      "name": "art/viva-roma-sprint1-20261125",
+      "sha": "9385c3d487adb17e618978c5a52e9997c25233f5",
+      "title": "fix: install Blender NumPy and correct atmosphere enum before VIVA render review"
+    },
+    {
+      "name": "art/viva-roma-sprint2-20261125",
+      "sha": "b846c67db7f6a167d4092eb33f520644550ee5aa",
+      "title": "test: render actual VIVA portal and helmet in Blender with packed materials"
+    },
+    {
+      "name": "asset-payload/nullstand-voices-20261130",
+      "sha": "2957b2203c808814bc9ef20be7f3343e66b1db06",
+      "title": "ci: publish pinned original voice inputs with full registry readback"
+    },
+    {
+      "name": "audit/all-agent-runtime-coverage-20261126",
+      "sha": "d310c47c0b4794520d3251726612ecc99fe9acf7",
+      "title": "Expose exact-head audit in PR checks without broadening write permissions"
+    },
+    {
+      "name": "build/imperathen-integrated-arm64-qa-20261126",
+      "sha": "1e8fadf6bf48042c5932f77577d46809397cf832",
+      "title": "Repair legacy save fixtures and measured city combat; build integrated ARM64 QA with new feature gates"
+    },
+    {
+      "name": "candidate/aeterna-i02-basket-20261128",
+      "sha": "fb30624dd7a90cb0d3cd5724daa6fd68b01f02e8",
+      "title": "test(i02): cover basket state, save restore and rig LOD lifetime"
+    },
+    {
+      "name": "chapter1/band1-alignment-20261124",
+      "sha": "38344fffb703f64978d4f6904f542e1912de668d",
+      "title": "Band 1 I-07: Wasseraufgabe laut Storykern, Silvanus Zeile 08; Drehbuch-Brückenstand v3 mit Save-Migration; Engine-Check band1_expansion"
+    },
+    {
+      "name": "ci/source-standard-migration-20261130",
+      "sha": "5770b64c5abc0105d11a464d79683e23da5d889f",
+      "title": "ci: activate reviewed additive source identity check [skip ci]"
+    },
+    {
+      "name": "docs/apk-production-delivery-20261130",
+      "sha": "7c58dfbd8f149b312babde95dd46065ecbcdc32a",
+      "title": "[skip ci] docs: record proven APK production and delivery workflow"
+    },
+    {
+      "name": "docs/bootstrap-governance-20261122",
+      "sha": "a3e036ba24b99416b016337d81ab2b4067350fa3",
+      "title": "docs: record verified foundation delivery and completed preparation tasks"
+    },
+    {
+      "name": "docs/game-direction-20261126",
+      "sha": "f413c65f8297e2943d1671f9a63c4315a4046a69",
+      "title": "docs(governance): lebendige Stadt und Kolosseum als eigene Arbeitsstränge (D-061)"
+    },
+    {
+      "name": "docs/handover-gpt-fable-20261126",
+      "sha": "3e51be714ff39b625ba58487d6c26e1b84508266",
+      "title": "docs(handover): Laufzeit-Optimierung (#123) in §20.7 nachgetragen"
+    },
+    {
+      "name": "feat/adult-parent-anatomy-voice-production-20261127",
+      "sha": "d23ea7b4c2bca68bd485deb0c6fcbc2318b8ef4c",
+      "title": "Repair German voice alignment and runtime staging; verify shared weather continuity"
+    },
+    {
+      "name": "feat/aeterna-i00-camp-detail-20261127",
+      "sha": "5855a2336983ba03acbb81621dea4cd608d6c7c9",
+      "title": "Merge I-00 live SceneTree test fix into camp scenery candidate"
+    },
+    {
+      "name": "feat/aeterna-i00-vexillum-legion-20261127",
+      "sha": "75585794decd7bd2ea0bfbe9b50294d505b41150",
+      "title": "Stage verified original Blender vexillum with transparent render evidence (CI 46003302682)"
+    },
+    {
+      "name": "feat/aeterna-nemotron-fold7-quality-20261127",
+      "sha": "1949489ecabf3ef12651b68ce3c8cc7e0d1fcbce",
+      "title": "bridge: N34 independent post-sweep progress and candidate budget review"
+    },
+    {
+      "name": "feat/architecture-families-20261126",
+      "sha": "c881b67f52faaf60f1f2b2822014e036bba2851b",
+      "title": "wip(arch): Valdora house family, kit forge and village paving"
+    },
+    {
+      "name": "feat/colosseum-plaza-20261126",
+      "sha": "060d06733e8697a9930801aaa6eb9b5e96542b68",
+      "title": "fix(colosseum): classify the monument kit as static in the motion contract"
+    },
+    {
+      "name": "feat/entry-foundation-three-agents-20261122",
+      "sha": "201298a7c8b11a70c503fe5e68da292dca055ea1",
+      "title": "feat: build IMPERATHEN entry preview, Unreal foundation and three-agent pipeline"
+    },
+    {
+      "name": "feat/facial-eye-rig-20261127",
+      "sha": "a71fba22ab36bff1eedd947684b4c7ee1147e7c5",
+      "title": "Facial V2: rig real Marcus eyeballs and bake neutral head into original youth idle"
+    },
+    {
+      "name": "feat/formation-movement-20261126",
+      "sha": "2c6c34de8e4a800dd694e60fdd2cd4c92d7a18c8",
+      "title": "Merge commit '8eb09b8' into feat/formation-movement-20261126"
+    },
+    {
+      "name": "feat/four-android-quality-presets-20261122",
+      "sha": "465ba3728cd8cb237f2489f3b0a3d57a8e15071c",
+      "title": "fix(quality): align showroom desktop pixel cap with live game"
+    },
+    {
+      "name": "feat/germanic-tribes-ai-20261126",
+      "sha": "82367a8e7ee6315448218f575b837e7711f798ab",
+      "title": "data(tribes): source-checked roster data for the peoples around Aquileia"
+    },
+    {
+      "name": "feat/germanic-warrior-families-20261126",
+      "sha": "58185a19d0cb82980a4155821a87186d7cf65e71",
+      "title": "wip(germanic): generator and registry for the Germanic warrior families"
+    },
+    {
+      "name": "feat/house-interiors-detail-20261126",
+      "sha": "932ec4b73446658f6d800f3579db5d1f35c305fb",
+      "title": "wip(interiors): rebuilt kit, forge and market layout fixes, flame anchor measured on the drawn mesh"
+    },
+    {
+      "name": "feat/i01-three-cups-slice-20261126",
+      "sha": "0cb01956660cbc027c951be7bf9fd56a897f1fd9",
+      "title": "wip(i04): test drivers play the workshop visit with its first option"
+    },
+    {
+      "name": "feat/i01-water-physical-continuity-20261127",
+      "sha": "b13be32c0ef7d476f9fb9aaf69b0375f511543bc",
+      "title": "Fix I-01 ledger regression, capture real map frames and connect optional adult confirmed-impact camera"
+    },
+    {
+      "name": "feat/kimi-3d-special-operations-20261127",
+      "sha": "23cddd2a6108304d2a677ccb399dabbf74e31b06",
+      "title": "coord: record actual guard CI and reserve source weight import mapping"
+    },
+    {
+      "name": "feat/living-city-20261126",
+      "sha": "c2d4ab3b9b3f78a1db6f2b95773acc64b28037ef",
+      "title": "wip(city-life): population model, event-driven life simulation, activity anchors and bark interface"
+    },
+    {
+      "name": "feat/marcus-authored-character-20261126",
+      "sha": "77f7944a46021e4c1522cee3f0ccb4902526c913",
+      "title": "Fix Marcus embedded GLB export and measured kick data preparation for integrated Android QA"
+    },
+    {
+      "name": "feat/melee-combat-core-20261126",
+      "sha": "2bfbf99bbdf90a11614a306230c9aa582dd0c1fe",
+      "title": "docs(combat): status - action_world passes through the test runner"
+    },
+    {
+      "name": "feat/meshy-assets-shops-20261126",
+      "sha": "b9016ff0a9e937e2e76c147e941d59a4c6c60eef",
+      "title": "wip(shops): keep gear command results to ok/message; honest status file"
+    },
+    {
+      "name": "feat/meshy-world-night-recovery-20261127",
+      "sha": "476b2cb41f489c0e36451f1091bff2a7fc3d8c3b",
+      "title": "Recover mature parent identity and exact German dialogue; render actual baseline and rebuild candidates"
+    },
+    {
+      "name": "feat/motion-gate-blockers-20261126",
+      "sha": "cf9e64b19c9bc8e98369c8788f021062e9bc9181",
+      "title": "docs(motion-gate): blocker register with status, causes and open decisions"
+    },
+    {
+      "name": "feat/people-detail-realism-20261126",
+      "sha": "01af2fbd3a447d269a9e2f5b94f13a3c5b320e83",
+      "title": "wip(people): lip-sync shapes, gaze, gripped weapons and status; assets still not rebuilt"
+    },
+    {
+      "name": "feat/raid-conspiracy-investigation-20261126",
+      "sha": "6c89d4003269a3feb929e3fbd63d29ab937792af",
+      "title": "data(conspiracy): draft case data for the Valdora raid investigation (untested)"
+    },
+    {
+      "name": "feat/raid-investigation-witness-journal-20261126",
+      "sha": "c5db2e7358e7e799152ca5c264a255febadfbb3c",
+      "title": "Guard real witness access and regress investigation persistence"
+    },
+    {
+      "name": "feat/render-profiles-study-20261126",
+      "sha": "6b52a3c5ffbb391119105ed3372cc925702ca9c9",
+      "title": "wip(render): honest status of the renderer and profile study"
+    },
+    {
+      "name": "feat/roman-hud-20261126",
+      "sha": "fb1779274ed2b5f756ea1ba868925d4ed971d51f",
+      "title": "wip(hud): Roman HUD documentation and honest status"
+    },
+    {
+      "name": "feat/troops-command-core-20261126",
+      "sha": "ee57ec60597720e4c0287b47c469e954e96152e8",
+      "title": "feat(valley): soldier looks from appearance seed and rank, spear role for skirmishers"
+    },
+    {
+      "name": "feat/vegetation-20261126",
+      "sha": "6050b1564e5d6cf70eeffc3985eb72e34e9000bb",
+      "title": "wip(vegetation): status note, evidence script for split captures, lighter Ausgewogen grass"
+    },
+    {
+      "name": "feat/village-lookdev-20261126",
+      "sha": "39e7ae40c52968703ffeaee0d02aea092b96d68f",
+      "title": "wip(look): plaster spalls only in weathered zones, window light angle as a look value"
+    },
+    {
+      "name": "feat/visual-quality-three-agents-20261122",
+      "sha": "1afdbf45afb66495d6433eb51d4ec1e35dbb411f",
+      "title": "fix(art): verify real Android-oriented scene and preserve essential detail"
+    },
+    {
+      "name": "feat/voices-lipsync-sfx-20261126",
+      "sha": "82eb3b7eeb453558b80defdef6d54c416203a53b",
+      "title": "wip(audio): 21 German voice lines (I-00, I-01 complete, I-02, part of I-03) with viseme tracks"
+    },
+    {
+      "name": "feat/world-calendar-20261126",
+      "sha": "d1ca5ec8ade88842e675ba9b2d2078978d99ce33",
+      "title": "Merge the #87 youth report fix into the calendar branch"
+    },
+    {
+      "name": "feat/youth-civil-clothing-20261126",
+      "sha": "c08d18d73a96a0749f7b7550dc763ed79ee61d89",
+      "title": "wip(youth): keep body and arms out of the civilian tunic in every clip"
+    },
+    {
+      "name": "feature/android-graphics-qa-20261122",
+      "sha": "9ef240738782fac9abf8c8396628e4f144d54e73",
+      "title": "qa(android): define four visual performance targets and check script"
+    },
+    {
+      "name": "feature/ap1-ap2-companions-20261124",
+      "sha": "5e0b90c7a0bb5b44c8c72e1ecef51802a49357f8",
+      "title": "docs(android): Build 8 mit Signatur- und Laufzeitnachweisen ausliefern"
+    },
+    {
+      "name": "feature/blender-weapons-procedural-20261122",
+      "sha": "f6c533abc23b20bc0df0f6d84fb628126de14ead",
+      "title": "fix(ci): install Blender numpy dependency and fail on missing exports"
+    },
+    {
+      "name": "feature/cc0-motion-import-20261124",
+      "sha": "c4cced15bfd80e924ad3493b911b5df83a88f53a",
+      "title": "assets: materialize verified CC0 rotation library and report"
+    },
+    {
+      "name": "feature/chat-a-movement-combat-20261123",
+      "sha": "c52ad1ab6b31a1f914f2d8b073de06573709ff95",
+      "title": "docs: deliver passing Android APK and original runtime evidence"
+    },
+    {
+      "name": "feature/chat-b-village-world-20261123",
+      "sha": "7ca4873ab8b2d174ffbe7ac475299ae1d6ee1c28",
+      "title": "Document the published childhood APK and successful Android acceptance"
+    },
+    {
+      "name": "feature/chatgpt-apk-retention-20261130",
+      "sha": "f25d54fb9a9c40ae721c378f85fcf1e3567bfa4c",
+      "title": "Install actual git dependency for the unchanged checkout regression"
+    },
+    {
+      "name": "feature/childhood-village-20261123",
+      "sha": "e5735509622c9a94564dc5fe21257c07074f9df5",
+      "title": "Build the childhood village chapter, natural movement and verified touch foundations"
+    },
+    {
+      "name": "feature/cinematic-opening-20261123",
+      "sha": "ea9987c08a7a98f3bca6b793a424d396b2c0dab6",
+      "title": "Deliver successful Android runtime proof and the corrected opening review"
+    },
+    {
+      "name": "feature/city-ambient-people-detail-20261125",
+      "sha": "620348e0b4ae4fab1598745c7d93f91fb661d5d2",
+      "title": "docs(city): record real sidewalk motion and occlusion rules, bounded NPC counts and open Android gates"
+    },
+    {
+      "name": "feature/city-detail-commerce-support-20261125",
+      "sha": "8315d7b27e635ab09653de4767451e11acb5a673",
+      "title": "feat(city): deliver detailed Roman assets and verified market progression"
+    },
+    {
+      "name": "feature/city-detail-overlay-20261125",
+      "sha": "de2aeaad19ded95ca055261b2a5b9cc3f668aa1e",
+      "title": "feat(city): attach Roman paving and market details to existing exploration"
+    },
+    {
+      "name": "feature/city-facade-street-microdetail-20261125",
+      "sha": "52c037bd3b53d78df79b938c7f43820d7786e7bf",
+      "title": "ci(city-art): disable unavailable ALSA in real OpenGL material validation"
+    },
+    {
+      "name": "feature/city-market-wayfinding-20261125",
+      "sha": "8515544599827fad5585fb085a7e24820d4821a1",
+      "title": "docs(city): hand off verified shop positions and unresolved campaign contract"
+    },
+    {
+      "name": "feature/combat-weapon-tests-20261122",
+      "sha": "e1ab038786da98c0fc460c1d3fb48b35cfdbb20f",
+      "title": "feat(combat): add isolated weapon rule previews and tests"
+    },
+    {
+      "name": "feature/fold7-high-sustained-graphics-20261125",
+      "sha": "c91b9f208958668d313d4e6337dea89eb2ce602d",
+      "title": "feat(fold7-qa): emit measured frame P50/P95/P99 and real dynamic ratio for Android sustained run"
+    },
+    {
+      "name": "feature/fold7-qa-installable-not-release-20261125",
+      "sha": "b3d3ae82b2a7e055b07e7898dee3ffe99071eaa0",
+      "title": "ci(android): deliver signed isolated QA APK despite known blocked production motion gate; never overwrite installed app"
+    },
+    {
+      "name": "feature/hero-realism-20261122",
+      "sha": "148dd69a417c155392791e3b20afc6f8e599e730",
+      "title": "Resume the verified APK release by its confirmed draft ID"
+    },
+    {
+      "name": "feature/legio-aeterna-valdora-20261126",
+      "sha": "4209e5504e857f31d76a79cff18676ed743de7db",
+      "title": "Carry household possessions, companions, supplies and adult allegiances through the playable campaign"
+    },
+    {
+      "name": "feature/living-frontier-20261123",
+      "sha": "148dd69a417c155392791e3b20afc6f8e599e730",
+      "title": "Resume the verified APK release by its confirmed draft ID"
+    },
+    {
+      "name": "feature/living-npcs-meshy-movement-20261124",
+      "sha": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+      "title": "fix: isolate story checks and verify imported Android models"
+    },
+    {
+      "name": "feature/meshy-player-city-exploration-20261125",
+      "sha": "5b5eecad31e395e3ead48b3e631d9f48690480a6",
+      "title": "feat(world): refine Roman streets with garden boundaries props foliage and human-scale stairs"
+    },
+    {
+      "name": "feature/motion-quality-gate-20261124",
+      "sha": "e2255759f93b11dce4764fe042a6182ac03e5c06",
+      "title": "WIP: repair measured movement, preserve strict release gate, add Grok handoff [skip ci]"
+    },
+    {
+      "name": "feature/npc-perception-rest-regression-20261124",
+      "sha": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+      "title": "fix: expose armed classification through legacy adapter and require packaged gladius and scutum proofs"
+    },
+    {
+      "name": "feature/prototype-foundation-20261122",
+      "sha": "11909b76453a1e07dab2754ea9323c69c306bed3",
+      "title": "docs: deliver verified Android APK instructions and real runtime evidence [skip ci]"
+    },
+    {
+      "name": "feature/roman-city-asset-build-20261125",
+      "sha": "6f4bfd3abd9f7a1fd56cfe07533613d1a4f99b5f",
+      "title": "fix(city-qa): count only numbered house meshes, exclude Residential_Roads paving object"
+    },
+    {
+      "name": "feature/team-a-character-gameplay-20261124",
+      "sha": "fba220ba635e942a66642da9208b8c4b156aa221",
+      "title": "Fix character grounding, equipment grips and third-person camera; measure production motion paths"
+    },
+    {
+      "name": "feature/team-b-living-world-20261124",
+      "sha": "7af39f35b1947595f95e365eb7762592feabf234",
+      "title": "Team B: geprüfte Vergleichsbilder und CI-Nachweise sichern"
+    },
+    {
+      "name": "feature/team-c-presentation-delivery-20261124",
+      "sha": "6c94e1e8fd0a3a5d309a4690e2ca200663e87816",
+      "title": "Team C: Drehbuchprüfung, Render-Pausen und Signaturnachweise"
+    },
+    {
+      "name": "feature/village-life-delivery-20261123",
+      "sha": "f2900eb86b90b185627dcd490fef550fd0cbed11",
+      "title": "Document the verified village APK release and preserve Android evidence"
+    },
+    {
+      "name": "feature/weapon-contract-20261122",
+      "sha": "5b32c600cf3245cc6f996114313a7d746d2b61b0",
+      "title": "test/docs: add weapon contract validation and integration notes"
+    },
+    {
+      "name": "feature/world-expansion-blender-20261125",
+      "sha": "3070fdedf2abc019207bcaf4b46b3671e3c2429a",
+      "title": "World workshop: publish verified 133-check visual delivery and cross-team handoff"
+    },
+    {
+      "name": "fix/aeterna-adult-contact-fixture-20261127",
+      "sha": "6fce2e98f61958afea69359bcd587d462bb9b04e",
+      "title": "test: enforce measured adult training and patrol contacts without weakening combat"
+    },
+    {
+      "name": "fix/aeterna-backdrop-ray-provenance-20261127",
+      "sha": "ffbea5820907f8c517818235d435ffea9638ec48",
+      "title": "test: independently verify real trunk hits before measuring terrain surfaces"
+    },
+    {
+      "name": "fix/aeterna-camera-overlap-20261125",
+      "sha": "261639105dcaa72f8dd92e73f4db1d9ab7d90a23",
+      "title": "Fix gait startup, isolate actor playback, restore fallen raiders and validate mesh seams"
+    },
+    {
+      "name": "fix/aeterna-cinematic-beat-clock-20261127",
+      "sha": "fd7a1ca33c384078c99f1db3a5f7a6fbe613c6e4",
+      "title": "Keep actual speaker and absolute acting clock continuous across film reaction cuts"
+    },
+    {
+      "name": "fix/aeterna-city-fountain-water-20261128",
+      "sha": "077075ed08e1e90ee4b865d10bb66437f187b4ac",
+      "title": "AETERNA: mute original fountain water without modifying authored meshes"
+    },
+    {
+      "name": "fix/aeterna-city-mortar-20261128",
+      "sha": "154a5ee4359d77b6552b6cecaee279c9b0adb995",
+      "title": "Isolate weathered forum joint material and verify real framebuffer provenance"
+    },
+    {
+      "name": "fix/aeterna-city-weather-travel-20261127",
+      "sha": "b730eca31eb7423fa3066e00939f986d193ff352",
+      "title": "Fix explicit GDScript deadline typing and verify actual resident decision counters"
+    },
+    {
+      "name": "fix/aeterna-contact-validation-20261125",
+      "sha": "7240463b9803d747d6d5648c988d3def528e3c5e",
+      "title": "fix: preserve companion and Meshy foot contacts"
+    },
+    {
+      "name": "fix/aeterna-family-jug-grip-20261127",
+      "sha": "c48b0121e2173cc22937b0abdd0ce102a890e74c",
+      "title": "Run focused I01 contact checks; existing PR render workflow retains image evidence"
+    },
+    {
+      "name": "fix/aeterna-fold7-frame-observations-20261127",
+      "sha": "bbadb84665d1dfc86be8cda988f55370ec340b8c",
+      "title": "Integrate reviewed Nemotron frame-pacing findings with disjoint bounded timing windows"
+    },
+    {
+      "name": "fix/aeterna-formation-body-sweep-20261128",
+      "sha": "65fd1e53dcb9de04b1a3a254f4b6c3d1a33e00de",
+      "title": "fix: sweep soldier root travel against actual occupied body circles"
+    },
+    {
+      "name": "fix/aeterna-formation-casualty-gaps-20261127",
+      "sha": "158e22df72a8fafb1ab690bd55011a16f27b801d",
+      "title": "fix(battle): close actual casualty gaps without reassigning ordinary march ranks"
+    },
+    {
+      "name": "fix/aeterna-formation-contact-trace-20261128",
+      "sha": "c1bb82e924e8d936300851e72bfcb4aefb5918fa",
+      "title": "fix: route offscreen soldiers around existing rock clearance without root teleport"
+    },
+    {
+      "name": "fix/aeterna-formation-order-continuity-20261127",
+      "sha": "553ceab39d7d9a4a9936f24c69ac4672a789edce",
+      "title": "fix(battle): preserve troop rank owners across ordinary orders and wheel transitions"
+    },
+    {
+      "name": "fix/aeterna-formation-wheel-attribution-20261128",
+      "sha": "b3cdf9fff354b612b20dc86a36086acec2c0f105",
+      "title": "fix(test): explicitly type wheel authority layout comparison"
+    },
+    {
+      "name": "fix/aeterna-formation-wheel-authority-20261128",
+      "sha": "842f995bdb2bd08f03b43ba77cc3a80a3e38893a",
+      "title": "Diagnose per-company wheel counters and exact LOD discontinuity samples without relaxing gates"
+    },
+    {
+      "name": "fix/aeterna-guard-weather-fixture-20261127",
+      "sha": "fde8360c5662e0ba3f3d94479ae54061368aef0d",
+      "title": "test(economy): separate actual dry work and rain suspension in guard reassignment"
+    },
+    {
+      "name": "fix/aeterna-house-campaign-reconciliation-20261127",
+      "sha": "ff781d006963ec71eb7e3be1a5f37d0708ff41ca",
+      "title": "test: reconcile verified house grille regression with current campaign candidate"
+    },
+    {
+      "name": "fix/aeterna-house-grille-contract-20261127",
+      "sha": "8de95763ec77c93307acf87d2fd60bae4a9fd39a",
+      "title": "Verify authored iron grille bars and clear window gaps independently"
+    },
+    {
+      "name": "fix/aeterna-house-interiors-test-type-20261127",
+      "sha": "1b87724a9fe62c751d02a04668f8c924b7c7c7a0",
+      "title": "fix(test): restore runnable furnished interiors and forge regression"
+    },
+    {
+      "name": "fix/aeterna-house-window-hit-provenance-20261127",
+      "sha": "c1f0dfb7755c2fb86d6af40237f6f606ac6d3d1f",
+      "title": "Run focused house regression and archive per-ray diagnostic JSON on isolated branch"
+    },
+    {
+      "name": "fix/aeterna-i00-terrain-clearance-20261127",
+      "sha": "ce523afa28bd165699ab8f6b93d4348bb94227f8",
+      "title": "VIS-006: preserve verified eye framing and keep all legion blocks in both wide shots"
+    },
+    {
+      "name": "fix/aeterna-i01-checkpoint-render-evidence-20261127",
+      "sha": "e1fde65250271592d6309a056d1c4d5e352a87bd",
+      "title": "test: render I01 evidence at authored checkpoints without skipping simulation"
+    },
+    {
+      "name": "fix/aeterna-i03-water-transition-20261127",
+      "sha": "9d0ead3c52ca32614ab6118a5d1d97794e3c271a",
+      "title": "Apply verified Nemotron I-03 finding: wait for actual water animation completion"
+    },
+    {
+      "name": "fix/aeterna-iii-market-outfit",
+      "sha": "3c72aa85a79bebd1764761ba4bd358d513bc8561",
+      "title": "Lasse den Audiomischer auch nach der Prologprüfung die Ogg-Wiedergaben freigeben"
+    },
+    {
+      "name": "fix/aeterna-indoor-camera-spacing-20261127",
+      "sha": "9d795174e8f71508d14c7bf58bcf3db889edbde6",
+      "title": "Fix typed RID exclusion fixture without changing camera safety assertions"
+    },
+    {
+      "name": "fix/aeterna-market-jug-grip-20261127",
+      "sha": "c9fe2960008cf52787fa51c4afe09c4528d236b1",
+      "title": "Run real I03 flow and retain pitcher capture with source and hashes"
+    },
+    {
+      "name": "fix/aeterna-market-jug-physics-sync-20261127",
+      "sha": "9f8504f5eb03188e64175f5e88d2c9eeb7a302fb",
+      "title": "Preserve strict I03 grip regression and render only observed capture frames"
+    },
+    {
+      "name": "fix/aeterna-measured-combat-targets-20261127",
+      "sha": "2e761e544022d03b0a813ee7cbc0c3f095ce7329",
+      "title": "fix(combat): prefer physically reachable targets and connect village training fixtures"
+    },
+    {
+      "name": "fix/aeterna-mounted-pose-ownership-20261127",
+      "sha": "9bf365aa62f8abadd42003a30e16f5d99d8c8a17",
+      "title": "Suspend competing on-foot physics gaze during mounted pose ownership (N19 review)"
+    },
+    {
+      "name": "fix/aeterna-mounted-socket-diagnostic-20261127",
+      "sha": "32bedab0817b135ec7a6cd6a9e38845b8cb82847",
+      "title": "Test actual bounded cavalry materialization at 60 Hz without increasing rig quota"
+    },
+    {
+      "name": "fix/aeterna-nemotron-bridge-diagnostics-20261127",
+      "sha": "e814cbc14727ba4440e878b62d1f32a5e2d50317",
+      "title": "fix: preserve sanitized Nemotron failure evidence and stage bounded AETERNA review batch"
+    },
+    {
+      "name": "fix/aeterna-night-bench-light-accounting-20261127",
+      "sha": "4ebd7cb5eecd1d4d8d6d1919241ab97de83c8cf0",
+      "title": "Run focused night light accounting, route and village Godot contracts"
+    },
+    {
+      "name": "fix/aeterna-night-route-lifecycle-20261127",
+      "sha": "e5354465628fab36a69844d2b5c55013c54e7da2",
+      "title": "fix(test): explicitly type route lifecycle weak references"
+    },
+    {
+      "name": "fix/aeterna-parallel-stability-20261127",
+      "sha": "0e996ed8cb2af81ef721572e223786c457cee253",
+      "title": "test: parallelize AETERNA weather, night, formation and original character evidence"
+    },
+    {
+      "name": "fix/aeterna-preview-companion-steering-20261127",
+      "sha": "378083244b63bdab3be855b31357313eb026171b",
+      "title": "fix: bound companion lateral steering demand and retain strict physical foot regression"
+    },
+    {
+      "name": "fix/aeterna-preview-companion-turn-20261127",
+      "sha": "1327bd623dc5a67ce1b3611a743b481addd8bf26",
+      "title": "fix: ease partially aligned companion travel without relaxing strict foot contact"
+    },
+    {
+      "name": "fix/aeterna-rain-surface-contract-20261127",
+      "sha": "6e15e33edaffe951bf3dc35529207953b58a148c",
+      "title": "ci: use existing village_look gate and independently import rain renderer assets"
+    },
+    {
+      "name": "fix/aeterna-regional-map-scale-20261127",
+      "sha": "ef965a4ea4a993a1413b0dd6a862fec54b6d78aa",
+      "title": "Correct regional map kilometre formatting and capture every zoom level"
+    },
+    {
+      "name": "fix/aeterna-register-n27-n28-20261127",
+      "sha": "e2fd018056aa07c296ab037f5f5d282e820fc6cb",
+      "title": "coordination: reconcile verified register validation and queue distinct Nemotron N27/N28 reviews"
+    },
+    {
+      "name": "fix/aeterna-terrain-predictive-support-20261127",
+      "sha": "3d2fb971a19699bac11aca4d6bfb183ee9894346",
+      "title": "Import real Godot assets before isolated terrain regressions"
+    },
+    {
+      "name": "fix/aeterna-tribal-guard-pose-20261128",
+      "sha": "89e62f50d75a4a9cdc39efa0311cd9169b832670",
+      "title": "fix: mirror authored shield brace in distant soldier leg geometry"
+    },
+    {
+      "name": "fix/aeterna-tribal-lod-contract-20261128",
+      "sha": "2612b01b00951facf8ce77303325903b6189e77a",
+      "title": "test: isolate tribal block LOD mismatch with actual posed skin and production far mirror"
+    },
+    {
+      "name": "fix/aeterna-tribal-sole-topology-20261128",
+      "sha": "603e4354ddfcd1545d26e6d695239f9efe6876f0",
+      "title": "art: refine actual tribal shoe topology within original far budget"
+    },
+    {
+      "name": "fix/aeterna-valley-muster-identity-20261127",
+      "sha": "6d1aad82174764751cb2e2d3c0f610804518d512",
+      "title": "fix: allocate bounded valley rigs fairly across visible opposing forces"
+    },
+    {
+      "name": "fix/aeterna-vexillum-import-contract-20261127",
+      "sha": "9fa7b141fe7800e1e04a6142a6fd56d4f3c7505c",
+      "title": "assets: reconcile exact original Blender vexillum and evidence into the camp candidate"
+    },
+    {
+      "name": "fix/aeterna-visual-camera-regression-20261127",
+      "sha": "f0925a30c99b6e17bfdcfc9cd870290e4e81c96f",
+      "title": "Run camera contract automatically for future camera and rig changes"
+    },
+    {
+      "name": "fix/aeterna-well-candidate-gates-20261127",
+      "sha": "4e22ab58c4aa34a90af88a960bbfc855f5e8145f",
+      "title": "Stage headless-tested original well candidate; visual release gate still pending (CI 45995900467)"
+    },
+    {
+      "name": "fix/aeterna-well-export-city-event-20261127",
+      "sha": "e1a374f6b40ea16801ea2dc616266eba24c314d1",
+      "title": "Build and verify original well assets in isolated Aeterna CI"
+    },
+    {
+      "name": "fix/aeterna-youth-armour-local-weights-20261128",
+      "sha": "458bb1d666d4f440d2459a78c76bed629d128c18",
+      "title": "art: test local named skin-weight correction on actual armoured youth LOD0"
+    },
+    {
+      "name": "fix/aeterna-youth-armour-source-mapping-20261128",
+      "sha": "aecdc9f730e1a7031767eaa2178dc8441ab15b0d",
+      "title": "fix: map measured youth skin edge across source primitive and import axes"
+    },
+    {
+      "name": "fix/aeterna-youth-cap-binding-20261127",
+      "sha": "4d518cb8600a4a3636e10dd9c02d9b88b412e776",
+      "title": "Run actual four-LOD cap seam measurements and private-asset A/B engine review"
+    },
+    {
+      "name": "fix/aeterna-youth-capture-on-demand-20261128",
+      "sha": "bd4af0b2b33cfcb6cb753386915ad4bf40596c0c",
+      "title": "Test actual packaged youth retarget and retain exact torn-edge provenance"
+    },
+    {
+      "name": "fix/android-vegetation-render-20261126",
+      "sha": "f95251da1fc8f47171a47321d4b1fd93a7a3c367",
+      "title": "Fix disposed-scene layout logging; preserve strict vegetation framebuffer and APK gates"
+    },
+    {
+      "name": "fix/character-head-conversation-focus-20261127",
+      "sha": "b566a4e6b9e57dcfb235772d0e09b9b8d54093dc",
+      "title": "Harden gaze lifecycle, LOD transitions, city NPC dialogue and occlusion regression"
+    },
+    {
+      "name": "fix/city-graphics-release-blockers-20261125",
+      "sha": "3bc805ac59ae993a6a2a2271894b827027f8cd45",
+      "title": "ci(city-art): import genuine VIVA GLBs and verify LOD and original building invariants"
+    },
+    {
+      "name": "fix/city-ground-walls-20261126",
+      "sha": "015ee2b690afad81d28075109d9440766e6a3fc6",
+      "title": "wip(city): kerb 0.16 m, solid column plinths, amphorae on the counter board, route test fixes"
+    },
+    {
+      "name": "fix/city-inventory-interaction-20261125",
+      "sha": "95752213861fa014343be7817d3607957b9676e2",
+      "title": "ci(city-ui): run focused inventory regression and existing market checks"
+    },
+    {
+      "name": "fix/city-render-resource-lifecycle-20261125",
+      "sha": "94235b92ed16afd8c89ccc39464d633fbd21e066",
+      "title": "fix(render): release city graphics resources before isolated framebuffer shutdown"
+    },
+    {
+      "name": "fix/company-death-ground-contact-20261126",
+      "sha": "037ac6ea3ef88b1ab76ab6f8b7fcd1a4c6aee2b3",
+      "title": "fix(import): keep the grounded death curve exact in Godot"
+    },
+    {
+      "name": "fix/dialogue-runtime-contract-20261127",
+      "sha": "a5f1a7e246b7a5451e2d29cd91a2b2f2e395b492",
+      "title": "Allow historical parent baseline render more time without weakening capture verification"
+    },
+    {
+      "name": "fix/fold7-device-visual-gameplay-recovery-20261126",
+      "sha": "62bd372ad2aef997cf086d126a21fca95ba90657",
+      "title": "Audit follow-up: I-07 water, I-04 prop lifetimes, and strict legacy-save and Marcus test fixtures"
+    },
+    {
+      "name": "fix/frontier-cloth-weight-refit-20261126",
+      "sha": "293d4b6b9a7ccdd63c55694932f3eb9e3adc36f2",
+      "title": "fix(cloth): close the torn skirt seam of the frontier exports"
+    },
+    {
+      "name": "fix/frontier-kit-rivets-20261126",
+      "sha": "95adade4f52c42e9ccc0859d3de9964d690beb29",
+      "title": "fix(kit): put the frontier kit's rivets on the plates they belong to"
+    },
+    {
+      "name": "fix/frontier-soldier-sole-lift-20261126",
+      "sha": "e5bf8b9a0d6159368b68c513d59531366820af44",
+      "title": "chore(npc): keep the Godot UID of authored_ground.gd stable"
+    },
+    {
+      "name": "fix/full-candidate-original-youth-proof-20261125",
+      "sha": "6787a63c46f3fec61bd639ed8431cf795aa94658",
+      "title": "fix(ci): use verified original youth and mocap in full city acceptance"
+    },
+    {
+      "name": "fix/hero-death-gather-ground-20261126",
+      "sha": "704329698727b15773b1403220776f2175d12671",
+      "title": "fix(hero): ground the hero's death and crouch on the shared rule"
+    },
+    {
+      "name": "fix/hero-identity-city-motion-20261125",
+      "sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+      "title": "fix(ci): supersede stale QA jobs and bound package download stalls without weakening tests"
+    },
+    {
+      "name": "fix/kimi-api-diagnostics-adaptive-20261127",
+      "sha": "540a3edef6458204057e48a66c606dc85a88735e",
+      "title": "feat: pin cross-revision V1/V2 evidence and verify chronological queue"
+    },
+    {
+      "name": "fix/kimi-journey-menu-primary-20261127",
+      "sha": "4f109b9853f7fa1213ed2ed548d421dca3da39d4",
+      "title": "Test primary action with and without saved campaign"
+    },
+    {
+      "name": "fix/kimi-register-workflow-scope-20261127",
+      "sha": "c956482919c3baebe85eebc9c8b5c8ffb8afe772",
+      "title": "Reconcile tested coordinator register validator with current v108 ledger; preserve concurrent Marcus evidence"
+    },
+    {
+      "name": "fix/kimi-timeout-receipts-20261127",
+      "sha": "1b453c2a0262bc0a62a704e32f09fdeab77e04f2",
+      "title": "Run offline transport gate on isolated timeout repair branch"
+    },
+    {
+      "name": "fix/lod-active-motion-continuity-20261125",
+      "sha": "5fe8f96cfc81993ec5c65db470db323a7f56820e",
+      "title": "fix(motion): retain active crossfade across compatible character LOD swaps"
+    },
+    {
+      "name": "fix/meshy-cloak-seam-20261126",
+      "sha": "df15a2eb4658ad98ff41d7806975bedb877112ce",
+      "title": "fix(meshy): soften the torn cloak weight seam of the axe fighter"
+    },
+    {
+      "name": "fix/npc-physical-conversation-detail-20261125",
+      "sha": "9eb10f924db2f93e4f15d601745fec14b16c0aa9",
+      "title": "test(npc): explicitly type visual fixture dictionaries for Godot 4.7.2"
+    },
+    {
+      "name": "fix/nullstand-gitlab-apt-network-probe-20261130",
+      "sha": "54e9cb9bccf54d1b7c6d8a4d9b5d059d5b3bc80d",
+      "title": "[skip ci] Add isolated APT route diagnosis from GitHub f5539ed92c9caf5f46bdb825843cfcebcb925dcf"
+    },
+    {
+      "name": "fix/nullstand-gitlab-convergence-20261130",
+      "sha": "076678d7c696135dc4ff082eda24738ac3493ade",
+      "title": "Consolidate canonical GitHub tooling and evidence for source-only diagnosis"
+    },
+    {
+      "name": "fix/recover-i01-voices-and-runtime-audit-20261126",
+      "sha": "158fe66a93c6fa3050726efc3b7caeb7f3937f1b",
+      "title": "Recover 24 exact I-01 voice recordings and repair two engine regression integration faults"
+    },
+    {
+      "name": "fix/recover-melee-level-a-20261126",
+      "sha": "af3cf2a8178235afa0838549e7bc69fe9d28a8d4",
+      "title": "Recover original Level A melee system and reconcile live player contact, tests and export gates"
+    },
+    {
+      "name": "fix/recover-resident-identity-20261126",
+      "sha": "f5fe093c37f75db45ff14ab4457592c6a9694e6d",
+      "title": "Use authored NPC identities in existing village runtime without replacing working rigs"
+    },
+    {
+      "name": "fix/roman-city-real-visuals-20261125",
+      "sha": "5bde307a49ded13a1555e7ca8d94b540e474889b",
+      "title": "chore(city): repin six verified shop anchors to exact edited Blender city generator source hash"
+    },
+    {
+      "name": "fix/use-ai-001-tribal-lod-reconstruction",
+      "sha": "8a8256a30145918739312588d70c4585768fa568",
+      "title": "Integrate independently tested cavalry socket and bounded rig allocation with visual candidate"
+    },
+    {
+      "name": "fix/valdora-authored-forge-shell-20261126",
+      "sha": "ac6dc1f1e80ddc9cc5e8168ab2aaa6c036b13ec2",
+      "title": "Integrate authored Valdora forge shell without breaking workshop interactions"
+    },
+    {
+      "name": "fix/valdora-authoritative-navigation-20261126",
+      "sha": "4a9d32cdd36f1a556cc8705bd01707ec7de907e2",
+      "title": "Reconcile Valdora navigation with actual authored house collision geometry"
+    },
+    {
+      "name": "fix/valdora-ground-voice-acceptance-20261126",
+      "sha": "b743db08b17b27b7618c8835b09f54563e0a3556",
+      "title": "Measure brook ground beneath legitimate dry-bank trees and prove restored I-01 voices"
+    },
+    {
+      "name": "fix/valdora-landscape-vegetation-qa-20261126",
+      "sha": "5e70577afc62c624d4b20085fcddec30f07358fc",
+      "title": "Cull distant off-camera vegetation cards and diagnose remaining brook collision"
+    },
+    {
+      "name": "fix/valdora-original-workstations-20261126",
+      "sha": "56cf52ea9c18f9db82c0b5ca5a2adaf944c46ebe",
+      "title": "Check original forge stations on normal campaign entry"
+    },
+    {
+      "name": "fix/village-backdrop-terrain-20261126",
+      "sha": "9cc2f00e66f1bf577fdfe1534adfeda8b6e4bb19",
+      "title": "wip(docs): honest status of the Valdora landscape work"
+    },
+    {
+      "name": "fix/village-gather-ground-20261126",
+      "sha": "f30caec1cee763d9738a6e92b1f355409c6af824",
+      "title": "fix(motion): ground the village crouch where it sinks through the floor"
+    },
+    {
+      "name": "fix/village-raid-approach-20261126",
+      "sha": "8d94d0c4fe6ed3fe94870961d486b9417bb82d6b",
+      "title": "chore(raid): state the measured recovery-step figure in the raid_motion contract note"
+    },
+    {
+      "name": "fix/viva-blender-pack-operator-20261125",
+      "sha": "82ed861ba213bc4214f0e7dc5d90c07bfc397b98",
+      "title": "fix(blender): pack VIVA textures via supported Blender 4.x file operator"
+    },
+    {
+      "name": "fix/youth-hand-tunic-separation-20261126",
+      "sha": "6478fefc575a09f89fc8b31c87943f3ff513317c",
+      "title": "fix(youth): separate the fused hands from the tunic per UV island"
+    },
+    {
+      "name": "fix/youth-sole-slab-calibration-20261125",
+      "sha": "89e735df9d619a1c55a7393bf3066f2b81a50ba6",
+      "title": "fix(youth): read the retarget report once and only when a youth is bound"
+    },
+    {
+      "name": "handoff/sol-20261124",
+      "sha": "94bb7cdd76a3fe2577610eac8da6948e29b0faab",
+      "title": "docs: Übergabe für ChatGPT 6.2 Sol (Stand, Plan AP-1..AP-10, Startprompt)"
+    },
+    {
+      "name": "integ/reference-candidate-20261126",
+      "sha": "7f46fa0a2332f1b9b853979a60bce6a798647971",
+      "title": "fix(ci): include the HUD style scripts in the country-road fixture"
+    },
+    {
+      "name": "integ/world-state-20261126",
+      "sha": "9f14a11c8c551031cb4a97236279f4057e9550c1",
+      "title": "feat(world): soldiers' settlement events on the world clock (D-043)"
+    },
+    {
+      "name": "integration/aeterna-campaign-continuity-20261127",
+      "sha": "ff781d006963ec71eb7e3be1a5f37d0708ff41ca",
+      "title": "test: reconcile verified house grille regression with current campaign candidate"
+    },
+    {
+      "name": "integration/aeterna-iii-campaign-city",
+      "sha": "df6ef5fc2e0724fac69dd4fec2a9a5ddfd587752",
+      "title": "Binde Marktbesuch, Stadtbewohner und statische Geometrie in den Bewegungsvertrag ein"
+    },
+    {
+      "name": "integration/aeterna-nemotron-candidate-20261127",
+      "sha": "9fa7b141fe7800e1e04a6142a6fd56d4f3c7505c",
+      "title": "assets: reconcile exact original Blender vexillum and evidence into the camp candidate"
+    },
+    {
+      "name": "integration/aeterna-preview-20261127",
+      "sha": "1327bd623dc5a67ce1b3611a743b481addd8bf26",
+      "title": "fix: ease partially aligned companion travel without relaxing strict foot contact"
+    },
+    {
+      "name": "integration/aeterna-repair-city-life-20261126",
+      "sha": "3f61a2d9080b6c1df5dfae87cf9dd7f33530b792",
+      "title": "Integrate Imperium Politicum with living city repair candidate"
+    },
+    {
+      "name": "integration/aeterna-verified-map-mount-20261127",
+      "sha": "e113d4ded6b05a05106c34bb0e34e7eaf53df410",
+      "title": "integrate: verified map scale and mounted pose ownership in isolated candidate"
+    },
+    {
+      "name": "integration/aeterna-visual-candidate-20261127",
+      "sha": "d5cdcf3edb14dce44a11f1beed1942c131f5339f",
+      "title": "Combine seven independently engine-tested visual candidates for isolated regression"
+    },
+    {
+      "name": "integration/aeterna-visual-mounted-20261128",
+      "sha": "8a8256a30145918739312588d70c4585768fa568",
+      "title": "Integrate independently tested cavalry socket and bounded rig allocation with visual candidate"
+    },
+    {
+      "name": "integration/android-formation-20261122",
+      "sha": "b2d28ee1795d35c04102432a4fcaa408262b700a",
+      "title": "Verify released binaries, Android march input and four desktop renderer starts"
+    },
+    {
+      "name": "integration/build68-story-meshy-20261123",
+      "sha": "d7e3a7306f84ee61d74609e127b87d6b34a96efd",
+      "title": "ci(android): cancel superseded Build 68 integration runs"
+    },
+    {
+      "name": "integration/city-stand0-20261125",
+      "sha": "e756f1eb3204f615335cccd7c833d9fd98460bb7",
+      "title": "feat(city): connect authored soldier crowd and synchronize market and pedestrian pauses"
+    },
+    {
+      "name": "integration/city-visuals-npc-details-20261125",
+      "sha": "f74a44ac4103c2a33b4162da69688913137d4005",
+      "title": "docs(city): describe integrated visual and human city detail and release limits"
+    },
+    {
+      "name": "integration/fold7-quality-latest-20261125",
+      "sha": "09a631560a6632eb86308068ed3b67a4bca52405",
+      "title": "rebase(fold7): integrate graphics sampling with latest crowd and market-close lifecycle"
+    },
+    {
+      "name": "integration/fold7-release-candidate-20261125",
+      "sha": "d555cc158a11559660a20296c945ae781bb3f939",
+      "title": "fix(city-audit): resolve Godot crowd LOD format string before checking actual on-disk GLBs"
+    },
+    {
+      "name": "integration/github-gitlab-quality-delivery-033c143c-20261130",
+      "sha": "3e8b6b1ac4c862b474b0285487d41915d51326f4",
+      "title": "Complete canonical GitHub Android delivery 033c143c and guarded QA transport [skip ci]"
+    },
+    {
+      "name": "integration/github-gitlab-quality-local-apk-20261130",
+      "sha": "783632e062bd2efbf2bb3971df2c17f6c32fe054",
+      "title": "Preserve common GitHub Android integration 9d91f9d and exact source tree [skip ci]"
+    },
+    {
+      "name": "integration/github-gitlab-quality-r4-43369f34-20261130",
+      "sha": "bccf254ffe092d5293c7d36fb3f095894e067977",
+      "title": "Execute canonical GitHub 43369f34 R4 and isolated QA checks [skip ci]"
+    },
+    {
+      "name": "integration/github-gitlab-quality-r4-7b7650fc-20261130",
+      "sha": "bccf254ffe092d5293c7d36fb3f095894e067977",
+      "title": "Execute canonical GitHub 43369f34 R4 and isolated QA checks [skip ci]"
+    },
+    {
+      "name": "integration/github-gitlab-quality-r4-apt-20261130",
+      "sha": "e9418cdba5cea41711785749e27629e9254bceb7",
+      "title": "fix(ci): preserve signed Ubuntu source verification over proven package mirror [skip ci]"
+    },
+    {
+      "name": "integration/github-gitlab-quality-r5-delivery-20261130",
+      "sha": "f88d3b1026958920cd92715b32c705a1ba88cceb",
+      "title": "fix(ci): retain verified APK and recover bounded registry transport [skip ci]"
+    },
+    {
+      "name": "integration/imperathen-complete-qa-20261126",
+      "sha": "a1bd1d2da7aeb2ba11385d584c54bf47e2278fba",
+      "title": "Integrate walkable Flavian amphitheatre and dated Roman city visit"
+    },
+    {
+      "name": "integration/imperathen-gear-qa-20261126",
+      "sha": "1d62abce86a7841678341e36e92b3b75edea2d10",
+      "title": "Add exact accepted I-01 story recordings and visemes"
+    },
+    {
+      "name": "integration/imperathen-player-visible-recovery-20261126",
+      "sha": "614d846dec6682879776edf54b335568fb316259",
+      "title": "Connect authored village lights to repeatable day/night graphics acceptance"
+    },
+    {
+      "name": "integration/imperathen-unified-20261125",
+      "sha": "2c549548497aad901bda32d71c19c2a1961d9591",
+      "title": "fix(youth): calibrate sandal planes, rebuild neutral stance, repair garment and remove embedded weapon"
+    },
+    {
+      "name": "integration/legio-story-qa-20261126",
+      "sha": "2aeb14b5ffcdce71fdf62d7837d81d5e7cddc333",
+      "title": "Integrate Legio regression success contracts and document first story QA delivery"
+    },
+    {
+      "name": "integration/motion-combat-cc0-20261124",
+      "sha": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+      "title": "integration: build 7 with verified CC0 library, gameplay gestures and package evidence"
+    },
+    {
+      "name": "integration/nullstand-complete-20261130",
+      "sha": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+      "title": "Fix CI world and landscape regressions; preserve actual release evidence (6/6) [skip ci]"
+    },
+    {
+      "name": "integration/nullstand-gitlab-20261130",
+      "sha": "ebe37c31369ec8e46c90e5f508237254f99cfa5b",
+      "title": "migration: preserve exact GitHub d9cad750 source, batch 28/34 [skip ci]"
+    },
+    {
+      "name": "integration/realistic-android-23",
+      "sha": "0f23134460ed0565b36c44adefd22bc6a7da75b1",
+      "title": "Archive the real gameplay captures, desktop measurements and build verification [skip ci]"
+    },
+    {
+      "name": "integration/unity-cli-exploration-20261127",
+      "sha": "5c917b9e3ee7a33c950eee24f4429fc972539073",
+      "title": "Report actual Unity production start, verified zero-asset inventory, AI readiness and 15-artwork rollout"
+    },
+    {
+      "name": "integration/verified-city-blender-20261125",
+      "sha": "9d1328e5027ae5dff03ce0cab3fee8f1e8b12979",
+      "title": "ci(city): require actual free-city walk, pause and bakery transaction on full imported 3D city"
+    },
+    {
+      "name": "main",
+      "sha": "3f370e2d1a78506ba404dd408727c8118aaff9ab",
+      "title": "[skip ci] docs: adopt proven APK production and delivery standard"
+    },
+    {
+      "name": "ops/apk-transfer-diagnosis-20261130",
+      "sha": "5ca3b3af5bdb275baefabb1ea35aa2096b3cf87a",
+      "title": "ci: verify exact registry transport before another Android build [skip ci]"
+    },
+    {
+      "name": "ops/gitlab-sync-20261128",
+      "sha": "86ad95b7c6507c977d6d88ddc8d5f73ec455f979",
+      "title": "ops: add isolated read-only GitHub parity audit and opt-in safe sync"
+    },
+    {
+      "name": "ops/gitlab-transfer-20261130",
+      "sha": "faa8b0584503585392c8f30ed4bbd8fad3d6f44d",
+      "title": "ops: store complete verified project archives in GitLab generic packages"
+    },
+    {
+      "name": "perf/runtime-optimization-20261126",
+      "sha": "350496da0a518d1444f420e4aca80de3f00af628",
+      "title": "wip(perf): runtime profiling harness, exact village hot-spot fixes, Leicht far-actor IK gate"
+    },
+    {
+      "name": "planning/aeterna-masterplan-20261124",
+      "sha": "fc84e29f81138d7ac406c71b470397a60d645353",
+      "title": "docs: establish AETERNA Android-first masterplan and nine Codex agent profiles"
+    },
+    {
+      "name": "qa/legio-regression-runner-20261126",
+      "sha": "fdd5f75b6734d9cf5741e6ba79d1dc546e6dfc86",
+      "title": "Prüfe Gefährten, Stadtbesuch und Talaufgebot im regulären Godot-Lauf"
+    },
+    {
+      "name": "render/imperathen-atelier-20261127",
+      "sha": "82b9394b69e1bea66c7ba48dea0b454465c12f6d",
+      "title": "Render-only: preserve verified Blender figures and direct gallery (CI 46030677030)"
+    },
+    {
+      "name": "render/imperathen-atelier-batch2-20261127",
+      "sha": "326e11fc98ff735c4670439ac46d5964e7fd5589",
+      "title": "Render-only: preserve verified Blender figures and direct gallery (CI 46034034941)"
+    },
+    {
+      "name": "review/kimi-campaign-start-20261127",
+      "sha": "b3f28fa11ed9de4ed03eb8495680d28ea55ba407",
+      "title": "evidence: capture actual New Life story journey"
+    },
+    {
+      "name": "staging/hero-transfer-20261122",
+      "sha": "3306c4a6662229b84947c33262e40fc702719b3b",
+      "title": "Recover verified hero development bundle into an isolated staging branch"
+    },
+    {
+      "name": "story/canonical-bible-alignment-20261123",
+      "sha": "73f6f5f338e11f21c8866222e713bb266d70888e",
+      "title": "ci: keep only latest Android build on story alignment branch"
+    },
+    {
+      "name": "story/i00-aquileia-cold-open-20261123",
+      "sha": "1a22a2d1fe00b41b0dd923f3aa078dc3661a47d3",
+      "title": "test(android): verify I-00 to family runtime handoff"
+    },
+    {
+      "name": "test/kimi-api-smoke-20261127",
+      "sha": "d8b96bfa96b98489f3acedf8c34f35082dfa9a25",
+      "title": "test: verify NVIDIA Kimi API without exposing credentials"
+    },
+    {
+      "name": "ui/roman-menu-intro-20261124",
+      "sha": "d9a251d4aa0fa5520c8e81370989ba500bb0c4e1",
+      "title": "docs: stage 2 test results"
+    }
+  ],
+  "prs": [
+    {
+      "number": 232,
+      "title": "docs: Erprobten APK-Ablauf im aktiven Produktzweig festhalten",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/github-gitlab-quality-local-apk-20261130",
+      "head": "docs/apk-production-delivery-active-20261130",
+      "sha": "964678ef043406262957fa1c972e3efdda319924",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/232"
+    },
+    {
+      "number": 231,
+      "title": "docs: verbindlicher APK-Produktions- und Auslieferungsstandard [skip ci] [skip render]",
+      "state": "closed",
+      "merged_at": "2026-11-30T16:39:48Z",
+      "base": "main",
+      "head": "docs/apk-production-standard-main-20261130",
+      "sha": "5a29d5655b5e5f3ef40e28a666ea050aeaf80495",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/231"
+    },
+    {
+      "number": 230,
+      "title": "Lokalen Marcus-Bau mit verifiziertem Blender 4.3.2 fortsetzen",
+      "state": "closed",
+      "merged_at": "2026-11-30T12:12:05Z",
+      "base": "integration/github-gitlab-quality-local-apk-20261130",
+      "head": "fix/verified-marcus-blender-reuse-20261130",
+      "sha": "554e030a3943301fcb9fc2cbe29c460c99c74463",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/230"
+    },
+    {
+      "number": 229,
+      "title": "Gemeinsame R4-Laufzeit und überprüfbarer Android-Prüfbau",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/github-gitlab-quality-20261130",
+      "head": "integration/github-gitlab-quality-local-apk-20261130",
+      "sha": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/229"
+    },
+    {
+      "number": 228,
+      "title": "APK-Veröffentlichung: fünf geprüfte Fassungen mit sicherer Rotation",
+      "state": "closed",
+      "merged_at": "2026-11-30T11:21:40Z",
+      "base": "integration/github-gitlab-quality-20261130",
+      "head": "feature/chatgpt-apk-retention-20261130",
+      "sha": "aedf9eec9823a6acf975ba32d15e2effe4895b17",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/228"
+    },
+    {
+      "number": 227,
+      "title": "Integration: GitLab-Reparaturen zurückführen und gemeinsame Qualitätsprüfung verankern",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/nullstand-four-chats-20261129",
+      "head": "integration/github-gitlab-quality-20261130",
+      "sha": "ed7748feae5391c1c12c210ff162018ea225c65c",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/227"
+    },
+    {
+      "number": 226,
+      "title": "Gemeinsamen GitHub-/GitLab-Quellstand verbindlich prüfen",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/nullstand-four-chats-20261129",
+      "head": "feature/github-gitlab-standard-20261130",
+      "sha": "77ef53d2dc084677d4dd77216ad4f0d0dfbcb0be",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/226"
+    },
+    {
+      "number": 225,
+      "title": "Enforce completed GitHub/GitLab QA before Imperathen publication",
+      "state": "closed",
+      "merged_at": "2026-11-30T06:45:56Z",
+      "base": "integration/nullstand-four-chats-20261129",
+      "head": "governance/dual-platform-quality-20261130",
+      "sha": "48adade23158214071e61166a5f94c49d02c94da",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/225"
+    },
+    {
+      "number": 224,
+      "title": "Blender-Verbindung prüfen und Fabrica-Holzmaterialien verfeinern",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/nullstand-four-chats-20261129",
+      "head": "feature/imperathen-blender-production-20261130",
+      "sha": "9e707d4e9f66a41d77eeb697fc600d20ec394a7b",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/224"
+    },
+    {
+      "number": 223,
+      "title": "APK: geprüfte Gebäude und Sprachaufnahmen vollständig anschließen",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/nullstand-four-chats-20261129",
+      "head": "fix/nullstand-apk-build-20261129",
+      "sha": "d9cad7507ecd55beb8718e42c954c8b30d295785",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/223"
+    },
+    {
+      "number": 222,
+      "title": "CC0-Materialquellen an Gelände anschließen und Autorenwerkzeuge bereitstellen",
+      "state": "open",
+      "merged_at": null,
+      "base": "feature/aeterna-production-foundation-20261129",
+      "head": "feature/cc0-source-foundation-20261129",
+      "sha": "680f17cfeeb77875542250091f0e469d5b86cda7",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/222"
+    },
+    {
+      "number": 221,
+      "title": "AETERNA: geprüfte Produktionswerkzeuge und Schmiede Revision 3",
+      "state": "open",
+      "merged_at": null,
+      "base": "feature/valdora-taberna01-asset-pipeline-20261129",
+      "head": "feature/aeterna-production-foundation-20261129",
+      "sha": "675736e33c4c4201ef80af9e65f0e3a99d5555df",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/221"
+    },
+    {
+      "number": 220,
+      "title": "Fix: Taberna-Begehung und reduzierte Kollision mit Referenzprüfung",
+      "state": "open",
+      "merged_at": null,
+      "base": "feature/valdora-taberna01-asset-pipeline-20261129",
+      "head": "fix/aeterna-support-validation-20261129",
+      "sha": "13cd37575b737b193b3831cad681de38da5899a4",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/220"
+    },
+    {
+      "number": 219,
+      "title": "Valdora: Taberna 01 furnished building source + mobile prop shader candidate",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/aeterna-final-20261128",
+      "head": "feature/valdora-taberna01-asset-pipeline-20261129",
+      "sha": "f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/219"
+    },
+    {
+      "number": 218,
+      "title": "AETERNA FINAL — unify Astra/Sol, restored assets and dialogue camera",
+      "state": "open",
+      "merged_at": null,
+      "base": "integration/fold7-asset-restoration-20261128",
+      "head": "integration/aeterna-final-20261128",
+      "sha": "fec7bcbdb46213b1b0ab4b9e6e10edb353891441",
+      "url": "https://github.com/Ullmann27/Imperathen/pull/218"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": 3133151521,
+      "sha": "f88d3b1026958920cd92715b32c705a1ba88cceb",
+      "ref": "integration/github-gitlab-quality-r5-delivery-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3133151521"
+    },
+    {
+      "id": 3133151518,
+      "sha": "f88d3b1026958920cd92715b32c705a1ba88cceb",
+      "ref": "integration/github-gitlab-quality-r5-delivery-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3133151518"
+    },
+    {
+      "id": 3133121443,
+      "sha": "5ca3b3af5bdb275baefabb1ea35aa2096b3cf87a",
+      "ref": "ops/apk-transfer-diagnosis-20261130",
+      "status": "success",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3133121443"
+    },
+    {
+      "id": 3133120919,
+      "sha": "5ca3b3af5bdb275baefabb1ea35aa2096b3cf87a",
+      "ref": "ops/apk-transfer-diagnosis-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3133120919"
+    },
+    {
+      "id": 3133109839,
+      "sha": "a0c17fe2aa2ccdb1a93e6e590ad109b034e4822a",
+      "ref": "ops/apk-transfer-diagnosis-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3133109839"
+    },
+    {
+      "id": 3133109698,
+      "sha": "a0c17fe2aa2ccdb1a93e6e590ad109b034e4822a",
+      "ref": "ops/apk-transfer-diagnosis-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3133109698"
+    },
+    {
+      "id": 3132810692,
+      "sha": "e9418cdba5cea41711785749e27629e9254bceb7",
+      "ref": "integration/github-gitlab-quality-r4-apt-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132810692"
+    },
+    {
+      "id": 3132795994,
+      "sha": "bccf254ffe092d5293c7d36fb3f095894e067977",
+      "ref": "integration/github-gitlab-quality-r4-apt-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132795994"
+    },
+    {
+      "id": 3132795943,
+      "sha": "e9418cdba5cea41711785749e27629e9254bceb7",
+      "ref": "integration/github-gitlab-quality-r4-apt-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132795943"
+    },
+    {
+      "id": 3132671452,
+      "sha": "54e9cb9bccf54d1b7c6d8a4d9b5d059d5b3bc80d",
+      "ref": "fix/nullstand-gitlab-apt-network-probe-20261130",
+      "status": "success",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132671452"
+    },
+    {
+      "id": 3132665252,
+      "sha": "54e9cb9bccf54d1b7c6d8a4d9b5d059d5b3bc80d",
+      "ref": "fix/nullstand-gitlab-apt-network-probe-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132665252"
+    },
+    {
+      "id": 3132486886,
+      "sha": "bccf254ffe092d5293c7d36fb3f095894e067977",
+      "ref": "integration/github-gitlab-quality-r4-7b7650fc-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132486886"
+    },
+    {
+      "id": 3132486664,
+      "sha": "bccf254ffe092d5293c7d36fb3f095894e067977",
+      "ref": "integration/github-gitlab-quality-r4-7b7650fc-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132486664"
+    },
+    {
+      "id": 3132370722,
+      "sha": "bccf254ffe092d5293c7d36fb3f095894e067977",
+      "ref": "integration/github-gitlab-quality-r4-43369f34-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132370722"
+    },
+    {
+      "id": 3132370355,
+      "sha": "bccf254ffe092d5293c7d36fb3f095894e067977",
+      "ref": "integration/github-gitlab-quality-r4-43369f34-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132370355"
+    },
+    {
+      "id": 3132370314,
+      "sha": "3e8b6b1ac4c862b474b0285487d41915d51326f4",
+      "ref": "integration/github-gitlab-quality-r4-43369f34-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132370314"
+    },
+    {
+      "id": 3132166108,
+      "sha": "076678d7c696135dc4ff082eda24738ac3493ade",
+      "ref": "refs/merge-requests/202/head",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132166108"
+    },
+    {
+      "id": 3132165845,
+      "sha": "076678d7c696135dc4ff082eda24738ac3493ade",
+      "ref": "fix/nullstand-gitlab-convergence-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3132165845"
+    },
+    {
+      "id": 3131982563,
+      "sha": "3e8b6b1ac4c862b474b0285487d41915d51326f4",
+      "ref": "integration/github-gitlab-quality-delivery-033c143c-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131982563"
+    },
+    {
+      "id": 3131978975,
+      "sha": "3e8b6b1ac4c862b474b0285487d41915d51326f4",
+      "ref": "integration/github-gitlab-quality-delivery-033c143c-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131978975"
+    },
+    {
+      "id": 3131802466,
+      "sha": "783632e062bd2efbf2bb3971df2c17f6c32fe054",
+      "ref": "integration/github-gitlab-quality-local-apk-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131802466"
+    },
+    {
+      "id": 3131573078,
+      "sha": "f25d54fb9a9c40ae721c378f85fcf1e3567bfa4c",
+      "ref": "refs/merge-requests/203/head",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131573078"
+    },
+    {
+      "id": 3131557176,
+      "sha": "a9ec0317fb94091c6f4e46ccd4f6306d1db5e2f8",
+      "ref": "refs/merge-requests/203/head",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131557176"
+    },
+    {
+      "id": 3131554189,
+      "sha": "5770b64c5abc0105d11a464d79683e23da5d889f",
+      "ref": "archive/pre-convergence-20261130/ci/source-standard-migration-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131554189"
+    },
+    {
+      "id": 3131083932,
+      "sha": "5770b64c5abc0105d11a464d79683e23da5d889f",
+      "ref": "ci/source-standard-migration-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131083932"
+    },
+    {
+      "id": 3130961083,
+      "sha": "4ab10ae5079ec89d04d36ba15ffedfbffb57b571",
+      "ref": "refs/merge-requests/202/head",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3130961083"
+    },
+    {
+      "id": 3130954871,
+      "sha": "4ab10ae5079ec89d04d36ba15ffedfbffb57b571",
+      "ref": "fix/nullstand-gitlab-convergence-20261130",
+      "status": "failed",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3130954871"
+    },
+    {
+      "id": 3130839505,
+      "sha": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+      "ref": "archive/pre-convergence-20261130/integration/nullstand-complete-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3130839505"
+    },
+    {
+      "id": 3130817462,
+      "sha": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+      "ref": "integration/nullstand-complete-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3130817462"
+    },
+    {
+      "id": 3130817397,
+      "sha": "5d533f8ffad035e9f9e3897f6501ea96874f09b4",
+      "ref": "integration/nullstand-complete-20261130",
+      "status": "skipped",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3130817397"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "feature/fabrica-r4-runtime-20261130",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 11,
+      "merge_base": "7d2a95fca08c0210b4f5750d11ded31404199af7"
+    },
+    {
+      "name": "fix/core-contact-recovery-20261130",
+      "status": "diverged",
+      "ahead_by": 64,
+      "behind_by": 28,
+      "merge_base": "edb0645666527a051dcd444ffeea600594fa1035"
+    },
+    {
+      "name": "fix/core-ground-apk-retention-20261130",
+      "status": "diverged",
+      "ahead_by": 6,
+      "behind_by": 35,
+      "merge_base": "b9d796891260046212e60824b842b5c780692ee2"
+    },
+    {
+      "name": "checkpoint/character-core-adapter-20261130",
+      "status": "diverged",
+      "ahead_by": 1,
+      "behind_by": 38,
+      "merge_base": "d680784f82e721242ed079dd3d9e6c80c18232c1"
+    },
+    {
+      "name": "feature/aeterna-character-foundation-integration-20261128",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 169,
+      "merge_base": "db3153cb401963e7e54f1665b00a3efebb6358d9"
+    },
+    {
+      "name": "feature/aeterna-character-core-phase1-20261128",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 172,
+      "merge_base": "7ad8e47ca5bd6b7f2fb9eef078c1c85173fdee9b"
+    },
+    {
+      "name": "feature/aeterna-r4-qa-evidence-20261130",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "merge_base": "bd4b711560ca798d6163f2f30682d41ebef2606a"
+    },
+    {
+      "name": "feature/imperathen-blender-production-20261130",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 44,
+      "merge_base": "9e707d4e9f66a41d77eeb697fc600d20ec394a7b"
+    }
+  ]
+}

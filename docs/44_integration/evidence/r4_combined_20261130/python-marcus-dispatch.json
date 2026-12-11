@@ -1,0 +1,25 @@
+{
+  "schema": "imperathen.process-output/v1",
+  "scope": "blender_dispatch_regression",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "-m",
+    "unittest",
+    "tests.cloud_workflow_test.MarcusBlenderReuseTest",
+    "-v"
+  ],
+  "cwd": "/tmp/imperathen-resume-integrated",
+  "started_at_utc": "2026-11-30T11:55:28.142557+00:00",
+  "finished_at_utc": "2026-11-30T11:55:28.396348+00:00",
+  "exit_code": 0,
+  "output_bytes": 2039,
+  "output_sha256": "719ec5f242b0947f0c34d0817481918155cd074c3e2196efd3ee5f4bbe02dc02",
+  "output_encoding": "utf-8",
+  "stdout_and_stderr": "test_distribution_blender_executes_the_unchanged_official_marcus_step (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_distribution_blender_executes_the_unchanged_official_marcus_step) ... IMPERATHEN_CLOUD_STEP release/visual/0: Build the distinct authored Marcus family\nIMPERATHEN_CLOUD_TECHNICAL_JOB_PASS\nok\ntest_existing_runner_target_is_not_overwritten (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_existing_runner_target_is_not_overwritten) ... ok\ntest_failed_or_ambiguous_capability_probe_is_rejected (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_failed_or_ambiguous_capability_probe_is_rejected) ... ok\ntest_missing_or_changed_receipt_is_rejected_before_any_probe (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_missing_or_changed_receipt_is_rejected_before_any_probe) ... ok\ntest_modified_installer_cannot_silently_change_the_required_version (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_modified_installer_cannot_silently_change_the_required_version) ... ok\ntest_modified_step_or_product_validation_is_rejected_before_any_probe (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_modified_step_or_product_validation_is_rejected_before_any_probe) ... ok\ntest_unbound_or_changed_binary_and_wrong_path_are_rejected (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_unbound_or_changed_binary_and_wrong_path_are_rejected) ... ok\ntest_unrecognized_version_does_not_hide_a_failed_reuse_probe (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_unrecognized_version_does_not_hide_a_failed_reuse_probe) ... ok\ntest_verified_host_preserves_all_product_commands_for_both_recipe_variants (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_verified_host_preserves_all_product_commands_for_both_recipe_variants) ... ok\ntest_wrong_version_or_runtime_capabilities_are_rejected (tests.cloud_workflow_test.MarcusBlenderReuseTest.test_wrong_version_or_runtime_capabilities_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.136s\n\nOK\n",
+  "actual_blender_execution": false,
+  "model_export_accepted": false,
+  "release_approved": false
+}

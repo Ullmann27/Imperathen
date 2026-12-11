@@ -99,6 +99,11 @@ static func channel_x(z: float) -> float:
 static func brook_half_width(z: float) -> float:
 	return 3.78 + .18 * sin(z * .56)
 
+## West bank of the open brook, upstream of the fen (not a second water mesh).
+static func woodland_watering_bank() -> Vector2:
+	var z := OPEN_WATER_END_Z-12.0
+	return Vector2(brook_x(z)-brook_half_width(z)-.20,z)
+
 
 ## Half width of the visible water at row z, 0 north of the spring and south
 ## of the fen end. source_z is the spring (village_scenery.brook_source_z).
