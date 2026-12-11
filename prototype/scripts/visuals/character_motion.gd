@@ -155,7 +155,7 @@ func bind(model: Node3D, is_civilian: bool, actor_identity: String = "", stride_
 	_feet.R = _origin("Foot_R")
 	_leg_length = 0.0
 	for side: String in ["L", "R"]:
-		_leg_length += (_rest[_ids["Shin_" + side]].origin.length() + _rest[_ids["Foot_" + side]].origin.length()) * 0.5
+		_leg_length += (_hip_to_knee(side) + _rest[_ids["Foot_" + side]].origin.length()) * 0.5
 	available = true
 
 
@@ -338,7 +338,7 @@ func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "") -
 		var pole := _pose[_ids["Shin_" + side]].origin - hip
 		pole -= axis * pole.dot(axis)
 		poles[side] = pole.normalized() if pole.length_squared() > 0.00000001 else Vector3.BACK
-		var reach := _rest[_ids["Shin_" + side]].origin.length() + _rest[_ids["Foot_" + side]].origin.length() - 0.001
+		var reach := _hip_to_knee(side) + _rest[_ids["Foot_" + side]].origin.length() - 0.001
 		var horizontal := Vector2(target.origin.x - hip.x, target.origin.z - hip.z).length()
 		var vertical := sqrt(maxf(0.0001, reach * reach - horizontal * horizontal))
 		lower_pelvis = maxf(lower_pelvis, hip.y - target.origin.y - vertical)
@@ -743,7 +743,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			continue
 		var target: Vector3 = local_from_world * Transform3D(targets[side]).origin
 		var hip := _point("Thigh_" + side)
-		var reach := _rest[_ids["Shin_" + side]].origin.length() + _rest[_ids["Foot_" + side]].origin.length() - 0.001
+		var reach := _hip_to_knee(side) + _rest[_ids["Foot_" + side]].origin.length() - 0.001
 		var horizontal := Vector2(target.x-hip.x, target.z-hip.z).length()
 		var vertical := sqrt(maxf(0.0001, reach*reach-horizontal*horizontal))
 		lower_pelvis = maxf(lower_pelvis, hip.y-target.y-vertical)
@@ -926,7 +926,7 @@ func locomotion(action: String, phase: float, metres_per_second: float, turn_rat
 			target.x -= (1.0 if side == "L" else -1.0) * 0.018 * scale
 		foot_targets[side] = target
 		var hip := _point("Thigh_" + side)
-		var reach := _rest[_ids["Shin_" + side]].origin.length() + _rest[_ids["Foot_" + side]].origin.length() - 0.006
+		var reach := _hip_to_knee(side) + _rest[_ids["Foot_" + side]].origin.length() - 0.006
 		var horizontal := Vector2(target.x - hip.x, target.z - hip.z).length()
 		var vertical := sqrt(maxf(0.0001, reach * reach - horizontal * horizontal))
 		lower_pelvis = maxf(lower_pelvis, hip.y - target.y - vertical)
@@ -1393,6 +1393,8 @@ func _aim(name: String, toward: Vector3, child: String = "") -> void:
 	if not child.is_empty():
 		var child_rest: Transform3D = _rest[_ids[child]]
 		var segment := source * child_rest.origin
+		if _parent[_ids[child]] != _ids[name]:
+			segment = _origin(child) - _origin(name)
 		if segment.length_squared() > 0.00000001:
 			rest_axis = segment.normalized()
 	_orient(name, Basis(Quaternion(rest_axis, direction)) * source)
@@ -1410,10 +1412,11 @@ func _arm(side: String, elbow: Vector3, wrist: Vector3) -> void:
 
 func _leg(side: String, foot: Vector3, bend: Vector3) -> void:
 	var hip := _point("Thigh_" + side)
-	var upper := _rest[_ids["Shin_" + side]].origin.length()
+	var upper := _hip_to_knee(side)
 	var lower := _rest[_ids["Foot_" + side]].origin.length()
 	var knee := _joint(hip, foot, upper, lower, bend)
 	_aim("Thigh_" + side, knee - hip, "Shin_" + side)
+	_follow_to_knee(side)
 	_aim("Shin_" + side, foot - _point("Shin_" + side), "Foot_" + side)
 	_orient("Foot_" + side, _global_rest[_ids["Foot_" + side]].basis)
 
@@ -1425,16 +1428,46 @@ func _leg_from_pose(side: String, foot: Vector3, bend: Vector3) -> void:
 	var hip_pose: Transform3D = _pose[_ids["Thigh_" + side]]
 	var shin_pose: Transform3D = _pose[_ids["Shin_" + side]]
 	var foot_pose: Transform3D = _pose[_ids["Foot_" + side]]
-	var upper := _rest[_ids["Shin_" + side]].origin.length()
+	var upper := _hip_to_knee(side)
 	var lower := _rest[_ids["Foot_" + side]].origin.length()
 	var knee := _joint(hip_pose.origin, foot, upper, lower, bend)
 	var original_upper := (shin_pose.origin - hip_pose.origin).normalized()
 	var original_lower := (foot_pose.origin - shin_pose.origin).normalized()
 	var upper_swing := Quaternion(original_upper, (knee - hip_pose.origin).normalized())
 	_orient("Thigh_" + side, Basis(upper_swing) * hip_pose.basis)
+	_follow_to_knee(side)
 	var lower_swing := Quaternion(original_lower, (foot - _point("Shin_" + side)).normalized())
 	_orient("Shin_" + side, Basis(lower_swing) * shin_pose.basis)
 	_orient("Foot_" + side, foot_pose.basis)
+
+
+## Hip to knee at rest. Most rigs hang the shin straight under the thigh;
+## the legionary's own Meshy rig (combat_legionary) hangs it under a helper
+## bone (Bone_008), 0.163 m from the knee where the thigh is 0.392 m long.
+## The shin's own offset then measured the helper, not the thigh, and the
+## planted feet pulled his legs into a split (11.12.2026).
+func _hip_to_knee(side: String) -> float:
+	var shin: int = _ids["Shin_" + side]
+	var thigh: int = _ids["Thigh_" + side]
+	if _parent[shin] == thigh:
+		return _rest[shin].origin.length()
+	return (_global_rest[shin].origin - _global_rest[thigh].origin).length()
+
+
+## After the thigh turned, carry any helper bone between thigh and shin
+## along with it (its own local pose kept), so the knee is read where the
+## turned thigh put it. No helper bone: nothing to do.
+func _follow_to_knee(side: String) -> void:
+	var thigh: int = _ids["Thigh_" + side]
+	var chain: Array[int] = []
+	var bone: int = _parent[_ids["Shin_" + side]]
+	while bone >= 0 and bone != thigh:
+		chain.push_front(bone)
+		bone = _parent[bone]
+	if bone != thigh:
+		return
+	for between: int in chain:
+		_pose[between] = _pose[_parent[between]] * skeleton.get_bone_pose(between)
 
 
 func _joint(start: Vector3, finish: Vector3, upper: float, lower: float, bend: Vector3) -> Vector3:
