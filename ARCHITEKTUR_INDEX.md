@@ -2489,9 +2489,20 @@
 - `extends RefCounted`
 - `static func accepts(actor_id: String, path: String) -> bool`
 - `static func complete(actor_id: String) -> bool`
+- `static func complete_in_village(actor_id: String) -> bool`
 - `static func combat_asset(role_id: String) -> String`
 - `static func accepts_combat(role_id: String, path: String) -> bool`
 - `static func combat_complete(role_id: String) -> bool`
+
+## prototype/scripts/visuals/adult_cast_report.gd
+
+- `extends RefCounted`
+- `static func reason_for(named_id: String, scope: String) -> String`
+- `static func note_named(person: Node, scope: String, named_id: String, display_name: String) -> bool`
+- `static func note_unnamed(person: Node, scope: String, kind: String, place: String) -> bool`
+- `static func named_rows() -> Array[Dictionary]`
+- `static func unnamed_rows() -> Array[Dictionary]`
+- `static func reset() -> void`
 
 ## prototype/scripts/visuals/authored_ground.gd
 
