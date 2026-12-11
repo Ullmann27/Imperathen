@@ -1832,7 +1832,10 @@ func _clip_variant(action: String) -> String:
 	var listed := _variant_list(action)
 	if action == "idle" and _takes_idle_breaks() and not _idle_breaks_free():
 		# Busy (a load, a word, a sword, a pose): the stance without breaks.
-		listed = CLIP_VARIANTS.idle if _uses_owner_civilian() else []
+		# A film figure keeps the plain stance: Idle 2's stretch with its look
+		# aside is a gesture its shot does not author (VID-A E4/E5, Julia
+		# looked away from her bread; regie Messlatte 6).
+		listed = CLIP_VARIANTS.idle if _uses_owner_civilian() and not _cinematic_detail else []
 	var options: Array = []
 	for name: String in listed:
 		if _can_stand_in(name):
@@ -2687,7 +2690,11 @@ func _takes_idle_breaks() -> bool:
 
 
 func _idle_breaks_free() -> bool:
-	if not _takes_idle_breaks():
+	# A film figure (set_cinematic_detail) makes only the gestures its shot
+	# authors: a break taken at random repeats across shots and can say what
+	# the scene does not (VID-A E4: a scratch at the head read as a giggle;
+	# regie Messlatte 6, at most one deliberate gesture per figure and shot).
+	if not _takes_idle_breaks() or _cinematic_detail:
 		return false
 	return speed < 0.05 and absf(_turn_rate) < 0.2 and detail <= 1 and not _posed and not _service_external \
 		and _combat_id.is_empty() and _combat_preparing.is_empty() and not _carrying_jug and not _has_sword and not _loaned_gear \
@@ -2852,6 +2859,10 @@ func _apply_gaze(delta: float) -> void:
 		_work_gaze = _work_gaze.lerp(_work_gaze_goal, 1.0 - exp(-4.0 * clampf(delta, 0.0, 0.1)))
 		point = _work_gaze_point()
 		natural_scan = false
+		# A film figure's eyes on its work are authored by the shot (VID-A:
+		# Julia's on the bread, Silvanus' on the hinge post); without this a
+		# resident's head followed the clip and Julia looked aside in E4.
+		relevant = relevant or _cinematic_detail
 	_gaze.apply(delta, global_basis, point, clip, relevant and _gaze_allowed(), natural_scan, upper_body)
 
 

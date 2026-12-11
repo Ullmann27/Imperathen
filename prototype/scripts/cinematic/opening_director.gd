@@ -838,6 +838,15 @@ func _i01_framing(id: String) -> Array:
 				var chest := face - Vector3.UP * .20
 				return [face + toward * 1.90 + side, face + toward * 1.62 + side * .92,
 					chest, chest + Vector3.UP * .10, 46.0, 38.0]
+			if id == "i01_react_julia" and _line_beat_id == "i01_a_joke":
+				# VID-A E4 „Brot / Julia hält den Kopf unten und arbeitet
+				# weiter“: from above and wider than the close shot, her eyes
+				# going down to the bread. Her Meshy face smiles even at rest
+				# (owner decision pending); the close frame showed that smile
+				# larger (judged on the render, 11.12.2026).
+				var work := face.lerp(_anchor("i01_bread"), 0.12)
+				return [face + toward * 1.34 + side * 0.9 + Vector3.UP * 0.36, face + toward * 1.20 + side * 0.85 + Vector3.UP * 0.33,
+					work, work + Vector3.UP * 0.01, 38.0, 36.0]
 			return [face + toward * 1.42 + side + Vector3.UP * 0.03, face + toward * 1.20 + side * 0.85 + Vector3.UP * 0.02,
 				face, face + Vector3.UP * 0.015, 35.0 if id == "i01_close_speaker" else 33.0, 31.5 if id == "i01_close_speaker" else 31.0]
 		"i01_react_boy":
