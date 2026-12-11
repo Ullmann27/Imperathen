@@ -103,6 +103,11 @@ jobs:
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
       - name: Stage the actual family for the campaign-entry regressions
         run: bash tools/integration/stage_family_review.sh --campaign
+      # Owner decision of 10.12.2026: CI may load the commissioned Meshy boy
+      # and combat cast from archive pin b79405f4 (checked, nothing committed).
+      # natural_motion measures the boy the game shows today.
+      - name: Stage the commissioned Meshy boy and combat cast
+        run: python3 tools/characters/stage_combat_cast.py --with-youth --report "$RUNNER_TEMP/combat-cast-stage.json"
       - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
         env:
           GH_TOKEN: ${{ github.token }}

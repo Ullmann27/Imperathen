@@ -161,6 +161,24 @@ class CombatCastWorkflowOrderTest(unittest.TestCase):
                 self.assertIn(STAGE_STEP, text)
                 self.assertIn("rebake_melee_kicks.py", text)
 
+    def test_npc_regressions_stage_the_meshy_boy_before_import(self) -> None:
+        # natural_motion measures the boy the game shows today; owner decision
+        # of 10.12.2026 covers the Meshy boy from the same archive pin.
+        data = yaml.safe_load((ROOT / ".github/workflows/npc-regressions.yml").read_text(encoding="utf-8"))
+        steps = data["jobs"]["headless-regressions"]["steps"]
+        runs = [str(step.get("run", "")) for step in steps]
+        staged = [index for index, run in enumerate(runs) if "tools/characters/stage_combat_cast.py" in run]
+        self.assertEqual(len(staged), 1)
+        self.assertIn("--with-youth", runs[staged[0]])
+        self.assertNotIn("--commit", runs[staged[0]])
+        self.assertNotIn("continue-on-error", steps[staged[0]])
+        imported = [index for index, step in enumerate(steps) if step.get("name") == "Import actual project assets"]
+        measured = [index for index, run in enumerate(runs) if "natural_motion_test" in run]
+        self.assertEqual(len(imported), 1)
+        self.assertTrue(measured)
+        self.assertLess(staged[0], imported[0])
+        self.assertLess(staged[0], min(measured))
+
 
 if __name__ == "__main__":
     unittest.main()
