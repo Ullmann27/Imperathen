@@ -582,10 +582,10 @@ func _show_menu() -> void:
 
 func _village_cast_ready() -> bool:
 	for resident: Dictionary in VillageLayout.RESIDENTS:
-		if int(resident.age) >= 18 and not AdultCast.complete(resident.id):
+		if int(resident.age) >= 18 and not AdultCast.complete_in_village(resident.id):
 			return false
 	for resident: Dictionary in VillageEconomy.PEOPLE:
-		if not AdultCast.complete(resident.id):
+		if not AdultCast.complete_in_village(resident.id):
 			return false
 	return AdultCast.complete("decimus")
 
@@ -622,7 +622,7 @@ func _supported_village_chapter(candidate: Dictionary = {}) -> bool:
 		return false
 	var step := Childhood.current_step(state)
 	var target := str(step.get("npc", ""))
-	if target not in ["", "player", "marcus"] and not AdultCast.complete(target):
+	if target not in ["", "player", "marcus"] and not AdultCast.complete_in_village(target):
 		return false
 	var id := str(step.get("id",""))
 	var mission := str(step.get("mission", Childhood.SOURCE_MISSION_BY_STEP.get(id,"")))

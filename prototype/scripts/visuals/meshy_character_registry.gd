@@ -27,6 +27,13 @@ const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy
 	"hilarus": "story_town_freedman", "marcellus": "story_town_servant", "leontius": "story_town_farmer",
 	"cassian": "story_town_greying_man", "titus": "story_town_cloth_merchant", "naso": "story_town_townsman",
 	"livia": "story_town_woman"}
+## Named people of the port and school journeys, commissioned on 03.12.2026
+## for exactly these roles (tools/characters/build_story_parent.py,
+## docs/44_integration/HAFEN_UND_SCHULFIGUREN_20261203.md). Their figure is
+## theirs alone: Terentia Prima, warehouse keeper in Aquileia, is not Terentia,
+## the potter's helper of Valdora, who has no figure of her own. A village
+## roster entry that shares the key never receives the port figure.
+const PORT_CAST := {"terentia": "aquileia", "philon": "ostia", "rutilus": "capua", "malchio": "capua"}
 ## Unnamed fighters the owner commissioned on 04.12.2026: each combat role is
 ## one exact Meshy figure with its own skeleton and clips. A role never borrows
 ## a resident's face, and a resident never fills a combat role.
@@ -145,7 +152,8 @@ static func owner_contact(asset_id: String, action: String) -> Array:
 	return (OWNER_CONTACTS.get(asset_id, {}) as Dictionary).get(action, []) as Array
 
 static func story_asset(id: String, origin: String, years: int, appearance: String) -> String:
-	if origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):
+	# Only roster residents reach this; a port or school figure is never theirs.
+	if PORT_CAST.has(id) or origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):
 		return ""
 	var asset := str(OWNER_STORY.get(id, ""))
 	return asset if has_complete_set(asset) else ""
