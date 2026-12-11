@@ -53,6 +53,13 @@ const PLAYER_YOUTH_CLIPS := {"talk": ["talk_with_hands_open", "talk_with_right_h
 ## (CombatActions.TECHNIQUES). Landing seconds measured on his rig: the striking
 ## hand, elbow or foot furthest forward. Meshy has no headbutt; the boy does
 ## not offer it (YouthOutfit.MESHY_WITHOUT_CLIP).
+## elbow_strike swings his left elbow across the chest twice: forward from
+## left to right (centre at 0.66 s, 0.47 m ahead, drawn back from 0.27 s) and
+## back again (centre at 1.05 s). The left elbow was timed on the return
+## swing and started at 0.60 s, inside the forward swing, so the shown blow
+## landed 0.06 s into the technique, 0.40 s before its contact (11.12.2026).
+## It plays the drawn back forward swing now; the return swing is not part of
+## it.
 const PLAYER_YOUTH_TECHNIQUES := {
 	"jab_left": ["left_jab_from_guard", 0.25, 0.567, 1.25, ""],
 	"jab_right": ["right_jab_from_guard", 0.25, 0.65, 1.25, ""],
@@ -60,7 +67,7 @@ const PLAYER_YOUTH_TECHNIQUES := {
 	"hook_right": ["right_upper_hook_from_guard", 0.4, 0.767, 1.5, ""],
 	"uppercut_left": ["left_uppercut_from_guard", 0.1, 0.4, 1.1, ""],
 	"uppercut_right": ["right_uppercut_from_guard", 0.3, 0.667, 1.0, ""],
-	"elbow_left": ["elbow_strike", 0.6, 1.05, 1.3, ""],
+	"elbow_left": ["elbow_strike", 0.27, 0.66, 0.9, ""],
 	"elbow_right": ["elbow_strike", 1.1, 1.433, 2.0, ""],
 	"front_kick": ["boxing_guard_right_straight_kick", 0.4, 0.767, 1.25, "R"],
 	"side_kick": ["spartan_kick", 0.25, 0.667, 1.25, "R"],
