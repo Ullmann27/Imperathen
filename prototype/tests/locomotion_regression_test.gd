@@ -7,6 +7,7 @@ const Childhood := preload("res://scripts/story/village_childhood.gd")
 const I03 := preload("res://scripts/story/i03_shortcut.gd")
 const I03Support := preload("res://tests/i03_support.gd")
 const Life := preload("res://scripts/story/village_life.gd")
+const Combat := preload("res://scripts/domain/combat_actions.gd")
 var game
 var checks := 0
 var failures: Array[String] = []
@@ -104,7 +105,10 @@ func _run() -> void:
 	game.ui.action_requested.emit("attack", {"technique":"jab_left"})
 	await _frames(8)
 	_check(game.model.data.village.unarmed.technique == "jab_left" and game.world._figure._combat_id == "jab_left", "A station work hint cannot erase an accepted combat pose")
-	await _frames(50)
+	# The boy strikes at his Meshy clip's own speed since 11.12.2026 (jab 1.0 s
+	# instead of the old 0.62 s), so recovery is waited for by the measured
+	# length plus the unchanged 20-frame margin the fixed 58 frames gave.
+	await _frames(ceili(Combat.duration("jab_left", game.model.data) * 60.0) + 20 - 8)
 	_check(game.world._figure.clip == "work", "After combat recovery nearby unfinished work can resume")
 
 	pad = game.ui._touch_pad

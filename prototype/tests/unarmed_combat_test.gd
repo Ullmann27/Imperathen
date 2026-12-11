@@ -1,6 +1,7 @@
 extends SceneTree
 const Model=preload("res://scripts/domain/world_model.gd")
 const Combat=preload("res://scripts/domain/unarmed_combat.gd")
+const Actions=preload("res://scripts/domain/combat_actions.gd")
 var checks:=0
 var failures:=0
 
@@ -29,6 +30,10 @@ func _run() -> void:
 	# 0.6 m from the post centre: inside the measured jab reach (0.52 m strike
 	# reach + 0.16 m post radius), as the player stands when training.
 	model.set_player_position(Vector3(0,1,-6.4))
+	# The boy's jab runs at his Meshy clip's own speed since 11.12.2026 (1.0 s
+	# instead of 0.62 s). Waits meant to outlast a jab's recovery keep the
+	# margin they had over 0.62 s; no contact check changes.
+	var slack := maxf(0.0, Actions.duration("jab_left", model.data) - 0.62)
 	expect(attack(model).ok,"basic jab accepted at twelve")
 	expect(model.data.village.unarmed.practice_hits==0,"accepting a button awards no hit")
 	expect(not attack(model).ok,"cannot overlap recovery with another attack")
@@ -36,23 +41,23 @@ func _run() -> void:
 	expect(model.data.village.unarmed.practice_hits==0,"windup awards no hit")
 	model.advance(.10)
 	expect(model.data.village.unarmed.practice_hits==1,"hit resolves inside actual impact time")
-	model.advance(.50)
+	model.advance(.50 + slack)
 	expect(model.data.village.unarmed.practice_hits==1,"one animation resolves once")
 	expect(attack(model,"jab_left","practice",Vector2(0,1)).ok,"backwards swing may be attempted")
-	model.advance(.7)
+	model.advance(.7 + slack)
 	expect(model.data.village.unarmed.practice_hits==1,"a backwards swing misses")
 	model.set_player_position(Vector3(0,1,8))
 	expect(attack(model).ok,"swing from far away is accepted")
-	model.advance(.7)
+	model.advance(.7 + slack)
 	expect(model.data.village.unarmed.practice_hits==1,"far target gets no phantom hit")
 	model.set_player_position(Vector3(0,1,-6.4))
 	model.combat_sight_check=func(_from:Vector2,_to:Vector2): return false
 	attack(model)
-	model.advance(.7)
+	model.advance(.7 + slack)
 	expect(model.data.village.unarmed.practice_hits==1,"wall rejects hit at correct distance")
 	model.combat_sight_check=Callable()
 	expect(attack(model).ok,"motion may start before geometry is connected")
-	model.advance(.7)
+	model.advance(.7 + slack)
 	expect(model.data.village.unarmed.practice_hits==1,"missing geometry cannot silently approve a contact")
 	model.combat_sight_check=_clear
 	expect(not attack(model,"high_kick").ok,"advanced motion requires practice")

@@ -658,6 +658,7 @@
 - `static func hit_damage(data: Dictionary, technique: String, _contact_frame: int) -> int`
 - `static func measured(id: String, data: Dictionary = {}) -> Dictionary`
 - `static func strike_kit(id: String, data: Dictionary = {}) -> String`
+- `static func duration(id: String, data: Dictionary = {}) -> float`
 - `static func aim_dot(id: String, data: Dictionary = {}) -> float`
 - `static func strike_scale(data: Dictionary, id: String) -> float`
 - `static func view(data: Dictionary) -> Dictionary`
@@ -1825,6 +1826,11 @@
 - `static func age_at_year(initial_age: int, initial_year: int, year: int) -> int`
 - `static func asset_available(play_mode: String, year: int, earliest_year: int, latest_year: int = 0) -> bool`
 
+## prototype/scripts/story/line_moods.gd
+
+- `extends RefCounted`
+- `static func of(cue: String, speaking: bool) -> String`
+
 ## prototype/scripts/story/mission_cinematics.gd
 
 - `extends RefCounted`
@@ -2528,7 +2534,7 @@
 - `func reset_world_contacts() -> void`
 - `func world_foot_supported(side: String) -> bool`
 - `func capture_authored_support() -> Dictionary`
-- `func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "") -> void`
+- `func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "", lifted_free: bool = false) -> void`
 - `func capture_world_contacts() -> Dictionary`
 - `func restore_world_contacts(state: Dictionary) -> void`
 - `func reset_terrain() -> void`
@@ -2558,7 +2564,7 @@
 ## prototype/scripts/visuals/conversation_performance.gd
 
 - `extends RefCounted`
-- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0) -> void`
+- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0, mood := "") -> void`
 
 ## prototype/scripts/visuals/facial_motion.gd
 
@@ -2566,12 +2572,14 @@
 - `func bind(model: Node3D, actor_identity: String) -> void`
 - `func set_persona(asset_id: String) -> void`
 - `func has_persona() -> bool`
+- `func set_mood(mood: String) -> void`
+- `func current_mood() -> String`
 - `func jaw_cap() -> float`
 - `func advance(delta: float, action: String, detail: int) -> void`
 - `func pose(action: String, normalized: float, detail: int) -> void`
 - `func tick_posed(delta: float, detail: int) -> void`
 - `static func soft_jaw(weight: float, cap: float) -> float`
-- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "") -> void`
+- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "", mood: String = "") -> void`
 
 ## prototype/scripts/visuals/far_ranks.gd
 
@@ -2991,6 +2999,7 @@
 - `func set_market_gear(pieces: Array) -> void`
 - `func sample_service_combat(style: String, normalized: float) -> bool`
 - `func needs_combat_preparation(technique: String) -> bool`
+- `static func youth_strike_length(technique: String, strike: Array) -> float`
 - `static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float`
 - `func prepare_combat(technique: String) -> bool`
 - `func combat_preparation_ready(technique: String) -> bool`
@@ -3041,6 +3050,8 @@
 - `func refresh_lod(camera: Camera3D) -> void`
 - `func reset_locomotion_phase() -> void`
 - `func face_jaw_cap() -> float`
+- `func set_face_mood(mood: String) -> void`
+- `func face_mood() -> String`
 - `func gaze_anchor() -> Vector3`
 - `func set_gaze_target(target: Node3D, turn_body: bool = false) -> void`
 - `func set_gaze_speaker(target: Node3D) -> void`
